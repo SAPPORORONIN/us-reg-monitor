@@ -1,0 +1,356 @@
+[
+ {
+  "RecallID": 10828,
+  "RecallNumber": "26567",
+  "RecallDate": "2026-06-18T00:00:00",
+  "Description": "This recall involves Michley-branded children's pajamas. The recalled one-piece pajamas were sold in green with a dinosaur patch, pink with a bunny patch, yellow with a giraffe patch and purple with a rabbit patch; and in sizes 80 through 130. \"Michley\" and the size are printed on a sewn-in seam label.",
+  "URL": "https://www.cpsc.gov/Recalls/2026/SHEIN-Distribution-Corporation-Recalls-Michley-Childrens-Pajamas-Due-to-Risk-of-Serious-Injury-or-Death-from-Burn-Hazard-Violate-Mandatory-Standard-for-Childrens-Sleepwear",
+  "Title": "SHEIN Distribution Corporation Recalls Michley Children's Pajamas Due to Risk of Serious Injury or Death from Burn Hazard; Violate Mandatory Standard for Children's Sleepwear",
+  "ConsumerContact": "SHEIN toll-free at?833-853-8668?from 9 a.m. to 6 p.m. PT Monday through Friday, email at?uscsteam@shein.com, or online at?https://us.shein.com/product-recalls/list or?www.us.shein.com?and click on \"Product Recalls\" at the bottom of the page for more information.",
+  "LastPublishDate": "2026-06-18T00:00:00",
+  "Products": [
+   {
+    "Name": "Michley Children's Pajamas",
+    "Description": "",
+    "Model": "",
+    "Type": "",
+    "CategoryID": "",
+    "NumberOfUnits": "About 160"
+   }
+  ],
+  "Inconjunctions": [],
+  "Images": [
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/shein-michley.png",
+    "Caption": "Recalled SHEIN's Michley Children's Pajama - green"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/shein-michley-1.png",
+    "Caption": "Recalled SHEIN's Michley Children's Pajama - pink"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/shein-michley-2.png",
+    "Caption": "Recalled SHEIN's Michley Children's Pajama - yellow"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/shein-michley-3.png",
+    "Caption": "Recalled SHEIN's Michley Children's Pajama - purple"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/shein-michley-4.png",
+    "Caption": "\"Michley\" and the size are printed on a sewn-in seam label"
+   }
+  ],
+  "Injuries": [
+   {
+    "Name": "None reported"
+   }
+  ],
+  "Manufacturers": [],
+  "Retailers": [
+   {
+    "Name": "Online at SHEIN.com from May 2025 through December 2025 for about $25. The third-party seller has not responded to CPSC’s Notice of Violation. CPSC issued a Product Safety Warning for products sold by the seller.",
+    "CompanyID": ""
+   }
+  ],
+  "Importers": [
+   {
+    "Name": "SHEIN Distribution Corporation, of Los Angeles, California",
+    "CompanyID": ""
+   }
+  ],
+  "Distributors": [],
+  "SoldAtLabel": null,
+  "ManufacturerCountries": [
+   {
+    "Country": "China"
+   }
+  ],
+  "ProductUPCs": [],
+  "Hazards": [
+   {
+    "Name": "The recalled children’s pajamas violate the mandatory flammability standard for children’s sleepwear, posing a risk of serious burn injuries or death.",
+    "HazardType": "",
+    "HazardTypeID": ""
+   }
+  ],
+  "Remedies": [
+   {
+    "Name": "Consumers should stop using the recalled pajamas immediately and contact SHEIN for a full refund. Consumers will be asked to destroy the pajamas by cutting them in half and send a photo of the destroyed pajamas to uscsteam@shein.com. Consumers should then dispose of the destroyed product."
+   }
+  ],
+  "RemedyOptions": [
+   {
+    "Option": "Refund"
+   }
+  ]
+ },
+ {
+  "RecallID": 10621,
+  "RecallNumber": "26275",
+  "RecallDate": "2026-02-19T00:00:00",
+  "Description": "This recall involves 10 different styles in various colors and patterns of 12-, 18-and 24-month size MCS and Lullaby Lane branded one-piece footed sleepwear. The brand, size and \"Made in Thailand\" are printed on the neck of the garment. The sleepwear has the following style number located on a sewn-in, side-seam label: Brand Style/Name MCS 7903815 - Heart MCS 7903816 - XOXO MCS 7903824 - Lucky Shamrock MCS 7903830 - Bunny Lullaby Lane 7904011 - Airplane; Animal Print; Animals; Apples; Camping; Daisies; Dinos; Duckies; Elephants; Forest; Highland Cow; Safari Lilac; Safari White; Sheep; Toile Floral; Bees Lullaby Lane 7904012 - Meadow; Sharks; Star and Moon; Strawberries Lullaby Lane 7904013 - Chalk Blue; Green; Heather Grey; Pastel Lilac; Pink A Boo; Powder Blue MCS 7904907 - Beige Heather Halloween Lullaby Lane 7905217 - Dinos Blue; Dinos Pink; Fair Isle; Heart; Multi Check; Penguin Pink; Penguin Iced Aqua; Polar Bear; Trees Lullaby Lane 7905217 - Buffalo Check; Reindeer Heads; Gingerbread; Trees Lullaby Lane 7905218 - Arctic Scene; Bows MCS 7905646 - Cupids Bows; Shamrocks",
+  "URL": "https://www.cpsc.gov/Recalls/2026/Meijer-Recalls-Lullaby-Lane-and-MCS-Childrens-Sleepwear-Due-to-Burn-Hazard-Violates-Mandatory-Standard-for-Childrens-Sleepwear",
+  "Title": "Meijer Recalls Lullaby Lane and MCS Children's Sleepwear Due to Burn Hazard; Violates Mandatory Standard for Children's Sleepwear",
+  "ConsumerContact": "Meijer toll-free at 800-927-8699 or online at https://www.meijer.com/recalls/KB0020513 or https://www.meijer.com/ and click on \"Product Recalls\" at the bottom of the page for more information.",
+  "LastPublishDate": "2026-02-19T00:00:00",
+  "Products": [
+   {
+    "Name": "Meijer one-piece footed 12-, 18-and 24-month children's sleepwear",
+    "Description": "",
+    "Model": "",
+    "Type": "",
+    "CategoryID": "",
+    "NumberOfUnits": "About 211,520"
+   }
+  ],
+  "Inconjunctions": [],
+  "Images": [
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/MCS-1.png",
+    "Caption": "Recalled MCS one-piece footed sleepwear - Style 7903815"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/MCS-2.png",
+    "Caption": "Recalled MCS one-piece footed sleepwear - Style 7903816"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/MCS-3.png",
+    "Caption": "Recalled MCS one-piece footed sleepwear - Style 7903824"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/MCS-4.png",
+    "Caption": "Recalled MCS one-piece footed sleepwear - Style 7903830"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/MCS-5.png",
+    "Caption": "Style number printed on the sewn-in side-seam label"
+   }
+  ],
+  "Injuries": [
+   {
+    "Name": "None reported"
+   }
+  ],
+  "Manufacturers": [],
+  "Retailers": [
+   {
+    "Name": "Meijer stores in Michigan, Ohio, Indiana, Illinois, Wisconsin and Kentucky from December 2024 through October 2025 for about $5 through $12.",
+    "CompanyID": ""
+   }
+  ],
+  "Importers": [
+   {
+    "Name": "Meijer Distribution, Inc., of Grand Rapids, Michigan",
+    "CompanyID": ""
+   }
+  ],
+  "Distributors": [],
+  "SoldAtLabel": null,
+  "ManufacturerCountries": [
+   {
+    "Country": "Thailand"
+   }
+  ],
+  "ProductUPCs": [],
+  "Hazards": [
+   {
+    "Name": "The recalled sleepwear violates the mandatory flammability standard for children's sleepwear, posing a risk of burn injuries to children.",
+    "HazardType": "",
+    "HazardTypeID": ""
+   }
+  ],
+  "Remedies": [
+   {
+    "Name": "Consumers should immediately stop using the recalled sleepwear and return the product to a Meijer store for a full refund."
+   }
+  ],
+  "RemedyOptions": [
+   {
+    "Option": "Refund"
+   }
+  ]
+ },
+ {
+  "RecallID": 10454,
+  "RecallNumber": "26053",
+  "RecallDate": "2025-10-30T00:00:00",
+  "Description": "This recall involves the Youth Clipper 282 Jacket and Youth Zenith 282 Jacket sold in youth sizes 8 - 12. Both jackets have a drawstring in the hood and \"Grundens\" printed on the left chest. Inside the jacket there is a black label with \"Grundens\" and the country of origin in white lettering. The youth Clipper jacket was sold in an orange color and the youth Zenith jacket was sold in orange, navy, and camouflage colors.",
+  "URL": "https://www.cpsc.gov/Recalls/2026/Grundens-Recalls-Youth-Jackets-with-Drawstrings-Due-to-Strangulation-Hazard-Risk-of-Serious-Injury-or-Death",
+  "Title": "Grundens Recalls Youth Jackets with Drawstrings Due to Strangulation Hazard; Risk of Serious Injury or Death",
+  "ConsumerContact": "Grundens toll-free at 800-323-7327 from 8 a.m. to 4 p.m. PT Monday through Thursday and 8 a.m. to 12 p.m. on Friday, email at recall@Grundens.com or online at https://grundens.com/pages/recall or www.Grundens.com and click on \"Recall\" at the bottom of the page for more information.",
+  "LastPublishDate": "2025-10-31T00:00:00",
+  "Products": [
+   {
+    "Name": "Grundens Youth Clipper 282 and Zenith 282 Jacket",
+    "Description": "",
+    "Model": "",
+    "Type": "",
+    "CategoryID": "",
+    "NumberOfUnits": "About 8,850 (In addition, about 730 were sold in Canada)"
+   }
+  ],
+  "Inconjunctions": [
+   {
+    "URL": "https://recalls-rappels.canada.ca/en/alert-recall/various-grundens-children-s-rain-jackets-drawstrings-recalled-due-strangulation-hazard"
+   }
+  ],
+  "Images": [
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/grunden-1.jpg",
+    "Caption": "Recalled Grundens Youth Zenith 282 Jacket (navy)"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/grunden-2.jpg",
+    "Caption": "Recalled Grundens Youth Zenith 282 Jacket (orange)"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/grunden-3.jpg",
+    "Caption": "Recalled Grundens Youth Clipper 282 Jacket (orange)"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/grunden-4.jpg",
+    "Caption": "\"Grundens\" is printed on the label inside the jacket"
+   }
+  ],
+  "Injuries": [
+   {
+    "Name": "None reported"
+   }
+  ],
+  "Manufacturers": [],
+  "Retailers": [
+   {
+    "Name": "Bass Pro Shops and other outdoor stores nationwide and on Grundens.com from August 2015 through August 2025 for between $55 and $120.",
+    "CompanyID": ""
+   }
+  ],
+  "Importers": [
+   {
+    "Name": "Grundens, of Poulsbo, Washington",
+    "CompanyID": ""
+   }
+  ],
+  "Distributors": [],
+  "SoldAtLabel": null,
+  "ManufacturerCountries": [
+   {
+    "Country": "China"
+   },
+   {
+    "Country": "Portugal"
+   }
+  ],
+  "ProductUPCs": [],
+  "Hazards": [
+   {
+    "Name": "A drawstring in the hood of the recalled jackets presents a substantial product hazard as it can get caught on objects and cause death or serious injury to children, due to strangulation.",
+    "HazardType": "",
+    "HazardTypeID": ""
+   }
+  ],
+  "Remedies": [
+   {
+    "Name": "Consumers should immediately take the recalled jackets away from children and remove the drawstrings to eliminate the hazard. Consumers can either return the jacket to Grundens for a full refund or upload a photo of the jacket with the drawstring removed to receive a partial store credit in the form of a 20% discount code. Consumers should go to https://grundens.com/pages/recall to participate in the recall."
+   }
+  ],
+  "RemedyOptions": [
+   {
+    "Option": "Refund"
+   }
+  ]
+ },
+ {
+  "RecallID": 9845,
+  "RecallNumber": "24109",
+  "RecallDate": "2024-02-08T00:00:00",
+  "Description": "This recall involves three different brands of handheld garment steamers: Steamfast model numbers SF-425, SF-435, SF-440, SF-445, and SF-447; Vornado model number VS-410; and Sharper Image model number SI-428. The recalled steamers were sold in the following colors: SF-435 (white, black, light pink, hot pink, sage green, orange, and teal blue); SF-425, SF-440, SF-445, SI-428, and SF-447 (white); and VS-410 (black). The recalled steamers are handheld electrical appliances which use hot steam emitted from a nozzle to remove wrinkles from clothing and other fabrics. The steamers' brand name appears on the side of each unit and on a label located on the bottom of the steamer. The model number also appears on the label.",
+  "URL": "https://www.cpsc.gov/Recalls/2024/Vornado-Recalls-Two-Million-Handheld-Garment-Steamers-Due-to-Serious-Burn-Hazard",
+  "Title": "Vornado Recalls Two Million Handheld Garment Steamers Due to Serious Burn Hazard",
+  "ConsumerContact": "Vornado toll-free at 888-240-2768 from 8 a.m. to 5 p.m. ET Monday through Friday; or online at www.vornado.com/recalls/hhgs or www.vornado.com, www.steamfast.com, or www.sihomecomfort.com and click on \"Product Recalls\" at the top of the page for more information.",
+  "LastPublishDate": "2024-02-08T00:00:00",
+  "Products": [
+   {
+    "Name": "Steamfast, Vornado and Sharper Image-branded handheld garment steamers",
+    "Description": "",
+    "Model": "",
+    "Type": "",
+    "CategoryID": "",
+    "NumberOfUnits": "About 2 million (In addition, about 13,000 were sold in Canada)"
+   }
+  ],
+  "Inconjunctions": [
+   {
+    "URL": "https://recalls-rappels.canada.ca/en/alert-recall/steamfast-sharper-image-and-vornado-brand-handheld-garment-steamers-recalled-due"
+   }
+  ],
+  "Images": [
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/steamfast-425.png",
+    "Caption": "Recalled Steamfast Steamer, Model SF-425"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/steamfast-435.png",
+    "Caption": "Recalled Steamfast Steamer, Model SF-435 (multiple colors)"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/steamfast-440.png",
+    "Caption": "Recalled Steamfast Steamer, Model SF-440"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/steamfast-445.png",
+    "Caption": "Recalled Steamfast Steamer, Model SF-445"
+   },
+   {
+    "URL": "https://www.cpsc.gov/s3fs-public/steamfast-447.png",
+    "Caption": "Recalled Steamfast Steamer, Model SF-447"
+   }
+  ],
+  "Injuries": [
+   {
+    "Name": "Vornado has received 122 reports of hot water spraying or spitting from the steam nozzle, including 23 reports of burn injuries."
+   }
+  ],
+  "Manufacturers": [],
+  "Retailers": [
+   {
+    "Name": "Walmart, Bed Bath & Beyond, and other stores nationwide and online at Amazon.com, Vornado.com, sihomecomfort.com, Steamfast.com and other websites from July 2009 through January 2024 for between $14 and $35.",
+    "CompanyID": ""
+   }
+  ],
+  "Importers": [
+   {
+    "Name": "Vornado Air LLC, of Andover, Kansas",
+    "CompanyID": ""
+   }
+  ],
+  "Distributors": [],
+  "SoldAtLabel": null,
+  "ManufacturerCountries": [
+   {
+    "Country": "China"
+   }
+  ],
+  "ProductUPCs": [],
+  "Hazards": [
+   {
+    "Name": "The recalled garment steamers can expel hot water from the steam nozzle while heating or during use, posing a serious burn hazard to consumers.",
+    "HazardType": "",
+    "HazardTypeID": ""
+   }
+  ],
+  "Remedies": [
+   {
+    "Name": "Consumers should immediately stop using the recalled garment steamers and contact Vornado for a full refund or free replacement handheld garment steamer, depending on model."
+   }
+  ],
+  "RemedyOptions": [
+   {
+    "Option": "Refund"
+   },
+   {
+    "Option": "Replace"
+   }
+  ]
+ }
+]

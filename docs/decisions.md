@@ -57,6 +57,7 @@
 - **召回关键词**按 JAX 定案：sock/socks、underwear、swimwear/swimsuit、shirt、dress 及常用复数加入服装；bag/bags 只看召回标题和产品名（`recall_title_keywords`）；belt、tote、wallet 不加。纽扣电池词（button cell、coin battery）改为只对 FR 生效（`fr_keywords`），否则卡尺、LED 灯、派对彩带等含纽扣电池的召回都会进配饰。通用关键词对召回生效（B 级）。关键词里的空格同时匹配连字符。
 - **家纺召回类型只到 B**，标题或产品名含家纺词才升 A（复核建议改第 2 条）。副作用：只靠关键词命中的床垫、地毯、哺乳枕、桑拿毯召回也升到 A。同类产品在召回里填了产品类型时原本就是 P1，所以这是把口径拉齐。
 - **召回回测**（2024-01-01 至 2026-12-25 全部 1301 条召回，第 1 步代码对比第 2 步代码）：P1 28 → 59，P2 272 → 270，P3 1001 → 972。其中 P2→P1 34 条（床垫、地毯等，见上条），P3→P1 1 条（被子），P1→P2 4 条（3 条充电暖手宝、1 条被标成电热垫的纹身麻醉湿巾），P2→P3 42 条（纽扣电池类），P3→P2 70 条（只在描述里命中，有真相关的睡裙、浴袍、婴儿床围，也有椅子描述里的 upholstered 等噪音；P2 暂无出口，批 3 做周报时再评估）。
+- **服装召回强词（第二轮复核必须改）**：服装加 strong_keywords（sleepwear、pajama(s)、nightgown(s)、robe(s)、bathrobe(s)、loungewear、drawstring(s)）。产品类型为空的童睡衣、浴袍、抽绳童装召回原来只靠关键词到 B，现在标题或产品名含这些词即为 A。1301 条召回回测：49 条 P2→P1，品类不变，其他不变（P1 59 → 108，P2 270 → 221）。其中 26554 标题被 CPSC 写成 "Arctic Zone Titan Pro Coolers…"，产品名和描述都是儿童睡衣，属官方标题写错，升 A 正确。
 - **FR 分类**：「Final rule; withdrawal.」「Interim final rule; withdrawal.」「Withdrawal of interim final rule.」→ 规则撤回（`fr.rule_withdrawal`，与同案卷的 DFR 关联时记为已撤回）；含 postpone 且含 effective → 推迟生效；「confirmation of effective date」→ DFR 确认。
 - **eCFR 判定**看条文和待生效链接本身：条文不变、链接被删 → `ecfr.pending_amendment_removed`（P1，提示可能撤回或推迟）；条文变且链接有增删 → 两件事都写进同一事件；条文和链接都没变 → `ecfr.version_no_text_change`（P3）。eCFR 版本记录的 `substantive` 只写进事件作参考，不作判定依据（JAX 已核：1263.3 在 2026-11-18 只加了链接，substantive 仍是 true）。版本记录校验 `removed`、日期格式和字段类型，不对就判失败隔离，不会整轮崩。
 - **UFLPA 清单**：机构 DHS、标题同时含 Entity List 和 UFLPA / Uyghur 任一即命中（JAX 定案从延后拉回本批）。

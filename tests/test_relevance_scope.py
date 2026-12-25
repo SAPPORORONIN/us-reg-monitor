@@ -216,3 +216,26 @@ class ScopeAdditions(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ApparelStrongWords(unittest.TestCase):
+    """第二轮复核必须改：产品类型为空的童睡衣、浴袍、抽绳童装召回要到 P1。数据是官方原始召回，未改动。"""
+
+    def _events(self):
+        import json
+        from .helpers import FIX
+        rows = json.loads((FIX / "recall" / "recalls-review2-26567-26275-26053-24109.json").read_text(encoding="utf-8"))
+        out = {}
+        for r in rows:
+            f = cpsc_recall.normalize(r)
+            out[f["recall_number"]] = cpsc_recall.build_event(SCOPE, f, "x", kind="published", diff=None, backfill=False)
+        return out
+
+    def test_untyped_sleepwear_and_drawstring_recalls_are_p1(self):
+        ev = self._events()
+        for n in ("26567", "26275", "26053"):
+            self.assertEqual(ev[n]["severity"], "P1", (n, ev[n]["relevance"]["explanation"]))
+            self.assertIn("apparel", ev[n]["categories"])
+
+    def test_garment_steamer_stays_p2(self):
+        self.assertEqual(self._events()["24109"]["severity"], "P2")
