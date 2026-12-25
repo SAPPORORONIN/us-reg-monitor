@@ -1,0 +1,101 @@
+# 16 CFR 1630、1631 地毯与小地毯表面易燃性标准：卡片正文（101 第二步 C 批，家纺类目）。只写 101 要点，不写测试方法细节，不抄原文。
+reg_id = "C-RUG"
+batch = "101 第二步 C 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：eCFR 截至 2026-12-22 的现行条文收录两部分（1630 即 FF 1-70，1631 即 FF 2-70）；两部分的版本记录显示最近修订日期都是 2016-10-02。FR API 检索两部分，2019 年以后没有影响它们的文件。"
+sources = ["S1", "S2", "S3", "S4", "S5"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-05"]
+text = "地毯（1630）：全部或部分用织物或相关材料制成、用作或可合理预期用作地面覆盖物的成品，有一边长于 6 英尺且面积大于 24 平方英尺；组装后会超过这个尺寸的方块地毯也算；地垫、带天然或合成纤维的兽皮毯同样受管，亚麻油毡、沥青砖、乙烯砖等弹性地面材料不在内（1630.1(c)）。小地毯（1631）：没有一边长于 6 英尺、面积不大于 24 平方英尺（1631.1(c)）。两部分都不分纤维和制作方法（1630.2(a)、1631.2(a)）。"
+sources = ["S1", "S2"]
+
+[[obligations]]
+text = "地毯（1630）：要通过表面易燃性测试，即一个地毯的 8 个试样至少 7 个符合判定标准（1630.1(a)、1630.3）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "小地毯（1631）：同样测试，但不符合的可以上市，条件是进入商业前加永久警示标签「FLAMMABLE (FAILS U.S. DEPARTMENT OF COMMERCE STANDARD FF 2-70): SHOULD NOT BE USED NEAR SOURCES OF IGNITION.」。警示语可以和纺织品纤维标识法要求的纤维成分标签印在同一张永久标签上，或单独一张紧挨着它（1631.5(a)、1631.34(a)）。"
+sources = ["S2"]
+
+[[obligations]]
+text = "一件一款：古董、东方地毯、兽皮等一件一款的地毯、小地毯，可以按 CPSC 规定的条件不做检测（1630.2(b)、1631.2(b)）；作为保证书依据时，一件一款的合理、有代表性检测是测它本身或一个相同的代表样一次（1630.31(e)）。"
+sources = ["S1", "S2"]
+
+[[points]]
+kind = "标签"
+text = "地毯或小地毯经过阻燃处理，或用经过阻燃处理的纤维制成，要标字母「T」，并在纺织品纤维标识法要求的每张标签和发票上清楚标出（1630.5、1631.5(b)、1630.32(b)）。不符合标准的小地毯，样品、小样也要挂警示标签；零售包装看不到标签的，包装上也要印；除最终消费者外任何人不得拆除（1631.34(d)–(f)）。"
+sources = ["S1", "S2"]
+
+[[points]]
+kind = "声明"
+text = "不符合标准的小地毯，在邮购、电话推销等消费者收货前看不到标签的销售广告里要显著写出同样的警示语；其他广告里要显著写「Flammable—Read The Label」（1631.34(b)）。"
+sources = ["S2"]
+
+[[points]]
+kind = "记录"
+text = "保证书不是强制的；出具保证书的，依据的合理、有代表性检测频次和要保存的记录（规格、至少 6×6 英寸留样、每次检测报告、检测时的大致码数）由 1630.31、1631.31 规定，记录在美国保存，自检测之日起 3 年；不保存视为出具虚假保证书。"
+sources = ["S1", "S2"]
+
+[[points]]
+kind = "检测"
+text = "CPSC 已公布两部分的第三方检测机构认可要求（1112.15(b)(24)、(25)）：按 16 CFR 1200 属儿童产品的地毯，由 CPSC 认可的第三方检测机构检测后出具儿童产品证书；一般用途的出具一般合规证书（C-1109、C-1110 卡）。测试步骤本卡不写。"
+sources = ["S6"]
+
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1630 Standard for the Surface Flammability of Carpets and Rugs（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1630"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1630.1–1630.3、1630.5、1630.31、1630.32；测试程序 1630.4 没有展开读。"
+
+[[sources]]
+id = "S2"
+title = "16 CFR part 1631 Standard for the Surface Flammability of Small Carpets and Rugs（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1631"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1631.1–1631.3、1631.5、1631.31、1631.34；测试程序 1631.4 没有展开读。"
+
+[[sources]]
+id = "S3"
+title = "eCFR 版本记录：title 16 part 1630"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1630"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "最近 amendment_date 为 2016-10-02。"
+
+[[sources]]
+id = "S4"
+title = "eCFR 版本记录：title 16 part 1631"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1631"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "最近 amendment_date 为 2016-10-02。"
+
+[[sources]]
+id = "S5"
+title = "FR API：影响 16 CFR part 1630 的文件列表（2019 年以后）"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=16&conditions%5Bcfr%5D%5Bpart%5D=1630&order=newest"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "2019-01-01 以后 0 件；part 1631 用同样条件检索也是 0 件。"
+
+[[sources]]
+id = "S6"
+title = "16 CFR 1112.15 第三方检测机构可申请认可的 CPSC 规则（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1112.15"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1112.15(b)(24)、(25) 列 1630、1631。"

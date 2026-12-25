@@ -1,0 +1,92 @@
+# 16 CFR 1130 耐用婴幼儿产品消费者注册要求：卡片正文（101 第二步 C 批，家纺类目）。只写 101 要点，不抄注册卡样式原文。
+reg_id = "C-1130"
+batch = "101 第二步 C 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：设立规则 74 FR 68676（2009-12-29）；产品清单随各项耐用婴幼儿产品标准陆续扩充，最近两次是 FR 2024-24403 列入哺乳枕（2025-04-23 生效）和 FR 2024-25181 列入婴儿支撑垫（2025-05-05 生效），版本记录最近修订日期为 2025-05-05。eCFR 截至 2026-12-22 的现行条文清单共 20 类。"
+sources = ["S1", "S2", "S3", "S4"]
+
+[[pending]]
+stage = "proposed"
+text = "FR 2023-23322（88 FR 73551，2023-10-26，评论期至 2023-12-26，案卷 CPSC-2023-0046）提出婴儿和婴幼儿摇椅安全标准，同时提出把摇椅加入本部分的耐用婴幼儿产品清单；FR 2024-18133（89 FR 67917，2024-08-22）补充事故数据并再征求意见至 2024-09-23。截至 2026-12-25，FR API 检索 part 1130 没有摇椅的终版规则；终版生效前现行清单不变。"
+sources = ["S5"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-08"]
+text = "边界：按具体产品，只管清单里的耐用婴幼儿产品，即供或可合理预期供 5 岁以下儿童使用、列在 1130.2(a) 的 20 类（含它们的组合产品）。家纺相关的有婴儿床床垫、哺乳枕、婴儿支撑垫、睡篮和摇篮（含床边睡篮和婴儿睡眠产品）、游戏围栏、婴儿换尿布产品（1130.2(a)）。清单以外的婴幼儿纺织品不适用本部分。"
+sources = ["S1"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AC-06"]
+text = "边界：婴儿背带类明文列入，包括软体婴儿和幼儿背带、手提婴儿篮、背巾、框架背架（1130.2(a)(8)）。属 NHTSA 注册计划管的车载儿童约束系统，以及和这类约束系统一起出售的旅行系统不适用本部分（1130.1(b)）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "注册卡（1130.3(a)(1)、1130.5、1130.6）：制造商随每件产品提供邮资已付的消费者注册卡，附在产品表面，让消费者买后一定会看到并拿到；卡的尺寸、版式、字号和规定文字（仅用于安全警示或纠正行动通知、不出售或分享个人信息的声明）有规定；要提供网上注册选项，没有网站的提供电子邮件注册（1130.5(e)、1130.7）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "产品上的永久标识（1130.4）：每件产品永久标记制造商名称、联系方式（美国地址和电话，有免费电话的写免费电话）、型号名称和编号、制造年月（可用代码）；英文、清晰、放在消费者显眼的位置，可以和其他标识合并。只用型号名称或编号之一、或用产品识别号的，可照常使用。"
+sources = ["S1"]
+
+[[obligations]]
+text = "注册信息的使用（1130.3(b)、1130.8）：收集的消费者信息只能用于纠正行动或安全警示时通知该消费者，不得作其他用途或给第三方；制造商保存每件产品的注册人信息，自制造日期起至少 6 年，CPSC 要求时 24 小时内提供。注册卡上可以加条码，链接到符合本部分的注册页面。"
+sources = ["S1"]
+
+[[obligations]]
+text = "合规日期（1130.1(c)）：早期列入的品类自 2010 年起，弧形换尿布垫（婴儿换尿布产品的一种）自 2020-09-24 起，按制造日期在此以后的产品适用；后来随新标准列入的品类，按各自规则的生效日适用，如哺乳枕 2025-04-23、婴儿支撑垫 2025-05-05。对进口产品，本部分所称制造商是进口商（1130.2(b)）。"
+sources = ["S1", "S3", "S4"]
+
+[[points]]
+kind = "记录"
+text = "注册人记录：至少保存 6 年、CPSC 要求时 24 小时内提供（1130.8(c)、(d)）；不论是否发生纠正行动都要保存。"
+sources = ["S1"]
+
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1130 Requirements for Consumer Registration of Durable Infant or Toddler Products（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1130"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1130.1–1130.8（注册卡样式图 1、图 2 未展开）。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1130"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1130"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "最近 amendment_date 为 2024-11-04、2025-04-23、2025-05-05。"
+
+[[sources]]
+id = "S3"
+title = "CPSC：Safety Standard for Nursing Pillows（FR 2024-24403，89 FR 85388，2024-10-25）"
+url = "https://www.federalregister.gov/d/2024-24403"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：终版规则，2025-04-23 生效，同时把哺乳枕列为须产品注册的耐用婴幼儿产品。"
+
+[[sources]]
+id = "S4"
+title = "CPSC：Safety Standard for Infant Support Cushions（FR 2024-25181，89 FR 87467，2024-11-04）"
+url = "https://www.federalregister.gov/d/2024-25181"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：终版规则，2025-05-05 生效，同时把婴儿支撑垫列为须产品注册的耐用婴幼儿产品。"
+
+[[sources]]
+id = "S5"
+title = "FR API：影响 16 CFR part 1130 的文件列表（2019 年以后）"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=16&conditions%5Bcfr%5D%5Bpart%5D=1130&order=newest"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "2019 年以后 17 件，最新为 2024-25181。摇椅相关的 2023-23322（提案）、2024-18133（补充数据）读过元数据和摘要；其后没有摇椅终版规则。"

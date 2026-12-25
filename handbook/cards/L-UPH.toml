@@ -1,0 +1,60 @@
+# COVID-19 救济法 §2101 软垫家具易燃性立法：卡片正文（101 第二步 C 批，家纺类目）。只写 101 要点，不抄法条原文。
+reg_id = "L-UPH"
+batch = "101 第二步 C 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：COVID–19 Regulatory Relief and Work From Home Safety Act（Pub. L. 116-260 第 FF 编第 XXI 章 §2101，2020-12-27 颁布，134 Stat. 3303）。法典没有给它单独的条号，全文作为注释收在 15 U.S.C. 1191 下（uscode.house.gov 现行至 Pub. L. 119-162）。CPSC 以 16 CFR part 1640 编入，2021-06-25 生效（见 C-1640 卡）。"
+sources = ["S1", "S2", "S3"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-04"]
+text = "法律定义的软垫家具（§2101(b)(4)）：室内用、带软垫座面、靠背或扶手，随附坐垫或靠枕或可以填充材料，能在人坐着或半躺时支撑身体的座椅家具；包括儿童用家具；不包括床垫、床垫基座、任何床品和专供健身锻炼的家具。床品指供睡眠或与睡眠有关用途的物品及其部件、配件（§2101(b)(1)）。16 CFR 1640.3 的定义与法律相同。"
+sources = ["S1", "S2"]
+
+[[obligations]]
+text = "定为联邦标准：自颁布 180 天后，加州 TB 117-2013（以颁布当日的版本为准）视为 CPSC 依易燃织物法第 4 条（15 U.S.C. 1193）颁布的易燃性标准（§2101(c)(1)）。标准要求见 C-1640 卡。"
+sources = ["S1"]
+
+[[obligations]]
+text = "联邦优先（§2101(d)）：州和地方不得设立或维持针对软垫家具防火、延缓或阻止火势蔓延的易燃性规定；加州 4 CCR 1374 至 1374.3（1374 的 (b)、(c) 款除外，以颁布当日的版本为准）、TB 117-2013 本身，以及涉及软垫家具健康风险且不针对防火的州和地方规定不受影响。"
+sources = ["S1"]
+
+[[points]]
+kind = "认证"
+text = "适用 TB 117-2013 的织物、相关材料或产品，就这项标准不适用 CPSA 第 14(a) 条（15 U.S.C. 2063(a)）的检测和证书要求（§2101(c)(2)）。"
+sources = ["S1"]
+
+[[points]]
+kind = "标签"
+text = "每个受管产品的制造商要在产品上挂永久标签，写「Complies with U.S. CPSC requirements for upholstered furniture flammability」，视为产品符合该标准的证明（§2101(c)(3)；16 CFR 1640.4(b)）。"
+sources = ["S1", "S2"]
+
+
+[[sources]]
+id = "S1"
+title = "15 U.S.C. 1191 法典注释：COVID–19 Regulatory Relief and Work From Home Safety Act（Pub. L. 116-260, div. FF, title XXI, §2101）（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s1191/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 15 U.S.C. 1191 页面的法典注释里 §2101 全文：(a) 简称、(b) 定义、(c) 采用标准、(d) 联邦优先。uscode.house.gov 现行至 Pub. L. 119-162（2026-12-17）。"
+
+[[sources]]
+id = "S2"
+title = "16 CFR part 1640 Standard for the Flammability of Upholstered Furniture（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1640"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：Authority 行（Sec. 2101, Pub. L. 116-260, 15 U.S.C. 1193），1640.3、1640.4。"
+
+[[sources]]
+id = "S3"
+title = "CPSC：Standard for the Flammability of Upholstered Furniture（FR 2021-06977，86 FR 18440，2021-04-09）"
+url = "https://www.federalregister.gov/d/2021-06977"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：直接终版规则，把法律要求的 TB 117-2013 编入 CFR，2021-06-25 生效。"

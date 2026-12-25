@@ -1,0 +1,263 @@
+# 家纺类目页正文（101 第二步 C 批）：子品类速查要点和常见误分类。只写 101 要点，事实只取官方原文，每条引用本页来源登记。
+# 各子品类适用哪些法规、什么强度，页面从 matrix.csv 自动生成，这里不重复写强度。
+category = "HT"
+batch = "101 第二步 C 批"
+updated_on = "2026-12-25"
+
+[[quickref]]
+subcat = "HT-01"
+text = "联邦专属层基本不涉及：床垫易燃性标准只管床垫和床垫护垫（1632.1），软垫家具标准明文排除床品（1640.3(e)(3)）。要点在横切层的标签：纺织品纤维标识法规则明列床品（床单、被套、毯子、枕套、床罩等，303.1(k)）和盖毯、搭毯（303.45(a)(4)、(19)）。主要供 12 岁及以下使用的归 HT-09，婴幼儿用的归 HT-08。"
+sources = ["S1", "S2", "S4"]
+
+[[quickref]]
+subcat = "HT-02"
+text = "枕头、睡袋明文排除在床垫易燃性标准以外（1632.1(a)(2)、1633.2(a)(2)）。纤维标识规则明列床品、靠垫、睡袋（303.45(a)(4)、(16)、(20)）；软垫产品、床垫或靠垫里用了再用填充物的，要挂规定尺寸的「再用填充物」标签（303.32）。单独出售的装饰靠垫是否受软垫家具标准管待核实（1640.3(e)）。各州填充物法规是这个子品类的核心，州层卡排在后续批次。"
+sources = ["S1", "S2", "S3", "S4"]
+
+[[quickref]]
+subcat = "HT-03"
+text = "成人床垫同时受两项易燃性标准管：1632 香烟引燃（原型检测、制造年月和地点标签、记录 3 年）和 1633 明火（床垫套装 30 分钟测试、规定格式的证明标签、质量保证程序）。进口商视为制造商；翻新后出售的床垫视为制造（1632.63、1633.2(d)）。主要供 12 岁以上使用的属一般用途产品（1200.2(b)），出具一般合规证书。"
+sources = ["S2", "S3", "S8"]
+
+[[quickref]]
+subcat = "HT-04"
+text = "室内软垫座椅家具按 1640 符合加州 TB 117-2013 阴燃要求，挂永久标签「Complies with U.S. CPSC requirements for upholstered furniture flammability」；这项标准不适用 CPSA 第 14(a) 条的检测和证书要求（1640.4）。随家具出售的坐垫、靠枕算家具一部分（1640.3(e)）。沙发床等家具里可拆的床垫，另按 1632、1633 管（1632.1(a)(1)、1633.2(a)(1)）。"
+sources = ["S2", "S3", "S4"]
+
+[[quickref]]
+subcat = "HT-05"
+text = "有一边长于 6 英尺且面积大于 24 平方英尺的按 1630，必须通过表面易燃性测试；更小的按 1631，不通过也可以上市，但要挂规定字样的永久警示标签，邮购等广告也要写警示（1630.1(c)、1631.1(c)、1631.34）。经阻燃处理的标「T」。放在儿童房的地毯一般不算儿童产品，除非有童趣装饰、按儿童尺寸做或主要向儿童宣传（1200.2(d)(1)）。"
+sources = ["S5", "S6", "S8"]
+
+[[quickref]]
+subcat = "HT-06"
+text = "成品窗饰的操作绳、内绳、产品标签，定制窗饰的内绳、标签，不符合 ANSI/WCMA A100.1-2018 的属重大产品危害（1120.2(f)、(g)，1120.3(e)、(f)）。纤维标识规则明列窗帘、帷幔（303.45(a)(5)、(6)），主要由木、金属、塑料或皮革条、杆、片制成的部分不在内（303.45(b)(6)）。放在儿童房的窗帘一般不算儿童产品（1200.2(d)(1)）。"
+sources = ["S1", "S7", "S8"]
+
+[[quickref]]
+subcat = "HT-07"
+text = "主要是横切层的标签：纤维标识规则明列桌布、餐巾、小垫布、毛巾、洗脸巾、洗碗布（303.45(a)(7)、(9)、(10)）；一次性使用的非织造产品不在内（303.45(b)(5)），但对纤维成分作了表述的仍要完整披露（303.45(c)(1)）。联邦专属层没有这一子品类专门的法规。"
+sources = ["S1"]
+
+[[quickref]]
+subcat = "HT-08"
+text = "专属法规最多的子品类，按产品分：婴儿床床垫（1241，另受 1632、1633）、5 个月以下婴儿睡眠产品（1236，睡眠面不超过 10 度）、哺乳枕（1242）、婴儿支撑垫（1243）、睡篮和游戏围栏等（C-INF）。婴儿床围和倾角大于 10 度的 1 岁以下倾斜睡眠产品一律禁售（1309、1310）；布面、颗粒松散填充、易压平、能贴合婴儿身体或面部、供 1 岁以下使用的婴儿软垫或婴儿枕被禁（1500.18(a)(16)）。清单内产品要附产品注册卡（1130.2(a)）。"
+sources = ["S9", "S10", "S11", "S12", "S13", "S14", "S15", "S16"]
+
+[[quickref]]
+subcat = "HT-09"
+text = "按 1200 判定为主要供 12 岁及以下使用的床品属儿童产品，适用的儿童产品安全规则要由 CPSC 认可的第三方检测机构检测后出具儿童产品证书。判定看制造商合理的标示、包装和宣传、是否通常被认为供儿童使用等因素；1200.2(d)(1) 把带童趣主题的床列为儿童产品的例子（1200.2(a)、(c)、(d)(1)）。联邦专属层没有儿童床品专门的易燃性标准。"
+sources = ["S8"]
+
+[[quickref]]
+subcat = "HT-10"
+text = "床垫护垫（铺在床垫上的薄、平垫，含吸水护垫、完全包在布套里的波纹泡沫垫）受 1632 香烟引燃标准管，含化学阻燃剂的要洗涤后测并标「T」（1632.1(b)、1632.5(b)、1632.31(b)）；1633 明火标准明文排除床垫护垫和床垫顶垫（1633.2(a)(2)）。纤维标识规则的床品定义含垫子（pads，303.1(k)）。较厚的顶垫是否属「薄、平」垫按具体产品判断。"
+sources = ["S1", "S2", "S3"]
+
+[[misclass]]
+title = "床垫护垫、顶垫照床垫测，或当普通床品不测"
+text = "两项床垫标准对护垫的处理不同：1632 把薄、平的床垫护垫列为受管产品，要做香烟引燃原型检测（1632.1(b)）；1633 明火标准明文排除床垫护垫和装弹性填充物的床垫顶垫（1633.2(a)(2)）。所以护垫要按 1632 测、不按 1633 测；较厚的顶垫是否属 1632 的「薄、平」垫，条文没有尺寸线，要按具体产品判断。"
+subcats = ["HT-03", "HT-10"]
+regs = ["C-1632", "C-1633"]
+sources = ["S2", "S3"]
+
+[[misclass]]
+title = "枕头、睡袋按床垫标准测"
+text = "1632 和 1633 都明文把枕头、睡袋排除在床垫定义以外（1632.1(a)(2)、1633.2(a)(2)），汽车床垫、推车垫、尿布台垫、婴儿床围、游戏围栏垫等婴幼儿产品垫也排除。它们不按床垫易燃性标准，但仍受纤维标签等横切层规定约束（303.45(a)(4)、(20)）。"
+subcats = ["HT-02", "HT-08"]
+regs = ["C-1632", "C-1633", "T-303"]
+sources = ["S1", "S2", "S3"]
+
+[[misclass]]
+title = "沙发床只按软垫家具，或只按床垫"
+text = "要分开判：家具本身按 1640（TB 117-2013），可拆下的床垫（沙发床床垫、日间床、折叠床、子母床床垫等）按 1632、1633（1632.1(a)(1)、1633.2(a)(1)）。不含可拆床垫的沙发床、躺椅等明文排除在 1632 以外（1632.1(a)(2)）；1640 的软垫家具定义明文排除床垫和床垫基座（1640.3(e)(3)）。"
+subcats = ["HT-03", "HT-04"]
+regs = ["C-1640", "C-1632", "C-1633"]
+sources = ["S2", "S3", "S4"]
+
+[[misclass]]
+title = "单独出售的靠垫、枕头当软垫家具，挂 CPSC 软垫家具标签"
+text = "1640 只管座椅家具；随家具制造或出售的坐垫、靠枕算家具一部分（1640.3(e)(1)(iv)）。供睡眠用的物品及其部件、配件属床品，明文排除（1640.3(a)、(e)(3)(iii)）。单独出售的装饰靠垫、替换坐垫条文没有点名，本手册记为待核实；在 CPSC 的说法查到之前，不宜按软垫家具处理或挂软垫家具合规标签。"
+subcats = ["HT-02", "HT-04"]
+regs = ["C-1640"]
+sources = ["S4"]
+
+[[misclass]]
+title = "大小地毯标准混用，或以为不合格的小地毯不能卖"
+text = "按尺寸分：有一边长于 6 英尺且面积大于 24 平方英尺的按 1630，必须合格；组装后超过这个尺寸的方块地毯也按 1630（1630.1(c)、1631.1(c)）。1631 的小地毯不合格可以上市，但进入商业前要挂规定字样的永久警示标签，看不到标签的广告也要写警示（1631.5(a)、1631.34）。"
+subcats = ["HT-05"]
+regs = ["C-RUG"]
+sources = ["S5", "S6"]
+
+[[misclass]]
+title = "放在儿童房的窗帘、地毯都按儿童产品"
+text = "16 CFR 1200.2(d)(1) 举例：窗帘、地毯等常在儿童房里的一般家居用品，不算儿童产品，除非有童趣装饰并吸引 12 岁及以下儿童使用、按儿童尺寸做或主要向儿童宣传；反过来，带童趣主题的床、儿童尺寸桌椅属儿童产品。是否属儿童产品决定要不要第三方检测和儿童产品证书。"
+subcats = ["HT-05", "HT-06", "HT-09"]
+regs = ["C-1200"]
+sources = ["S8"]
+
+[[misclass]]
+title = "哺乳枕、婴儿躺垫、定位垫当普通靠垫卖"
+text = "哺乳枕（喂奶时把婴儿托在照护人身边的产品）按 1242；承托婴儿躺靠、仰卧、俯卧的软垫，包括定位垫、婴儿躺垫，按 1243（1242.2、1243.1(a)、1243.2）。兼作躺靠、符合婴儿躺垫定义的哺乳枕两部分都要符合（1243.1(c)）；孕妇枕不属哺乳枕（1242.1(c)）。两部分都要求第三方检测、规定警示和产品注册卡。"
+subcats = ["HT-02", "HT-08"]
+regs = ["C-1242", "C-1243", "C-1130"]
+sources = ["S13", "S14", "S15"]
+
+[[misclass]]
+title = "婴儿床围、倾斜睡垫改个名字照卖"
+text = "禁令按定义，不看品名：用来覆盖婴儿床侧面防撞或防卡的任何材料都是床围，含有软垫的床围、乙烯护栏、竖杆套，只有无软垫的网状床围不在内（1309.2）；倾斜睡眠面大于 10 度、为 1 岁以下婴儿提供睡眠的产品都是被禁的倾斜睡眠产品（1310.2）。两者不论制造日期一律禁售（1309.3、1310.3）。"
+subcats = ["HT-08"]
+regs = ["C-1309", "C-1310", "L-SSBA"]
+sources = ["S11", "S12"]
+
+[[misclass]]
+title = "婴儿床床垫只按 1241"
+text = "婴儿床床垫要同时满足：1241 婴儿床床垫安全标准（ASTM F2933-25 加 CPSC 增改）；1632、1633 两项床垫易燃性标准（婴儿床床垫明文列入，1632.1(a)(1)、1633.2(a)(1)）；1130 产品注册卡和产品标识（1130.2(a)(18)）。"
+subcats = ["HT-08"]
+regs = ["C-1241", "C-1632", "C-1633", "C-1130"]
+sources = ["S2", "S3", "S9", "S15"]
+
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 303 Rules and Regulations Under the Textile Fiber Products Identification Act（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-303"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：303.1(k) 床品定义、303.32 再用填充物、303.45 适用和排除。"
+
+[[sources]]
+id = "S2"
+title = "16 CFR part 1632 Standard for the Flammability of Mattresses and Mattress Pads（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1632"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1632.1、1632.5(b)、1632.31、1632.63。"
+
+[[sources]]
+id = "S3"
+title = "16 CFR part 1633 Standard for the Flammability (Open Flame) of Mattress Sets（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1633"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1633.2、1633.3、1633.6、1633.12。"
+
+[[sources]]
+id = "S4"
+title = "16 CFR part 1640 Standard for the Flammability of Upholstered Furniture（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1640"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1640.3、1640.4。"
+
+[[sources]]
+id = "S5"
+title = "16 CFR part 1630 Standard for the Surface Flammability of Carpets and Rugs（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1630"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1630.1(c)、1630.5。"
+
+[[sources]]
+id = "S6"
+title = "16 CFR part 1631 Standard for the Surface Flammability of Small Carpets and Rugs（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1631"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1631.1(c)、1631.5、1631.34。"
+
+[[sources]]
+id = "S7"
+title = "16 CFR part 1120 Substantial Product Hazard List（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1120"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1120.2(f)、(g)，1120.3(e)、(f)。"
+
+[[sources]]
+id = "S8"
+title = "16 CFR part 1200 Definition of Children's Product Under the Consumer Product Safety Act（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1200"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1200.2(a)、(b)、(c)（考虑因素）、(d)(1)（家居用品和室内陈设的举例）。"
+
+[[sources]]
+id = "S9"
+title = "16 CFR part 1241 Safety Standard for Crib Mattresses（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1241"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1241.1、1241.2(a)。"
+
+[[sources]]
+id = "S10"
+title = "16 CFR part 1236 Safety Standard for Infant Sleep Products（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1236"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1236.1、1236.2(b)(15)。"
+
+[[sources]]
+id = "S11"
+title = "16 CFR part 1310 Ban of Inclined Sleepers for Infants（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1310"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1310.2、1310.3。"
+
+[[sources]]
+id = "S12"
+title = "16 CFR part 1309 Ban of Crib Bumpers（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1309"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1309.2、1309.3。"
+
+[[sources]]
+id = "S13"
+title = "16 CFR part 1242 Safety Standard for Nursing Pillows（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1242"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1242.1(c)、1242.2、1242.6。"
+
+[[sources]]
+id = "S14"
+title = "16 CFR part 1243 Safety Standard for Infant Support Cushions（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1243"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1243.1、1243.2。"
+
+[[sources]]
+id = "S15"
+title = "16 CFR part 1130 Requirements for Consumer Registration of Durable Infant or Toddler Products（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1130"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1130.2(a)。"
+
+[[sources]]
+id = "S16"
+title = "16 CFR 1500.18 被禁玩具和其他被禁儿童用品（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1500.18"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1500.18(a)(16) 婴儿软垫、婴儿枕禁令（豁免见 1500.86(a)(9)，C-1500 卡）。"

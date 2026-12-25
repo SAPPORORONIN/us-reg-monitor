@@ -1,0 +1,165 @@
+# 含纺织部件的耐用婴幼儿产品标准群（16 CFR 1218、1221、1222、1225、1229、1230、1235）：卡片正文（101 第二步 C 批，家纺类目）。只写 101 要点，不抄 ASTM 标准原文。
+reg_id = "C-INF"
+batch = "101 第二步 C 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：七部分都是 CPSIA 第 104 条的耐用婴幼儿产品标准，各自引用一份 ASTM 标准（eCFR 截至 2026-12-22）：1218 睡篮和摇篮 F2194-25（FR 2025-22697，2026-02-21 生效）；1221 游戏围栏 F406-24（FR 2025-01658，2025-04-05 生效）；1222 床边睡篮 F2906-23；1225 手提婴儿篮 F2050-19；1229 婴儿弹跳椅 F2167-22；1230 框架背架 F2549-22；1235 婴儿换尿布产品 F2388-21。"
+sources = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S10", "S11"]
+
+[[pending]]
+stage = "proposed"
+text = "两份征求意见通知（FR 文件类型列为提案类），不是规则文本：FR 2026-25343（91 FR 82165，2026-12-14，意见截至 2026-12-28）说明 ASTM 已修订 F2194，CPSC 征求修订是否提高睡篮和摇篮安全的意见；FR 2026-25485（91 FR 82718，2026-12-15，意见截至 2026-12-29）说明 ASTM 已把 F406-24 修订为 F406-26，征求是否提高非标准婴儿床和游戏围栏安全的意见。CPSC 之后是否、何时更新这两项强制标准，截至 2026-12-25 未定；更新前现行标准不变。"
+sources = ["S12", "S13"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["HT-08"]
+text = "边界：这些是以硬件为主的婴幼儿产品，按产品整体判定；整件产品属睡篮摇篮、游戏围栏、床边睡篮、手提婴儿篮、弹跳椅、换尿布产品的，按对应部分管，其中的织物垫、侧网、织物座位等纺织部件随整件产品一起受管（矩阵依据）。弧形换尿布垫在 1130.1(c) 里写明是婴儿换尿布产品的一种。单独出售的纺织配件是否落入某一部分，要看所引用 ASTM 标准的范围条款，本批没有读 ASTM 原文。"
+sources = ["S7", "S9"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["AC-06"]
+text = "边界：本群里与背带类有关的是框架背架（1230）和手提婴儿篮（1225）；软体婴儿背带（16 CFR 1226）和背巾（16 CFR 1228）各有单独的标准和法规卡（C-1226、C-1228），不在本卡。"
+sources = ["S4", "S6"]
+
+[[obligations]]
+text = "每部分都要求产品符合所引用 ASTM 标准的全部适用条款（1218.2、1221.2、1222.2、1225.2、1229.2、1230.2、1235.2）。增改：游戏围栏不适用 F406-24 的刚性侧面产品要求等五处条款（1221.2(b)）；床边睡篮把 F2906-23 里对睡篮摇篮标准 F2194 的引用换成 16 CFR 1218（1222.2(b)）。标准原文本卡不抄，测试方法不写。"
+sources = ["S1", "S2", "S3", "S4", "S5", "S6", "S7"]
+
+[[obligations]]
+text = "适用时点：游戏围栏标准适用于 2020-01-20 及以后制造或进口的游戏围栏（1221.1）；其他各部分按各自最近一次更新规则的生效日适用新版标准，如睡篮和摇篮自 2026-02-21 起适用 F2194-25（FR 2025-22697）。"
+sources = ["S2", "S10"]
+
+[[points]]
+kind = "检测"
+text = "七部分都在 CPSC 第三方检测机构认可清单里（1112.15(b)(7)、(33)、(34)、(35)、(38)、(42)、(45)）：作为儿童产品，由 CPSC 认可的第三方检测机构检测后出具儿童产品证书（证书见 C-1110 卡）。"
+sources = ["S8"]
+
+[[points]]
+kind = "记录"
+text = "这些产品都在耐用婴幼儿产品清单里（16 CFR 1130.2(a)：睡篮和摇篮、游戏围栏、婴儿背带含手提婴儿篮和框架背架、婴儿弹跳椅、婴儿换尿布产品），要随附产品注册卡、在产品上永久标记制造商、型号和制造日期，并保存注册人信息（见 C-1130 卡）。"
+sources = ["S9"]
+
+[[not_found]]
+what = "单独出售的纺织配件（如替换睡篮垫、游戏围栏床单、换尿布垫套）是否落入本群某一部分：取决于所引用 ASTM 标准的范围和定义条款，本批没有读。"
+need = "ASTM F2194-25、F406-24、F2388-21 等的范围和定义条款（ASTM 版权，不入库，只按条款号写要点），或 CPSC 对配件的书面说明。"
+
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1218 Safety Standard for Bassinets and Cradles（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1218"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1218.1、1218.2（ASTM F2194-25）。"
+
+[[sources]]
+id = "S2"
+title = "16 CFR part 1221 Safety Standard for Play Yards（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1221"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1221.1、1221.2（ASTM F406-24 及五处排除）。"
+
+[[sources]]
+id = "S3"
+title = "16 CFR part 1222 Safety Standard for Bedside Sleepers（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1222"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1222.1、1222.2（ASTM F2906-23）。"
+
+[[sources]]
+id = "S4"
+title = "16 CFR part 1225 Safety Standard for Hand-Held Infant Carriers（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1225"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1225.1、1225.2（ASTM F2050-19）。研究底稿原只从 eCFR 目录确认本部分，本批读了全文。"
+
+[[sources]]
+id = "S5"
+title = "16 CFR part 1229 Safety Standard for Infant Bouncer Seats（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1229"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1229.1、1229.2（ASTM F2167-22）。"
+
+[[sources]]
+id = "S6"
+title = "16 CFR part 1230 Safety Standard for Frame Child Carriers（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1230"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1230.1、1230.2（ASTM F2549-22）。研究底稿原只从 eCFR 目录确认本部分，本批读了全文。"
+
+[[sources]]
+id = "S7"
+title = "16 CFR part 1235 Safety Standard for Baby Changing Products（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1235"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1235.1、1235.2（ASTM F2388-21）。"
+
+[[sources]]
+id = "S8"
+title = "16 CFR 1112.15 第三方检测机构可申请认可的 CPSC 规则（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1112.15"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1112.15(b)(7)（1221）、(33)（1218）、(34)（1225）、(35)（1222）、(38)（1230）、(42)（1229）、(45)（1235）。"
+
+[[sources]]
+id = "S9"
+title = "16 CFR part 1130 Requirements for Consumer Registration of Durable Infant or Toddler Products（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1130"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1130.1(c)（弧形换尿布垫属婴儿换尿布产品）、1130.2(a)。"
+
+[[sources]]
+id = "S10"
+title = "CPSC：Safety Standard for Bassinets and Cradles（FR 2025-22697，90 FR 57691，2025-12-12）"
+url = "https://www.federalregister.gov/d/2025-22697"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：直接终版规则，按 CPSIA 更新程序改引 ASTM F2194-25，2026-02-21 生效，案卷 CPSC-2010-0028。"
+
+[[sources]]
+id = "S11"
+title = "CPSC：Safety Standard for Play Yards（FR 2025-01658，90 FR 8368，2025-01-29）"
+url = "https://www.federalregister.gov/d/2025-01658"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据：直接终版规则，2025-04-05 生效；2025-02-14 另有更正（2025-02602）。"
+
+[[sources]]
+id = "S12"
+title = "CPSC：Notice of Availability and Request for Comment: Revision to the Voluntary Standard for Bassinets and Cradles（FR 2026-25343，91 FR 82165，2026-12-14）"
+url = "https://www.federalregister.gov/d/2026-25343"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：意见截至 2026-12-28，案卷 CPSC-2010-0028。"
+
+[[sources]]
+id = "S13"
+title = "CPSC：Notification of Availability and Request for Comment: Revision to the Voluntary Standard for Non-Full-Size Baby Cribs and Play Yards（FR 2026-25485，91 FR 82718，2026-12-15）"
+url = "https://www.federalregister.gov/d/2026-25485"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：ASTM F406-24 已修订为 F406-26，意见截至 2026-12-29，案卷 CPSC-2024-0034。"

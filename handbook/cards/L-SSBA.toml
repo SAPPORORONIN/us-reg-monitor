@@ -1,0 +1,56 @@
+# 安全婴儿睡眠法（Safe Sleep for Babies Act of 2021）：卡片正文（101 第二步 C 批，家纺类目）。只写 101 要点，不抄法条原文。
+reg_id = "L-SSBA"
+batch = "101 第二步 C 批"
+updated_on = "2026-12-25"
+points_none = "法律只规定两项禁令，不设检测、认证、标签、申报或记录程序；实施规则 16 CFR 1309、1310 也没有另设程序（C-1309、C-1310 卡）。"
+
+[status]
+text = "现行有效：Safe Sleep for Babies Act of 2021（Pub. L. 117-126 §§2、3，2022-05-16，136 Stat. 1208），编在 15 U.S.C. 2057d、2057e（uscode.house.gov 现行至 Pub. L. 119-162）。法律规定颁布后 180 天内两类产品视为被禁危险产品；CPSC 规则写明禁令自 2022-11-12 起生效，并以 16 CFR 1310、1309 编入（2023 年 9 月生效）。法典编者注明这两条不属 CPSA 本身，但以 CPSA 第 8 条为禁令依据。"
+sources = ["S1", "S2", "S3", "S4"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-08"]
+text = "两类产品：婴儿倾斜睡眠产品，即倾斜睡眠面大于 10 度、意图、宣传或设计为 1 岁以下婴儿提供睡眠场所的产品（15 U.S.C. 2057d(b)）；婴儿床围，即用来覆盖婴儿床侧面防撞或防卡的任何材料，包括有软垫的床围、有支撑或无支撑的乙烯护栏、竖杆套，不包括无软垫的网状床围（15 U.S.C. 2057e(b)）。"
+sources = ["S1", "S2"]
+
+[[obligations]]
+text = "两类产品不论制造日期，都视为 CPSA 第 8 条（15 U.S.C. 2057）的被禁危险产品（15 U.S.C. 2057d(a)、2057e(a)）。CPSC 规则写明禁售范围：销售、许诺销售、为销售而制造、在商业中分销和进口（16 CFR 1309.1、1310.1）。"
+sources = ["S1", "S2", "S3", "S4"]
+
+
+[[sources]]
+id = "S1"
+title = "15 U.S.C. 2057d Banning of inclined sleepers for infants（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2057d/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)、(b) 和来源注（Pub. L. 117-126, §2）、编者注（不属 CPSA 本身）。"
+
+[[sources]]
+id = "S2"
+title = "15 U.S.C. 2057e Banning of crib bumpers（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2057e/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)、(b) 和来源注（Pub. L. 117-126, §3）。"
+
+[[sources]]
+id = "S3"
+title = "16 CFR part 1309 Ban of Crib Bumpers（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1309"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1309.1、1309.4（法定生效日 2022-11-12，规则 2023-09-13 生效）。"
+
+[[sources]]
+id = "S4"
+title = "16 CFR part 1310 Ban of Inclined Sleepers for Infants（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1310"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1310.1、1310.4（法定生效日 2022-11-12，规则 2023-09-15 生效）。"

@@ -1,0 +1,100 @@
+# 16 CFR 1501 三岁以下儿童玩具和物品小部件判定：卡片正文（101 第二步 C 批，家纺类目；本卡一并写纺织玩具、背带格）。只写 101 要点，不写测试方法细节。
+reg_id = "C-1501"
+batch = "101 第二步 C 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：eCFR 截至 2026-12-22 的现行条文收录本部分；版本记录显示最近修订日期为 2016-10-02。FR API 检索 part 1501，2019 年以后没有影响本部分的文件。本部分配合 16 CFR 1500.18(a)(9)：供 3 岁以下儿童使用、按本部分判定会造成窒息、吸入或吞食危险的有小部件的玩具和物品，属被禁危险物质（1501.1）。"
+sources = ["S1", "S2", "S3", "S5"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["TY-02"]
+text = "1501.2(a) 明文列名毛绒、长毛绒、植绒动物和其他造型玩具，以及供 3 岁以下使用的娃娃，如婴儿娃娃、布娃娃、豆袋娃娃。"
+sources = ["S1"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["TY-03"]
+text = "边界：牙胶明文列名（1501.2(a)）；摇铃明文豁免（1501.3(i)），按 16 CFR 1510 摇铃规则判（C-1510 卡）。布摇铃、牙胶类玩具要先分清属哪一类。"
+sources = ["S1"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["HT-08", "AC-06"]
+text = "条文没有点名婴幼儿床品和背带，但 1501.2(a) 末句涵盖「意图、宣传或标示交给 3 岁以下儿童或供其使用的其他玩具或物品」，并列名婴儿床、游戏围栏、弹跳椅、学步车、推车等婴幼儿家具和挂在婴儿床、推车、游戏围栏上的玩具或物品。是否供 3 岁以下，看制造商合理的标示、广告宣传和通常是否被认为供 3 岁以下使用（1501.2(b)）；只因家里有而可能被 3 岁以下接触的物品不在内（1501.2(c)）。"
+sources = ["S1"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["AP-04"]
+text = "儿童服装及其附件（如鞋带扣、纽扣）明文豁免（1501.3(d)）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "受管的玩具和物品，以及它在正常或可合理预见使用中可能脱落或断开的部件，都不得能完全放进本部分规定尺寸的小部件测试筒（1501.4(a)）；要先测整件和已拆下的部件，再经使用和滥用测试（1500.51、1500.52，不含咬合测试）后测脱落的部件。脱落的纸、织物、纱线、绒毛、松紧带、线绳不放进测试筒（1501.4(b)(2)）。测试步骤本卡不展开。"
+sources = ["S1"]
+
+[[obligations]]
+text = "豁免（1501.3）：气球；书和其他纸制品；蜡笔、粉笔等书写材料；儿童服装及其附件；梳理、喂养和卫生用品（如尿布别针、发夹、牙刷、餐具）；唱片；橡皮泥类；手指画颜料、水彩；摇铃（按 1510）；安抚奶嘴（按 1511）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "执法程序（1501.5）：除非 CPSC 认定属紧急情况，执法前先书面通知企业，给 10 天提交产品不违规或不受管的证据和理由。"
+sources = ["S1"]
+
+[[points]]
+kind = "进口"
+text = "境外制造的玩具或儿童物品，首次进入美国口岸即视为进入州际商业；供 3 岁以下使用、按本部分判定有小部件的，自那时起属被禁危险物质（1500.18(a)(9)）。"
+sources = ["S3"]
+
+[[points]]
+kind = "检测"
+text = "CPSC 已公布本部分的第三方检测机构认可要求（1112.15(b)(14)）：作为儿童产品，由 CPSC 认可的第三方检测机构检测后出具儿童产品证书（证书见 C-1110 卡）。"
+sources = ["S4"]
+
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1501 Method for Identifying Toys and Other Articles Intended for Use by Children Under 3 Years of Age Which Present Choking, Aspiration, or Ingestion Hazards Because of Small Parts（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1501"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1501.1–1501.5。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1501"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1501"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "最近 amendment_date 为 2016-10-02。"
+
+[[sources]]
+id = "S3"
+title = "16 CFR 1500.18 被禁玩具和其他被禁儿童用品（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1500.18"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1500.18(a)(9)。"
+
+[[sources]]
+id = "S4"
+title = "16 CFR 1112.15 第三方检测机构可申请认可的 CPSC 规则（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1112.15"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1112.15(b)(14) 列 1501。"
+
+[[sources]]
+id = "S5"
+title = "FR API：影响 16 CFR part 1501 的文件列表（2019 年以后）"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=16&conditions%5Bcfr%5D%5Bpart%5D=1501&order=newest"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "2019-01-01 以后 0 件。"

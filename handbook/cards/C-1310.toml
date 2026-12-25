@@ -1,0 +1,46 @@
+# 16 CFR 1310 婴儿倾斜睡眠产品禁令：卡片正文（101 第二步 C 批，家纺类目）。只写 101 要点。
+reg_id = "C-1310"
+batch = "101 第二步 C 批"
+updated_on = "2026-12-25"
+points_none = "本部分只规定禁令，不设检测、认证、标签、申报或记录程序；被禁产品不能靠检测或加标签变成可以销售。睡眠面不超过 10 度、供 5 个月以下婴儿睡眠的产品按婴儿睡眠产品标准（C-1236 卡）管。"
+
+[status]
+text = "现行有效：本部分由 FR 2023-17350（88 FR 55554，2023-08-16）终版规则编入，规则 2023-09-15 生效；按法律，禁令本身自 2022-11-12 起生效（1310.4）。版本记录最近修订日期为 2024-07-27；FR API 检索 part 1310，此后没有影响本部分的文件。法律依据见 L-SSBA 卡。"
+sources = ["S1", "S2", "S3"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-08"]
+text = "婴儿倾斜睡眠产品：倾斜睡眠面大于 10 度、意图、宣传或设计为 1 岁以下婴儿提供睡眠场所的产品（1310.2）。纺织材质的倾斜睡垫、睡窝等只要符合这个定义就在禁令内，判断看倾角和睡眠用途，不看材质和品名。"
+sources = ["S1"]
+
+[[obligations]]
+text = "禁售：任何婴儿倾斜睡眠产品，不论制造日期，都是 CPSA 第 8 条（15 U.S.C. 2057）的被禁危险产品（1310.3）；禁止销售、许诺销售、为销售而制造、在商业中分销或进口到美国（1310.1）。"
+sources = ["S1"]
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1310 Ban of Inclined Sleepers for Infants（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1310"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1310.1–1310.4。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1310"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1310"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "amendment_date 为 2023-09-15、2024-07-27。"
+
+[[sources]]
+id = "S3"
+title = "CPSC：Ban of Inclined Sleepers for Infants（FR 2023-17350，88 FR 55554，2023-08-16）"
+url = "https://www.federalregister.gov/d/2023-17350"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：终版规则，按安全婴儿睡眠法把倾斜睡眠产品禁令编入 CFR，2023-09-15 生效，案卷 CPSC-2022-0025。FR API 检索 part 1310，2019 年以后只有本件和 2022 年的规则提案。"

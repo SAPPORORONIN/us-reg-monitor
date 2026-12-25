@@ -1,0 +1,87 @@
+# 16 CFR 1243 婴儿支撑垫安全标准：卡片正文（101 第二步 C 批，家纺类目）。只写 101 要点，不写测试方法细节，不抄原文。
+reg_id = "C-1243"
+batch = "101 第二步 C 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：本部分是 CPSIA 第 104 条的耐用婴幼儿产品标准，由 FR 2024-25181（89 FR 87467，2024-11-04）设立，2025-05-05 生效，适用于 2025-05-05 以后制造的婴儿支撑垫（1243.1(b)）。版本记录只有 2025-05-05 一个修订日期；FR API 检索 part 1243，此后没有影响本部分的文件。条文的性能、标识和警示要求由 CPSC 直接写出，只引用 ANSI Z535.4 等警示和测试辅助标准。"
+sources = ["S1", "S2", "S3"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-08"]
+text = "婴儿支撑垫：充填泡沫、纤维棉、颗粒等弹性材料或凝胶、液体、气体，宣传、设计或意图在婴儿躺靠、仰卧、俯卧或侧卧时承托婴儿全部或部分体重的婴儿产品，含一起出售的可拆外套（1243.2）；包括定位垫、兼作躺靠的哺乳枕、婴儿躺垫（lounger）和承托婴儿用的支撑垫、靠垫（1243.1(a)）。豁免：受 16 CFR 1130.2(a) 所列其他标准约束的产品；但符合婴儿躺垫定义的哺乳枕不豁免（1243.1(c)）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "一般要求（1243.3）：测试前后不得有按 16 CFR 1500.48、1500.49 判定的危险尖点利边和按 1501 判定的小部件；涂层符合 16 CFR 1303；附带、可拆或随售的玩具及其连接方式符合 16 CFR 1250；警示要永久；能转换成另一种有安全标准的产品的，同时符合该标准。"
+sources = ["S1"]
+
+[[obligations]]
+text = "性能要求（1243.4）：不得带束缚系统；最大倾角不超过 10 度；承托面（有侧壁的还有侧壁）坚实度达到规定值，侧壁角度大于 90 度；躺靠区的封闭开口不得卡住规定的小头模（能通过大头模的除外）；缝线和连接点不得在测试中开裂而产生小部件或尖点利边。测试方法本卡不写。"
+sources = ["S1"]
+
+[[obligations]]
+text = "警示和说明书（1243.6(d)、(e)，1243.7）：产品和一起出售的外套上要有规定内容的警示，分有、没有俯卧玩耍（tummy time）功能两套，格式按 ANSI Z535.4；随产品提供至少英文的说明书，含组装、维护、清洁、使用信息和规定的附加警示，并写明适用婴儿的最大体重、身高、年龄或发育阶段。"
+sources = ["S1"]
+
+[[points]]
+kind = "标签"
+text = "产品和零售包装都要清楚标明制造商、经销商或销售商的名称、营业地和电话，以及至少到年月的制造日期代码；产品上的标识要永久；法律要求的软垫标签不能用来代替（1243.6(a)–(c)）。"
+sources = ["S1"]
+
+[[points]]
+kind = "检测"
+text = "婴儿支撑垫属儿童产品；CPSC 已公布本部分的第三方检测机构认可要求（1112.15(b)(57)），由 CPSC 认可的第三方检测机构检测后出具儿童产品证书（证书见 C-1110 卡）。"
+sources = ["S4"]
+
+[[points]]
+kind = "记录"
+text = "婴儿支撑垫在耐用婴幼儿产品清单里（16 CFR 1130.2(a)(20)），要随附产品注册卡、在产品上永久标记制造商、型号和制造日期，并保存注册人信息（见 C-1130 卡）。"
+sources = ["S3", "S5"]
+
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1243 Safety Standard for Infant Support Cushions（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1243"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1243.1–1243.4、1243.6–1243.8；测试方法 1243.5 只读了标题。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1243"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1243"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "amendment_date 只有 2025-05-05。"
+
+[[sources]]
+id = "S3"
+title = "CPSC：Safety Standard for Infant Support Cushions（FR 2024-25181，89 FR 87467，2024-11-04）"
+url = "https://www.federalregister.gov/d/2024-25181"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：终版规则，2025-05-05 生效；同时把婴儿支撑垫列为须产品注册的耐用婴幼儿产品，并加入第三方检测要求清单，案卷 CPSC-2023-0047。FR API 检索 part 1243，此后没有文件。"
+
+[[sources]]
+id = "S4"
+title = "16 CFR 1112.15 第三方检测机构可申请认可的 CPSC 规则（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1112.15"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1112.15(b)(57) 列 1243。"
+
+[[sources]]
+id = "S5"
+title = "16 CFR part 1130 Requirements for Consumer Registration of Durable Infant or Toddler Products（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1130"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1130.2(a)(20)。"
