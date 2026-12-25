@@ -23,6 +23,7 @@ class RunResult:
     quarantined: str | None = None
     backfill: bool = False
     truncated: list[str] = field(default_factory=list)
+    horizon: dict = field(default_factory=dict)  # FR catch-up queries (L1): how many ran, documents they returned
 
     def fail(self, msg: str) -> None:
         self.ok = False
@@ -48,6 +49,7 @@ class RunResult:
             "http_errors": [asdict(c) for c in calls if c.status is None or c.status >= 400][:10],
             "quarantined": self.quarantined,
             "backfill": self.backfill,
+            **({"horizon": self.horizon} if self.horizon else {}),
         }
 
 

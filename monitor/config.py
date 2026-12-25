@@ -25,7 +25,7 @@ FR_LIST_KEYS = {"id", "label", "agency", "title_regex", "event_type", "severity"
 SOURCE_KEYS = {
     "": {"agencies", "federal_register", "ecfr", "cpsc_recall"},
     "federal_register": {"base_url", "backfill_days", "overlap_days", "per_page", "max_pages", "freshness_business_days",
-                         "sanity_days", "watchdog_hours", "schedule_note", "queries", "canary"},
+                         "sanity_days", "watchdog_hours", "schedule_note", "queries", "canary", "horizon_conditions"},
     "federal_register.queries": {"id", "agencies", "term"},
     "federal_register.canary": {"document_number", "expect"},
     "federal_register.canary.expect": {"type", "action", "start_page", "end_page", "effective_on", "cfr_part",
@@ -36,6 +36,8 @@ SOURCE_KEYS = {
                     "schedule_note", "canary"},
     "cpsc_recall.canary": {"recall_number", "expect_title_contains"},
 }
+# FR API search conditions usable for the catch-up queries (verified 2026-12-25; comments_close_date returns 400)
+HORIZON_CONDITIONS = {"effective_date", "comment_date"}
 NON_NEGATIVE = {"backfill_days", "overlap_days", "freshness_business_days", "freshness_days", "sanity_days"}
 POSITIVE = {"per_page", "max_pages", "watchdog_hours"}
 US_STATES = set("AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK "
@@ -155,6 +157,10 @@ def _check_sources(src: dict) -> None:
             _keys(f"[{name}.canary]", sec["canary"], SOURCE_KEYS[f"{name}.canary"])
     _keys("[federal_register.canary.expect]", src["federal_register"].get("canary", {}).get("expect", {}),
           SOURCE_KEYS["federal_register.canary.expect"])
+    hc = src["federal_register"].get("horizon_conditions", [])
+    if not isinstance(hc, list) or not set(hc) <= HORIZON_CONDITIONS:
+        raise ConfigError(f"[federal_register] horizon_conditions 只能是 {sorted(HORIZON_CONDITIONS)} 中的值：{hc!r}"
+                          "（comments_close_date 不是 FR API 的有效字段，会返回 400）")
     seen = set()
     for q in src["federal_register"].get("queries", []):
         _keys(f"[[federal_register.queries]] {q.get('id')}", q, SOURCE_KEYS["federal_register.queries"])

@@ -32,6 +32,19 @@ def _search_params(since: dt.date, per_page: int, extra: list[tuple[str, str]]) 
     return params + extra
 
 
+def _horizon_params(cond: str, day: dt.date, per_page: int, extra: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """Catch-up query: no publication-date bound, only `conditions[<cond>][gte]=today` plus the normal query's scope."""
+    params = [("per_page", str(per_page)), ("order", "newest"), (f"conditions[{cond}][gte]", day.isoformat())]
+    params += [("fields[]", f) for f in API_FIELDS]
+    return params + extra
+
+
+def horizon_key(qid: str, cond: str, extra: list[tuple[str, str]]) -> str:
+    """Stable key of one catch-up query. It carries a hash of the query's scope, so editing a query's agencies or term
+    (same id) counts as a new query and gets its own catch-up."""
+    return f"{qid}|{cond}|{sha256(sorted(extra))[:12]}"
+
+
 def build_queries(scope: Scope) -> list[tuple[str, list[tuple[str, str]]]]:
     out = []
     for q in scope.sources["federal_register"].get("queries", []):
@@ -206,6 +219,27 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
             if num:
                 docs[num] = d
                 matched_by.setdefault(num, []).append(qid)
+    # 1a) catch-up (L1): rules published before the window whose effective date or comment deadline is still ahead.
+    #     Each (query, condition) runs once, the first time it is seen (first run, or a query / CFR part / agency
+    #     added to the config later). It is marked done only when the whole run passes, so a failure retries it.
+    done = dict(state.get("horizon_done") or {})
+    horizon_ran: list[str] = []
+    for qid, extra in build_queries(scope):
+        for cond in cfg.get("horizon_conditions", []):
+            key = horizon_key(qid, cond, extra)
+            if key in done:
+                continue
+            hq = f"horizon_{cond}:{qid}"
+            for d in _paginate(http, base, _horizon_params(cond, today, cfg["per_page"], extra), cfg["max_pages"], result, hq):
+                num = d.get("document_number")
+                if num:
+                    docs.setdefault(num, d)
+                    matched_by.setdefault(num, []).append(hq)
+            horizon_ran.append(key)
+    horizon_only = {num for num, qs in matched_by.items() if all(q.startswith("horizon_") for q in qs)}
+    result.horizon = {"queries_run": len(horizon_ran),
+                      "documents": sum(1 for qs in matched_by.values() if any(q.startswith("horizon_") for q in qs)),
+                      "only_from_catch_up": len(horizon_only)}
     # 1b) refresh documents that still have live dates, whatever their publication date, so a later change to
     #     effective_on / comments_close_on on an old document is still seen.
     tracked = []
@@ -294,8 +328,10 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
         try:
             fp = sha256(fingerprint_view(fields))
             if res.status == "new":
+                # a record that only the catch-up query found is history, like the first run's backfill: it gets an
+                # issue only if it still has a date ahead (issues.plan_actions / live_records)
                 ev = build_event(scope, fields, fp, kind="published", today=today, linked=links.get(rid), diff=None,
-                                 backfill=result.backfill, record_id=rid)
+                                 backfill=result.backfill or fields["document_number"] in horizon_only, record_id=rid)
             else:
                 before = fingerprint_view(res.previous["fields"]) if res.previous else None
                 diff = diff_fields(before, fingerprint_view(fields))
@@ -342,5 +378,8 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
         state["cursor_date"] = today.isoformat()
         state["last_success_at"] = iso(utcnow())
         state["last_since"] = since.isoformat()
+        if horizon_ran:
+            done.update({k: today.isoformat() for k in horizon_ran})
+            state["horizon_done"] = done
         store.save_state(SOURCE, state)
     return result

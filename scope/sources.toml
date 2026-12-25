@@ -18,6 +18,10 @@ freshness_business_days = 3 # 全库超过 3 个工作日没有新发布 -> 告�
 sanity_days = 7             # 合理性查询：最近 7 天全库发布量必须 > 0
 watchdog_hours = 36         # 看门狗：超过 36 小时没有成功运行就告警（每天跑两次，等于连续 3 次没成功）
 schedule_note = "每天两次（UTC 00:17、12:17，新加坡 08:17、20:17）"
+# 补抓（延后项 L1，批 2）：发布早于回看窗口、但生效日或意见截止还在以后的规则。对下面每条查询、每个 CFR 部分、每个重点案卷，
+# 各用这两个条件（>= 今天，不限发布日）查一次；同一条查询只在第一次出现时跑（首跑，或以后往配置里新加查询、CFR 部分、机构）。
+# FR API 2026-12-25 实测：effective_date、comment_date 可用；comments_close_date 不是有效字段，返回 400。
+horizon_conditions = ["effective_date", "comment_date"]
 
 # 查询：每条单独请求；结果合并去重。另外会对 categories.toml 里每个 CFR 部分、每个重点案卷各发一次查询。
 [[federal_register.queries]]
