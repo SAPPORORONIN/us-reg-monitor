@@ -1,0 +1,67 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//reg-change-monitor//calendar//ZH
+CALSCALE:GREGORIAN
+X-WR-CALNAME:法规关键日期（未来 90 天）
+BEGIN:VEVENT
+UID:fr:2026-25343-comment_close@reg-change-monitor
+DTSTAMP:20261225T043941Z
+DTSTART;VALUE=DATE:20261228
+DTEND;VALUE=DATE:20261229
+SUMMARY:[P2] 意见截止：16 CFR 1218 Notice of Availability and Reques
+ t for Comment: Revision to the Voluntary Standard for Bassinets and Crad
+ les
+DESCRIPTION:标准修订可用性通知（征求意见）；状态：意
+ 见征询中；https://www.federalregister.gov/documents/2026/12/14/2026
+ -25343/notice-of-availability-and-request-for-comment-revision-to-the-vo
+ luntary-standard-for-bassinets-and
+URL:https://www.federalregister.gov/documents/2026/12/14/2026-25343/notic
+ e-of-availability-and-request-for-comment-revision-to-the-voluntary-stan
+ dard-for-bassinets-and
+END:VEVENT
+BEGIN:VEVENT
+UID:fr:2026-22213-effective@reg-change-monitor
+DTSTAMP:20261225T043941Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:[P2] 生效日：16 CFR 1211 Safety Standard for Automatic Reside
+ ntial Garage Door Operators
+DESCRIPTION:直接终版规则（DFR）；状态：撤回截止已过，F
+ R 上未见撤回通知，待按期生效；https://www.federalregister.
+ gov/documents/2026/10/30/2026-22213/safety-standard-for-automatic-reside
+ ntial-garage-door-operators
+URL:https://www.federalregister.gov/documents/2026/10/30/2026-22213/safet
+ y-standard-for-automatic-residential-garage-door-operators
+END:VEVENT
+BEGIN:VEVENT
+UID:fr:2026-25485-comment_close@reg-change-monitor
+DTSTAMP:20261225T043941Z
+DTSTART;VALUE=DATE:20261229
+DTEND;VALUE=DATE:20261230
+SUMMARY:[P2] 意见截止：16 CFR 1220 16 CFR 1221 Notification of Avail
+ ability and Request for Comment: Revision to the Voluntary Standard for 
+ Non-Full-Size Baby Cribs and Play Yards
+DESCRIPTION:标准修订可用性通知（征求意见）；状态：意
+ 见征询中；https://www.federalregister.gov/documents/2026/12/15/2026
+ -25485/notification-of-availability-and-request-for-comment-revision-to-
+ the-voluntary-standard-for
+URL:https://www.federalregister.gov/documents/2026/12/15/2026-25485/notif
+ ication-of-availability-and-request-for-comment-revision-to-the-voluntar
+ y-standard-for
+END:VEVENT
+BEGIN:VEVENT
+UID:fr:2026-23435-effective@reg-change-monitor
+DTSTAMP:20261225T043941Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:[P1] 生效日：16 CFR 1263 Safety Standard for Button Cell or C
+ oin Batteries and Consumer Products Containing Such Batteries
+DESCRIPTION:直接终版规则（DFR）；状态：撤回截止已过，F
+ R 上未见撤回通知，待按期生效；https://www.federalregister.
+ gov/documents/2026/11/18/2026-23435/safety-standard-for-button-cell-or-c
+ oin-batteries-and-consumer-products-containing-such-batteries
+URL:https://www.federalregister.gov/documents/2026/11/18/2026-23435/safet
+ y-standard-for-button-cell-or-coin-batteries-and-consumer-products-conta
+ ining-such-batteries
+END:VEVENT
+END:VCALENDAR

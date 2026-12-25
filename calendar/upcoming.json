@@ -1,0 +1,160 @@
+{
+  "generated_at": "2026-12-25T04:39:41Z",
+  "past_deadline_unconfirmed": [
+    {
+      "agency": [
+        "CPSC"
+      ],
+      "categories": [],
+      "cfr": [
+        "16 CFR 1211"
+      ],
+      "date": "2026-11-30",
+      "docket_ids": [
+        "CPSC-2015-0025"
+      ],
+      "document_type": "直接终版规则（DFR）",
+      "effective": "2026-12-29",
+      "kind": "dfr_withdrawal_deadline",
+      "kind_zh": "DFR 撤回截止（重大反对意见截止）",
+      "last_checked": "2026-12-25T04:39:21Z",
+      "record_id": "fr:2026-22213",
+      "severity": "P2",
+      "status": "dfr_deadline_passed_no_withdrawal_seen",
+      "status_zh": "撤回截止已过，FR 上未见撤回通知，待按期生效",
+      "title": "Safety Standard for Automatic Residential Garage Door Operators",
+      "url": "https://www.federalregister.gov/documents/2026/10/30/2026-22213/safety-standard-for-automatic-residential-garage-door-operators"
+    },
+    {
+      "agency": [
+        "CPSC"
+      ],
+      "categories": [
+        "accessories",
+        "textile_toys"
+      ],
+      "cfr": [
+        "16 CFR 1263"
+      ],
+      "date": "2026-12-18",
+      "docket_ids": [
+        "CPSC-2023-0004"
+      ],
+      "document_type": "直接终版规则（DFR）",
+      "effective": "2027-02-13",
+      "kind": "dfr_withdrawal_deadline",
+      "kind_zh": "DFR 撤回截止（重大反对意见截止）",
+      "last_checked": "2026-12-25T04:39:21Z",
+      "record_id": "fr:2026-23435",
+      "severity": "P1",
+      "status": "dfr_deadline_passed_no_withdrawal_seen",
+      "status_zh": "撤回截止已过，FR 上未见撤回通知，待按期生效",
+      "title": "Safety Standard for Button Cell or Coin Batteries and Consumer Products Containing Such Batteries",
+      "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23435/safety-standard-for-button-cell-or-coin-batteries-and-consumer-products-containing-such-batteries"
+    }
+  ],
+  "today": "2026-12-25",
+  "upcoming": [
+    {
+      "agency": [
+        "CPSC"
+      ],
+      "categories": [],
+      "cfr": [
+        "16 CFR 1218"
+      ],
+      "date": "2026-12-28",
+      "days_until": 3,
+      "docket_ids": [
+        "CPSC-2010-0028"
+      ],
+      "document_type": "标准修订可用性通知（征求意见）",
+      "kind": "comment_close",
+      "kind_zh": "意见截止",
+      "note": null,
+      "record_id": "fr:2026-25343",
+      "severity": "P2",
+      "status": "comment_open",
+      "status_zh": "意见征询中",
+      "title": "Notice of Availability and Request for Comment: Revision to the Voluntary Standard for Bassinets and Cradles",
+      "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25343/notice-of-availability-and-request-for-comment-revision-to-the-voluntary-standard-for-bassinets-and"
+    },
+    {
+      "agency": [
+        "CPSC"
+      ],
+      "categories": [],
+      "cfr": [
+        "16 CFR 1211"
+      ],
+      "date": "2026-12-29",
+      "days_until": 4,
+      "docket_ids": [
+        "CPSC-2015-0025"
+      ],
+      "document_type": "直接终版规则（DFR）",
+      "kind": "effective",
+      "kind_zh": "生效日",
+      "note": "同日引用标准（IBR）获批",
+      "record_id": "fr:2026-22213",
+      "severity": "P2",
+      "status": "dfr_deadline_passed_no_withdrawal_seen",
+      "status_zh": "撤回截止已过，FR 上未见撤回通知，待按期生效",
+      "title": "Safety Standard for Automatic Residential Garage Door Operators",
+      "url": "https://www.federalregister.gov/documents/2026/10/30/2026-22213/safety-standard-for-automatic-residential-garage-door-operators"
+    },
+    {
+      "agency": [
+        "CPSC"
+      ],
+      "categories": [],
+      "cfr": [
+        "16 CFR 1220",
+        "16 CFR 1221"
+      ],
+      "date": "2026-12-29",
+      "days_until": 4,
+      "docket_ids": [
+        "CPSC-2024-0034"
+      ],
+      "document_type": "标准修订可用性通知（征求意见）",
+      "kind": "comment_close",
+      "kind_zh": "意见截止",
+      "note": null,
+      "record_id": "fr:2026-25485",
+      "severity": "P2",
+      "status": "comment_open",
+      "status_zh": "意见征询中",
+      "title": "Notification of Availability and Request for Comment: Revision to the Voluntary Standard for Non-Full-Size Baby Cribs and Play Yards",
+      "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25485/notification-of-availability-and-request-for-comment-revision-to-the-voluntary-standard-for"
+    },
+    {
+      "agency": [
+        "CPSC"
+      ],
+      "categories": [
+        "accessories",
+        "textile_toys"
+      ],
+      "cfr": [
+        "16 CFR 1263"
+      ],
+      "date": "2027-02-13",
+      "days_until": 50,
+      "docket_ids": [
+        "CPSC-2023-0004"
+      ],
+      "document_type": "直接终版规则（DFR）",
+      "kind": "effective",
+      "kind_zh": "生效日",
+      "note": "同日引用标准（IBR）获批",
+      "record_id": "fr:2026-23435",
+      "severity": "P1",
+      "status": "dfr_deadline_passed_no_withdrawal_seen",
+      "status_zh": "撤回截止已过，FR 上未见撤回通知，待按期生效",
+      "title": "Safety Standard for Button Cell or Coin Batteries and Consumer Products Containing Such Batteries",
+      "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23435/safety-standard-for-button-cell-or-coin-batteries-and-consumer-products-containing-such-batteries"
+    }
+  ],
+  "window_end": "2027-03-25"
+}

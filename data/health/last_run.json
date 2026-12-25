@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "run_at": "2026-12-25T04:39:41Z",
+  "run_id": "2026-12-25T04:38:59Z",
+  "sources": [
+    "federal_register",
+    "ecfr",
+    "cpsc_recall"
+  ]
+}
