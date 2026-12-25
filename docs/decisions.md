@@ -155,11 +155,16 @@
 - **#1（16 CFR 1263 DFR）**：生效日 2027-02-13 未到，现在不关。按上面的规则，它会在 2027-02-14 以后、eCFR 第 16 编 1263 部分出现 2027-02-13 版本的那次运行里关闭；如果 eCFR 一直没有这个版本，会照批 1 开出「生效日已到但条文未变」P1 提醒，issue 留着给人工看。
 - **没做的**：非 DFR 规则（终版、临时终版）的撤回目前关联不上原规则（属延后项 L2），所以这类撤回不会触发自动关闭；同案卷出现撤回文件时按第 2 项留给人工。
 
-### 召回合理性查询重试（JAX 2026-12-25 05:14Z 加）
+### 召回错误行和重试（JAX 2026-12-25 05:14Z、05:18Z 定）
 
-- **问题**：saferproducts.gov 偶尔只给合理性查询返回 1 条旧记录（本开发环境 2026-12-25 预览时出现两次，单独重跑即正常）。新鲜度检查因此判失败、开健康 issue，下一轮又自动关，不丢数据但会刷通知。
-- **改法**：合理性查询不通过（0 条、少于 `sanity_min_count` = 5 条、或最新发布日超过 `freshness_days`）时，隔 `sanity_retry_seconds` = 5 秒重试一次，两次都不通过才判失败；第一次不通过记进健康记录的 warnings，`sanity.attempts` 记尝试次数。「少于 5 条」是新加的判定（30 天实测 46 条），少于 5 条时这次数据隔离、不并入；新鲜度失败照旧保留已取到的数据、不推进游标。
+- **问题**：召回健康检查在本开发环境预览时两次误报。复核方查明原因：saferproducts.gov 偶尔返回 HTTP 200，内容只有一行错误记录（RecallID 0，Title「Error retrieving Recalls: The underlying provider failed on Open.」，LastPublishDate 为空），连调 27 次碰到 3 次；本线程 2026-12-25 也取到了一次，原样存为 `tests/fixtures/recall/error-row-2026-12-25.json`。HTTP 是 200，原有的 HTTP 重试接不住：合理性查询碰上时新鲜度判失败、开健康 issue；业务查询碰上时会被判成字段契约失败、整批隔离。
+- **改法**：
+  1. 三个召回请求（业务查询、合理性查询、金丝雀）都识别错误行：任一行 RecallID 为 0，或 Title 以「Error retrieving Recalls」开头。
+  2. 碰到错误行，或合理性查询不通过（0 条、少于 `sanity_min_count` = 5 条、最新发布日超过 `freshness_days`），最多重试 3 次，依次等 2、5、10 秒（`retry_delays_seconds`）；4 次都不行才判失败。每次不通过都记进健康记录的 warnings，`sanity.attempts` 记尝试次数。
+  3. 失败信息写明「接口返回错误行」和共试几次。业务查询 4 次都是错误行时：本次不并入、不推进游标，**不当字段契约失败、不隔离**（隔离只用于数据看起来有错的情况）。
+  4. 「少于 5 条」是新加的判定（30 天实测 46 条）；新鲜度失败照旧保留已取到的数据、不推进游标。
+- 重试次数和间隔是 JAX 05:18Z 定的（原话：「重试定为最多 3 次，间隔递增（2/5/10 秒）」）；a38e801 里的第一版是「重试 1 次、隔 5 秒」，已由本节取代。
 
 ## 测试数
 
-基线 dfa1e91：唯一测试 45 个，`test_health.py` 重复导入 `AcceptanceB` 导致跑 50 次。第一批修复去掉了重复导入，之后都按唯一测试数报告。批 1 上线时 114 个；批 2 加 28 个（`tests/test_fr_horizon.py` 8 个、`tests/test_autoclose.py` 12 个、`tests/test_dfr_link.py` 4 个、`tests/test_recall_sanity_retry.py` 4 个），共 142 个。
+基线 dfa1e91：唯一测试 45 个，`test_health.py` 重复导入 `AcceptanceB` 导致跑 50 次。第一批修复去掉了重复导入，之后都按唯一测试数报告。批 1 上线时 114 个；批 2 加 28 个（`tests/test_fr_horizon.py` 8 个、`tests/test_autoclose.py` 12 个、`tests/test_dfr_link.py` 4 个、`tests/test_recall_sanity_retry.py` 9 个），共 147 个。

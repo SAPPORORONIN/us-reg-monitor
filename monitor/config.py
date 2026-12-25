@@ -33,12 +33,12 @@ SOURCE_KEYS = {
     "ecfr": {"base_url", "freshness_days", "watchdog_hours", "schedule_note", "canary"},
     "ecfr.canary": {"title", "part", "section", "expect_version_date"},
     "cpsc_recall": {"base_url", "backfill_days", "overlap_days", "sanity_days", "freshness_days", "watchdog_hours",
-                    "schedule_note", "canary", "sanity_min_count", "sanity_retry_seconds"},
+                    "schedule_note", "canary", "sanity_min_count", "retry_delays_seconds"},
     "cpsc_recall.canary": {"recall_number", "expect_title_contains"},
 }
 # FR API search conditions usable for the catch-up queries (verified 2026-12-25; comments_close_date returns 400)
 HORIZON_CONDITIONS = {"effective_date", "comment_date"}
-NON_NEGATIVE = {"backfill_days", "overlap_days", "freshness_business_days", "freshness_days", "sanity_days", "sanity_retry_seconds"}
+NON_NEGATIVE = {"backfill_days", "overlap_days", "freshness_business_days", "freshness_days", "sanity_days"}
 POSITIVE = {"per_page", "max_pages", "watchdog_hours", "sanity_min_count"}
 US_STATES = set("AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK "
                 "OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC PR GU VI AS MP".split())
@@ -157,6 +157,9 @@ def _check_sources(src: dict) -> None:
             _keys(f"[{name}.canary]", sec["canary"], SOURCE_KEYS[f"{name}.canary"])
     _keys("[federal_register.canary.expect]", src["federal_register"].get("canary", {}).get("expect", {}),
           SOURCE_KEYS["federal_register.canary.expect"])
+    rd = src["cpsc_recall"].get("retry_delays_seconds", [2, 5, 10])
+    if not (isinstance(rd, list) and all(isinstance(x, int) and not isinstance(x, bool) and 0 <= x <= 60 for x in rd)):
+        raise ConfigError(f"[cpsc_recall] retry_delays_seconds 应为 0–60 的整数列表：{rd!r}")
     hc = src["federal_register"].get("horizon_conditions", [])
     if not isinstance(hc, list) or not set(hc) <= HORIZON_CONDITIONS:
         raise ConfigError(f"[federal_register] horizon_conditions 只能是 {sorted(HORIZON_CONDITIONS)} 中的值：{hc!r}"

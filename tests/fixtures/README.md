@@ -16,5 +16,6 @@
 | `recall/recalls-review2-26567-26275-26053-24109.json` | 从 https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2024-01-01&RecallDateEnd=2026-12-25 的响应里原样挑出 4 条（第二轮复核用） |
 | `recall/recalls-review3-24366-25082.json` | 同一份响应里原样挑出 2 条儿童首饰召回（jewelry 强关键词） |
 | `recall/recalls-2026-11-01_2026-12-24.json` | https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2026-11-01&RecallDateEnd=2026-12-24 |
+| `recall/error-row-2026-12-25.json` | https://www.saferproducts.gov/RestWebServices/Recall?format=json&RecallDateStart=2026-11-25&RecallDateEnd=2026-12-25 偶发返回的错误行（HTTP 200），原样保存（批 2） |
 
 测试里标明「合成（SYNTHETIC）」的数据是在这些原始响应上改出来的，用来模拟 eCFR 还查不到的未来日期。

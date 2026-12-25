@@ -105,6 +105,47 @@ def build_event(scope: Scope, f: dict, fp: str, *, kind: str, diff, backfill: bo
                           "units": [p["units"] for p in f["products"]]}})
 
 
+ERROR_TITLE = "Error retrieving Recalls"
+
+
+def is_error_response(data) -> bool:
+    """The recall API sometimes answers HTTP 200 with a single error row instead of data, e.g.
+    {"RecallID": 0, "Title": "Error retrieving Recalls: The underlying provider failed on Open.", "LastPublishDate": null}
+    (seen 2026-12-25). Any row with RecallID 0 or such a title means the answer is an error, not data."""
+    if not isinstance(data, list):
+        return False
+    return any(isinstance(r, dict) and (r.get("RecallID") == 0 or str(r.get("Title") or "").startswith(ERROR_TITLE))
+               for r in data)
+
+
+def _error_title(data) -> str:
+    return next((str(r.get("Title") or "") for r in data if isinstance(r, dict)
+                 and (r.get("RecallID") == 0 or str(r.get("Title") or "").startswith(ERROR_TITLE))), "")
+
+
+def _fetch_with_retries(http, base: str, params: dict, delays: list, result: RunResult, what: str, judge=None):
+    """Ask up to 1 + len(delays) times. An answer is bad when it is an error row, or when judge(data) returns problems.
+    Between attempts wait delays[i] seconds (2/5/10). Returns (data, problems_of_last_answer, attempts)."""
+    sleep = getattr(http, "sleep", time.sleep)
+    attempts, problems, data = 0, [], None
+    for i in range(len(delays) + 1):
+        if i:
+            sleep(delays[i - 1])
+        data = http.get_json(base, params)
+        attempts += 1
+        if is_error_response(data):
+            problems = [f"{what}：接口返回错误行（{_error_title(data)}）"]
+        else:
+            problems = judge(data) if judge else []
+        if not problems:
+            if attempts > 1:
+                result.warnings.append(f"{what}：前 {attempts - 1} 次不通过，第 {attempts} 次正常")
+            return data, [], attempts
+        if i < len(delays):
+            result.warnings.append(f"{what}：第 {attempts} 次不通过，{delays[i]} 秒后重试：" + "；".join(problems))
+    return data, [p + f"（共试 {attempts} 次）" for p in problems], attempts
+
+
 def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: str) -> RunResult:
     cfg = scope.sources["cpsc_recall"]
     base = cfg["base_url"]
@@ -114,7 +155,14 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
     cursor = parse_date(state.get("cursor_date"))
     since = (cursor - dt.timedelta(days=cfg["overlap_days"])) if cursor else today - dt.timedelta(days=cfg["backfill_days"])
 
-    rows = http.get_json(base, {"format": "json", "LastPublishDateStart": since.isoformat()})
+    delays = list(cfg.get("retry_delays_seconds", [2, 5, 10]))
+    rows, bad_rows, _ = _fetch_with_retries(http, base, {"format": "json", "LastPublishDateStart": since.isoformat()},
+                                            delays, result, "业务查询")
+    api_error = bool(bad_rows)
+    if api_error:  # a transient API error, not a contract failure: nothing to quarantine, nothing merged, cursor stays
+        for msg in bad_rows:
+            result.fail(msg + "；本次不并入、不推进游标")
+        rows = []
     if not isinstance(rows, list):
         result.fail("业务查询返回的不是 JSON 数组（来源可能改版）")
         rows = []
@@ -134,21 +182,18 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
             bad.append(f"合理性查询只返回 {len(rows_)} 条，少于 {min_count} 条：{s_since} 至 {today}，接口可能只回了部分结果")
         if newest_ is None or lag_ > cfg["freshness_days"]:
             bad.append(f"新鲜度告警：最新召回发布日 {newest_}，已 {lag_} 天（阈值 {cfg['freshness_days']}）")
-        return rows_, newest_, lag_, bad
+        return bad
 
-    # One bad answer (0 rows, too few rows, or a stale newest date) is retried once after a short pause: the API now and
-    # then returns a single old record and is fine a few seconds later. Two bad answers in a row are a failure.
+    # A bad answer (error row, 0 rows, too few rows, or a stale newest date) is retried up to 3 times (2/5/10 s):
+    # the API now and then answers with an error row and is fine a few seconds later.
     query = {"format": "json", "RecallDateStart": s_since.isoformat(), "RecallDateEnd": today.isoformat()}
-    s_rows, newest, lag, bad = judge(http.get_json(base, query))
-    attempts = 1
-    if bad:
-        result.warnings.append("合理性查询第一次不通过，已重试：" + "；".join(bad))
-        getattr(http, "sleep", time.sleep)(cfg.get("sanity_retry_seconds", 5))
-        s_rows, newest, lag, bad = judge(http.get_json(base, query))
-        attempts = 2
+    sanity, bad, attempts = _fetch_with_retries(http, base, query, delays, result, "合理性查询", judge)
+    s_rows = [] if is_error_response(sanity) or not isinstance(sanity, list) else sanity
+    newest = max((parse_date(r.get("LastPublishDate")) for r in s_rows if parse_date(r.get("LastPublishDate"))), default=None)
+    lag = (today - newest).days if newest else None
     count = len(s_rows)
     result.sanity = {"query": f"{s_since} 至 {today} 全部召回", "count": count, "min_count": min_count,
-                     "ok": count >= max(min_count, 1), "attempts": attempts}
+                     "ok": count >= max(min_count, 1), "attempts": attempts, "api_error": is_error_response(sanity)}
     result.freshness = {"newest_last_publish_date": newest.isoformat() if newest else None, "days_behind": lag,
                         "threshold": cfg["freshness_days"], "ok": newest is not None and lag <= cfg["freshness_days"]}
     for msg in bad:
@@ -156,11 +201,18 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
 
     can = cfg["canary"]
     try:
-        crow = http.get_json(base, {"format": "json", "RecallNumber": can["recall_number"]})
-        ok = isinstance(crow, list) and len(crow) == 1 and can["expect_title_contains"] in (crow[0].get("Title") or "") \
+        crow, cbad, _ = _fetch_with_retries(http, base, {"format": "json", "RecallNumber": can["recall_number"]},
+                                            delays, result, "金丝雀查询")
+        if cbad:
+            result.canary = {"recall_number": can["recall_number"], "ok": False, "error": cbad[0]}
+            for msg in cbad:
+                result.fail(msg)
+            crow = None
+        ok = not cbad and isinstance(crow, list) and len(crow) == 1 and can["expect_title_contains"] in (crow[0].get("Title") or "") \
             and not missing_fields(crow[0], REQUIRED)
-        result.canary = {"recall_number": can["recall_number"], "ok": ok}
-        if not ok:
+        if not cbad:
+            result.canary = {"recall_number": can["recall_number"], "ok": ok}
+        if not ok and not cbad:
             result.fail(f"金丝雀召回 {can['recall_number']} 取回结果不符（来源可能改版）")
     except BudgetExceeded:
         raise
@@ -171,7 +223,10 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
     broken = [r.get("RecallNumber") for r in rows if missing_fields(r, REQUIRED)]
     if broken:
         result.fail(f"字段契约失败：{len(broken)} 条召回缺必填字段，例如 {broken[:3]}")
-    if not result.ok and (broken or not result.sanity["ok"] or not result.canary.get("ok")):
+    # an error row is a transient outage, not a sign the data looks wrong: it is reported, never quarantined
+    sanity_suspect = not result.sanity["ok"] and not result.sanity.get("api_error")
+    canary_suspect = not result.canary.get("ok") and "接口返回错误行" not in str(result.canary.get("error") or "")
+    if not result.ok and not api_error and (broken or sanity_suspect or canary_suspect):
         result.quarantined = str(store.quarantine(SOURCE, run_id, {"since": since.isoformat(), "problems": result.problems, "rows": rows}))
         return result
 
