@@ -1,0 +1,126 @@
+# 16 CFR 1226 软质婴幼儿背带安全标准：卡片正文（101 第二步 D 批，配饰类目）。只写 101 要点，不抄 ASTM F2236 正文、不写测试方法。
+reg_id = "C-1226"
+batch = "101 第二步 D 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：本部分由 FR 2014-06771（79 FR 17422，2014-03-28）设立，2014-09-29 生效；FR 2024-27042 直接终版规则（89 FR 91545，2024-11-20）把引用标准更新为 ASTM F2236-24，2025-02-22 生效（重大反对意见截止 2024-12-20，FR 上查不到撤回文件）。eCFR 截至 2026-12-22 的现行条文 1226.2 引用 F2236-24，版本记录最近日期为 2025-02-24。"
+sources = ["S1", "S2", "S3", "S4", "S9"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AC-06"]
+text = "边界：条文按名称管软质婴幼儿背带（1226.1）。CPSC 业务指南的说法：通常为缝制织物结构，用来把从足月新生儿到幼儿的孩子大致直立地背在照护人身边。背巾（sling）的主要特征是能让婴儿躺卧，按 16 CFR 1228（C-1228 卡）；框架背架、手提婴儿篮按 1230、1225（C-INF 卡）。同一件产品落在哪一类，按各标准的范围条款判断。"
+sources = ["S1", "S5", "S6"]
+
+[[obligations]]
+text = "符合 ASTM F2236-24（2024-07-01 批准）的全部适用条款（1226.2）。按制造日期选版本：2025-02-22 以后制造的按 F2236-24，2014-09-29 以后、2025-02-22 以前制造的按 F2236-14。标准可在 ASTM 电子阅览室免费只读查看，本手册不抄标准正文。"
+sources = ["S1", "S3", "S4", "S5"]
+
+[[obligations]]
+text = "标准管哪些方面（CPSC 业务指南列的项目名，细节以标准为准）：一般要求含尖点和利边、小部件、涂层含铅、木制部件、锁扣、标识、纺织品易燃性，附带的玩具配件按儿童玩具要求；性能要求含腿部开口、动态和静态载荷、无边界腿部开口、扣件强度和带子保持。"
+sources = ["S5"]
+
+[[obligations]]
+text = "作为儿童产品：须由 CPSC 已接受、接受范围包含 16 CFR 1226 的第三方检测机构检测（1112.15(b)(37)），据此出具儿童产品证书；还要满足儿童产品的总铅含量 100 ppm、涂层铅 90 ppm，供 3 岁以下使用的不得含小部件（CPSC FAQ 列出的 CPSIA 一般要求）。"
+sources = ["S6", "S7"]
+
+[[obligations]]
+text = "作为耐用婴幼儿产品：软体婴儿和幼儿背带列在消费者注册清单里（1130.2(a)(8)），随产品附注册卡、提供网上或电子邮件注册，产品上永久标注制造商或进口商名称、美国地址和电话、型号、制造年月（1130.4）；这项标识另加在儿童产品追踪标签之外（C-1130 卡）。"
+sources = ["S5", "S8"]
+
+[[points]]
+kind = "检测"
+text = "第三方检测：检测机构的 CPSC 接受范围要写到 16 CFR part 1226（1112.15(b)(37)）；CPSC 网站可检索已接受的机构。"
+sources = ["S7"]
+
+[[points]]
+kind = "认证"
+text = "儿童产品证书第 2 项（section 2）按 CPSC 业务指南写「16 CFR part 1226 — Soft infant and toddler carriers」。"
+sources = ["S5"]
+
+[[points]]
+kind = "标签"
+text = "产品上永久标识（1130.4）加儿童产品追踪标签；注册卡附在产品上（1130.5）。标准里的标识和警示要求按 F2236，本手册不抄。"
+sources = ["S5", "S8"]
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1226 Safety Standard for Soft Infant and Toddler Carriers（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1226"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1226.1 范围、1226.2 引用 ASTM F2236-24（2024-07-01 批准），末注 89 FR 91551。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1226"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1226"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "1226.2 版本日期 2016-10-02、2024-11-20、2025-02-24。"
+
+[[sources]]
+id = "S3"
+title = "CPSC：Safety Standard for Soft Infant and Toddler Carriers（直接终版规则，FR 2024-27042，89 FR 91545，2024-11-20）"
+url = "https://www.federalregister.gov/d/2024-27042"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据、摘要和 DATES：更新为 ASTM F2236-24，2025-02-22 生效，重大反对意见截止 2024-12-20；案卷 CPSC-2013-0014。FR 全文页跳人机验证页，没有读全文。"
+
+[[sources]]
+id = "S4"
+title = "CPSC：Safety Standard for Soft Infant and Toddler Carriers（终版规则，FR 2014-06771，79 FR 17422，2014-03-28）"
+url = "https://www.federalregister.gov/d/2014-06771"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据、摘要和 DATES：依 CPSIA 第 104(b) 条设立，2014-09-29 生效，适用于此日及以后制造或进口的产品。"
+
+[[sources]]
+id = "S5"
+title = "CPSC：Soft Infant and Toddler Carriers Business Guidance"
+url = "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/Soft-Infant-and-Toddler-Carriers"
+accessed = "2026-12-25"
+kind = "机构官网"
+channel = "在线读取"
+note = "工作人员说明：产品定义及与背巾的区别、标准所含要求项目名、1130.4 标识、按制造日期适用的版本（2025-02-22 后 F2236-24，2014-09-29 后 F2236-14）、证书第 2 项写法。页面在「要求」处写成 frame child carriers，疑为笔误，项目列表按本页所列。"
+
+[[sources]]
+id = "S6"
+title = "CPSC：Soft Infant and Toddler Carriers FAQ"
+url = "https://www.cpsc.gov/FAQ/Soft-Infant-and-Toddler-Carriers"
+accessed = "2026-12-25"
+kind = "机构官网"
+channel = "在线读取"
+note = "工作人员说明：产品定义与业务指南页相同；列出 CPSIA 一般要求（小部件、涂层铅 90 ppm、总铅 100 ppm、邻苯限于 16 CFR 1307.2 定义的儿童玩具和儿童护理用品、第三方检测、儿童产品证书、追踪标签、注册卡）。"
+
+[[sources]]
+id = "S7"
+title = "16 CFR 1112.15 第三方检测机构可申请接受的规则和检测方法（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1112.15"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：(b)(37) 16 CFR part 1226 Safety Standard for Soft Infant and Toddler Carriers。"
+
+[[sources]]
+id = "S8"
+title = "16 CFR part 1130 Requirements for Consumer Registration of Durable Infant or Toddler Products（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1130"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "1130.2(a)(8) 婴儿背带含软体婴儿和幼儿背带、手提婴儿篮、背巾、框架背架；1130.4 永久标识；1130.5 注册卡（101 第二步 C 批已读全文，本批复核这几项）。"
+
+[[sources]]
+id = "S9"
+title = "FR API：影响 16 CFR part 1226 的文件列表"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=16&conditions%5Bcfr%5D%5Bpart%5D=1226&order=newest"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "共 4 件，最新为 2024-27042；之后没有撤回或新的修订文件。另按 CPSC 和关键词 soft infant and toddler carriers、F2236 检索 2022-09 以后的文件，没有新的标准修订通知。"
