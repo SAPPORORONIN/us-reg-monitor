@@ -238,6 +238,17 @@
 - **数据第二版（JAX 09:50Z 定案：上线前导入）**：冻结版 `handbook-101-v2`（sha256 校验通过，记在 `handbook/sources.toml`）。和 v1 比：2,212 格强度和记号一格不变（明 161、推 317、兜 140、材 477、— 1,108、待 9）；依据改 26 格（S-PFAS 24 格补加州 AB 1817 等；S-HM 的 AC-02、AC-05 补伊利诺伊 430 ILCS 140）；registry 改 C-1632 证据、S-PFAS 证据和成员州（加 AB 2515）、S-HM 证据；加州清单改 CA-06、07、08、10、17、19、21 七行（多数按 JAX 下载的 leginfo 打印件和 DTSC 两份 PDF 补核，CA-10 改为进群 S-PFAS）；品类树 HT-08、AC-06 去掉「边界子品类，请定是否保留」。下载件本身不进仓库。
 - **测试**：首交加 49 个（`test_handbook_data.py` 6、`test_handbook_validate.py` 19、`test_handbook_flags.py` 12、`test_handbook_site.py` 11、`test_workflows.py` 1）；复核后修改加 2 个（「推」图例定义防回退、「材」格必须写依据），共 51 个。
 
+## 101 第二步 A 批：横切层和四类目共用法规填卡（2026-12-25，JAX 定案）
+
+- **定案**：JAX 2026-12-25 10:04Z 确认 101 地基上线，第二步分批填卡：卡片正文含适用品类与边界条件、核心义务、检测认证标签要点、现行状态（与监测标记联动）、官方链接、来源登记；深度只到 101；与深度手册对链先不做，卡上不预留外链位；先填横切层和四类目共用法规。10:06Z 批准 CLAUDE.md 第 2 节改为「儿童睡衣、潮玩已有深度手册；101 自成完整，暂不对链，卡上不预留外链位，以后要对链另行提案」（本批单独提交）。sources.toml 注释、法规卡上「逐章对链在第二步」的说明同步改写；仓库首页链接和依据里的「→X手册」写法是第一步已有数据，没动。
+- **格式**：每部法规一个 `handbook/cards/<法规ID>.toml`，字段见 `handbook/README.md`「卡片正文」一节，schema 在 `schema/handbook.schema.json`（`card*`）。适用范围按强度分条，和矩阵逐格比对；不改矩阵强度。拟议、待生效的变化单列 `pending`，页面标「不是现行要求」。查不到的写进 `not_found`（什么查不到、需要什么原文）。来源种类决定证据强度：条文原文、FR 原文、法院判决为强，机构官网为中。
+- **校验**（`check-handbook` 第 11 项，CI 每次推送都跑）：见 README。另加 schema 的 `maxLength`（每条 ≤400 字，101 只写要点）。
+- **范围（本批的判定）**：横切层 26 部里，22 部联邦法规填了；4 个州层群（S-P65、S-PFAS、S-CHEM、S-PKG）没填，原因是这台机器读不到州议会和州机构网站（oehha.ca.gov、leginfo、各州 legislature、ecology.wa.gov、revisor.mn.gov 等代理拦截），只靠仓库主人下载的 CA、VT、NH、IL 几份文件写不完整一个多州群。「四类目共用」按矩阵判定为：横切层以外、在四个类目里都至少有一格明文、推定或兜底适用的法规，只有 L-FFA、C-1500 两部。另有 10 部材料层法规（L-REESE、C-1263、L-WPLA、T-300、L-1308、T-312、E-721、E-751、E-152、X-FCC15）四个类目都有格子，但都只是「材」，排到材料层批次。
+- **措辞**：卡片里不用「召回」二字（JAX 08:28Z 定案召回移出本仓库，看板自检要求全站没有这个词）；法条里的 corrective action / recall 一律写「纠正行动」及其通知。
+- **取得方式**：eCFR 接口（2026-12-22 版本）、uscode.house.gov（现行至 Pub. L. 119-162）、FR API 元数据和摘要、dhs.gov 在线读取；UFLPA 公法用仓库主人下载件（govinfo 被拦），只以官网网址登记。FR 全文页会跳到人机验证页，本批没有去做验证，只用 FR API 的元数据和摘要，并在 `not_found` 里写明；有一处初稿用了网页抓取工具返回的存储副本（FR 2025-19882），按红线删掉了从副本得来的豁免细节，只留摘要能支持的话。
+- **规模**：24 张卡，来源登记 133 条，查不到 31 处，待生效或拟议 7 条。
+- **测试**：加 `tests/test_handbook_cards.py` 21 个、`tests/test_handbook_site.py` 5 个，改 1 个（骨架卡说明文字），共 259 个。
+
 ## 测试数
 
-基线 dfa1e91：唯一测试 45 个，`test_health.py` 重复导入 `AcceptanceB` 导致跑 50 次。第一批修复去掉了重复导入，之后都按唯一测试数报告。批 1 上线时 114 个；批 2 加 28 个（`tests/test_fr_horizon.py` 8 个、`tests/test_autoclose.py` 12 个、`tests/test_dfr_link.py` 4 个、`tests/test_recall_sanity_retry.py` 9 个），共 147 个。批 3a 加 51 个（`tests/test_retry_counts.py` 7 个、`tests/test_site_model.py` 18 个、`tests/test_site_render.py` 18 个、`tests/test_dashboard_watchdog.py` 9 个、`tests/test_workflows.py` 2 个），共 201 个。召回移除（2026-12-25）删 38 个、加 19 个，共 182 个。101 手册地基（2026-12-25）加 51 个（含复核后修改 2 个），共 233 个。
+基线 dfa1e91：唯一测试 45 个，`test_health.py` 重复导入 `AcceptanceB` 导致跑 50 次。第一批修复去掉了重复导入，之后都按唯一测试数报告。批 1 上线时 114 个；批 2 加 28 个（`tests/test_fr_horizon.py` 8 个、`tests/test_autoclose.py` 12 个、`tests/test_dfr_link.py` 4 个、`tests/test_recall_sanity_retry.py` 9 个），共 147 个。批 3a 加 51 个（`tests/test_retry_counts.py` 7 个、`tests/test_site_model.py` 18 个、`tests/test_site_render.py` 18 个、`tests/test_dashboard_watchdog.py` 9 个、`tests/test_workflows.py` 2 个），共 201 个。召回移除（2026-12-25）删 38 个、加 19 个，共 182 个。101 手册地基（2026-12-25）加 51 个（含复核后修改 2 个），共 233 个。101 第二步 A 批加 26 个，共 259 个。
