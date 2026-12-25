@@ -1,0 +1,111 @@
+# 16 CFR 1120 重大产品危害清单：卡片正文（101 第二步 B 批，服装类目）。只写与本手册品类有关的两项（儿童上衣外套抽绳、窗饰拉绳），不写测试方法，不抄标准原文。
+reg_id = "C-1120"
+batch = "101 第二步 B 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：eCFR 截至 2026-12-22 的现行条文收录本部分；版本记录显示最近修订生效日为 2022-12-28，即 FR 2022-25040（87 FR 72873）把窗饰拉绳加进清单。儿童上衣外套抽绳一项自 2011 年本部分设立时就在清单里（76 FR 37640）。"
+sources = ["S1", "S2", "S3"]
+
+[[pending]]
+stage = "proposed"
+text = "FR 2026-19579（91 FR 60546，2026-09-24 发布，评论期至 2026-11-23，案卷 CPSC-2026-0463）拟扩大窗饰拉绳一项：把定制窗饰上超过 8 英寸的可触及自由悬挂操作绳、定制窗饰上外露的连续环绳、缺少警示等特征也认定为重大产品危害。截至 2026-12-25，FR API 检索 part 1120 未见该提案的终版规则；终版生效前，现行清单不变。"
+sources = ["S4", "S5"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AP-03", "AP-04"]
+text = "2T 至 16 码（或等效尺码）、带一根或多根抽绳的儿童上衣外套（1120.3(b)(1)）。抽绳指用来收拢上衣外套各部分实现闭合的、不可回缩的绳、带或扁带（1120.2(c)）。婴幼儿服装只有 2T 及以上的上衣外套受管；裤装、裙装等非上衣外套不在本项。尺码按条文等效规则判：女童、男童 L 码等效 12 码，XL 码等效 16 码；标的尺码范围只要有一个码受管，整件受管（1120.3(b)(2)）。"
+sources = ["S1"]
+
+[[scope]]
+strength = "unverified"
+subcats = ["AP-05"]
+text = "带抽绳的儿童浴袍是否属「上衣外套」，本条只说上衣外套，没有定义，所引 ASTM F1816-97 的适用范围本批没有读（标准原文不入库）。矩阵记待核实，本批不改。"
+sources = ["S1"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-06"]
+text = "窗饰：成品窗饰（出厂前已基本制成、有具体货号）不符合 ANSI/WCMA A100.1-2018 的操作绳、内绳或产品上制造商标签要求，定制窗饰不符合内绳或制造商标签要求的，视为重大产品危害（1120.2(f)、(g)，1120.3(e)、(f)）。卖方事后裁尺寸、装上下轨等不改变成品窗饰的归类。"
+sources = ["S1"]
+
+[[obligations]]
+text = "列入清单的效果（1120.1）：清单上的产品具有容易观察到的特征，已由自愿标准处理且该标准有效、普遍遵守；不符合所列要求的产品视为 CPSA 第 15(a)(2) 条的重大产品危害，须履行第 15(b) 条的报告义务，适用第 15(c)、(d) 条的纠正行动规定，并按第 17(a)(4) 条拒绝进入美国。"
+sources = ["S1"]
+
+[[obligations]]
+text = "儿童上衣外套抽绳：受 ASTM F1816-97 约束却不符合的，即属重大产品危害（1120.3(b)(1)）。按条文举例，帽兜和颈部抽绳的禁止只到 12 码，腰部或下摆抽绳的要求到 16 码：标 12–14 码的外套仍不得有帽兜和颈部抽绳，13–15 码的不受这项禁止但受腰部或下摆抽绳要求约束（1120.3(b)(2)(iii)）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "尺码判定不看标签写法：衣服或吊牌、包装上不必写明男童或女童；有帽兜和颈部抽绳的外套标的码大于 L，不一定就不等效 2T–12 码；有腰部或下摆抽绳的标的码大于 XL，不一定就不等效 2T–16 码；CPSC 可用任何能说明尺码等效的证据（1120.3(b)(2)）。"
+sources = ["S1"]
+
+[[points]]
+kind = "进口"
+text = "不符合所列要求的清单产品应拒绝入境（1120.1，CPSA 第 17(a)(4) 条）。"
+sources = ["S1"]
+
+[[points]]
+kind = "申报"
+text = "制造商、分销商、零售商获知产品不符合所列要求的，按 CPSA 第 15(b) 条向 CPSC 报告，报告的时限和内容见 16 CFR 1115（L-CPSA、C-1115 卡）。"
+sources = ["S1"]
+
+[[points]]
+kind = "检测"
+text = "本部分不另设检测或证书程序，判定依据是所引用的自愿标准（ASTM F1816-97、ANSI/WCMA A100.1-2018，经 1120.4 引用纳入）。标准的具体要求本卡不写，见查不到一节。"
+sources = ["S1"]
+
+[[not_found]]
+what = "ASTM F1816-97 对腰部、下摆抽绳的具体要求和标准自身的适用范围（例如浴袍算不算上衣外套）：本批没有读标准原文，条文只写了帽兜和颈部抽绳禁止到 12 码、腰部或下摆抽绳要求到 16 码。"
+need = "ASTM F1816-97 原文（ASTM 版权，不入库，只按条款号写要点）或 CPSC 官网对儿童上衣外套抽绳的说明（cpsc.gov 本环境访问被拒，返回 403），需仓库主人下载或核对。"
+
+[[not_found]]
+what = "FR 2026-19579 提案全文（拟议认定的完整特征清单和拟议生效日）：本批只读到 FR API 的摘要和元数据，全文页跳到人机验证页，没有去做验证。"
+need = "FR 2026-19579 全文（federalregister.gov 文本版或 govinfo PDF），需仓库主人下载。"
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1120 Substantial Product Hazard List（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1120"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1120.1–1120.4。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1120"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1120"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "最近 amendment_date 为 2022-12-28。"
+
+[[sources]]
+id = "S3"
+title = "CPSC：Substantial Product Hazard List: Window Covering Cords（FR 2022-25040，87 FR 72873，2022-11-28）"
+url = "https://www.federalregister.gov/d/2022-25040"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：终版规则，2022-12-28 生效，案卷 CPSC-2021-0038。"
+
+[[sources]]
+id = "S4"
+title = "CPSC：Substantial Product Hazard List: Amendments to Requirements for Window Covering Cords（FR 2026-19579，91 FR 60546，2026-09-24）"
+url = "https://www.federalregister.gov/d/2026-19579"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：拟议规则，评论截止 2026-11-23，案卷 CPSC-2026-0463；全文页跳到人机验证页，没有读全文。"
+
+[[sources]]
+id = "S5"
+title = "FR API：影响 16 CFR part 1120 的文件列表（2015 年以后）"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=16&conditions%5Bcfr%5D%5Bpart%5D=1120&order=newest"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "2015 年以后共 6 件，最新为 2026-19579（拟议），其后没有终版规则；其余为 2022 年窗饰拉绳终版及其提案、2015 年延长线和节日灯具两项终版及延长线提案。"

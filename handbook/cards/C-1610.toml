@@ -1,0 +1,161 @@
+# 16 CFR 1610 服装纺织品易燃性标准：卡片正文（101 第二步 B 批，服装类目）。只写 101 要点，不写测试方法细节，不抄原文。
+reg_id = "C-1610"
+batch = "101 第二步 B 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：eCFR 截至 2026-12-22 的现行条文收录本部分；版本记录显示最近修订生效日为 2024-04-22，即 FR 2023-23388（88 FR 73221，2023-10-25 发布）：澄清现有条款、扩大可用的检测设备和材料、更新过时的设备要求，不改分级要求。FR API 检索 part 1610，2023 年以后没有新发布的文件。"
+sources = ["S1", "S2", "S3", "S4"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-06", "AP-07"]
+text = "本标准管服装和打算用于服装的纺织品，适用于已可用于服装的织物或相关材料，包括制成供消费者使用的服装和戏服（1610.1(b)、(e)）。成人睡衣、家居服、浴袍（AP-02）不受儿童睡衣标准管，按本标准。内衣外表面算「外露部分」，同样受管（1610.31(g)）。0–3 岁非睡衣服装（AP-04）按本标准；9 个月及以下合规婴儿服装可当睡衣卖，但须符合本标准和 1611（1615.1(c)）。"
+sources = ["S1", "S6"]
+
+[[scope]]
+strength = "unverified"
+subcats = ["AP-05"]
+text = "矩阵本格记待核实（骨架研究时没读到决定性原文）。本批读到：儿童睡衣标准对睡衣 item 取代 1610、1611（1615.2(c)、1616.1(e)）；紧身款和 9 个月及以下婴儿服装不属睡衣定义，条文要求它们符合 1610、1611（1615.1(c)(3)、(o)(8)，1616.2(m)(8)）。按原文本格可能应改为明文适用（仅紧身款和婴儿服装），已列为矩阵疑问交复核和仓库主人定，本批不改矩阵。"
+sources = ["S6", "S7"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["AC-04", "AC-05"]
+text = "边界：围巾等可穿戴纺织配饰落入服装用纺织品。明文例外：不构成颈、面、肩遮盖的帽子；长不超过 14 英寸、不连在其他服装上的手套；不含袜类、不连在其他服装上的鞋类（1610.1(c)）。帽上装饰面纱不超过规定尺寸的，不使帽子变成服装；边长不超过 24 英寸（或面积不超过 576 平方英寸）的手帕不算服装，但看起来会用作头颈面肩遮盖物的，不论尺寸都算服装（1610.36(c)、(d)）。"
+sources = ["S1"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["TY-06"]
+text = "边界：角色服装是穿在身上的戏服，1610.1(e) 明列「服装和戏服」；玩偶服装、安抚巾不由人穿着，不落入本标准（按定位个案判断）。矩阵本格记推定，条文点名戏服这一点已列为矩阵疑问，本批不改矩阵。"
+sources = ["S1"]
+
+[[obligations]]
+text = "分三级：1 级正常易燃性、2 级中等易燃性（只适用于起绒表面织物）可用于服装；3 级快速剧烈燃烧属危险易燃，不得用于服装（1610.4）。为销售而制造、许诺销售、进口或在商业中引入 3 级服装，属易燃织物法第 3 条禁止的行为（1610.40(b)、1610.61(a)(2)）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "判定对象是服装的外露部分，即正常穿着时可能接触火源的部分（1610.34）：内衣外表面、前开拉链夹克外露的里料、内面起绒且可翻面穿的运动衫、无里布的帽兜、翻边袖口都算（1610.31(g)、1610.36(e)）。薄膜和含硝化纤维的织物按 1611 的燃烧速率判定；涂层织物可选按 1611 检测（1610.33）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "保证书与合理且有代表性的检测（1610.37）：出具初始保证书的人须设计并实施检测计划，至少一次检测证明符合本标准；可以用美国境外或他人做的检测，也可以按同类织物做分类检测，检测次数和频率由出具人定。对已知结果波动的织物（薄型粘胶、真丝围巾、雪尼尔、摇粒绒等），一次检测不够，要测足够样本（1610.61(b)）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "记录（1610.38）：出具初始保证书的，保存所依据的检测记录（款号、纤维成分、结构、整理类型、检测结果，自测的还要留样），依据他人保证书再出保证书的，保存收到的保证书；记录自检测日（或收到保证书日）起保存 3 年，不保存视为提供虚假保证书。"
+sources = ["S1"]
+
+[[obligations]]
+text = "用于衬料（夹在面料和里料之间）或例外帽、手套、鞋的织物，随货发票或单据写明用途即不受本标准管；若该织物属 3 级，经营者和使用者还须保存取得、去向和用途记录（1610.36(a)、(b)）。为阻燃处理而运送、进口的不合格织物或服装，须在单据上写明用途、保存处理记录，进口时向 CBP 提交宣誓书（1610.39）。"
+sources = ["S1"]
+
+[[points]]
+kind = "检测"
+text = "测试免除（1610.1(d)）：平纹表面织物（不论纤维）每平方码 2.6 盎司及以上的，以及全部由腈纶、改性腈纶、锦纶、丙纶、涤纶、羊毛之一或其组合制成的织物（不论表面和克重），出具初始保证书时免于检测。其他织物原样和翻新（洗涤、干洗）后都测，取较严的结果分级（1610.3、1610.8）。具体方法见条文，本卡不展开。"
+sources = ["S1"]
+
+[[points]]
+kind = "标签"
+text = "通常不洗涤也不干洗的织物或服装（如婚纱用薄纱），检测时可不经翻新，但销售时须清楚标明「Fabric may be dangerously flammable if dry cleaned or washed.」；一次性织物和服装不受这条标签要求约束（1610.35(a)）。"
+sources = ["S1"]
+
+[[points]]
+kind = "认证"
+text = "受本标准管的产品须出具合规证书（15 U.S.C. 2063(a)(1)）。儿童服装属儿童产品时，须由 CPSC 认可范围含 16 CFR 1610 的第三方检测机构检测后出具儿童产品证书（2063(a)(2)，16 CFR 1112.15(b)(20)）。CPSC 2016 年发布政策声明，涉及对按本标准免于检测的成人服装一般合规证书的执法裁量（FR 2016-04533 摘要），细节见查不到一节。"
+sources = ["S5", "S8", "S9"]
+
+[[points]]
+kind = "进口"
+text = "为阻燃处理而进口的织物或服装：进口商须保存已送处理和处理完成的记录及处理后的去向，进口时向 CBP 提交规定内容的宣誓书，CBP 要求时提供履约保证金（1610.39(c)）。"
+sources = ["S1"]
+
+[[not_found]]
+what = "CPSC 2016 年关于免于检测的成人服装一般合规证书执法裁量的政策声明（FR 2016-04533，81 FR 12587，2016-03-25 生效）的具体内容：本批只读到 FR API 的摘要，全文页跳到人机验证页，没有去做验证。"
+need = "FR 2016-04533 全文（federalregister.gov 文本版或 govinfo PDF），需仓库主人下载。"
+
+[[not_found]]
+what = "全部用 1610.1(d) 免检织物制成的儿童服装，出具儿童产品证书时是否仍须第三方检测本标准：条文只写免于为保证书检测，CPSC 对儿童产品证书的正式解释本批查不到。"
+need = "CPSC 关于免检织物儿童服装第三方检测的官方说明（cpsc.gov 本环境访问被拒，返回 403）或相关 FR 文件，需仓库主人下载。"
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1610 Standard for the Flammability of Clothing Textiles（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1610"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1610.1–1610.4、1610.8、1610.31–1610.40、1610.61。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1610"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1610"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "最近 amendment_date 为 2024-04-22。"
+
+[[sources]]
+id = "S3"
+title = "CPSC：Standard for the Flammability of Clothing Textiles（FR 2023-23388，88 FR 73221，2023-10-25）"
+url = "https://www.federalregister.gov/d/2023-23388"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：终版规则，2024-04-22 生效，案卷 CPSC-2019-0008。"
+
+[[sources]]
+id = "S4"
+title = "FR API：影响 16 CFR part 1610 的文件列表（2015 年以后）"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=16&conditions%5Bcfr%5D%5Bpart%5D=1610&order=newest"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "2015 年以后共 5 件：2023-23388（终版）、2022-19505（2023 年终版的前一步）、2019-08140（信息征集）、2016-04533（政策声明）、2015-07907（请愿）。"
+
+[[sources]]
+id = "S5"
+title = "CPSC：Statement of Policy on Enforcement Discretion Regarding General Conformity Certificates for Adult Wearing Apparel Exempt From Testing（FR 2016-04533，81 FR 12587，2016-03-10）"
+url = "https://www.federalregister.gov/d/2016-04533"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：2016-03-25 生效；全文页跳到人机验证页，没有读全文。"
+
+[[sources]]
+id = "S6"
+title = "16 CFR part 1615 Standard for the Flammability of Children's Sleepwear: Sizes 0 Through 6X（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1615"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1615.1(a)、(c)、(o) 和 1615.2(c)。"
+
+[[sources]]
+id = "S7"
+title = "16 CFR part 1616 Standard for the Flammability of Children's Sleepwear: Sizes 7 Through 14（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1616"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1616.1(e)、1616.2(a)、(m)。"
+
+[[sources]]
+id = "S8"
+title = "15 U.S.C. 2063 Product certification and labeling（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2063/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)(1)(2)：一般合规证书和儿童产品第三方检测。"
+
+[[sources]]
+id = "S9"
+title = "16 CFR 1112.15 第三方检测机构可申请认可的 CPSC 规则（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1112.15"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本 part 1112：1112.15(b)(20)–(23) 列 16 CFR 1610、1611、1615、1616。"

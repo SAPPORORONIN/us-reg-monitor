@@ -9,6 +9,7 @@ from monitor.handbook.data import load_handbook
 from monitor.handbook.validate import validate
 
 SCOPE = load_scope()
+BATCH_B = {"C-1610", "C-1611", "C-SLEEP", "C-1120"}
 
 
 def with_card(mutate, reg_id="C-1107"):
@@ -28,7 +29,19 @@ class RepoCards(unittest.TestCase):
         hb = load_handbook()
         crosscut = {r["id"] for r in hb.regs if r["layer"] == "crosscut"}
         state = {r for r in crosscut if r.startswith("S-")}
-        self.assertEqual(set(hb.cards), (crosscut - state) | {"L-FFA", "C-1500"})
+        self.assertEqual(set(hb.cards), (crosscut - state) | {"L-FFA", "C-1500"} | BATCH_B)
+
+    def test_batch_b_apparel_cards(self):
+        """Batch B = the federal regulations specific to apparel: some 明/推/兜 cell in AP, outside the crosscut layer,
+        not shared by all four categories (L-FFA, C-1500 were batch A) and not a state group (state batch)."""
+        hb = load_handbook()
+        cells = {(c["reg_id"], c["subcat_id"]): c["strength"] for c in hb.matrix}
+        applying = {r["id"] for r in hb.regs if r["layer"] != "crosscut" and not r["id"].startswith("S-")
+                    and any(cells[(r["id"], s["id"])] in ("explicit", "presumed", "catch_all")
+                            for s in hb.subcategories if s["category"] == "AP")}
+        self.assertEqual(applying - {"L-FFA", "C-1500"}, BATCH_B)
+        for rid in BATCH_B:
+            self.assertEqual(hb.cards[rid]["batch"], "101 第二步 B 批")
 
     def test_every_line_cites_a_registered_source(self):
         for rid, card in load_handbook().cards.items():
