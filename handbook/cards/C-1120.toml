@@ -21,8 +21,8 @@ sources = ["S1"]
 [[scope]]
 strength = "unverified"
 subcats = ["AP-05"]
-text = "带抽绳的儿童浴袍是否属「上衣外套」，本条只说上衣外套，没有定义；CPSC 抽绳业务指南页也没有提浴袍；所引 ASTM F1816-97 的适用范围没有读（标准原文不入库）。矩阵记待核实。"
-sources = ["S1", "S6"]
+text = "带抽绳的儿童浴袍是否属「上衣外套」，条文没有定义。CPSC 抽绳 FAQ 引标准的定义：upper outerwear 指一般穿在其他衣服外面的服装，如夹克、运动衫；不含内衣和内层，含适合暖和地区的轻薄外套；裤、短裤、裙不在内。FAQ 和业务指南页都没有提浴袍，矩阵维持待核实。0–14 码浴袍本身属儿童睡衣，易燃性按 C-SLEEP 卡（1615.1(a)、1616.2(a)）。"
+sources = ["S1", "S6", "S7"]
 
 [[scope]]
 strength = "explicit"
@@ -62,8 +62,8 @@ text = "本部分不另设检测或证书程序，判定依据是所引用的自
 sources = ["S1", "S6"]
 
 [[not_found]]
-what = "ASTM F1816-97 自身的适用范围（例如浴袍算不算上衣外套）：腰部、下摆抽绳的要点已按 CPSC 业务指南页补上，但指南页没有提浴袍；同页链接的抽绳 FAQ 仓库主人下载的打印件只印出问题标题（如「upper outerwear 包括什么」），答案折叠未印出，本批没能读到。"
-need = "CPSC 抽绳 FAQ 页展开答案后的打印件，或 ASTM F1816-97 原文（ASTM 版权，不入库，只按条款号写要点）。"
+what = "带抽绳的儿童浴袍算不算上衣外套：CPSC 抽绳 FAQ 给了 upper outerwear 的定义，但没有提浴袍；CPSC 对浴袍的明确说法本批查不到。"
+need = "CPSC 对浴袍是否属上衣外套的明确说明，或 ASTM F1816-97 原文（ASTM 版权，不入库，只按条款号写要点）。"
 
 
 [[sources]]
@@ -119,3 +119,12 @@ accessed = "2026-12-25"
 kind = "机构官网"
 channel = "仓库主人下载件"
 note = "仓库主人 2026-12-25 下载的页面打印件已读；cpsc.gov 本环境返回 403，没能在线打开，网址与复核方 2026-12-25 在线打开的页面一致。页面是 CPSC 工作人员说明，证据强度为中。页面 Resources 只列抽绳 FAQ、16 CFR 1120 和 ASTM F1816-97；仓库主人说明 CPSA 15(j) 抽绳说明 PDF 查不到。"
+
+[[sources]]
+id = "S7"
+title = "CPSC：Drawstrings in Children's Upper Outerwear 常见问题（FAQ）"
+url = "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/Drawstrings-in-Childrens-Upper-Outerwear/Frequently-Asked-Questions-FAQs/"
+accessed = "2026-12-25"
+kind = "机构官网"
+channel = "在线读取"
+note = "复核方 2026-12-25 在线读取展开后的答案（本环境 cpsc.gov 返回 403）；仓库主人的打印件答案折叠，展开答案的打印件随后补。用到「What does \"upper outerwear\" include?」一问；全文没有提浴袍。页面是 CPSC 工作人员说明，证据强度为中。"

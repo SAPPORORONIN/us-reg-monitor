@@ -306,8 +306,13 @@
   - C-1120「腰部、下摆抽绳具体要求」：补上（D21 业务指南页：撑到最宽时露出通道不超过 3 英寸，末端不得有拨扣或结等附件，连续一根须加固缝死），这条查不到删掉。浴袍是否属上衣外套仍查不到：指南页没提，抽绳 FAQ 打印件只印出问题标题、答案折叠未印出。
   - C-1610「免检织物儿童服装出儿童产品证书是否需第三方检测」：补不上，继续记查不到。FFA 业务指南页（D23）只写到「有豁免使检测不必要时证书仍须列引用」和证书第 2 栏写法（已作为认证要点写进卡），没说 1610.1(d) 是否属这种豁免；1610 概况说明（D25）没有正面回答；Clothing FAQ 打印件答案也折叠了。查不到项的「需要什么」改为展开答案后的 Clothing FAQ 打印件。
   - 网址：抽绳指南页同复核方在线打开的网址；两份 FAQ 的网址取自下载件里的页内链接；FFA 页和 1610 概况说明经网页检索定位。cpsc.gov 本环境返回 403，这几个网址都没能在线打开核对。
-- **测试**：`tests/test_handbook_data.py` 加 `MatrixDataBatch2` 5 个（4 处矩阵意见各 1、补卡 1），改 1 个（版本号 v5）；`tests/test_handbook_cards.py` 的 B 批口径用例改为 C-1611 已全为材、但保留 B 批卡；共 291 个。
+- **复核后修改（复核 3d10dbc、572f580：0 必须改，3 条建议改；JAX 2026-12-25 12:25Z 定案全做，加一个提交）**：
+  1. C-1610 免检织物儿童服装的第三方检测补上：16 CFR 1110.11(c)（声明检测豁免时在证书上写明该豁免，代替该规则的检测日期和地点）加 CPSC Clothing FAQ（工作人员说明，中）：儿童产品证书第 2 项仍列 part 1610，第 6 项写 1610.1(d) 豁免代替检测日期和地点，铅等其他儿童产品规则照常第三方检测。对应查不到项删掉，C-1610 不再有查不到项。
+  2. C-1120 儿童睡衣格（浴袍）维持待：抽绳 FAQ 的 upper outerwear 定义写进矩阵依据和卡片，注明 FAQ 未提浴袍。改矩阵依据走冻结版：`handbook-101-v6`（只这 1 格依据和 skeleton.md 版本说明不同于 v5；registry、加州清单、材料表逐字节相同），导入的是 v6。查不到项改为「CPSC 对浴袍的明确说法」。
+  3. 「证书第 2 栏」改为「第 2 项（section 2）」。
+  - 两问 FAQ 的答案按「复核方 2026-12-25 在线读取」登记（本环境 cpsc.gov 返回 403），仓库主人展开答案的打印件随后补。查不到项剩 1 处（浴袍，C-1120）。
+- **测试**：`tests/test_handbook_data.py` 加 `MatrixDataBatch2` 5 个（4 处矩阵意见各 1、补卡 1），改 1 个（版本号 v5，复核后改为 v6）；复核后修改再加 1 个（浴袍格维持待且依据写进 FAQ 定义），补卡用例改为核对证书第 2、6 项；`tests/test_handbook_cards.py` 的 B 批口径用例改为 C-1611 已全为材、但保留 B 批卡；共 292 个。
 
 ## 测试数
 
-基线 dfa1e91：唯一测试 45 个，`test_health.py` 重复导入 `AcceptanceB` 导致跑 50 次。第一批修复去掉了重复导入，之后都按唯一测试数报告。批 1 上线时 114 个；批 2 加 28 个（`tests/test_fr_horizon.py` 8 个、`tests/test_autoclose.py` 12 个、`tests/test_dfr_link.py` 4 个、`tests/test_recall_sanity_retry.py` 9 个），共 147 个。批 3a 加 51 个（`tests/test_retry_counts.py` 7 个、`tests/test_site_model.py` 18 个、`tests/test_site_render.py` 18 个、`tests/test_dashboard_watchdog.py` 9 个、`tests/test_workflows.py` 2 个），共 201 个。召回移除（2026-12-25）删 38 个、加 19 个，共 182 个。101 手册地基（2026-12-25）加 51 个（含复核后修改 2 个），共 233 个。101 第二步 A 批加 27 个，共 260 个。101 数据小批加 5 个，共 265 个。101 第二步 B 批加 21 个，共 286 个。101 数据小批 2 加 5 个，共 291 个。
+基线 dfa1e91：唯一测试 45 个，`test_health.py` 重复导入 `AcceptanceB` 导致跑 50 次。第一批修复去掉了重复导入，之后都按唯一测试数报告。批 1 上线时 114 个；批 2 加 28 个（`tests/test_fr_horizon.py` 8 个、`tests/test_autoclose.py` 12 个、`tests/test_dfr_link.py` 4 个、`tests/test_recall_sanity_retry.py` 9 个），共 147 个。批 3a 加 51 个（`tests/test_retry_counts.py` 7 个、`tests/test_site_model.py` 18 个、`tests/test_site_render.py` 18 个、`tests/test_dashboard_watchdog.py` 9 个、`tests/test_workflows.py` 2 个），共 201 个。召回移除（2026-12-25）删 38 个、加 19 个，共 182 个。101 手册地基（2026-12-25）加 51 个（含复核后修改 2 个），共 233 个。101 第二步 A 批加 27 个，共 260 个。101 数据小批加 5 个，共 265 个。101 第二步 B 批加 21 个，共 286 个。101 数据小批 2 加 6 个，共 292 个。

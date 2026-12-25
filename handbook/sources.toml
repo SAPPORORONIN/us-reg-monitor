@@ -5,18 +5,18 @@
 [meta]
 title = "品类 × 美国法规 101 手册"
 skeleton = "101 手册第一步体系骨架（研究线程 2026-12-25 编制，JAX 2026-12-25 批准方向、三处判断按研究方推荐定案）"
-imported_from = "共享文件夹 us-reg-monitor/handbook-101-v5/（骨架冻结版 v5：skeleton.md、registry.csv、matrix.csv、material-matrix.csv、california-list.csv）"
+imported_from = "共享文件夹 us-reg-monitor/handbook-101-v6/（骨架冻结版 v6：skeleton.md、registry.csv、matrix.csv、material-matrix.csv、california-list.csv）"
 imported_on = "2026-12-25"
-source_version = "handbook-101-v5"
+source_version = "handbook-101-v6"
 state_layer_note = "州层不完整：只收已有全国影响或多州成片的法规（65 号提案、州 PFAS、填充物注册等），以「群」登记；加州单州法规单列加州清单，不进矩阵。"
-step = "第二步分批填卡：A 批已填横切层（州层群除外）和四类目共用的 L-FFA、C-1500，共 24 张卡的正文；数据小批按复核方 9 处意见改矩阵，把 HT-03 拆成床垫本体和床垫护垫、褥垫（HT-10），cbp.gov、cpsc.gov、ftc.gov 加入白名单；B 批按类目填服装：服装专属的 C-1610、C-1611、C-SLEEP、C-1120 四张卡和服装类目页（子品类速查、常见误分类）；数据小批 2 按复核方 4 处意见改 C-1610、C-1611 的矩阵格（冻结版 v5），并用仓库主人下载的 cpsc.gov 页面补卡；其余类目的卡片和类目页排在后续批次。"
+step = "第二步分批填卡：A 批已填横切层（州层群除外）和四类目共用的 L-FFA、C-1500，共 24 张卡的正文；数据小批按复核方 9 处意见改矩阵，把 HT-03 拆成床垫本体和床垫护垫、褥垫（HT-10），cbp.gov、cpsc.gov、ftc.gov 加入白名单；B 批按类目填服装：服装专属的 C-1610、C-1611、C-SLEEP、C-1120 四张卡和服装类目页（子品类速查、常见误分类）；数据小批 2 按复核方 4 处意见改 C-1610、C-1611 的矩阵格（冻结版 v5；v6 只补 C-1120 浴袍格依据），并用仓库主人下载的 cpsc.gov 页面补卡；其余类目的卡片和类目页排在后续批次。"
 
-# 导入所用的骨架冻结版文件和 sha256（与共享文件夹 us-reg-monitor/handbook-101-v5.sha256 一致）。
+# 导入所用的骨架冻结版文件和 sha256（与共享文件夹 us-reg-monitor/handbook-101-v6.sha256 一致）。
 # 以后更新数据走同样流程：研究方出新的冻结版（v2 …）和 sha256 清单，sha256sum -c 校验通过后用
 # tools/import_handbook.py 重新导入，改这里的版本和 sha256，跑全部检查，复核后上线。
 [[source_files]]
 name = "skeleton.md"
-sha256 = "0275d32fd1c6ef39e58802bc2f88017683b32c1d4857d934a596f03893d026cb"
+sha256 = "854d5b1fbc2496d581dcbe211b54d321cba3063a23c26b8f315cbcca708ee451"
 
 [[source_files]]
 name = "registry.csv"
@@ -24,7 +24,7 @@ sha256 = "3b18fb1ae6cca89042d649427b36d9b234bd9988a336c425c518f73a41f321fa"
 
 [[source_files]]
 name = "matrix.csv"
-sha256 = "ce71ae7e68053b88bf7c2774dac6d93b1d7b5b85329ea0eb427061ce00fe52ad"
+sha256 = "5b1a830399d5735ece143807147ba527dc8f9e0483dc92d4c9dafb29d8cf8134"
 
 [[source_files]]
 name = "material-matrix.csv"

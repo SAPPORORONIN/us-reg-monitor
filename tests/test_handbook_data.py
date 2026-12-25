@@ -69,7 +69,7 @@ class MatrixDataBatch(unittest.TestCase):
     def test_source_version(self):
         import tomllib
         src = tomllib.loads((ROOT / "handbook" / "sources.toml").read_text(encoding="utf-8"))
-        self.assertEqual(src["meta"]["source_version"], "handbook-101-v5")
+        self.assertEqual(src["meta"]["source_version"], "handbook-101-v6")
         hosts = [h["host"] for h in src["official_hosts"]]
         for h in ("cbp.gov", "cpsc.gov", "ftc.gov"):
             self.assertIn(h, hosts)
@@ -82,7 +82,7 @@ class MatrixDataBatch(unittest.TestCase):
             self.assertIn("专门的再用填充物标签", note, r)
 
 class MatrixDataBatch2(unittest.TestCase):
-    """101 数据小批 2（handbook-101-v5，JAX 2026-12-25 定案）：复核方对服装 B 批的 4 处矩阵意见。"""
+    """101 数据小批 2（handbook-101-v6，JAX 2026-12-25 定案）：复核方对服装 B 批的 4 处矩阵意见。"""
 
     @classmethod
     def setUpClass(cls):
@@ -130,9 +130,21 @@ class MatrixDataBatch2(unittest.TestCase):
         self.assertTrue(any("Drawstrings-in-Childrens-Upper-Outerwear" in s["url"] for s in c1120["sources"]))
         self.assertNotIn("腰部、下摆抽绳的具体要求", " ".join(n["what"] for n in c1120["not_found"]))
         c1610 = tomllib.loads((ROOT / "handbook" / "cards" / "C-1610.toml").read_text(encoding="utf-8"))
-        nf = " ".join(n["what"] for n in c1610["not_found"])
-        self.assertIn("本批仍查不到", nf)  # 免检织物儿童服装第三方检测：CPSC 页面没有正面回答
-        self.assertTrue(any("Flammable-Fabrics-Act" in s["url"] for s in c1610["sources"]))
+        self.assertNotIn("免检织物制成的儿童服装", " ".join(n["what"] for n in c1610.get("not_found", [])))
+        pts = " ".join(p["text"] for p in c1610["points"])
+        self.assertIn("1110.11(c)", pts)  # 免检织物儿童服装：第 2 项列 1610，第 6 项写豁免，其他规则照常第三方检测
+        self.assertIn("第 6 项", pts)
+        self.assertIn("第 2 项（section 2）", pts)
+        self.assertNotIn("第 2 栏", pts)
+        urls = {s["url"] for s in c1610["sources"]}
+        self.assertIn("https://www.cpsc.gov/FAQ/Clothing", urls)
+        self.assertTrue(any("Flammable-Fabrics-Act" in u for u in urls))
+
+    def test_robe_stays_unverified_with_faq_definition(self):  # JAX 2026-12-25：浴袍维持待，依据写进 FAQ 定义（v6）
+        c = {(x["reg_id"], x["subcat_id"]): x for x in load_handbook().matrix}[("C-1120", "AP-05")]
+        self.assertEqual(c["strength"], "unverified")
+        self.assertIn("upper outerwear", c["note"])
+        self.assertIn("FAQ 未提浴袍", c["note"])
 
 
 class Keys(unittest.TestCase):
