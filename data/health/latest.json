@@ -1,11 +1,4 @@
 {
-  "cpsc_recall": {
-    "last_run_at": "2026-12-25T05:35:18Z",
-    "last_success_at": "2026-12-25T05:35:18Z",
-    "ok": true,
-    "problems": [],
-    "records_seen": 9
-  },
   "ecfr": {
     "last_run_at": "2026-12-25T05:35:16Z",
     "last_success_at": "2026-12-25T05:35:16Z",
