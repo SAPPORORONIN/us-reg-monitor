@@ -138,6 +138,14 @@ class Helpers(unittest.TestCase):
         for u in bad:
             self.assertIsNone(m.safe_url(u), u)
 
+    def test_contact_details_in_recall_text_are_redacted(self):
+        t = "Consumers will be asked to email helpdesk@arborsci.com or call 800-555-0123 or (888) 555-0199 for a refund."
+        out = m.redact_contacts(t)
+        self.assertNotIn("@", out)
+        self.assertNotIn("555", out)
+        self.assertEqual(out.count(m.CONTACT_NOTE), 3)
+        self.assertEqual(m.redact_contacts("About 9,236 units; recalled 2026-12-17"), "About 9,236 units; recalled 2026-12-17")
+
     def test_display_time_is_utc_plus_8(self):
         self.assertEqual(m.to_display("2026-12-25T05:35:18Z"), "2026-12-25 13:35")
 

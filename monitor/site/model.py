@@ -51,6 +51,20 @@ OLD_RECALL_DAYS = 365
 LONG_TEXT = 160  # longer string fields get a word-by-word comparison in the history view
 
 
+_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+_PHONE = re.compile(r"(?<!\d)(?:\+?1[-. ]?)?\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}(?!\d)")
+CONTACT_NOTE = "（联系方式见 CPSC 原文）"
+
+
+def redact_contacts(text):
+    """Recall text shown on the dashboard: e-mail addresses and phone numbers become a pointer to the CPSC page.
+    The consumer_contact field is never shown at all; this covers contact details repeated in remedies or the
+    description (seen 2026-12-25, e.g. "Consumers will be asked to email ...")."""
+    if not isinstance(text, str):
+        return text
+    return _PHONE.sub(CONTACT_NOTE, _EMAIL.sub(CONTACT_NOTE, text))
+
+
 def safe_url(url: str | None, repo: str = DEFAULT_REPO) -> str | None:
     """https and an official host (or this repository's issues), else None."""
     if not url or not isinstance(url, str):
@@ -64,8 +78,11 @@ def safe_url(url: str | None, repo: str = DEFAULT_REPO) -> str | None:
         return None
     if any(host == h or host.endswith("." + h) for h in ALLOWED_HOSTS):
         return url
-    if host == "github.com" and re.fullmatch(rf"/{re.escape(repo)}/issues/\d+", p.path, re.I) and not p.query:
-        return url
+    if host == "github.com" and not p.fragment:
+        if re.fullmatch(rf"/{re.escape(repo)}/issues/\d+", p.path, re.I) and not p.query:
+            return url
+        if p.path.lower() == f"/{repo}/issues".lower() and p.query == "q=label%3Ahealth":  # the health issue list
+            return url
     return None
 
 
@@ -224,7 +241,8 @@ def build_model(data_dir: Path | None = None, calendar_dir: Path | None = None, 
             rdate = parse_date((dates.get("recall") or {}).get("value"))
             pdate = parse_date((dates.get("published") or {}).get("value")) or today
             recall = {"number": r.get("number"), "products": r.get("products") or [], "product_types": r.get("product_types") or [],
-                      "hazards": r.get("hazards") or [], "remedies": r.get("remedies") or [],
+                      "hazards": [redact_contacts(x) for x in r.get("hazards") or []],
+                      "remedies": [redact_contacts(x) for x in r.get("remedies") or []],
                       "units": [u for u in r.get("units") or [] if u],
                       "recall_date": rdate.isoformat() if rdate else None, "published": pdate.isoformat() if pdate else None,
                       "old_republished": bool(rdate and (pdate - rdate).days > OLD_RECALL_DAYS)}
@@ -236,7 +254,8 @@ def build_model(data_dir: Path | None = None, calendar_dir: Path | None = None, 
             "event_id": ev["event_id"], "record_id": rid, "page": record_page(rid), "event_type": et,
             "type_label": ev.get("type_label_zh") or EVENT_LABEL_ZH.get(et) or TYPE_LABEL_EXTRA.get(et) or et,
             "type_group": gid, "type_group_label": glabel, "severity": ev.get("severity") or "P3",
-            "title": ev.get("title") or "", "summary": ev.get("summary_official"),
+            "title": ev.get("title") or "",
+            "summary": redact_contacts(ev.get("summary_official")) if et.startswith("recall.") else ev.get("summary_official"),
             "agency": list(ev.get("agency") or []), "source": (ev.get("source") or {}).get("adapter") or "",
             "jurisdiction": ev.get("jurisdiction") or "", "categories": cats,
             "category_labels": [labels.get(c, c) for c in cats], "tier": rel.get("tier"),
