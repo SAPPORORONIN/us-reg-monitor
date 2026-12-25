@@ -69,7 +69,7 @@ class MatrixDataBatch(unittest.TestCase):
     def test_source_version(self):
         import tomllib
         src = tomllib.loads((ROOT / "handbook" / "sources.toml").read_text(encoding="utf-8"))
-        self.assertEqual(src["meta"]["source_version"], "handbook-101-v4")
+        self.assertEqual(src["meta"]["source_version"], "handbook-101-v6")
         hosts = [h["host"] for h in src["official_hosts"]]
         for h in ("cbp.gov", "cpsc.gov", "ftc.gov"):
             self.assertIn(h, hosts)
@@ -80,6 +80,72 @@ class MatrixDataBatch(unittest.TestCase):
             self.assertIn("303.32", note, r)
             self.assertIn("70b(h)", note, r)
             self.assertIn("专门的再用填充物标签", note, r)
+
+class MatrixDataBatch2(unittest.TestCase):
+    """101 数据小批 2（handbook-101-v6，JAX 2026-12-25 定案）：复核方对服装 B 批的 4 处矩阵意见。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.cell = {(c["reg_id"], c["subcat_id"]): c for c in load_handbook().matrix}
+
+    def sm(self, reg, sub):
+        c = self.cell[(reg, sub)]
+        return c["strength"], "boundary" in c["markers"]
+
+    def test_1610_sleepwear_explicit_only_snug_and_infant(self):  # 1：待 → 明†
+        self.assertEqual(self.sm("C-1610", "AP-05"), ("explicit", True))
+        note = self.cell[("C-1610", "AP-05")]["note"]
+        for k in ("紧身款", "9 个月及以下婴儿服装", "1615.1(c)(3)", "1616.2(m)(8)", "1615.2(c)", "1616.1(e)"):
+            self.assertIn(k, note)
+
+    def test_1611_sleepwear_supersession(self):  # 2：依据补取代关系，含乙烯薄膜时
+        note = self.cell[("C-1611", "AP-05")]["note"]
+        for k in ("1615.2(c)", "1616.1(e)", "紧身款", "乙烯塑料薄膜"):
+            self.assertIn(k, note)
+
+    def test_1611_ten_cells_material_trigger(self):  # 3：10 格统一材†，依据区分服装明文和按服装
+        aps = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07"]
+        for s in aps + ["AC-04", "AC-05", "TY-06"]:
+            self.assertEqual(self.sm("C-1611", s), ("material_trigger", True), s)
+        for s in aps:
+            self.assertIn("服装明文", self.cell[("C-1611", s)]["note"], s)
+        for s in ("AC-04", "AC-05", "TY-06"):
+            self.assertIn("按服装", self.cell[("C-1611", s)]["note"], s)
+        others = [k for k, c in self.cell.items() if k[0] == "C-1611" and c["strength"] != "not_applicable"]
+        self.assertEqual(len(others), 10)
+
+    def test_1610_costume_explicit(self):  # 4：推 → 明†，玩偶服装、安抚巾不在内
+        self.assertEqual(self.sm("C-1610", "TY-06"), ("explicit", True))
+        note = self.cell[("C-1610", "TY-06")]["note"]
+        for k in ("1610.1(e)", "玩偶服装", "安抚巾"):
+            self.assertIn(k, note)
+        self.assertIn("玩偶服装", self.cell[("C-1611", "TY-06")]["note"])
+
+    def test_cpsc_pages_filled_cards(self):  # 仓库主人下载的 cpsc.gov 页面补卡；补不上的继续记查不到
+        import tomllib
+        c1120 = tomllib.loads((ROOT / "handbook" / "cards" / "C-1120.toml").read_text(encoding="utf-8"))
+        text = " ".join(o["text"] for o in c1120["obligations"])
+        self.assertIn("3 英寸", text)
+        self.assertIn("加固缝死", text)
+        self.assertTrue(any("Drawstrings-in-Childrens-Upper-Outerwear" in s["url"] for s in c1120["sources"]))
+        self.assertNotIn("腰部、下摆抽绳的具体要求", " ".join(n["what"] for n in c1120["not_found"]))
+        c1610 = tomllib.loads((ROOT / "handbook" / "cards" / "C-1610.toml").read_text(encoding="utf-8"))
+        self.assertNotIn("免检织物制成的儿童服装", " ".join(n["what"] for n in c1610.get("not_found", [])))
+        pts = " ".join(p["text"] for p in c1610["points"])
+        self.assertIn("1110.11(c)", pts)  # 免检织物儿童服装：第 2 项列 1610，第 6 项写豁免，其他规则照常第三方检测
+        self.assertIn("第 6 项", pts)
+        self.assertIn("第 2 项（section 2）", pts)
+        self.assertNotIn("第 2 栏", pts)
+        urls = {s["url"] for s in c1610["sources"]}
+        self.assertIn("https://www.cpsc.gov/FAQ/Clothing", urls)
+        self.assertTrue(any("Flammable-Fabrics-Act" in u for u in urls))
+
+    def test_robe_stays_unverified_with_faq_definition(self):  # JAX 2026-12-25：浴袍维持待，依据写进 FAQ 定义（v6）
+        c = {(x["reg_id"], x["subcat_id"]): x for x in load_handbook().matrix}[("C-1120", "AP-05")]
+        self.assertEqual(c["strength"], "unverified")
+        self.assertIn("upper outerwear", c["note"])
+        self.assertIn("FAQ 未提浴袍", c["note"])
+
 
 class Keys(unittest.TestCase):
     def test_parse(self):

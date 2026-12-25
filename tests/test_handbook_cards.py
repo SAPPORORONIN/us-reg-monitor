@@ -39,7 +39,11 @@ class RepoCards(unittest.TestCase):
         applying = {r["id"] for r in hb.regs if r["layer"] != "crosscut" and not r["id"].startswith("S-")
                     and any(cells[(r["id"], s["id"])] in ("explicit", "presumed", "catch_all")
                             for s in hb.subcategories if s["category"] == "AP")}
-        self.assertEqual(applying - {"L-FFA", "C-1500"}, BATCH_B)
+        # C-1611 was filled in batch B; since handbook-101-v5 (JAX 2026-12-25) all its 10 cells are 材† (it applies only
+        # when vinyl film is used), so it no longer counts as 明/推/兜 but keeps its batch-B card.
+        self.assertEqual(applying - {"L-FFA", "C-1500"}, BATCH_B - {"C-1611"})
+        self.assertEqual({cells[("C-1611", s["id"])] for s in hb.subcategories if s["category"] == "AP"},
+                         {"material_trigger"})
         for rid in BATCH_B:
             self.assertEqual(hb.cards[rid]["batch"], "101 第二步 B 批")
 
