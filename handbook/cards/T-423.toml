@@ -1,0 +1,121 @@
+# 16 CFR 423 护理标签规则：卡片正文（101 第二步 A 批）。只写 101 要点，不写测试方法，不抄条文。
+reg_id = "T-423"
+batch = "101 第二步 A 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：eCFR 截至 2026-12-22 的现行条文收录本部分，eCFR 版本记录最近修订日期为 2016-12-22。FTC 2020 年曾就废止本规则征求意见（85 FR 44485），2023-12-08 公告终止该项规则审查（88 FR 85495），规则维持现行。"
+sources = ["S1", "S2", "S3", "S4"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07"]
+text = "423.1(g)「纺织服装」：用纺织品制成、通常用来遮盖或保护身体任何部位的成衣或衣物，含袜类；明文不含鞋类、手套、帽子以及只用于遮盖或保护头部、手部的物品。不分年龄。423.4：管制造商和进口商，包括指示或控制制造、进口的人。"
+sources = ["S1"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["AC-04", "AC-05"]
+text = "边界：围巾等未被点名，但落入 423.1(g) 纺织服装的通用定义（遮盖或保护身体部位的衣物），推定适用。帽子、手套由定义明文排除；伞、包袋、背包、发饰不是衣物，不适用。"
+sources = ["S1"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["TY-06"]
+text = "边界：角色服装作为衣物穿着，落入 423.1(g) 纺织服装定义，推定适用；玩偶服装和安抚巾不是人穿的衣物，不适用。"
+sources = ["S1"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09"]
+text = "本规则只管纺织服装和供家庭缝制服装用的匹头布（423.3），床品、家具、地毯、窗帘、毛巾等家纺不在范围内。"
+sources = ["S1"]
+
+[[obligations]]
+text = "附永久护理标签：制造商、进口商须在纺织服装上附永久标签，在整个使用寿命内不脱落、保持清晰，且在销售时能被看到或容易找到；包装、陈列或折叠方式让顾客看不到标签的，还要把护理信息印在包装外面或挂牌上。"
+sources = ["S1"]
+
+[[obligations]]
+text = "写明常规护理方法：标签要给出水洗或干洗说明（两种都可行的给一种即可）；什么方法洗都会损坏的，要写明。水洗说明须写手洗或机洗、可用水温，烘干方式和温度，经常需要熨烫的写熨烫温度，按情况写漂白要求；消费者可能采用的步骤会损坏产品或同洗衣物的，须写警示。干洗说明至少写一种可用溶剂（全部可用的除外）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "合理依据：销售前须掌握标签上全部护理信息的可靠依据，可以是产品按说明清洗不受损、或按警示方法清洗确实受损的可靠证据，部件证据加整件证据，测试结果，或现行技术文献、过往经验、行业专业知识等。"
+sources = ["S1"]
+
+[[obligations]]
+text = "匹头布：供家庭缝制服装、按匹从布卷上剪售的布料（含纤维成分已知的零头布），制造商、进口商须在每卷布的端头清楚标出护理信息。"
+sources = ["S1"]
+
+[[points]]
+kind = "标签"
+text = "用语和符号：任何能清楚准确描述常规护理的用语都可以，附录 A 的标准术语可直接用。可以用 ASTM D5489-96c 护理符号体系代替文字或与文字并用，只要符合本规则要求。「Drycleanable」「Commercially Dryclean」不得作为干洗说明。"
+sources = ["S1"]
+
+[[points]]
+kind = "标签"
+text = "豁免：无口袋、完全可两面穿的服装免附护理标签；标签会损害外观或用途的，可书面向 FTC 申请豁免；以上两种仍须用挂牌或包装提供护理信息。能经受最严苛水洗、烘干、熨烫、漂白和干洗的，可免附永久标签，但要在挂牌或包装上写「wash or dry clean, any normal method」。卖给机构买家作商业用途的可不提供护理信息。"
+sources = ["S1"]
+
+[[points]]
+kind = "检测"
+text = "依据要在销售前形成：423.6(c) 列出的可靠依据不限于测试，技术文献、过往经验等也可以；但依据要覆盖标签表达的每一项，包括「不写即表示可用」的默认含义（如只写机洗即表示可用热水）。"
+sources = ["S1"]
+
+[[points]]
+kind = "标签"
+text = "与其他规则的关系：本规则和阻燃织物法下的规则冲突时，以阻燃规则为准（423.9）。纺织品标签法要求的纤维成分、原产国等信息可以印在同一张护理标签上（16 CFR 303.16(a)，见 T-303）。"
+sources = ["S1", "S5"]
+
+[[not_found]]
+what = "2025-03-19 FTC 公告收到一家服装鞋类行业协会的规则制定请愿（FR 2025-04295，90 FR 12693，档案号 R507003），请愿内容和 FTC 处理结果未读：FR 全文页面被机器人验证拦，FR 接口摘要只说收到请愿并征求意见。"
+need = "FR 2025-04295 正文或 regulations.gov 上的请愿原文（仓库主人下载）；并核实 FTC 此后有无据此启动规则修改。这是请愿，不是 FTC 的修改提案，不影响现行条文。"
+
+[[not_found]]
+what = "FTC 护理标签规则的业务指南未读：www.ftc.gov 代理返回 403。"
+need = "仓库主人在 www.ftc.gov 下载 FTC 护理标签规则业务指南；只作理解条文的补充。"
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 423 Care Labeling of Textile Wearing Apparel and Certain Piece Goods as Amended（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-423"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：423.1–423.10 及附录 A。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 423"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=423"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "latest_amendment_date 2016-12-22。"
+
+[[sources]]
+id = "S3"
+title = "FR 2020-13919 Trade Regulation Rule on Care Labeling of Textile Wearing Apparel and Certain Piece Goods（补充规则制定通知，85 FR 44485）"
+url = "https://www.federalregister.gov/d/2020-13919"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR 接口读取元数据：2020-07-23 发布，摘要为就废止本规则征求意见，评论截止 2020-09-21。全文页面被机器人验证拦，未读正文。"
+
+[[sources]]
+id = "S4"
+title = "FR 2023-26966 Care Labeling Rule（终局决定：终止规则审查，88 FR 85495）"
+url = "https://www.federalregister.gov/d/2023-26966"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR 接口读取元数据：2023-12-08 发布，摘要为 FTC 终止护理标签规则审查。全文页面被机器人验证拦，未读正文。"
+
+[[sources]]
+id = "S5"
+title = "16 CFR 303.16 Arrangement and disclosure of information on labels（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-303.16"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：(a) 必填信息可印在 16 CFR 423 护理标签上。"

@@ -94,6 +94,12 @@ class HandbookPages(unittest.TestCase):
         card = self.page("handbook/reg/S-P65.html")
         self.assertIn("本卡正文还没有填，排在后续批次", card)
 
+    def test_pending_kept_apart_from_current(self):
+        card = self.page("handbook/reg/C-1119.html")
+        body = card[card.index('id="body"'):card.index("<h2>监测</h2>")]
+        self.assertIn("已发布未生效、拟议中的变化（不是现行要求）", body)
+        self.assertLess(body.index("不是现行要求"), body.index("<h3>核心义务</h3>"))
+
     def test_flag_line_next_to_status(self):
         from monitor.site.handbook import _flag_line
         flagged = {"flags": [{"stage": "published", "stage_label": "已发布，2027-03-01 生效，待更新", "record_id": "fr:2026-23435"}],
@@ -101,6 +107,11 @@ class HandbookPages(unittest.TestCase):
         self.assertIn("正文还没按这项变化改写", _flag_line(flagged))
         self.assertIn("目前没有待更新的标记", _flag_line({"flags": [], "monitor_status": "in_scope"}))
         self.assertIn("缺口表", _flag_line({"flags": [], "monitor_status": "no_source"}))
+
+    def test_crosscut_and_regs_show_body_state(self):
+        self.assertIn("正文已填 22 / 26 部", self.page("handbook/crosscut.html"))
+        self.assertIn("<th>正文</th>", self.page("handbook/regs.html"))
+        self.assertIn("张法规卡已填正文（共 79 张）", self.page("handbook/index.html"))
 
     def test_flag_lands_on_card_and_record_page(self):
         card = self.page("handbook/reg/C-1263.html")

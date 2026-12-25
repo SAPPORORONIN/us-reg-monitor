@@ -1,0 +1,108 @@
+# 40 CFR 705 TSCA 8(a)(7) PFAS 一次性申报：卡片正文（101 第二步 A 批）。只写 101 要点，不抄原文；拟议豁免只写在 pending。
+reg_id = "E-705"
+batch = "101 第二步 A 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效，申报期尚未开始：本部分于 2023-11-13 生效（FR 2023-22094）；eCFR 截至 2026-12-22 的现行条文收录，版本记录显示最近修订 2026-04-13，即 FR 2026-07062 把申报期起点改为 2027-01-31 或 EPA 在 FR 公布的日期后 60 天，以较早者为准。截至 2026-12-25，FR API 检索 part 705 未见此后的终版规则。"
+sources = ["S1", "S2", "S3", "S4", "S5"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
+text = "不按品类列名，看是否含 PFAS 以及何时进口：本部分适用于所有属 PFAS 的化学物质和含其的混合物，明文包括物品（705.5）；PFAS 按 705.3 的三种结构式界定。2011-01-01 至 2022-12-31 任一年为商业目的制造（含进口）过 PFAS 的人须申报，以物品形式进口含 PFAS 产品的进口商也在内。现行条文不需申报的只有进口城市固体废物用于处置和联邦机构非商业进口两种情形，没有浓度或数量下限（705.10、705.12）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "一次性申报：符合 705.10 的人须就每个场地、每种 PFAS，按 2011 年以来的每一年，在已知或可合理查明的范围内报告规定信息；实际数据查不到的可报合理估计（705.15）。「可合理查明」包括类似处境的合理人士应当掌握的信息（705.3）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "物品进口商简化表（705.18(a)）：以物品形式进口 PFAS 的，可选用简化表，报告公司和场地信息；PFAS 的名称和化学身份（不知具体身份可报通用名称或描述）；用途类别；是否用于 14 岁及以下儿童消费品；物品中最高浓度档位（AM1 小于 0.1% 至 AM5 30% 及以上）；每年进口物品的数量（两位有效数字）及该 PFAS 是否曾实际到过申报场地。"
+sources = ["S1"]
+
+[[obligations]]
+text = "申报期（705.20）：一般申报人从 2027-01-31 或 EPA 在 FR 公布日期后 60 天起（以较早者为准）申报 6 个月；只按 705.18(a) 以物品进口商身份申报、且属 40 CFR 704.3 所定小型制造者的，同一起点申报 12 个月。EPA 将在 FR 公布申报期日期并修改或删除 705.20(c)（FR 2026-07062 摘要把这一日期表述为即将发布的实质性要求终版规则的生效日）。截至 2026-12-25 FR 未见该终版规则或申报期公告，按现行条文较早者为 2027-01-31；EPA 若再修订以 FR 为准。"
+sources = ["S1", "S3", "S4"]
+
+[[obligations]]
+text = "记录：申报人须保留证明所报信息的记录，自申报期最后一天起保存 5 年，并允许 EPA 查阅复制（705.1(c)、705.25）。不申报或不保存记录属 TSCA 第 15 条违法行为，可处民事罚款并可能被刑事追诉（705.1(b)）。"
+sources = ["S1"]
+
+[[points]]
+kind = "申报"
+text = "只能通过 EPA 的 CDX 系统电子提交，提交内容和附件须为英文，所有信息须真实正确（705.35）。"
+sources = ["S1"]
+
+[[points]]
+kind = "申报"
+text = "已按化学数据报告（40 CFR 711）、温室气体报告、有毒物质排放清单或 TSCA 8(d)/8(e) 向 EPA 报过的同类信息，可在系统中通知 EPA 免于重复提交，但只限 705.22 列出的数据项，且以往报告未覆盖的年份或活动仍须补报。"
+sources = ["S1"]
+
+[[points]]
+kind = "记录"
+text = "儿童产品判断：「供儿童使用」指产品被普遍认为面向 14 岁及以下儿童、制造商标签或书面材料这样表述、或广告营销面向该年龄段，三者之一即可（705.3）；物品进口商须就每个消费品类别选择是否用于儿童产品，或说明无法查明（705.18(a)(3)(vii)）。"
+sources = ["S1"]
+
+[[pending]]
+stage = "proposed"
+text = "FR 2025-19882（2025-11-13 发布，评论期至 2025-12-29）提出修订本部分，摘要说要加入若干豁免并调整申报范围，豁免的是制造商最不可能知道或合理查明的活动。截至 2026-12-25，FR API 检索 part 705 未见该提案的终版规则；终版生效前，现行条文的申报范围不变。"
+sources = ["S6", "S4"]
+
+[[not_found]]
+what = "FR 2025-19882 拟议豁免的具体清单（例如是否豁免以物品形式进口的 PFAS、低浓度门槛）本批没有读到正文，查不到，卡上不写具体豁免项。"
+need = "FR 2025-19882 全文：https://www.federalregister.gov/d/2025-19882 （全文页被重定向到人机验证页；也可下载 govinfo 版 PDF，govinfo 本机被拦）。"
+
+[[sources]]
+id = "S1"
+title = "40 CFR part 705 Reporting and Recordkeeping Requirements for Perfluoroalkyl and Polyfluoroalkyl Substances（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-40/part-705"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：705.1、705.3、705.5、705.10、705.12、705.15（引言）、705.18(a)、705.20、705.22、705.25、705.35。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 40 part 705"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-40.json?part=705"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "latest_amendment_date 2026-04-13。"
+
+[[sources]]
+id = "S3"
+title = "Modification to the Start of the Submission Period for PFAS Reporting and Recordkeeping Under TSCA 8(a)(7)（FR 2026-07062，91 FR 18786，2026-04-13，终版规则）"
+url = "https://www.federalregister.gov/d/2026-07062"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：终版规则，2026-04-13 生效；案卷 EPA-HQ-OPPT-2020-0549。"
+
+[[sources]]
+id = "S4"
+title = "FR API：影响 40 CFR part 705 的文件列表"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=40&conditions%5Bcfr%5D%5Bpart%5D=705&order=newest"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "共 9 件，最新为 2026-07062（终版）和 2025-19882（拟议）；另按「PFAS 8(a)(7)」检索 2026-04-14 以后的文件，只有一件信息收集通知（2026-23125）和统一议程介绍，无终版规则。"
+
+[[sources]]
+id = "S5"
+title = "Toxic Substances Control Act Reporting and Recordkeeping Requirements for PFAS（FR 2023-22094，88 FR 70516，2023-10-11，终版规则）"
+url = "https://www.federalregister.gov/d/2023-22094"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据：终版规则，2023-11-13 生效。"
+
+[[sources]]
+id = "S6"
+title = "PFAS Data Reporting and Recordkeeping Under TSCA; Revision to Regulation（FR 2025-19882，90 FR 50923，2025-11-13，拟议规则）"
+url = "https://www.federalregister.gov/d/2025-19882"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "只读了 FR API 的元数据和摘要（拟议规则，评论期至 2025-12-29）；正文没有读到。"

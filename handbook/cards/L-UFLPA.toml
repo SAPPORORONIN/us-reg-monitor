@@ -1,0 +1,107 @@
+# Pub. L. 117-78 维吾尔强迫劳动预防法：卡片正文（101 第二步 A 批）。只写 101 要点，不写测试方法细节，不抄原文，不转录实体名称。
+reg_id = "L-UFLPA"
+batch = "101 第二步 A 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：Pub. L. 117-78 于 2021-12-23 颁布，§3 可反驳推定自颁布后 180 天（2022-06-21）起适用；美国法典（现行至 Pub. L. 119-162，2026-12-17）把它收作 22 U.S.C. 6901 的注释，未见修正记录。按 §6，§3–§5 在颁布满 8 年（2029-12-23）或总统向国会提交相关认定之日失效，以较早者为准。实体清单：DHS 页面最近更新 2026-10-28，最新一期 FR 清单通知为 2026-10-29（2026-22094）。"
+sources = ["S1", "S2", "S3", "S4"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
+text = "法律不按品类列名：凡全部或部分在新疆维吾尔自治区开采、生产或制造的货物，或由实体清单 §2(d)(2)(B) 第 (i)(ii)(iv)(v) 项所列实体生产的货物，都适用推定。四个类目是否触发取决于原料来源和供应链（纤维、纱线、面料、辅料、填充物等任何环节），与品类本身无关。法律要求的执法战略须把棉列为高优先执法行业之一。"
+sources = ["S1", "S3"]
+
+[[obligations]]
+text = "可反驳推定：CBP 对上述货物推定其进口属 19 U.S.C. 1307 禁止进口的强迫劳动产品，且不得在任何美国口岸入境（§3(a)）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "推定的例外：只有 CBP 认定进口商（记录进口商）同时做到以下各点才不适用推定：完全遵守 §2(d)(6) 所述进口商指南及其实施规章；完整、实质性地回答 CBP 为查明强迫劳动而提出的全部询问；并有清楚且令人信服的证据证明货物不是全部或部分由强迫劳动生产（§3(b)）。CBP 作出例外认定后 30 天内须向国会报告并公开货物和所考虑的证据（§3(c)）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "进口商指南的内容由法律规定：尽职调查、有效的供应链追溯和供应链管理措施；证明中国原产货物并非全部或部分在新疆生产的证据类型、性质和程度；证明货物并非全部或部分由强迫劳动生产的证据类型、性质和程度（§2(d)(6)）。指南载于强迫劳动执法工作组（FLETF）的执法战略及其年度更新，DHS 网站列出 2022 年战略和 2023–2025 年更新。"
+sources = ["S1", "S5"]
+
+[[obligations]]
+text = "实体清单：法律要求 FLETF 编制并至少每年更新四份实体清单（新疆用强迫劳动生产的实体；与新疆政府合作招募、转移劳动力的实体；把相关产品出口到美国的实体；从新疆或相关劳动计划采购原料的设施和实体）。DHS 把四份清单合并公布在网页上，每个实体标有生效日期，更新同时刊登在 FR。"
+sources = ["S1", "S3", "S4"]
+
+[[points]]
+kind = "进口"
+text = "放行的证据标准是「清楚且令人信服」，并以完全遵守进口商指南、完整回答 CBP 询问为前提；法律本身不列具体文件清单，CBP 的操作指南本卡未读到（见查不到）。"
+sources = ["S1"]
+
+[[points]]
+kind = "记录"
+text = "推定例外以遵守涵盖尽职调查、供应链追溯和供应链管理的指南为前提，因此供应链追溯资料须能在 CBP 询问时完整、实质性地提供（§2(d)(6)、§3(b)）。"
+sources = ["S1"]
+
+[[points]]
+kind = "进口"
+text = "实体清单核对：DHS 页面按四个子清单列出实体名称、别名和生效日期（页面 2026-10-28 更新，最新生效日期为 2026-10-29）；2026-10-29 的 FR 通知称本次新增三个实体，其中两个同时列在两个子清单。核对以 DHS 页和最新 FR 通知为准，本卡不转录实体名称。"
+sources = ["S3", "S4"]
+
+[[points]]
+kind = "进口"
+text = "法律第 7 条把强迫劳动的含义定为 19 U.S.C. 1307 的定义，并明确包括囚犯劳动和受刑事制裁的契约劳动；推定之外的强迫劳动货物仍按 1307 处理（见 L-1307 卡）。"
+sources = ["S1"]
+
+[[not_found]]
+what = "CBP 的 UFLPA 进口商操作指南（被扣货物要提交哪些类型的文件、适用性审查流程）本卡未读到。"
+need = "CBP 官网 UFLPA 专页及进口商操作指南（www.cbp.gov 被拦，具体网址请仓库主人从 CBP 官网 Forced Labor / UFLPA 栏目确认并下载）。"
+
+[[not_found]]
+what = "FLETF 执法战略（2022）及 2023、2024、2025 年更新的 PDF 正文本卡未读，进口商指南的具体内容待核实。"
+need = "DHS 页面 https://www.dhs.gov/uflpa-strategy 所附四份 PDF（页面可在线读取；如需写入指南细节，另批读取 PDF 正文）。"
+
+[[not_found]]
+what = "FR 2026-22094 清单通知正文未能读取（federalregister.gov 全文链接被重定向到验证页），本卡只用了 FR API 元数据和摘要。"
+need = "FR 2026-22094 全文（91 FR 68159）；或由仓库主人下载 https://www.federalregister.gov/d/2026-22094 的 PDF。"
+
+[[sources]]
+id = "S1"
+title = "Public Law 117-78 Uyghur Forced Labor Prevention Act（135 Stat. 1525–1532）"
+url = "https://www.govinfo.gov/content/pkg/PLAW-117publ78/pdf/PLAW-117publ78.pdf"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 下载的 govinfo 公法 PDF（8 页），pdftotext 读取全文：§1–§7，重点 §2(d)(2)(B)、§2(d)(6)、§3、§6、§7。"
+
+[[sources]]
+id = "S2"
+title = "22 U.S.C. 6901 及注释（美国法典现行文本，含 Pub. L. 117-78 全文注释）"
+url = "https://uscode.house.gov/us/usc/t22/s6901/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行至 Pub. L. 119-162（2026-12-17）；注释「Prohibition on Importation of Goods Made Through Forced Labor in the Xinjiang Uyghur Autonomous Region」收 Pub. L. 117-78 原文，未标修正。"
+
+[[sources]]
+id = "S3"
+title = "DHS UFLPA Entity List 页面"
+url = "https://www.dhs.gov/uflpa-entity-list"
+accessed = "2026-12-25"
+kind = "机构官网"
+channel = "在线读取"
+note = "在线读取：四个子清单（§2(d)(2)(B)(i)(ii)(iv)(v)）的实体和生效日期；页面 Last Updated 10/28/2026。"
+
+[[sources]]
+id = "S4"
+title = "Notice Regarding the Uyghur Forced Labor Prevention Act Entity List（FR 2026-22094，91 FR 68159，2026-10-29）"
+url = "https://www.federalregister.gov/d/2026-22094"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要（全文链接被重定向到验证页未读）；FR API 检索 DHS「UFLPA Entity List」通知，最新两期为 2026-22094、2026-15628。"
+
+[[sources]]
+id = "S5"
+title = "DHS UFLPA Strategy 页面"
+url = "https://www.dhs.gov/uflpa-strategy"
+accessed = "2026-12-25"
+kind = "机构官网"
+channel = "在线读取"
+note = "在线读取页面正文：列出 2022-06-17 战略及 2023、2024、2025（2025-08-19）年更新 PDF；PDF 正文未读。"

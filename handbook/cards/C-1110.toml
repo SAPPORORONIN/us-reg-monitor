@@ -1,0 +1,130 @@
+# 16 CFR 1110 合规证书与电子申报（eFile）：卡片正文（101 第二步 A 批）。只写 101 要点，不写测试方法细节，不抄原文。
+reg_id = "C-1110"
+batch = "101 第二步 A 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：现行条文由 2025-01-08 发布的最终规则（90 FR 1800，FR 文件 2024-30826）整体改写，eCFR 版本记录显示改写后的各节自 2026-07-08 起施行。2025-09-24 的技术更正（FR 文件 2025-18521）把规则生效日统一为 2026-07-08，另设两个适用日：一般产品 2026-07-08，从对外贸易区（FTZ）入境的产品 2027-01-08（见待生效）。"
+sources = ["S1", "S2", "S3", "S4"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["AP-01", "AP-02", "AP-06", "AP-07", "HT-03", "HT-04", "HT-05"]
+text = "条文不按品类列名：受 CPSA 消费品安全规则，或 CPSC 执行的其他法律下类似规则、禁令、标准、法规约束的成品须附证书（1110.5）。这些非儿童子品类在矩阵里被判为受此类规则约束，出具一般合规证书（GCC），依据逐件检测或合理检测程序；不受任何此类规则约束的具体款式不需要证书。"
+sources = ["S1", "S5"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["AP-03", "AP-04", "AP-05", "HT-08", "HT-09", "AC-02", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-06"]
+text = "儿童产品：落入 16 CFR 1200 儿童产品定义并受儿童产品安全规则约束的，出具儿童产品证书（CPC），依据 CPSC 认可第三方检测机构的检测（16 CFR 1107）。证书内容、提供方式和电子申报同样按本部分。"
+sources = ["S1", "S5"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["TY-05"]
+text = "边界：14 岁以上定位的收藏型毛绒、潮玩，按 16 CFR 1200 判为儿童产品的出 CPC；判为非儿童产品的，看是否受其他须认证的 CPSC 规则约束，受约束才出 GCC。"
+sources = ["S1", "S5"]
+
+[[obligations]]
+text = "须附证书：受上述规则约束、进口供消费或仓储、或在美国流通的成品，须附成品证书；儿童产品为 CPC，其他为 GCC。证书须随每件成品或每批货，每份证书只描述一种产品，须提供给每个经销商和零售商，CPSC 或 CBP 要求时在 24 小时内提供。"
+sources = ["S1"]
+
+[[obligations]]
+text = "谁出证：境外制造的成品由进口商（有资格报关的进口记录人，IOR；由报关行做 IOR 时可指定货主、买方或收货人为责任方）出证；美国制造的由制造商出证，贴牌产品由贴牌商出证（除非制造商出证）。出证人可委托他人检测或录入数据，但对证书信息的有效性、准确性、完整性和可获取性负法律责任。"
+sources = ["S1"]
+
+[[obligations]]
+text = "电子申报（eFile）：境外制造、进口供消费或仓储的成品，出证人须在 CBP 的 ACE 系统报关（入境申报，或入境与入境摘要一起申报）时，按 CPSC 的 PGA Message Set 实施指南电子申报证书数据要素；邮寄进口的须在货物到达美国前把数据录入 CPSC 的 Product Registry。条文明列适用小额免税（de minimis）的成品。一般产品自 2026-07-08 起适用；从 FTZ 入境的另有适用日（见待生效）。"
+sources = ["S1", "S3", "S4"]
+
+[[obligations]]
+text = "美国制造的成品：出证人须在产品流通当日或之前出具证书，CPSC 要求时 24 小时内提供。"
+sources = ["S1"]
+
+[[points]]
+kind = "认证"
+text = "证书内容：至少一个唯一标识（GTIN、型号、SKU、UPC 等）并附足以对应产品的描述；逐项列出全部适用规则；出证人名称、地址、邮箱、电话；记录保管人联系方式（可为常设并能响应 CPSC 的职位）；生产日期（至少到年月）和生产地点（含厂名及联系方式）；最近一次检测的日期和地点（每个第三方检测机构或其他检测方的联系方式）；出证人声明。"
+sources = ["S1"]
+
+[[points]]
+kind = "认证"
+text = "语言与声明：eFile 的证书须用英文；其他纸质或电子证书须用英文，可附同内容的其他语言。纸质和电子证书须含规定的出证人声明（含明知故意作虚假陈述属联邦犯罪的确认）；eFile 证书的声明在 Product Registry 和实施指南里。"
+sources = ["S1"]
+
+[[points]]
+kind = "认证"
+text = "检测豁免与重复检测：援引法定或法规检测豁免时，仍列出该规则，并以注明豁免代替该规则的检测日期和地点；一项规则引用或完整纳入另一项相同要求的规则时，证书仍须分别列出，但同一第三方检测不必对每个样品重复做。"
+sources = ["S1"]
+
+[[points]]
+kind = "申报"
+text = "非 eFile 情形的电子证书：在产品、外箱或发票上显著标注唯一标识，可通过网址或其他电子方式访问，并在产品流通当日或之前让 CPSC、CBP、经销商和零售商都能访问；设了密码的，CPSC 或 CBP 索要证书时须同时提供密码。"
+sources = ["S1"]
+
+[[points]]
+kind = "进口"
+text = "零部件证书是自愿的，进口零部件时不得在 ACE 里 eFile 零部件证书；成品证书人可依据零部件证书出证，但须满足 16 CFR 1109。零部件证书在格式、内容、记录和提供方面与成品证书要求相同。"
+sources = ["S1"]
+
+[[points]]
+kind = "记录"
+text = "出证人须保存成品证书及支撑记录至少 5 年（自证书创建日起）：GCC 依据的检测结果；CPC 依据的 16 CFR 1107.26 记录；依赖零部件或他人检测时 16 CFR 1109.5(g)、(j) 规定的文件。证书可附网址，提供支撑记录的电子访问。"
+sources = ["S1"]
+
+[[pending]]
+stage = "published"
+text = "已发布，2027-01-08 起适用：从对外贸易区（FTZ）进入消费或仓储的成品，电子申报证书数据的要求自 2027-01-08 起适用（现行条文 1110.13(a)(1) 已含 FTZ 字样，适用日见 FR 文件 2024-30826 的日期说明及 2025-18521 技术更正）。"
+sources = ["S1", "S3", "S4"]
+
+[[not_found]]
+what = "FR 文件 2024-30826（最终规则）和 2025-18521（技术更正）的全文未读：FR 全文页面要求人机验证；本卡的生效日、适用日取自 FR 官方接口返回的 dates 和 abstract 字段。"
+need = "两份文件的全文或官方 PDF：https://www.federalregister.gov/d/2024-30826 、https://www.federalregister.gov/d/2025-18521 （或 govinfo 的 PDF），由仓库主人下载后核对 DATES 段原文措辞。"
+
+[[not_found]]
+what = "CPSC 的 PGA Message Set（CATAIR）实施指南和 Product Registry 的具体数据要素、操作方式：条文引用但未收录，本卡没有核对。"
+need = "CPSC 官网 eFiling 页面（https://www.cpsc.gov/eFiling ，主机不在手册链接白名单内）；加入白名单或由仓库主人下载指南后再核实。"
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1110 Certificates of Compliance（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1110"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1110.1、1110.3、1110.5–1110.19；条文出处行为 90 FR 1843（2025-01-08）。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1110"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1110"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "latest_amendment_date 2026-07-08；1110.1–1110.19 各节均有 2026-07-08 的新版本记录。"
+
+[[sources]]
+id = "S3"
+title = "Certificates of Compliance（最终规则，90 FR 1800，2025-01-08，FR 文件 2024-30826）"
+url = "https://www.federalregister.gov/d/2024-30826"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR 接口读取元数据：dates 字段（一般产品 2026-07-08，FTZ 入境产品 2027-01-08）、docket CPSC-2013-0017；全文页面被人机验证拦住，未读。"
+
+[[sources]]
+id = "S4"
+title = "Certificates of Compliance; Correction（90 FR 45917，2025-09-24，FR 文件 2025-18521）"
+url = "https://www.federalregister.gov/d/2025-18521"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR 接口读取元数据：abstract（改为一个生效日加两个适用日，实质日期不变）、dates（生效日 2026-07-08）；全文页面被人机验证拦住，未读。"
+
+[[sources]]
+id = "S5"
+title = "15 U.S.C. 2063 Product certification and labeling（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2063/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读 (a)(1) 一般合规证书（逐件检测或合理检测程序）、(a)(2) 儿童产品第三方检测；现行至 Pub. L. 119-162。"

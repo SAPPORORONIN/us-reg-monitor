@@ -1,0 +1,75 @@
+# 15 U.S.C. 45、45a FTC 法第 5 条与美国制造条款：卡片正文（101 第二步 A 批）。兜底条款，只写 101 要点。
+reg_id = "L-FTC5"
+batch = "101 第二步 A 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：uscode.house.gov 现行文本（收录至 Public Law 119-162，2026-12-17）收录 15 U.S.C. 45 和 45a；45a 由 1994 年 Pub. L. 103-322 第 320933 条加入，依此制定的规则为 16 CFR 323（见 T-323）。"
+sources = ["S1", "S2"]
+
+[[scope]]
+strength = "catch_all"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
+text = "兜底条款，不分品类：第 5(a)(1) 条宣布在商业中或影响商业的不公平竞争方法和不公平或欺骗性做法违法，适用于一切产品的标签、广告、宣称和销售做法。涉外交易只要可能在美国造成可合理预见的损害，或有实质行为发生在美国境内，也在范围内。第 45a 条只管 Made in U.S.A. / Made in America 及同义标签。"
+sources = ["S1", "S2"]
+
+[[obligations]]
+text = "不得有不公平或欺骗性做法：标签、广告、产品描述和销售宣称都不能误导；纤维、护理、原产国、环保等专门规则之外的误导性宣称，由本条兜底。"
+sources = ["S1"]
+
+[[obligations]]
+text = "「不公平」的门槛：FTC 只有在某做法造成或可能造成消费者无法合理避免、且不被对消费者或竞争的好处所抵消的重大损害时，才能以「不公平」为由认定违法；公共政策可作参考证据，但不能作主要依据。"
+sources = ["S1"]
+
+[[obligations]]
+text = "美国制造标签：以 Made in U.S.A.、Made in America 或同义标签表示产品全部或大部分为国产的，须符合 FTC 依第 5 条作出的决定和命令；含进口部件的产品，只要在标签上清楚显著地披露，仍可使用这类标签。FTC 可就此制定规则，违反规则按第 18 条（15 U.S.C. 57a）规则违法处理。"
+sources = ["S2"]
+
+[[obligations]]
+text = "民事罚款：明知违反 FTC 关于不公平或欺骗性做法的规则（解释性规则除外）、或违反已生效的停止令，可被追究民事罚款，法定上限每次违规 1 万美元，持续违反每天算一次；按 eCFR 2026-12-22 版 16 CFR 1.98，2025-01-17 以后裁定的罚款上限调整为每次 53,088 美元。"
+sources = ["S1", "S3"]
+
+[[points]]
+kind = "声明"
+text = "先例效力：FTC 经正式程序（非和解令）认定某做法属不公平或欺骗性并发出终局停止令后，其他企业明知该做法违法仍照做，即使不是该命令的当事人，也可被追究民事罚款。"
+sources = ["S1"]
+
+[[points]]
+kind = "声明"
+text = "原产国宣称：含进口部件的产品可以在披露进口成分的前提下使用美国制造类标签；无限定的美国制造宣称须达到 16 CFR 323 的标准（见 T-323）。本条明文不排斥其他标签法，纺织品还要遵守纺织品标签法的原产国标注（见 L-TFPIA、T-303）。"
+sources = ["S2"]
+
+[[not_found]]
+what = "FTC 关于「欺骗」和「广告宣称须有依据」的两份政策声明（1983 年 Policy Statement on Deception、1984 年 Policy Statement Regarding Advertising Substantiation）原文未读：www.ftc.gov 代理返回 403。16 CFR 260.2 只引用了它们的出处。"
+need = "仓库主人在 www.ftc.gov 下载这两份政策声明原文；用于补写「欺骗」的判定要素和宣称依据的要求。"
+
+[[not_found]]
+what = "FTC 关于美国原产宣称的执法政策声明和「Made in USA」业务指南未读：www.ftc.gov 代理返回 403。"
+need = "仓库主人在 www.ftc.gov 下载 Enforcement Policy Statement on U.S. Origin Claims 和 Complying with the Made in USA Standard；用于补写限定宣称（qualified claims）的写法。"
+
+[[sources]]
+id = "S1"
+title = "15 U.S.C. 45 Unfair methods of competition unlawful; prevention by Commission（FTC 法第 5 条）"
+url = "https://uscode.house.gov/us/usc/t15/s45/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本（收录至 Public Law 119-162）：(a)(1)、(a)(2)、(a)(4)、(l)、(m)(1)、(n)。"
+
+[[sources]]
+id = "S2"
+title = "15 U.S.C. 45a Labels on products（美国制造标签条款）"
+url = "https://uscode.house.gov/us/usc/t15/s45a/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：全文及出处（Pub. L. 103-322 §320933，1994-09-13）。"
+
+[[sources]]
+id = "S3"
+title = "16 CFR 1.98 Adjustment of civil monetary penalty amounts（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1.98"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：(c)、(d) 第 5(l)、5(m)(1)(A) 条上限 53,088 美元；出处 90 FR 5581（2025-01-17）；eCFR 版本记录 latest_amendment_date 2025-01-17。"

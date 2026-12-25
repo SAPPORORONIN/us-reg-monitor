@@ -1,0 +1,193 @@
+# 易燃织物法（FFA，15 U.S.C. 1191 起）：卡片正文（101 第二步 A 批）。只写法律层义务和边界，各易燃性标准的细节见对应规则卡，不写测试方法。
+reg_id = "L-FFA"
+batch = "101 第二步 A 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：uscode.house.gov 现行文本（收录至 Public Law 119-162，2026-12-17）收录本章，§1191、§1193 最后一次修正为 2008 年 CPSIA（Pub. L. 110-314）；配套的 16 CFR 1602、1605、1608、1609 在 eCFR 现行收录，版本记录最近修订日期均为 2016-10-02。"
+sources = ["S1", "S3", "S8", "S12"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "AC-04", "AC-05", "TY-06"]
+text = "本法管「产品」，即服装和室内陈设品，以及用于这些产品的织物（天然或合成纤维、薄膜等织造、针织、毡制而成的材料）和相关材料（纸、塑料、橡胶、合成薄膜、合成泡沫）。服装指个人穿着或打算穿着的任何服装或戏服：服装子品类、纺织配饰（帽、围巾、手套等）、角色服装落入这个通用定义，按推定适用。具体标准另有豁免，如 16 CFR 1610 不管不遮盖颈面肩的帽、长不超过 14 英寸的手套、鞋类和衬料。"
+sources = ["S1", "S10"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09"]
+text = "家纺子品类落入「室内陈设品」通用定义：全部或部分由织物或相关材料制成、用于或可合理预期用于住宅、办公室或其他集会、住宿场所的任何陈设品，按推定适用。实际有强制标准的主要是地毯（16 CFR 1630、1631）、床垫和床垫护垫（1632、1633）、软垫家具（1640），各标准的覆盖范围和排除项看对应规则卡。"
+sources = ["S1", "S9"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["AC-01", "AC-02", "AC-03", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05"]
+text = "按品类树，这些子品类是首饰、包袋、婴儿背带和玩具，矩阵判为不落入本法「服装」「室内陈设品」定义；条文没有逐项列名排除，具体某款如以织物制成并作为服装穿着，要按定义个案判断。"
+sources = ["S1"]
+
+[[obligations]]
+text = "禁止行为（§1192）：不得为销售而制造、销售、许诺销售、进口，或在商业中引入、交付、运输不符合依 §1193 发布的易燃性标准或规则的产品、织物或相关材料；已在商业中运输或收到的不合规织物或材料制成的产品，也不得为销售而制造或销售。违反视为《联邦贸易委员会法》下的不公平竞争方法和不公平欺骗行为。"
+sources = ["S2"]
+
+[[obligations]]
+text = "标准由规则确定（§1193）：易燃性标准或其他规则（含检测条件、方式和标签）由 CPSC 发布，一般在发布 12 个月后生效，并豁免生效日已在库存或流通中的产品（CPSC 认定极易燃的除外）。依本法发布、现行收录的标准有 16 CFR 1610、1611、1615、1616、1630、1631、1632、1633、1640（各部分授权依据都列 15 U.S.C. 1193）。"
+sources = ["S3", "S9"]
+
+[[obligations]]
+text = "保证书（§1197）：持有善意取得、由制造商或供货人签名并载明姓名和地址的保证书（证明按标准做了合理且有代表性的检测、符合适用标准），且自己未经后续加工影响易燃性的，不因 §1192 受刑事追诉；保证书可为单独保证书、卖方对买方的持续保证书或向 CPSC 备案的持续保证书。提供虚假保证书属违法。"
+sources = ["S6"]
+
+[[obligations]]
+text = "执法与罚则（§1194、§1196）：本法由 CPSC 按《联邦贸易委员会法》的程序执行；明知违反易燃性标准或规则可处民事罚款，明知且故意违反 §1192 可处最高 5 年监禁和罚金；州总检察长可提起禁令诉讼。"
+sources = ["S4", "S5"]
+
+[[points]]
+kind = "声明"
+text = "保证书格式（16 CFR 1608）：给出单独保证书的建议格式和持续保证书的规定格式；持续保证书须一式两份并经公证，卖方对买方的持续保证书每 3 年更新一次，法律地位变化时也要更新；非美国居民提供的保证书不能作为免于追诉的依据；广告和销售中不得宣称政府担保产品符合易燃性标准。"
+sources = ["S8"]
+
+[[points]]
+kind = "检测"
+text = "保证书须以「合理且有代表性的检测」为依据，可以是收到并善意依赖的保证书、自行或委托做的检测，或规则允许的分类检测（16 CFR 1608.2、1608.3）。检测方法在各易燃性标准里，本卡不展开。"
+sources = ["S6", "S8"]
+
+[[points]]
+kind = "认证"
+text = "证书：易燃性标准是 CPSC 执行的法律下的标准，受其约束的产品须按 15 U.S.C. 2063(a) 出具合规证书，儿童产品须经第三方检测（见 L-CPSIA 卡和 16 CFR 1107、1110）。"
+sources = ["S4", "S11"]
+
+[[points]]
+kind = "申报"
+text = "出口（§1202）：标明「供出口」并实际出口的产品不适用本法（运往美国海外设施的除外）；出口不符合易燃性标准的产品前至少 30 天，须向 CPSC 提交出口声明，写明预计装运日期、目的国和港口、数量。"
+sources = ["S7"]
+
+[[points]]
+kind = "记录"
+text = "CPSC 可以规则要求保存与织物、相关材料和产品有关的记录，违反这类规则同样属违法（§1194(c)）；具体记录要求写在各易燃性标准里。"
+sources = ["S4"]
+
+[[pending]]
+stage = "published"
+text = "CPSC 2026-11-27 公告（91 FR 76758）：易燃织物法民事罚款上限按通胀调整为每次违法 140,000 美元、相关系列违法合计 20,350,000 美元，适用于 2027-01-01 以后发生的违法；此前适用 2021-12-01 公告的 120,000 美元和 17,150,000 美元。法定基数（100,000 美元、15,000,000 美元）见 §1194(e)(1)。"
+sources = ["S4", "S13"]
+
+[[not_found]]
+what = "FR 2026-24153（罚款上限调整公告）全文本批未读：federalregister.gov 全文页面被拦截（跳转到 unblock.federalregister.gov），只读了 FR API 的元数据和摘要。"
+need = "公告全文：https://www.federalregister.gov/d/2026-24153 （或 govinfo 上 91 FR 76758 的 PDF），由仓库主人下载核对金额和适用日期。"
+
+[[sources]]
+id = "S1"
+title = "15 U.S.C. 1191 Definitions（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s1191/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (d)–(h) 服装、室内陈设品、织物、相关材料、产品定义和出处注（最后修正 Pub. L. 110-314，2008）。"
+
+[[sources]]
+id = "S2"
+title = "15 U.S.C. 1192 Prohibited transactions（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s1192/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)(b)。"
+
+[[sources]]
+id = "S3"
+title = "15 U.S.C. 1193 Flammability standards or regulations（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s1193/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)(b) 和出处注（最后修正 Pub. L. 110-314，2008）。"
+
+[[sources]]
+id = "S4"
+title = "15 U.S.C. 1194 Administration and enforcement（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s1194/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)–(e)，含 (e)(1) 民事罚款。"
+
+[[sources]]
+id = "S5"
+title = "15 U.S.C. 1196 Penalties（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s1196/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取全文。"
+
+[[sources]]
+id = "S6"
+title = "15 U.S.C. 1197 Guaranties（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s1197/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)(b)。"
+
+[[sources]]
+id = "S7"
+title = "15 U.S.C. 1202 Exemptions（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s1202/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)–(c)。"
+
+[[sources]]
+id = "S8"
+title = "16 CFR part 1608 General Rules and Regulations under the Flammable Fabrics Act（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1608"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1608.0–1608.6。"
+
+[[sources]]
+id = "S9"
+title = "16 CFR chapter II subchapter D Flammable Fabrics Act Regulations（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/chapter-II/subchapter-D"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本 part 1610、1611、1615、1616、1630、1631、1632、1633、1640 的 Authority 行，均列 15 U.S.C. 1193（1640 另列 Pub. L. 116-260 §2101）。"
+
+[[sources]]
+id = "S10"
+title = "16 CFR 1610.1 Purpose, scope and applicability（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1610.1"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1610.1(c) 具体例外。"
+
+[[sources]]
+id = "S11"
+title = "15 U.S.C. 2063 Product certification and labeling（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2063/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)(1)(2)：受 CPSC 执行的其他法律下标准约束的产品须出具证书。"
+
+[[sources]]
+id = "S12"
+title = "eCFR 版本记录：title 16 part 1608"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1608"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "latest_amendment_date 2016-10-02；同一接口查询 part=1602、1605、1609，latest_amendment_date 也都是 2016-10-02。"
+
+[[sources]]
+id = "S13"
+title = "CPSC：Civil Penalties; Notice of Adjusted Maximum Amounts（FR 2026-24153，91 FR 76758，2026-11-27）"
+url = "https://www.federalregister.gov/d/2026-24153"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要（effective_on 2027-01-01，摘要列明 CPSA、FHSA、FFA 罚款上限的 2021 年与本次金额）；全文页面被拦截未读，见 not_found。"

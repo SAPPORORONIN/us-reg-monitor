@@ -1,0 +1,161 @@
+# 15 U.S.C. 70 et seq. 纺织纤维产品标识法：卡片正文（101 第二步 A 批）。只写 101 要点，具体列入/排除和标签细则见 T-303 卡。
+reg_id = "L-TFPIA"
+batch = "101 第二步 A 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：uscode.house.gov 现行文本（收录至 Public Law 119-162，2026-12-17）收录 15 U.S.C. 70–70k；§70b 最近一次修改是 2004 年 Pub. L. 108-429（加入袜类原产国标注，第 (k) 款）。规则层为 16 CFR 303（见 T-303）。"
+sources = ["S1", "S3"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09"]
+text = "法律不按品类点名，靠定义适用：「纺织纤维产品」指用于「家用纺织品」的纤维、纱线、面料，以及全部或部分由纱线或面料制成的家用纺织品；「家用纺织品」包括服装、服饰配件、帷幔、地面覆盖物、家居陈设、床品等家中惯用的纺织品，不论实际用在哪里。受《羊毛制品标签法》管、须按那部法标注的产品不在本法范围内。具体列入、排除清单在 16 CFR 303.45（T-303）。"
+sources = ["S1", "S10"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["AC-04", "AC-05"]
+text = "配饰只部分落入：围巾、手套等可归入服装或服饰配件；但法律第 12 条明文豁免装在帽类（headwear）、手袋、箱包、玩具里的纺织纤维产品，所以帽子、儿童帽和包袋部分不适用。围巾、伞等的具体列入以 16 CFR 303.45(a) 为准（T-303）。"
+sources = ["S1", "S10"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["AC-03", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05"]
+text = "明文豁免：法律第 12 条（15 U.S.C. 70j(a)(11)）豁免装在手袋、箱包、玩具等物品里的纺织纤维产品；成人包袋、皮具和毛绒、布艺玩具因此不适用。"
+sources = ["S10"]
+
+[[obligations]]
+text = "标签内容：纺织纤维产品须附有清晰可读的标签，写明：各纤维的通用名称，按重量由多到少排列并标重量百分比（占比 5% 及以下的写作 other fiber(s)，有明确功能意义的除外）；制造商或负有责任一方的名称或 FTC 注册编号；进口品写加工或制造国名；美国加工或制造的也要标明。"
+sources = ["S3"]
+
+[[obligations]]
+text = "禁止行为：在州际商业中引入、制造、销售、广告、运输或进口贴错标签（misbranded）或广告虚假的纺织纤维产品属违法，按 FTC 法认定为不公平或欺骗性做法；承运人、按合同加工且不改变纤维成分的加工方、出口品、广告媒体，以及尚未制成消费者形态且有发票如实披露信息的产品不受此条约束。"
+sources = ["S2"]
+
+[[obligations]]
+text = "广告：书面广告只要披露或暗示纤维成分，就须同样列出纤维通用名称和顺序（可不写百分比）；邮购目录和邮购宣传材料须清楚写明产品是美国加工制造、进口，还是两者兼有。"
+sources = ["S3"]
+
+[[obligations]]
+text = "执行与责任：由 FTC 按 FTC 法执行，违者承担 FTC 法规定的处罚，FTC 可对受本法管辖的产品检查、分析和检测；故意违反第 3、5、6、9 条或提供虚假担保属轻罪，最高罚金 5,000 美元或一年监禁，或两者并处。"
+sources = ["S6", "S9"]
+
+[[points]]
+kind = "标签"
+text = "标签位置：有领的产品贴在领口内侧中央、两肩缝中间；无领的贴在内侧最显眼处，也可贴在外侧；袜类可贴在产品外侧或包装上。消费品包装须另附同样信息，或包装透明到能看清产品标签。"
+sources = ["S3"]
+
+[[points]]
+kind = "标签"
+text = "特殊标注：用过的填充物再用于软垫制品、床垫或靠垫时，须挂 FTC 认可的「含再用填充物」标签；广告里不得用毛皮动物名称或图案，除非该部分确是毛皮制品，含该动物毛发的可写成「某某 fiber / hair / blend」。"
+sources = ["S3"]
+
+[[points]]
+kind = "进口"
+text = "进口：进口纺织纤维产品须按第 4 条标注；按 19 U.S.C. 1484 要求的进口发票须另载第 4(b) 条规定的信息。伪造或漏填、或收货人声明作伪，属不公平或欺骗性做法，FTC 可禁止其此后进口，除非缴纳货值加关税两倍的保证金。"
+sources = ["S7"]
+
+[[points]]
+kind = "记录"
+text = "记录：制造商须保存所生产产品的纤维成分记录至少 3 年；替换标签的一方须记录被换下标签上的信息和来货方，同样保存 3 年。拒不保存属违法。"
+sources = ["S4", "S5"]
+
+[[points]]
+kind = "声明"
+text = "担保：能出示善意取得、由美国境内制造商或供货方签署的担保（单项担保、卖方对买方的持续担保，或在 FTC 备案的持续担保），可免于第 3 条的违法责任；提供虚假担保本身违法。担保格式由 FTC 规则规定（见 T-303）。"
+sources = ["S8"]
+
+[[not_found]]
+what = "FTC 对本法的官方业务指南（纺织品标签指南、常见问答）未读：www.ftc.gov 代理返回 403。"
+need = "仓库主人在 www.ftc.gov 下载 FTC 纺织品标签业务指南（Threading Your Way Through the Labeling Requirements Under the Textile and Wool Acts）和相关问答页面；只作理解条文的补充，不改变本卡依据。"
+
+[[sources]]
+id = "S1"
+title = "15 U.S.C. 70 Definitions（Textile Fiber Products Identification Act 第 2 条）"
+url = "https://uscode.house.gov/us/usc/t15/s70/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本（收录至 Public Law 119-162）：(g) 家用纺织品、(h) 纺织纤维产品定义及羊毛制品排除。"
+
+[[sources]]
+id = "S2"
+title = "15 U.S.C. 70a Violations of Federal Trade Commission Act（第 3 条）"
+url = "https://uscode.house.gov/us/usc/t15/s70a/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：(a)–(c) 违法行为，(d) 不适用情形。"
+
+[[sources]]
+id = "S3"
+title = "15 U.S.C. 70b Misbranded and falsely advertised textile fiber products（第 4 条）"
+url = "https://uscode.house.gov/us/usc/t15/s70b/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：(a)–(k) 全文及修法记录（1965、1984、2004）。"
+
+[[sources]]
+id = "S4"
+title = "15 U.S.C. 70c Removal of stamp, tag, label, or other identification（第 5 条）"
+url = "https://uscode.house.gov/us/usc/t15/s70c/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：(b) 替换标签。"
+
+[[sources]]
+id = "S5"
+title = "15 U.S.C. 70d Records（第 6 条）"
+url = "https://uscode.house.gov/us/usc/t15/s70d/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：(a)–(c)。"
+
+[[sources]]
+id = "S6"
+title = "15 U.S.C. 70e Enforcement（第 7 条）"
+url = "https://uscode.house.gov/us/usc/t15/s70e/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：(a)–(d)。"
+
+[[sources]]
+id = "S7"
+title = "15 U.S.C. 70g Exclusion of misbranded textile fiber products（第 9 条）"
+url = "https://uscode.house.gov/us/usc/t15/s70g/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：全文。"
+
+[[sources]]
+id = "S8"
+title = "15 U.S.C. 70h Guaranty（第 10 条）"
+url = "https://uscode.house.gov/us/usc/t15/s70h/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：(a)、(b)。"
+
+[[sources]]
+id = "S9"
+title = "15 U.S.C. 70i Criminal penalty（第 11 条）"
+url = "https://uscode.house.gov/us/usc/t15/s70i/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：(a)、(b)。"
+
+[[sources]]
+id = "S10"
+title = "15 U.S.C. 70j Exemptions（第 12 条）"
+url = "https://uscode.house.gov/us/usc/t15/s70j/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：(a)(1)–(11) 豁免清单，(b) FTC 可另行排除。"

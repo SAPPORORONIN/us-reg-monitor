@@ -24,6 +24,12 @@ class RepoCards(unittest.TestCase):
     def test_repo_cards_validate(self):
         self.assertEqual(validate(load_handbook(), SCOPE), [])
 
+    def test_batch_a_cards_filled(self):
+        hb = load_handbook()
+        crosscut = {r["id"] for r in hb.regs if r["layer"] == "crosscut"}
+        state = {r for r in crosscut if r.startswith("S-")}
+        self.assertEqual(set(hb.cards), (crosscut - state) | {"L-FFA", "C-1500"})
+
     def test_every_line_cites_a_registered_source(self):
         for rid, card in load_handbook().cards.items():
             ids = {s["id"] for s in card["sources"]}

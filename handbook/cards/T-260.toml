@@ -1,0 +1,122 @@
+# 16 CFR 260 环保声明指南（Green Guides）：卡片正文（101 第二步 A 批）。性质是 FTC 指南，不是有约束力的规则；只写 101 要点。
+reg_id = "T-260"
+batch = "101 第二步 A 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行（指南）：现行文本出自 2012-10-11 发布的修订版（77 FR 62124），eCFR 截至 2026-12-22 收录，版本记录最近修订日期为 2016-12-22。性质：260.1(a) 写明这是 FTC 对环保声明的现行看法，不赋予任何人权利，对 FTC 和公众都没有约束力；FTC 依据的是 FTC 法第 5 条。"
+sources = ["S1", "S2", "S3"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
+text = "不分品类，作环保声明时才适用：管对产品、包装或服务的环境属性所作的声明，面向个人消费者的销售和企业间交易都算；标签、广告、宣传材料及任何媒介里的营销，不论明示还是暗示，用文字、符号、标志、图案还是品牌名称表达，都在范围内。不作环保声明的产品不涉及本指南。"
+sources = ["S1"]
+
+[[obligations]]
+text = "法律后果从哪里来：指南本身不约束，但营销者作出与指南不符的环保声明，FTC 可以依 FTC 法第 5 条采取执法行动，执法时由 FTC 证明该做法不公平或具有欺骗性。指南不取代联邦、州或地方法律，遵守那些法律也不一定能免于 FTC 执法。"
+sources = ["S1", "S4"]
+
+[[obligations]]
+text = "先有依据再宣称：要找出声明明示和暗示的所有含义，确保每一种合理理解都真实、不误导，并在宣称之前就有合理依据；环保声明的合理依据通常需要有能力、可靠的科学证据。"
+sources = ["S1"]
+
+[[obligations]]
+text = "通用原则：限定和披露要清楚、显著、易懂，紧挨被限定的声明；说清声明指产品、包装还是其中一部分（次要附带部件除外）；不夸大环境益处，益处微不足道的不宣称；比较性声明要说清比较对象并有依据。"
+sources = ["S1"]
+
+[[obligations]]
+text = "不作无限定的笼统环保声明：笼统宣称产品对环境有益，消费者可能理解得很宽，几乎无法证实，所以不应作无限定的笼统声明；要用清楚显著的限定语把声明限于具体益处。不说明认证依据的环保认证或印章也会被当作笼统声明。"
+sources = ["S1"]
+
+[[points]]
+kind = "声明"
+text = "再生成分：只有整件产品或包装（次要附带部件除外）都由再生材料制成，才能作无限定的再生成分声明；部分再生的要清楚标出再生材料占成品或包装的重量比例。工业前（pre-consumer）材料要能证明本来会进入废弃物流。"
+sources = ["S1"]
+
+[[points]]
+kind = "声明"
+text = "可降解、可回收：无限定的可降解（含生物降解）声明要有证据证明整件产品在惯常处置后短时间内完全分解，进入填埋、焚烧或回收设施的产品作无限定可降解声明属欺骗；可回收声明要看回收设施是否覆盖销售地至少 60% 的消费者或社区，不足的要限定。"
+sources = ["S1"]
+
+[[points]]
+kind = "声明"
+text = "不含、无毒、可再生材料：「不含某物质」声明不得误导，含有风险相近的替代物质或该品类本来就不用该物质时，真实的声明也可能是欺骗；「无毒」通常被理解为对人和环境都无毒，要有相应科学证据；「可再生材料」声明宜写明是什么材料、为什么可再生，非全部由可再生材料制成的要限定。"
+sources = ["S1"]
+
+[[points]]
+kind = "认证"
+text = "认证和印章：使用第三方认证机构的名称、标志或印章可能构成背书，应符合 FTC 背书指南（16 CFR 255）；有第三方认证不免除营销者对认证所传达各项声明的举证义务。"
+sources = ["S1"]
+
+[[pending]]
+stage = "proposed"
+text = "定期审查：FTC 2022-12-20 按十年一次的审查安排就本指南征求意见，询问应保留、修改还是撤销（87 FR 77766），评论期延长至 2023-04-24（88 FR 7656）；2023-05-23 举办 recyclable 声明研讨会（FR 2023-04589）。截至 2026-12-25，在 FR 查不到修订文本或审查结论；现行文本不变。"
+sources = ["S5", "S6", "S7"]
+
+[[not_found]]
+what = "Green Guides 审查的最新进展（FTC 是否已发布修订稿或结论）只查了 Federal Register，FTC 官网的审查页面未读：www.ftc.gov 代理返回 403。"
+need = "仓库主人在 www.ftc.gov 查看 Green Guides 审查页面（规则审查、征求意见和研讨会资料）；如 FTC 发布修订稿，按监测流程走拟议标记。"
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 260 Guides for the Use of Environmental Marketing Claims（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-260"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：260.1–260.4、260.6、260.8–260.10、260.12、260.13、260.16（例子只作理解，未抄录）。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 260"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=260"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "latest_amendment_date 2016-12-22。"
+
+[[sources]]
+id = "S3"
+title = "FR 2012-24713 Guides for the Use of Environmental Marketing Claims（修订版指南，77 FR 62122 起）"
+url = "https://www.federalregister.gov/d/2012-24713"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR 接口读取元数据：2012-10-11 发布，FR 引用 77 FR 62122；eCFR 本部分出处注明 77 FR 62124（指南正文所在页）。全文页面被机器人验证拦，未读正文。"
+
+[[sources]]
+id = "S4"
+title = "15 U.S.C. 45 Unfair methods of competition unlawful; prevention by Commission（FTC 法第 5 条）"
+url = "https://uscode.house.gov/us/usc/t15/s45/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本（收录至 Public Law 119-162）：(a)(1)。"
+
+[[sources]]
+id = "S5"
+title = "FR 2022-27558 Guides for the Use of Environmental Marketing Claims（定期审查，征求意见，87 FR 77766）"
+url = "https://www.federalregister.gov/d/2022-27558"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR 接口读取元数据和摘要：2022-12-20 发布，按十年审查安排征求是否保留、修改或撤销指南的意见，原评论截止 2023-02-21。全文未读。"
+
+[[sources]]
+id = "S6"
+title = "FR 2023-02354 Guides for the Use of Environmental Marketing Claims（延长评论期，88 FR 7656）"
+url = "https://www.federalregister.gov/d/2023-02354"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR 接口读取元数据：2023-02-06 发布，评论截止改为 2023-04-24。"
+
+[[sources]]
+id = "S7"
+title = "FR 2023-04589 Public Workshop Examining Guides for the Use of Environmental Marketing Claims"
+url = "https://www.federalregister.gov/d/2023-04589"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR 接口读取元数据和摘要：2023-03-07 发布，2023-05-23 举办 recyclable 声明公开研讨会；FR 按 16 CFR 260 检索，2023-03-07 之后无新文件（检索日 2026-12-25）。"

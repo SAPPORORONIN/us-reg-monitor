@@ -1,0 +1,131 @@
+# 消费品安全法（CPSA，15 U.S.C. 2051 起）：卡片正文（101 第二步 A 批）。只写 101 要点，不写测试方法细节，不抄原文。
+reg_id = "L-CPSA"
+batch = "101 第二步 A 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：uscode.house.gov 现行文本（收录至 Public Law 119-162，2026-12-17）收录本章；§2064、§2066 最后一次修正为 2008 年 CPSIA（Pub. L. 110-314），§2068 最后一次修正为 2011 年 Pub. L. 112-28。"
+sources = ["S2", "S3", "S4"]
+
+[[scope]]
+strength = "catch_all"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
+text = "条文不按品类列名，管的是「消费品」：为销售给消费者、或供消费者在住所、学校、娱乐等场合使用而生产或分销的物品及其部件（排除烟草、机动车、农药、药品器械化妆品、食品等）。四个类目的全部子品类都落在这个兜底定义里，所以 §2064 报告、§2066 进口、§2068 禁止行为对成人和儿童产品都适用；具体要满足哪条安全规则，看各规则卡。"
+sources = ["S1", "S2", "S3", "S4"]
+
+[[obligations]]
+text = "报告（§2064(b)）：消费品的制造商、分销商、零售商获知的信息足以合理推断产品不符合适用的消费品安全规则或 CPSC 执行的其他法律下的规则、标准、禁令，或有可能构成重大产品危害的缺陷，或会造成严重伤害、死亡的不合理风险时，须立即通知 CPSC，除非确知 CPSC 已被充分告知。报告时限和内容的细则见 16 CFR 1115。"
+sources = ["S2"]
+
+[[obligations]]
+text = "纠正措施（§2064(c)(d)）：CPSC 经听证认定产品构成重大产品危害后，可命令制造商、分销商或零售商停止分销、通知供应链和公众（含网站和第三方网店）、维修、更换或退款，并提交行动计划报批；消费者获得补救不得被收费。"
+sources = ["S2"]
+
+[[obligations]]
+text = "禁止行为（§2068(a)）：不得销售、许诺销售、为销售而制造、在商业中分销或进口不符合适用安全规则（含 CPSC 执行的其他法律下的规则）的产品、受 §2061 或 §2064 命令约束或处于已公告自愿纠正行动中的产品、FHSA 下的被禁危险物质；不得不出具证书或出具虚假证书、违反追踪标签要求、不提供 §2064(b) 信息、拒绝记录检查，不得对第三方检测机构施加不当影响或拆分儿童产品批量以规避第三方检测。"
+sources = ["S4"]
+
+[[obligations]]
+text = "进口（§2066(a)）：进口消费品有下列情形之一须拒绝入境：不符合适用安全规则；缺少本法或 CPSC 执行的其他法律要求的证书、证书虚假，或缺少 §2063 要求的标签或证书（含追踪标签）；已被认定为迫切危险产品；有构成重大产品危害的缺陷；制造商不遵守检查与记录要求。被拒产品除经财政部批准出口（并在批准后 90 日内出口）外须销毁，仓储、销毁等费用由货主或收货人承担。"
+sources = ["S3"]
+
+[[points]]
+kind = "申报"
+text = "诉讼信息报告（§2084）：同一型号消费品在一个法定 24 个月期间内，有至少 3 起因死亡或严重人身伤害提起的民事诉讼以和解或原告胜诉结束的，制造商须在第 3 起结束后 30 日内向 CPSC 报告每起诉讼，此后同期再有的也在 30 日内报告；报告不视为承认责任，不要求报和解金额。"
+sources = ["S7"]
+
+[[points]]
+kind = "认证"
+text = "证书：受安全规则约束的产品，制造商（贴牌产品还包括贴牌方）须出具合规证书，儿童产品须先经第三方检测；证书条款编在本章 §2063（由 CPSIA 修订），详见 L-CPSIA 卡和 16 CFR 1107、1110。持有依 §2063(a) 签发的证书，或善意依赖制造商、分销商关于产品不受安全规则约束的陈述者，除非明知不合规，不因 §2068(a)(1)(2) 违法（§2068(b)）。"
+sources = ["S4", "S6"]
+
+[[points]]
+kind = "进口"
+text = "进口样品与整改：海关应 CPSC 要求无偿提供进口样品，货主或收货人可要求听证；可通过修改达标的产品，经 CPSC 同意可在担保下放行整改，整改受 CPSC 和财政部监督，改不好仍拒绝入境，CPSC 可要求重新交回海关并扣押。"
+sources = ["S3"]
+
+[[points]]
+kind = "记录"
+text = "进口产品的制造商须遵守 §2065 的检查与记录要求；不遵守者由 CPSC 通报财政部，其产品可被拒绝入境（§2066(g)、§2066(a)(5)）。拒绝建立、保存或提供记录、拒绝检查本身也是禁止行为（§2068(a)(3)）。"
+sources = ["S3", "S4"]
+
+[[pending]]
+stage = "published"
+text = "CPSC 2026-11-27 公告（91 FR 76758）：§2069 民事罚款上限按通胀调整为每次违法 140,000 美元、相关系列违法合计 20,350,000 美元，适用于 2027-01-01 以后发生的违法；此前适用 2021-12-01 公告的 120,000 美元和 17,150,000 美元。法定基数（100,000 美元、15,000,000 美元）和每五年调整一次的规定见 §2069(a)。"
+sources = ["S5", "S8"]
+
+[[not_found]]
+what = "FR 2026-24153（罚款上限调整公告）全文本批未读：federalregister.gov 全文页面被拦截（跳转到 unblock.federalregister.gov），只读了 FR API 的元数据和摘要。"
+need = "公告全文：https://www.federalregister.gov/d/2026-24153 （或 govinfo 上 91 FR 76758 的 PDF），由仓库主人下载核对金额和适用日期。"
+
+[[sources]]
+id = "S1"
+title = "15 U.S.C. 2052 Definitions（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2052/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 uscode.house.gov 现行文本（收录至 Public Law 119-162）：(a)(5) consumer product 定义及排除项。"
+
+[[sources]]
+id = "S2"
+title = "15 U.S.C. 2064 Substantial product hazards（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2064/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)–(e)、出处注（最后修正 Pub. L. 110-314，2008）。"
+
+[[sources]]
+id = "S3"
+title = "15 U.S.C. 2066 Imported products（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2066/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)–(g)、出处注（最后修正 Pub. L. 110-314，2008）。"
+
+[[sources]]
+id = "S4"
+title = "15 U.S.C. 2068 Prohibited acts（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2068/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)(1)–(16)、(b)、出处注（最后修正 Pub. L. 112-28，2011）。"
+
+[[sources]]
+id = "S5"
+title = "15 U.S.C. 2069 Civil penalties（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2069/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)(1)、(a)(3) 通胀调整规定。"
+
+[[sources]]
+id = "S6"
+title = "15 U.S.C. 2063 Product certification and labeling（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2063/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)(1)(2) 证书与第三方检测要求。"
+
+[[sources]]
+id = "S7"
+title = "15 U.S.C. 2084 Information reporting（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2084/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)–(e)。"
+
+[[sources]]
+id = "S8"
+title = "CPSC：Civil Penalties; Notice of Adjusted Maximum Amounts（FR 2026-24153，91 FR 76758，2026-11-27）"
+url = "https://www.federalregister.gov/d/2026-24153"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要（effective_on 2027-01-01，摘要列明 2021 年与本次金额）；全文页面被拦截未读，见 not_found。"

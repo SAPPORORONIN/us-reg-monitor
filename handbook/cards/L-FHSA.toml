@@ -1,0 +1,146 @@
+# 联邦危险物质法（FHSA，15 U.S.C. 1261 起）：卡片正文（101 第二步 A 批）。只写法律层义务和边界，规则细节见 16 CFR 1500 卡，不写测试方法。
+reg_id = "L-FHSA"
+batch = "101 第二步 A 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：uscode.house.gov 现行文本（收录至 Public Law 119-162，2026-12-17）收录本章；§1261、§1263 和 §1264 罚款条款最后一次修正为 2008 年 CPSIA（Pub. L. 110-314）。实施规则在 16 CFR 1500 起各部分。"
+sources = ["S1", "S2", "S4", "S8"]
+
+[[scope]]
+strength = "catch_all"
+subcats = ["AP-01", "AP-02", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "AC-01", "AC-03", "AC-04"]
+text = "条文不按品类列名。成人和一般用途产品只有本身成为「危险物质」时才受本法约束：有毒、腐蚀、刺激、强致敏、易燃或可燃、会产生压力的物质或混合物，在通常或可合理预见的搬运使用中（包括儿童可合理预见的误食）可能造成重大伤害或疾病；供家用的危险物质须按法定标签，经规则认定标签不足以防护的可被列为被禁危险物质。"
+sources = ["S1"]
+
+[[scope]]
+strength = "catch_all"
+subcats = ["AP-03", "AP-04", "AP-05", "HT-08", "HT-09", "AC-02", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
+text = "条文不按品类列名。供儿童使用的玩具或其他物品，本身是危险物质、或含有儿童可接触的危险物质、或经 CPSC 规则认定有电气、机械、热危害的，属被禁危险物质，不能靠加警示上市；含铅超限的儿童产品也按被禁危险物质处理（15 U.S.C. 1278a）。14 岁以上定位的收藏品是否属「供儿童使用」要逐款判断。"
+sources = ["S1", "S3", "S6"]
+
+[[obligations]]
+text = "禁止行为（§1263）：不得把误标危险物质或被禁危险物质引入或交付引入州际商业，不得在州际商业中接收后再交付；不得在州际运输中或运抵后待售期间涂改、去除标签致其成为误标或被禁物质；不得提供虚假担保书、拒绝检查和查阅记录、用食品药品化妆品容器装危险物质、不履行出口通知义务。"
+sources = ["S2"]
+
+[[obligations]]
+text = "标签（§1261(p)）：供家用或儿童使用的危险物质须有醒目、用英文写的标签：制造商、包装商、分销商或销售商名称和营业地点；危险物质或主要致害成分的通用名或化学名；信号词 DANGER（极易燃、腐蚀、剧毒）或 WARNING、CAUTION；主要危险说明；防护措施；必要时急救说明；剧毒物加 POISON；特殊搬运储存说明；「Keep out of the reach of children」或等效语句。标签醒目程度等细则见 16 CFR 1500.121 起。"
+sources = ["S1", "S8"]
+
+[[obligations]]
+text = "被禁儿童用品（§1261(q)(1)(A)、§1262(e)）：CPSC 以规则认定有电气、机械、热危害的玩具和儿童物品，列表见 16 CFR 1500.18；机械危害包括断裂、碎裂、拆解、尖点、边缘、开口、可被吸入或吞咽等。功能上必须含危险物质或必然有相关危害、附有充分安全说明、供足够成熟儿童使用的物品（如化学套装）可由规则豁免（见 16 CFR 1500.85、1500.86）。"
+sources = ["S1", "S3", "S8"]
+
+[[obligations]]
+text = "进口（§1273(a)–(c)）：海关应 CPSC 要求提供进口危险物质样品，货主或收货人可陈述意见；认定为误标、被禁或装在食品药品化妆品容器中的，拒绝入境，被拒货物未在拒绝通知后 90 日内（或获准延长期内）出口的由财政部销毁；可通过重贴标签等整改达标的，可在担保下延后决定、监督整改；监督整改、销毁、仓储等费用由货主或收货人承担。进口程序细则见 16 CFR 1500.265–1500.272。"
+sources = ["S5", "S8"]
+
+[[points]]
+kind = "声明"
+text = "担保书（§1264(b)、§1263(d)）：从美国境内人士处善意取得危险物质，并持有其签名、载明姓名和地址、保证物质不是误标或被禁危险物质的担保书者，不因 §1263(a) 受刑事处罚；提供虚假担保书本身是禁止行为。担保书可以是单批或一般持续形式，建议格式见 16 CFR 1500.212。"
+sources = ["S2", "S4", "S8"]
+
+[[points]]
+kind = "申报"
+text = "出口通知（§1273(d)）：出口误标或被禁危险物质前至少 30 天，须向 CPSC 提交出口声明，写明预计装运日期、目的国和港口、数量等，CPSC 会通知目的国政府；未通知属禁止行为（§1263(i)）。"
+sources = ["S2", "S5"]
+
+[[points]]
+kind = "认证"
+text = "证书：本法下的规则、禁令属「CPSC 执行的其他法律」下的规则，受其约束的产品须按 15 U.S.C. 2063(a) 出具合规证书；儿童产品安全规则明确包括宣布产品为被禁危险物质的规则，儿童产品须经第三方检测（见 L-CPSIA 卡、16 CFR 1107、1110）。"
+sources = ["S7"]
+
+[[points]]
+kind = "记录"
+text = "须允许 CPSC 依法进入检查，并允许查阅、复制有关记录；拒绝属禁止行为（§1263(e)）。善意接收者被要求时须提供供货人名称地址和相关单据，否则不能免于 §1263(c) 的刑事责任（§1264(b)(1)）。"
+sources = ["S2", "S4"]
+
+[[pending]]
+stage = "published"
+text = "CPSC 2026-11-27 公告（91 FR 76758）：§1264(c) 民事罚款上限按通胀调整为每次违法 140,000 美元、相关系列违法合计 20,350,000 美元，适用于 2027-01-01 以后发生的违法；此前适用 2021-12-01 公告的 120,000 美元和 17,150,000 美元。法定基数（100,000 美元、15,000,000 美元）和每五年调整一次的规定见 §1264(c)(1)(6)。"
+sources = ["S4", "S9"]
+
+[[not_found]]
+what = "FR 2026-24153（罚款上限调整公告）全文本批未读：federalregister.gov 全文页面被拦截（跳转到 unblock.federalregister.gov），只读了 FR API 的元数据和摘要。"
+need = "公告全文：https://www.federalregister.gov/d/2026-24153 （或 govinfo 上 91 FR 76758 的 PDF），由仓库主人下载核对金额和适用日期。"
+
+[[sources]]
+id = "S1"
+title = "15 U.S.C. 1261 Definitions（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s1261/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (f) hazardous substance、(p) misbranded、(q) banned、(r)–(t) 电气机械热危害定义和出处注（最后修正 Pub. L. 110-314，2008）。"
+
+[[sources]]
+id = "S2"
+title = "15 U.S.C. 1263 Prohibited acts（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s1263/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)–(k) 和出处注（最后修正 Pub. L. 110-314，2008）。"
+
+[[sources]]
+id = "S3"
+title = "15 U.S.C. 1262 Declaration of hazardous substances（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s1262/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "核对 (e) 儿童玩具和物品的规则授权（节标题和款项位置）。"
+
+[[sources]]
+id = "S4"
+title = "15 U.S.C. 1264 Penalties; exceptions（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s1264/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)–(c)，含 (c)(6) 通胀调整规定和出处注。"
+
+[[sources]]
+id = "S5"
+title = "15 U.S.C. 1273 Imports（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s1273/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)–(d)。"
+
+[[sources]]
+id = "S6"
+title = "15 U.S.C. 1278a Children's products containing lead; lead paint rule（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s1278a/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)(1)：超限含铅儿童产品按 FHSA 被禁危险物质处理。"
+
+[[sources]]
+id = "S7"
+title = "15 U.S.C. 2063 Product certification and labeling（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2063/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)(1)(2) 和 (f)(1) children's product safety rule 定义。"
+
+[[sources]]
+id = "S8"
+title = "16 CFR part 1500 Hazardous Substances and Articles; Administration and Enforcement Regulations（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1500"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：核对 1500.18、1500.85、1500.86、1500.121、1500.212、1500.265–1500.272 的节标题和适用对象。"
+
+[[sources]]
+id = "S9"
+title = "CPSC：Civil Penalties; Notice of Adjusted Maximum Amounts（FR 2026-24153，91 FR 76758，2026-11-27）"
+url = "https://www.federalregister.gov/d/2026-24153"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要（effective_on 2027-01-01，摘要列明 CPSA、FHSA、FFA 罚款上限的 2021 年与本次金额）；全文页面被拦截未读，见 not_found。"
