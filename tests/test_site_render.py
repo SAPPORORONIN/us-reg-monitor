@@ -128,6 +128,11 @@ class SiteFromFixture(unittest.TestCase):
         self.assertIn("不是 GitHub issue 开着的数量", idx)
         self.assertNotIn("P1 未结", idx)
 
+    def test_auto_close_from_closed_jsonl_is_shown(self):
+        page = (self.out / "r" / "fr_2026-15628.html").read_text(encoding="utf-8")
+        self.assertIn("已由监测自动关闭", page)
+        self.assertIn("/issues/7", page)
+
     def test_build_json(self):
         b = load(self.out / "data" / "build.json")
         self.assertEqual(b["data_as_of"], self.model["meta"]["generated_at"])

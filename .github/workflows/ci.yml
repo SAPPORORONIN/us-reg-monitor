@@ -1,5 +1,5 @@
 name: ci
-# 每次推送和合并请求都跑：单元测试、故障注入、验收回测 A/B/C、配置检查（含 eCFR 在线核对）。只读，不写数据、不开 issue。
+# 每次推送和合并请求都跑：单元测试、故障注入、验收回测 A/B/C、配置检查（含 eCFR 在线核对）、看板构建自检。只读，不写数据、不开 issue、不发布网站。
 on:
   push:
   pull_request:
@@ -21,3 +21,5 @@ jobs:
         run: python -m monitor check-config
       - name: 配置检查（在线：每个 CFR 部分在 eCFR 当前目录中存在，FR 机构 slug 有效）
         run: python -m monitor check-config --online
+      - name: 看板构建自检（用仓库里的数据构建一次，不发布）
+        run: python -m monitor site --out site --check

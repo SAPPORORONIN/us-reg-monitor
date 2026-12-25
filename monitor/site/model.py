@@ -172,13 +172,15 @@ def _category_keys(ev: dict) -> list[str]:
 
 
 def _outbox(data_dir: Path) -> tuple[dict[str, int], list[dict]]:
-    """record_id -> issue number (create/comment rows), plus the auto-close log."""
+    """record_id -> issue number (outbox/published.jsonl: create / comment rows), plus the auto-close log
+    (outbox/closed.jsonl, written by issues.auto_close). Whether an issue is open now is not in the data."""
     issues, closes = {}, []
     for row in read_jsonl(data_dir / "outbox" / "published.jsonl"):
         rid = row.get("record_id") or str(row.get("event_id") or "").split("/", 1)[0]
         if row.get("issue") and row.get("action") in ("create", "comment", "already_published"):
             issues.setdefault(rid, int(row["issue"]))
-        if row.get("action") == "auto_close" and row.get("issue"):
+    for row in read_jsonl(data_dir / "outbox" / "closed.jsonl"):
+        if row.get("action") == "auto_close" and row.get("issue") and row.get("record_id"):
             closes.append(row)
     return issues, closes
 

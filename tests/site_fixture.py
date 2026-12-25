@@ -70,6 +70,11 @@ def build(tmp: Path, *, hostile: bool = False) -> tuple[Path, Path]:
 
     append_jsonl(data / "outbox" / "published.jsonl",
                  [{"action": "create", "at": "2026-12-25T01:00:05Z", "event_id": "fr:2026-23435/published", "issue": 1}])
+    if hostile:
+        # 合成：an auto-close row as issues.auto_close writes it (outbox/closed.jsonl)
+        append_jsonl(data / "outbox" / "closed.jsonl",
+                     [{"action": "auto_close", "at": "2026-12-25T01:00:06Z", "issue": 7, "reason": "withdrawn",
+                       "record_id": "fr:2026-15628"}])
     return data, cal
 
 
