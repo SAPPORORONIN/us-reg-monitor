@@ -4,15 +4,18 @@ Every table is generated from handbook/ (monitor.handbook.data); nothing is writ
 monitor pages: pre-rendered HTML that reads fully without JavaScript, no library, no request to another host, every
 text escaped, every outside link through model.safe_url (official hosts from handbook/sources.toml).
 
-Step 1 shows the skeleton data only (core obligation in one sentence, applicability strength, monitor status and
-flags); the card bodies are filled in step 2.
+Step 1 shows the skeleton data (core obligation in one sentence, applicability strength, monitor status and flags).
+Step 2 adds the card bodies from handbook/cards/<REG>.toml batch by batch (applicability and boundary conditions per
+strength, core obligations, testing / certification / labeling points, current status next to the live monitor flags,
+pending changes kept apart from current law, what could not be found, the source register); a card not filled yet says so.
 """
 from __future__ import annotations
 
 from collections import Counter
 
-from ..handbook.data import (APPLIES, CATEGORIES, CATEGORY_LABEL, CELL_INFO, LAYERS, MARKERS, MATERIAL_TRIGGER,
-                             MONITOR_STATUS, UNVERIFIED, Handbook, cfr_link_keys, key_label)
+from ..handbook.data import (APPLIES, CATEGORIES, CATEGORY_LABEL, CELL_INFO, CHANNELS, EVIDENCE, LAYERS, MARKERS,
+                             MATERIAL_TRIGGER, MONITOR_STATUS, PENDING_STAGES, UNVERIFIED, Handbook, cfr_link_keys,
+                             key_label)
 from ..handbook.flags import STAGES, flag_summary
 
 HB = "handbook/"
@@ -57,6 +60,7 @@ def handbook_view(hb: Handbook, flags: dict, records: dict) -> dict:
                      "link_keys": {"cfr": cfr_link_keys(r["monitor_keys"]), "categories": list(r["category_tags"])},
                      "materials": [m for m in hb.material_links if m["reg_id"] == r["id"]],
                      "status_label": MONITOR_STATUS[r["monitor_status"]]["label"],
+                     "card": hb.cards.get(r["id"]),
                      "applies_to": [s for s, c in sorted(cells.items()) if c["strength"] in APPLIES]})
     by_record: dict[str, list[dict]] = {}
     for r in regs:
@@ -77,6 +81,7 @@ def handbook_view(hb: Handbook, flags: dict, records: dict) -> dict:
         "material_links": hb.material_links, "california": hb.california.get("laws", []),
         "deep": hb.deep_handbooks(), "flag_summary": flag_summary(flags), "by_record": by_record,
         "cfr_cards": cfr_cards,
+        "filled": [r["id"] for r in regs if r["card"]],
         "counts": {"cells": Counter(c["strength"] for c in hb.matrix), "status": Counter(r["monitor_status"] for r in hb.regs),
                    "layer": Counter(r["layer"] for r in hb.regs), "state_groups": sum(1 for r in hb.regs if r["id"].startswith("S-")),
                    "boundary": sum(1 for c in hb.matrix if "boundary" in c["markers"])},
@@ -191,6 +196,7 @@ def page_index(model: dict) -> str:
 <a class="card" href="matrix.html"><b>{len(view["subcategories"])}</b><span>个子品类（4 个类目）</span></a>
 <a class="card" href="matrix.html"><b>{sum(cells.values())}</b><span>格适用矩阵</span></a>
 <a class="card" href="gaps.html"><b>{c["status"].get("config_only", 0) + c["status"].get("no_source", 0)}</b><span>部不在监测范围（缺口表）</span></a>
+<a class="card" href="regs.html"><b>{len(view["filled"])}</b><span>张法规卡已填正文（共 {n_regs} 张）</span></a>
 <a class="card" href="#flags"><b>{len(fs["flagged_cards"])}</b><span>张法规卡有监测标记</span></a>
 </section>"""
     dist = "、".join(f'{CELL_INFO[k]["label"]} {cells.get(k, 0)}' for k in CELL_ORDER)
@@ -359,6 +365,7 @@ def page_reg(model: dict, reg: dict) -> str:
                    f'{cell_badge(m, with_note=False)} {e(m["note"])}</li>' for m in reg["materials"])
     lk = reg["link_keys"]
     body = f"""<div class="tw"><table class="facts">{facts_html}</table></div>
+{card_body(model, reg)}
 <h2>监测</h2>
 <p>监测状态：{status_badge(reg["monitor_status"])}</p>
 <p>监测编号（原文：{e(reg["monitor_key_text"])}）：</p><ul>{keys}</ul>
@@ -372,10 +379,82 @@ def page_reg(model: dict, reg: dict) -> str:
 {"".join(blocks)}
 {f'<h2>材料/构造触发</h2><ul>{mats}</ul>' if mats else ""}
 <h2>联动键（为 cpsc-cases 预留，本批不联动）</h2>
-<ul><li>CFR 编号：{e("、".join(lk["cfr"]) or "（本卡没有 CFR 编号）")}</li><li>品类标签：{e("、".join(f"{c}（{SCOPE_LABEL[c]}）" for c in lk["categories"]))}</li></ul>
-<h2>正文</h2>
-<p class="note">第二步填：适用品类与边界条件（年龄、尺寸、材料、用途）、核心义务、测试/认证/标签要求要点、生效与修订状态、来源登记。不写测试方法细节，不抄标准原文。</p>"""
+<ul><li>CFR 编号：{e("、".join(lk["cfr"]) or "（本卡没有 CFR 编号）")}</li><li>品类标签：{e("、".join(f"{c}（{SCOPE_LABEL[c]}）" for c in lk["categories"]))}</li></ul>"""
     return hb_frame(model, reg["page"], f'{reg["id"]} {reg["name"]}', body, depth=2)
+
+
+def _refs(ids: list[str]) -> str:
+    e = _r().e
+    return " ".join(f'<a class="ref" href="#src-{e(i)}">［{e(i)}］</a>' for i in ids)
+
+
+def _flag_line(reg: dict) -> str:
+    e = _r().e
+    if reg["flags"]:
+        items = "；".join(f'<span class="fl fl-{e(f["stage"])}">{e(f["stage_label"])}</span>（{e(f["record_id"])}）' for f in reg["flags"])
+        return f'<p>监测标记：{items}。正文还没按这项变化改写，以监测标记和官方原文为准，<a href="#flags">看监测标记</a>。</p>'
+    if reg["monitor_status"] == "in_scope":
+        return '<p class="note">监测标记：目前没有待更新的标记（本卡编号在监测范围里，变化会自动标在<a href="#flags">这里</a>）。</p>'
+    return ('<p class="note">监测标记：目前没有标记；本卡编号还不在监测范围里，监测不会主动发现它的变化'
+            '（见<a href="../gaps.html">缺口表</a>）。</p>')
+
+
+def _sub_links(ids: list[str]) -> str:
+    e = _r().e
+    return "、".join(f'<a href="../sub/{e(x)}.html">{e(x)}</a>' for x in ids)
+
+
+def card_body(model: dict, reg: dict) -> str:
+    """The card body (step 2) from handbook/cards/<REG>.toml; strengths kept apart, every line with its sources."""
+    r = _r()
+    e, repo = r.e, model["meta"]["repo"]
+    card = reg["card"]
+    if not card:
+        return ('<h2>正文</h2><p class="note">本卡正文还没有填，排在后续批次（101 第二步分批填卡）。'
+                '现在只有上面的骨架数据：核心义务一句话、适用强度、监测状态。</p>')
+    order = {k: i for i, k in enumerate(CELL_ORDER)}
+    scope = sorted(card["scope"], key=lambda it: order[it["strength"]])
+    scope_rows = "".join(
+        f'<tr><td>{cell_badge({"strength": it["strength"], "markers": [], "note": ""}, with_note=False)} '
+        f'{e(CELL_INFO[it["strength"]]["label"])}</td><td>{_sub_links(it["subcats"])}</td>'
+        f'<td>{e(it["text"])} {_refs(it["sources"])}</td></tr>' for it in scope)
+    obligations = "".join(f'<li>{e(it["text"])} {_refs(it["sources"])}</li>' for it in card["obligations"])
+    if card.get("points"):
+        points = "<ul>" + "".join(f'<li><b>{e(it["kind"])}</b>：{e(it["text"])} {_refs(it["sources"])}</li>'
+                                  for it in card["points"]) + "</ul>"
+    else:
+        points = f'<p>{e(card.get("points_none", ""))}</p>'
+    pending = "".join(f'<li><span class="fl fl-{e(it["stage"])}">{e(PENDING_STAGES[it["stage"]])}</span> '
+                      f'{e(it["text"])} {_refs(it["sources"])}</li>' for it in card.get("pending", []))
+    not_found = "".join(f'<li><b>查不到：</b>{e(it["what"])}<br><span class="muted">需要：{e(it["need"])}</span></li>'
+                        for it in card.get("not_found", []))
+    urls, links = set(), []
+    for u in [reg["official_url"]] + reg["other_official_urls"] + [s["url"] for s in card["sources"]]:
+        if u not in urls and "/api/" not in u:
+            urls.add(u)
+            links.append(r.link(u, u, repo) or e(u))
+    src_rows = "".join(
+        f'<tr id="src-{e(s["id"])}"><td>{e(s["id"])}</td><td>{r.link(s["url"], s["title"], repo) or e(s["title"])}</td>'
+        f'<td>{e(s["accessed"])}</td><td>{e(s["kind"])}<br><span class="muted">{e(EVIDENCE[s["kind"]])}</span></td>'
+        f'<td>{e(s["channel"])}<br><span class="muted">{e(CHANNELS[s["channel"]])}</span></td><td>{e(s.get("note", ""))}</td></tr>'
+        for s in card["sources"])
+    return f"""<h2 id="body">正文</h2>
+<p class="note">{e(card["batch"])}，{e(card["updated_on"])} 填。每句后面的［S1］指向本卡来源登记；只写 101 要点，不写测试方法细节，不抄标准原文；适用范围按强度分开写，和矩阵逐格一致。</p>
+<h3>现行状态</h3>
+<p>{e(card["status"]["text"])} {_refs(card["status"]["sources"])}</p>
+{_flag_line(reg)}
+{f'<h3>已发布未生效、拟议中的变化（不是现行要求）</h3><ul>{pending}</ul>' if pending else ""}
+<h3>适用品类与边界条件</h3>
+<div class="tw"><table><tr><th>强度</th><th>子品类</th><th>边界条件</th></tr>{scope_rows}</table></div>
+<h3>核心义务</h3>
+<ul>{obligations}</ul>
+<h3>检测、认证、标签要点</h3>
+{points}
+{f'<h3>查不到、待核实</h3><ul>{not_found}</ul>' if not_found else ""}
+<h3>官方链接</h3>
+<ul>{"".join(f"<li>{x}</li>" for x in links)}</ul>
+<h3 id="sources">来源登记（{len(card["sources"])} 条）</h3>
+<div class="tw"><table><tr><th>编号</th><th>来源</th><th>读取日期</th><th>证据强度</th><th>取得方式</th><th>读了什么</th></tr>{src_rows}</table></div>"""
 
 
 def page_regs(model: dict) -> str:
@@ -385,7 +464,7 @@ def page_regs(model: dict) -> str:
     for reg in view["regs"]:
         a = r.attrs(kind="reg", layer=reg["layer"], status=reg["monitor_status"], level=reg["level"],
                     flag="1" if reg["flags"] else "0", cat=reg["category_tags"])
-        rows.append(f'<tr{a}><td>{reg_link(reg, "../", name=False)}</td><td>{e(reg["name"])}</td><td>{e(reg["citation"])}</td>'
+        rows.append(f'<tr{a}><td>{reg_link(reg, "../", name=False)}</td><td>{e(reg["name"])}</td><td>{"已填" if reg["card"] else "未填"}</td><td>{e(reg["citation"])}</td>'
                     f'<td>{e(reg["agency"])}</td><td>{e(reg["level"])}</td><td>{e(LAYERS[reg["layer"]])}</td>'
                     f'<td>{e(reg["core_obligation"])}</td><td>{e("、".join(reg["key_labels"]))}</td>'
                     f'<td>{status_badge(reg["monitor_status"])} {flag_badges(reg, "../")}</td>'
@@ -401,7 +480,7 @@ def page_regs(model: dict) -> str:
                       f'<span class="count" data-count-for="regs">显示 {len(rows)} 条（共 {len(rows)} 条）</span>')
     body = f"""<p class="note">{e(model["handbook"]["meta"].get("state_layer_note", ""))}</p>
 {bar}
-<div class="tw"><table id="regs" data-filter-table><tr><th>ID</th><th>名称</th><th>引用</th><th>机构</th><th>层级</th><th>层</th><th>核心义务（一句话）</th><th>监测编号</th><th>监测</th><th>官方</th></tr>{"".join(rows)}</table></div>"""
+<div class="tw"><table id="regs" data-filter-table><tr><th>ID</th><th>名称</th><th>正文</th><th>引用</th><th>机构</th><th>层级</th><th>层</th><th>核心义务（一句话）</th><th>监测编号</th><th>监测</th><th>官方</th></tr>{"".join(rows)}</table></div>"""
     return hb_frame(model, f"{HB}regs.html", "法规清单", body, depth=1)
 
 
@@ -444,12 +523,16 @@ def page_crosscut(model: dict) -> str:
             cnt = Counter(reg["cells"][s["id"]]["strength"] for s in view["subcategories"] if s["category"] == cat["code"])
             cells.append("<td>" + " ".join(f'<span class="st st-{k}">{e(CELL_INFO[k]["short"])}</span>{cnt[k]}' for k in CELL_ORDER if cnt.get(k)) + "</td>")
         notes = sorted({c["note"] for c in reg["cells"].values() if c["note"]})
-        rows.append(f'<tr><td>{reg_link(reg, "../")}</td>{"".join(cells)}<td>{e("；".join(notes))}</td><td>{status_badge(reg["monitor_status"])} {flag_badges(reg, "../")}</td></tr>')
+        body_cell = (f'<a href="../{e(reg["page"])}#body">已填</a>' if reg["card"] else '<span class="muted">未填</span>')
+        rows.append(f'<tr><td>{reg_link(reg, "../")}</td><td>{body_cell}</td>{"".join(cells)}<td>{e("；".join(notes))}</td><td>{status_badge(reg["monitor_status"])} {flag_badges(reg, "../")}</td></tr>')
     head = "".join(f'<th>{e(c["label"])} {e(c["code"])}</th>' for c in view["categories"])
+    n_cross = sum(1 for g in view["regs"] if g["layer"] == "crosscut")
+    n_cross_filled = sum(1 for g in view["regs"] if g["layer"] == "crosscut" and g["card"])
     body = f"""<p>横切层 {sum(1 for g in view["regs"] if g["layer"] == "crosscut")} 部：CPSIA 通用要求（儿童产品定义、第三方检测、证书、实验室）、报告与罚款、标签（纤维、护理、美国制造、环保声明、原产地标记）、进口（UFLPA、强迫劳动、纺织品原产地）、化学品（TSCA、PFAS 申报、65 号提案、州 PFAS、州儿童化学品、州包装重金属）。
 跨品类，只在这里列一次，不在各品类下重复。格子里的数字是该类目子品类中各强度的个数，逐格见法规卡。</p>
+<p class="note">正文已填 {n_cross_filled} / {n_cross} 部（适用品类与边界条件、核心义务、检测认证标签要点、现行状态、来源登记都在法规卡上）；未填的排在后续批次。</p>
 {legend()}
-<div class="tw"><table><tr><th>法规</th>{head}<th>触发条件和依据</th><th>监测</th></tr>{"".join(rows)}</table></div>"""
+<div class="tw"><table><tr><th>法规</th><th>正文</th>{head}<th>触发条件和依据</th><th>监测</th></tr>{"".join(rows)}</table></div>"""
     return hb_frame(model, f"{HB}crosscut.html", "横切层", body, depth=1)
 
 
