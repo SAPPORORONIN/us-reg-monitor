@@ -8,6 +8,10 @@ Files (all in handbook/, the only source for the handbook pages):
   california.json   California single-state laws: listed with their status, not in the matrix (JAX 2026-12-25)
   flag-acks.json    monitor flags cleared by a reviewed rewrite batch (empty until step 2)
   sources.toml      provenance, official link hosts allowed on handbook pages, deep handbook links
+  cards/<REG>.toml  card bodies (step 2), one file per regulation, filled batch by batch: applicability and boundary
+                    conditions per strength (明 / 推 / 兜 / 材 / 待 kept apart, consistent with the matrix), core
+                    obligations, testing / certification / labeling points, current status, pending changes (never
+                    written as current law), what could not be found, and the source register
 
 Facts in these files come from the skeleton research (official sources, evidence noted per entry). This module only
 reads them; it never fills in or changes a fact.
@@ -60,6 +64,18 @@ MONITOR_STATUS = {
     "no_source": {"label": "没有来源", "symbol": "✗"},
 }
 SYMBOL_TO_STATUS = {v["symbol"]: k for k, v in MONITOR_STATUS.items()}
+
+# Card bodies (step 2). Evidence strength of a source follows from its kind (JAX 2026-12-25: official originals only;
+# secondary summaries are leads, never a source on a card).
+EVIDENCE = {
+    "条文原文": "强：法律、法规条文（U.S. Code、eCFR、州法典或法案文本）",
+    "FR 原文": "强：Federal Register 原文（规则正文、序言、通知）",
+    "法院判决": "强：法院判决原文",
+    "机构官网": "中：主管机构官网页面或指南（官方，但不是条文）",
+}
+CHANNELS = {"在线读取": "本批联网读取官方网站", "仓库主人下载件": "仓库主人从官方网站下载后交来（下载件不入库，只以链接引用）"}
+POINT_KINDS = ("检测", "认证", "标签", "申报", "记录", "进口", "声明")
+PENDING_STAGES = {"proposed": "拟议中，未生效（不是现行要求）", "published": "已发布，尚未生效（不是现行要求）"}
 
 LAYERS = {"crosscut": "横切", "specific": "专属", "material": "材料触发"}
 LAYER_FROM_ZH = {"横切": "crosscut", "专属": "specific", "材料": "material"}
@@ -184,6 +200,8 @@ class Handbook:
     california: dict
     acks: list[dict]
     sources: dict
+    cards: dict = field(default_factory=dict)       # reg_id -> card body (handbook/cards/<reg_id>.toml)
+    card_files: dict = field(default_factory=dict)  # reg_id -> file name, for messages
     reg_by_id: dict = field(default_factory=dict)
     sub_by_id: dict = field(default_factory=dict)
 
@@ -222,6 +240,14 @@ def load_handbook(hb_dir: Path | None = None) -> Handbook:
     cal_path = d / "california.json"
     california = json.loads(cal_path.read_text(encoding="utf-8")) if cal_path.exists() else {"laws": []}
     acks = json.loads((d / "flag-acks.json").read_text(encoding="utf-8"))
+    cards, card_files = {}, {}
+    for path in sorted((d / "cards").glob("*.toml")) if (d / "cards").is_dir() else []:
+        body = tomllib.loads(path.read_text(encoding="utf-8"))
+        key = str(body.get("reg_id") or path.stem)
+        if key in cards:  # the validator reports duplicates by file name
+            key = f"{key}#{path.name}"
+        cards[key], card_files[key] = body, path.name
     return Handbook(meta=tax.get("meta", {}), categories=tax.get("categories", []),
                     subcategories=tax.get("subcategories", []), materials=tax.get("materials", []), regs=regs,
-                    matrix=matrix, material_links=mats, california=california, acks=acks, sources=sources)
+                    matrix=matrix, material_links=mats, california=california, acks=acks, sources=sources, cards=cards,
+                    card_files=card_files)

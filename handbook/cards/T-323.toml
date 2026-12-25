@@ -1,0 +1,116 @@
+# 16 CFR 323 美国制造标签规则：卡片正文（101 第二步 A 批）。只写 101 要点。
+reg_id = "T-323"
+batch = "101 第二步 A 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：FTC 终版规则 2021-07-14 发布（86 FR 37022），2021-08-13 生效；323.6 豁免申请程序 2021-10-29 修订（86 FR 59854）。eCFR 截至 2026-12-22 的现行条文收录本部分，版本记录最近修订日期为 2021-10-29。"
+sources = ["S1", "S2", "S3", "S4"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-06", "TY-05"]
+text = "不分品类，作声明时才适用：产品标签上作无限定的美国原产宣称时适用。323.1(a)「Made in the United States」指任何明示或暗示产品（或其某个部件）为美国原产的无限定表述，包括在美国或 America「制造、生产、建造、创作、手工制作」等说法。不作这类宣称的产品不受本规则约束。"
+sources = ["S1"]
+
+[[obligations]]
+text = "三项条件：标签上标 Made in the United States 的，须同时满足：最终组装或加工在美国；所有重要加工工序在美国；全部或几乎全部原料、部件在美国制造并在美国采购。达不到的标无限定美国制造宣称，属 FTC 法第 5(a)(1) 条下的不公平或欺骗性做法。"
+sources = ["S1"]
+
+[[obligations]]
+text = "邮购宣传材料：邮购目录、邮购宣传材料（印刷或电子形式，让消费者不看实物就下单的）里只要出现把产品标为美国制造的印章、标记、吊牌或戳记，也要符合上面的三项条件。"
+sources = ["S1"]
+
+[[obligations]]
+text = "执行：违反本规则按 FTC 法第 18 条（15 U.S.C. 57a）规则违法处理；明知违反可依 FTC 法第 5(m)(1)(A) 条被追究民事罚款，eCFR 2026-12-22 版 16 CFR 1.98 所载上限为每次违规 53,088 美元（2025-01-17 以后裁定）。"
+sources = ["S1", "S6", "S8"]
+
+[[obligations]]
+text = "与其他法律的关系：本规则不取代其他联邦原产国标签法规；州法与本规则不一致的部分才被取代，州法对消费者保护更强的不算不一致。企业可以向 FTC 申请部分或全部豁免。"
+sources = ["S1"]
+
+[[points]]
+kind = "标签"
+text = "纺织品要叠加看：纺织纤维产品本来就须按 16 CFR 303.33 标原产国，完全在美国用美国材料制成的标 Made in U.S.A.，在美国用进口材料制成的要写成限定说法（如 Made in USA of imported fabric）。作无限定美国制造宣称时，还须满足本规则的三项条件。"
+sources = ["S1", "S7"]
+
+[[points]]
+kind = "声明"
+text = "限定宣称：本规则只管无限定宣称。法律（15 U.S.C. 45a）允许含进口部件的产品在标签上清楚显著地披露进口成分后使用美国制造类标签；限定宣称仍受 FTC 法第 5 条约束，不能误导。"
+sources = ["S1", "S5"]
+
+[[not_found]]
+what = "FTC 关于「几乎全部」（all or virtually all）的解释和限定宣称写法：终版规则前言（86 FR 37022）和 FTC 美国原产宣称执法政策声明、Made in USA 业务指南都未读。FR 全文页面被机器人验证拦，www.ftc.gov 代理返回 403。"
+need = "仓库主人下载 FR 2021-14610 正文（federalregister.gov 或 govinfo.gov）和 www.ftc.gov 上的 Enforcement Policy Statement on U.S. Origin Claims、Complying with the Made in USA Standard。"
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 323 Made in USA Labeling（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-323"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：323.1–323.6。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 323"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=323"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "latest_amendment_date 2021-10-29；另有 2021-08-13 版本。"
+
+[[sources]]
+id = "S3"
+title = "FR 2021-14610 Made in USA Labeling Rule（终版规则，86 FR 37022）"
+url = "https://www.federalregister.gov/d/2021-14610"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR 接口读取元数据：2021-07-14 发布，2021-08-13 生效，RIN 3084-AB64。全文页面被机器人验证拦，未读正文。"
+
+[[sources]]
+id = "S4"
+title = "FR 2021-21824 Procedures for Responding to Petitions for Rulemaking（86 FR 59851 起）"
+url = "https://www.federalregister.gov/d/2021-21824"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR 接口读取元数据：2021-10-29 发布并生效，FR 引用 86 FR 59851，涉及 16 CFR 1、4、306、309、323、500；修订后的 323.6 文本见 eCFR（注明出处 86 FR 59854）。全文未读。"
+
+[[sources]]
+id = "S5"
+title = "15 U.S.C. 45a Labels on products（美国制造标签条款）"
+url = "https://uscode.house.gov/us/usc/t15/s45a/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本（收录至 Public Law 119-162）：全文。"
+
+[[sources]]
+id = "S6"
+title = "16 CFR 1.98 Adjustment of civil monetary penalty amounts（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1.98"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：(d) 第 5(m)(1)(A) 条上限 53,088 美元；出处 90 FR 5581。"
+
+[[sources]]
+id = "S7"
+title = "16 CFR 303.33 Country where textile fiber products are processed or manufactured（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-303.33"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：(a)(1)–(4)。"
+
+[[sources]]
+id = "S8"
+title = "15 U.S.C. 45 Unfair methods of competition unlawful; prevention by Commission（FTC 法第 5 条）"
+url = "https://uscode.house.gov/us/usc/t15/s45/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本（收录至 Public Law 119-162）：(m)(1)(A) 明知违反规则的民事罚款。"

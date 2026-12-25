@@ -1,0 +1,89 @@
+# 16 CFR 1107 儿童产品检测与认证：卡片正文（101 第二步 A 批）。只写 101 要点，不写测试方法细节，不抄原文。
+reg_id = "C-1107"
+batch = "101 第二步 A 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：eCFR 截至 2026-12-22 的现行条文收录本部分；eCFR 版本记录显示最近一次修订日期为 2021-07-29。"
+sources = ["S1", "S2"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["AP-03", "AP-04", "AP-05", "HT-08", "HT-09", "AC-02", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-06"]
+text = "条文不按品类列名，管的是「儿童产品」的制造商：落入 16 CFR 1200 儿童产品定义（主要为 12 岁及以下设计或面向其使用）并受适用的儿童产品安全规则约束时适用。"
+sources = ["S1", "S3"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["TY-05"]
+text = "边界：14 岁以上定位的收藏型毛绒、潮玩是否属儿童产品，要按 16 CFR 1200 的判定因素逐款判断；判为儿童产品才适用本部分。"
+sources = ["S1", "S3"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["AP-01", "AP-02", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "AC-01", "AC-03", "AC-04"]
+text = "按品类树，这些子品类是 12 岁以上用途或一般用途产品；本部分只管儿童产品，所以不适用。具体某款若主要面向 12 岁及以下，要按 16 CFR 1200 重新判定。"
+sources = ["S1", "S3"]
+
+[[obligations]]
+text = "认证检测：儿童产品的制造商须把足够数量的样品（或在所有实质方面相同的样品）送 CPSC 认可的第三方检测机构检测，以支持认证；样品不合格须查明原因并处理，确认合规前不得认证。"
+sources = ["S1"]
+
+[[obligations]]
+text = "定期检测：所有儿童产品制造商都要由第三方检测机构做定期检测，默认至少每年一次；实施生产检测计划的至少每两年一次，用 ISO/IEC 17025 认可实验室做持续检测的至少每三年一次。"
+sources = ["S1"]
+
+[[obligations]]
+text = "重大变更：产品设计、制造工艺或零部件来源发生可能影响合规的重大变更时，须就受影响的规则重新送第三方检测，并出具新的儿童产品证书。"
+sources = ["S1"]
+
+[[obligations]]
+text = "防止不当影响：制造商须建立防止对第三方检测机构施加不当影响的程序，包括书面政策、相关员工培训并签署声明，发现隐瞒或干预检测结果的企图须立即通知 CPSC。"
+sources = ["S1"]
+
+[[points]]
+kind = "检测"
+text = "检测要由 CPSC 认可、认可范围包含所需检测项目的第三方检测机构做；可按 16 CFR 1109 用零部件检测支持认证。"
+sources = ["S1"]
+
+[[points]]
+kind = "认证"
+text = "检测结果用于出具儿童产品证书（CPC），证书本身的内容和提供方式在 16 CFR 1110。"
+sources = ["S1"]
+
+[[points]]
+kind = "记录"
+text = "须保存 5 年：每个产品的儿童产品证书、每个生产场所的认证检测记录、定期检测计划和结果、代表性抽样记录、重大变更记录、防止不当影响程序和培训记录；CPSC 要求时提供，非英文记录须在 48 小时内译成英文。"
+sources = ["S1"]
+
+[[points]]
+kind = "标签"
+text = "自愿标签：已按 CPSA 第 14 条认证全部适用规则的消费品（不限于儿童产品），可以使用统一声明「Meets CPSC Safety Requirements」；不得暗示 CPSC 检测、批准或认可了产品。"
+sources = ["S1"]
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1107 Testing and Labeling Pertaining to Product Certification（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1107"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1107.20、1107.21、1107.23、1107.24、1107.26、1107.30。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1107"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1107"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "latest_amendment_date 2021-07-29。"
+
+[[sources]]
+id = "S3"
+title = "16 CFR part 1200 Definition of Children's Product Under the Consumer Product Safety Act（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1200"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1200.1、1200.2 的定义和判定因素。"

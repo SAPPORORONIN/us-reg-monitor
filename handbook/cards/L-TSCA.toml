@@ -1,0 +1,103 @@
+# 15 U.S.C. 2601 起 有毒物质控制法（TSCA）：卡片正文（101 第二步 A 批）。法律层只写与「物品中的化学物质」相关的框架；具体规则见 E-705、E-721、E-751 卡。
+reg_id = "L-TSCA"
+batch = "101 第二步 A 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：美国法典现行文本（现行至 Pub. L. 119-162，2026-12-17）。本卡所读各条的来源注显示：2016-06-22 Pub. L. 114-182 大幅修订第 3、5、6 条等；2019-12-20 Pub. L. 116-92 在第 8 条增加 (a)(7) PFAS 申报；第 13 条最近修正为 1992 年 Pub. L. 102-550。"
+sources = ["S1", "S2", "S3", "S4", "S5"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
+text = "法律不按品类列名，管的是化学物质和混合物。服装、家纺、配饰、纺织玩具作为含化学物质的「物品」时，只有当其所含化学物质受某项 TSCA 规则或命令管辖（如 PFAS 一次性申报、把物品纳入的重要新用途规则、第 6 条对物品的限制）才产生义务；不含受管物质的不触发。进口商按法律定义属于「制造者」。"
+sources = ["S1", "S2", "S3", "S4"]
+
+[[obligations]]
+text = "定义：「制造」包括进口到美国关税区；「化学物质」指具有特定分子特性的有机或无机物质，不包括混合物，也不包括作为农药、食品、药品、化妆品、器械等用途的物质；「销售」的定义明确涵盖含化学物质的物品（第 3 条）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "重要新用途通知（第 5 条）：制造或加工化学物质用于 EPA 规则认定的重要新用途前须先通知 EPA；EPA 可对作为物品组成部分进口或加工的化学物质要求通知，但须在规则中认定经由该物品或物品类别的暴露可能性足以支持通知（5(a)(5)）。"
+sources = ["S2"]
+
+[[obligations]]
+text = "风险管理规则（第 6 条）：EPA 认定化学物质存在不合理风险时，可禁止或限制其制造、加工、销售，要求含该物质的物品附带警示和说明等；对物品或物品类别的限制只以应对经由物品暴露所识别风险的必要程度为限（6(a)、6(c)(2)(E)）。"
+sources = ["S3"]
+
+[[obligations]]
+text = "申报和记录（第 8 条）：EPA 可要求制造者、加工者保存记录并报告；8(a)(7) 要求 2011-01-01 以来任何年份制造过 PFAS 的人申报（实施规则为 40 CFR 705，见 E-705 卡）；制造、加工或销售化学物质或混合物的人须保存据称由其引起的重大健康或环境不良反应记录（8(c)）。"
+sources = ["S4"]
+
+[[obligations]]
+text = "进口拒绝入境（第 13 条）：化学物质、混合物或含化学物质的物品不符合 TSCA 现行规则，或违反第 5、6 条及相关规则、命令的，财政部（海关）拒绝入境并通知收货人；90 天内未复出口的由海关处置或存放。"
+sources = ["S5"]
+
+[[points]]
+kind = "进口"
+text = "TSCA 进口认证：散装或作为混合物进口 TSCA 化学物质须向 CBP 提交合规认证声明；作为物品组成部分进口的化学物质，只有 TSCA 规则或命令要求时才须提交该认证（19 CFR 12.121(a)(b)）。"
+sources = ["S6"]
+
+[[points]]
+kind = "申报"
+text = "物品进口商最直接的申报义务是 PFAS 一次性申报（8(a)(7)、40 CFR 705），申报期、物品进口商简化表等细节见 E-705 卡。"
+sources = ["S4"]
+
+[[points]]
+kind = "记录"
+text = "重大不良反应记录（8(c)）：范围由 EPA 规则确定，包括消费者关于人身伤害或健康损害的指控；涉及员工健康的记录自首次获知起保存 30 年，其他保存 5 年，EPA 要求时须供查阅和提供副本。该义务针对制造、加工、销售化学物质或混合物的人。"
+sources = ["S4"]
+
+[[sources]]
+id = "S1"
+title = "15 U.S.C. 2602 Definitions（美国法典现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2602/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行至 Pub. L. 119-162；读 (2) 化学物质、(5) 销售、(9) 制造、(13) 加工的定义和来源注。"
+
+[[sources]]
+id = "S2"
+title = "15 U.S.C. 2604 Manufacturing and processing notices（美国法典现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2604/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读 (a)(1)(A)(ii)、(a)(2)、(a)(5) 物品考虑条款和来源注。"
+
+[[sources]]
+id = "S3"
+title = "15 U.S.C. 2605 Prioritization, risk evaluation, and regulation of chemical substances and mixtures（美国法典现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2605/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读 (a) 规则可施加的要求、(c)(2)(E) 物品条款和来源注。"
+
+[[sources]]
+id = "S4"
+title = "15 U.S.C. 2607 Reporting and retention of information（美国法典现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2607/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读 (a)(1)(2)、(a)(7) PFAS 数据、(c) 重大不良反应记录和修正说明。"
+
+[[sources]]
+id = "S5"
+title = "15 U.S.C. 2612 Entry into customs territory of the United States（美国法典现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2612/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读 (a)(1)(2)、(b) 和来源注。"
+
+[[sources]]
+id = "S6"
+title = "19 CFR 12.121 Reporting requirements（TSCA 进口认证，eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-19/section-12.121"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本 part 12 全文中的 12.121(a)(b)。"

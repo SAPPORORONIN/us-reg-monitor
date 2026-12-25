@@ -17,6 +17,13 @@ Checks (each problem is one line, in Chinese, naming the file and the entry):
   8. official links: https and a host in handbook/sources.toml official_hosts (only .gov hosts there)
   9. deep handbook references (registry and "→X手册" in cell reasons) name a handbook listed in sources.toml
  10. flag acks name an existing regulation, a legal stage and a batch
+ 11. card bodies (handbook/cards/<REG>.toml, step 2): one file per regulation, named after it; every scope, obligation,
+     point, status and pending item cites sources that exist in the card's source register, and every registered source
+     is cited; source links https on a host in official_hosts; applicability kept apart by strength and consistent with
+     the matrix (each listed subcategory has exactly that strength in matrix.csv, no subcategory twice, every 明 / 推 /
+     兜 / 材 / 待 cell of the regulation covered); 「不存在」 never written (what was not found says 「查不到」 and what is
+     needed); 「拟议」 only under pending / not_found (a proposal is never written as a current requirement); points or
+     points_none (why there is nothing to test, certify or label)
 """
 from __future__ import annotations
 
@@ -51,6 +58,8 @@ def check_schema(obj, spec: dict, defs: dict, where: str) -> list[str]:
             errs.append(f"{where}：{obj!r} 格式不对（应匹配 {spec['pattern']}）")
         if len(obj) < spec.get("minLength", 0):
             errs.append(f"{where}：不能为空")
+        if "maxLength" in spec and len(obj) > spec["maxLength"]:
+            errs.append(f"{where}：超过 {spec['maxLength']} 字（101 只写要点，不抄原文）")
     if isinstance(obj, list):
         if len(obj) < spec.get("minItems", 0):
             errs.append(f"{where}：至少要 {spec['minItems']} 项")
@@ -129,6 +138,8 @@ def validate(hb: Handbook | None = None, scope: Scope | None = None) -> list[str
     else:
         for i, a in enumerate(hb.acks):
             P += check_schema(a, defs["flag_ack"], defs, f"flag-acks.json[{i}]")
+    for key, card in hb.cards.items():
+        P += check_schema(card, defs["card"], defs, f"cards/{hb.card_files.get(key, key)}")
     if P:
         return P  # the rest assumes well-formed entries
 
@@ -270,6 +281,94 @@ def validate(hb: Handbook | None = None, scope: Scope | None = None) -> list[str
     for i, a in enumerate(hb.acks):
         if a["reg_id"] not in regs:
             P.append(f"flag-acks.json[{i}]：法规 {a['reg_id']} 不存在")
+
+    # 11. card bodies
+    P += check_cards(hb, hosts)
+    return P
+
+
+FORBIDDEN_WORDS = (("不存在", "查不到的写「查不到」或「待核实」，不写「不存在」"),)
+PROPOSAL_WORDS = ("拟议", "提议中")
+
+
+def card_texts(card: dict):
+    """(where, text) for every text a card shows."""
+    yield "status", card["status"]["text"]
+    for sec in ("scope", "obligations", "points", "pending"):
+        for i, item in enumerate(card.get(sec, [])):
+            yield f"{sec}[{i}]", item["text"]
+    if card.get("points_none"):
+        yield "points_none", card["points_none"]
+    for i, nf in enumerate(card.get("not_found", [])):
+        yield f"not_found[{i}].what", nf["what"]
+        yield f"not_found[{i}].need", nf["need"]
+    for src in card["sources"]:
+        yield f"sources {src['id']}", src["title"] + " " + src.get("note", "")
+
+
+def check_cards(hb: Handbook, hosts: list[str]) -> list[str]:
+    P: list[str] = []
+    cells = {(c["reg_id"], c["subcat_id"]): c["strength"] for c in hb.matrix}
+    for key, card in hb.cards.items():
+        fname = hb.card_files.get(key, key)
+        where = f"cards/{fname}"
+        rid = card["reg_id"]
+        if "#" in key:
+            P.append(f"{where}：法规 {rid} 已有另一个卡片文件")
+            continue
+        if rid not in hb.reg_by_id:
+            P.append(f"{where}：法规 {rid} 不在 registry.json 里")
+            continue
+        if fname != f"{rid}.toml":
+            P.append(f"{where}：文件名应为 {rid}.toml")
+        # sources: ids unique, links on the whitelist, each one cited
+        ids = [s["id"] for s in card["sources"]]
+        for v, n in Counter(ids).items():
+            if n > 1:
+                P.append(f"{where}：来源编号 {v} 重复")
+        for src in card["sources"]:
+            if not host_allowed(src["url"], hosts):
+                P.append(f"{where} 来源 {src['id']}：链接 {src['url']} 不是 https 或主机不在 sources.toml 的 official_hosts 里")
+        cited: set[str] = set()
+        items = [("status", card["status"])] + [(f"{sec}[{i}]", it) for sec in ("scope", "obligations", "points", "pending")
+                                                 for i, it in enumerate(card.get(sec, []))]
+        for w, it in items:
+            for sid in it["sources"]:
+                cited.add(sid)
+                if sid not in ids:
+                    P.append(f"{where} {w}：引用的来源 {sid} 不在本卡来源登记里")
+        for sid in ids:
+            if sid not in cited:
+                P.append(f"{where}：来源 {sid} 登记了但没有被任何一条引用")
+        # applicability: one strength per item, consistent with the matrix, complete
+        seen: dict[str, int] = {}
+        for i, it in enumerate(card["scope"]):
+            for sid in it["subcats"]:
+                if sid not in hb.sub_by_id:
+                    P.append(f"{where} scope[{i}]：子品类 {sid} 不存在")
+                    continue
+                if sid in seen:
+                    P.append(f"{where} scope[{i}]：子品类 {sid} 已在 scope[{seen[sid]}] 里（一个子品类只归一档）")
+                seen[sid] = i
+                m = cells.get((rid, sid))
+                if m != it["strength"]:
+                    P.append(f"{where} scope[{i}]：{sid} 写成 {it['strength']}，矩阵里是 {m}（卡片不改矩阵强度，"
+                             "明文、推定、兜底、材、待分开写）")
+        for (r, sid), m in cells.items():
+            if r == rid and m != "not_applicable" and sid not in seen:
+                P.append(f"{where}：{sid} 在矩阵里是 {m}，卡片的适用范围没有写到")
+        if not card.get("points") and not card.get("points_none"):
+            P.append(f"{where}：没有检测、认证、标签要点，也没有写 points_none 说明为什么没有")
+        # wording
+        for w, text in card_texts(card):
+            for word, why in FORBIDDEN_WORDS:
+                if word in text:
+                    P.append(f"{where} {w}：出现「{word}」：{why}")
+            if w.split("[")[0] not in ("pending", "not_found") and not w.startswith("sources"):
+                for word in PROPOSAL_WORDS:
+                    if word in text:
+                        P.append(f"{where} {w}：出现「{word}」：拟议内容只写在 pending（拟议中、待生效）或 not_found 里，"
+                                 "不写进正文当现行要求")
     return P
 
 

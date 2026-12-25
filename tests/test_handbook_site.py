@@ -75,8 +75,49 @@ class HandbookPages(unittest.TestCase):
         reg = next(r for r in self.hb.regs if r["id"] == "C-1263")
         card = self.page("handbook/reg/C-1263.html")
         for text in (reg["core_obligation"], "已在监测", "16 CFR 1263", "案卷 CPSC-2023-0004", "联动键（为 cpsc-cases 预留",
-                     "textile_toys（纺织玩具）", "第二步填"):
+                     "textile_toys（纺织玩具）", "本卡正文还没有填"):
             self.assertIn(text.replace("'", "&#x27;").replace('"', "&quot;"), card)
+
+    def test_card_body_from_cards_file(self):
+        card = self.page("handbook/reg/C-1107.html")
+        for text in ("<h3>现行状态</h3>", "<h3>适用品类与边界条件</h3>", "<h3>核心义务</h3>", "<h3>检测、认证、标签要点</h3>",
+                     "<h3>官方链接</h3>", "来源登记（3 条）", 'id="src-S1"', 'href="#src-S1"', "Meets CPSC Safety Requirements",
+                     "条文原文", "在线读取"):
+            self.assertIn(text, card)
+        # 推 and 不适用 shown as separate rows, never merged; no deep handbook link slot on a card body
+        body = card[card.index('id="body"'):card.index("<h2>监测</h2>")]
+        self.assertEqual(body.count('class="st st-presumed"'), 2)
+        self.assertEqual(body.count('class="st st-not_applicable"'), 1)
+        self.assertNotIn("github.com", body)
+
+    def test_no_deep_handbook_link_anywhere(self):
+        text = "\n".join(p.read_text(encoding="utf-8") for p in (self.out / "handbook").rglob("*.html"))
+        for d in self.hb.deep_handbooks().values():
+            self.assertNotIn(d["url"], text)
+        self.assertNotIn("<th>深度手册</th>", text)
+
+    def test_unfilled_card_says_so(self):
+        card = self.page("handbook/reg/S-P65.html")
+        self.assertIn("本卡正文还没有填，排在后续批次", card)
+
+    def test_pending_kept_apart_from_current(self):
+        card = self.page("handbook/reg/C-1119.html")
+        body = card[card.index('id="body"'):card.index("<h2>监测</h2>")]
+        self.assertIn("已发布未生效、拟议中的变化（不是现行要求）", body)
+        self.assertLess(body.index("不是现行要求"), body.index("<h3>核心义务</h3>"))
+
+    def test_flag_line_next_to_status(self):
+        from monitor.site.handbook import _flag_line
+        flagged = {"flags": [{"stage": "published", "stage_label": "已发布，2027-03-01 生效，待更新", "record_id": "fr:2026-23435"}],
+                   "monitor_status": "in_scope"}
+        self.assertIn("正文还没按这项变化改写", _flag_line(flagged))
+        self.assertIn("目前没有待更新的标记", _flag_line({"flags": [], "monitor_status": "in_scope"}))
+        self.assertIn("缺口表", _flag_line({"flags": [], "monitor_status": "no_source"}))
+
+    def test_crosscut_and_regs_show_body_state(self):
+        self.assertIn("正文已填 22 / 26 部", self.page("handbook/crosscut.html"))
+        self.assertIn("<th>正文</th>", self.page("handbook/regs.html"))
+        self.assertIn("张法规卡已填正文（共 79 张）", self.page("handbook/index.html"))
 
     def test_flag_lands_on_card_and_record_page(self):
         card = self.page("handbook/reg/C-1263.html")
@@ -104,8 +145,8 @@ class HandbookPages(unittest.TestCase):
         self.assertEqual(safe_url("https://www.revisor.mn.gov/statutes/cite/325F.071"), "https://www.revisor.mn.gov/statutes/cite/325F.071")
         self.assertIsNone(safe_url("https://www.example-lawfirm.com/pfas"))
         self.assertIsNone(safe_url("https://github.com/SAPPORORONIN/some-other-repo"))
-        for d in self.hb.deep_handbooks().values():
-            self.assertEqual(safe_url(d["url"]), d["url"])
+        for d in self.hb.deep_handbooks().values():  # 101 自成完整，暂不对链: never linked, not on the whitelist
+            self.assertIsNone(safe_url(d["url"]))
         text = "\n".join(p.read_text(encoding="utf-8") for p in (self.out / "handbook").rglob("*.html"))
         for href in re.findall(r'href="(https?://[^"]+)"', text):
             self.assertIsNotNone(safe_url(href.replace("&amp;", "&")), href)

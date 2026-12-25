@@ -1,0 +1,89 @@
+# 16 CFR 1119 民事罚款考量因素：卡片正文（101 第二步 A 批）。只写 101 要点，不写测试方法细节，不抄原文。
+reg_id = "C-1119"
+batch = "101 第二步 A 批"
+updated_on = "2026-12-25"
+points_none = "本部分只规定 CPSC 确定罚款数额时考虑的因素，不设检测、认证、标签、申报或记录要求；相关义务在 CPSA、FHSA、FFA 及其规则里。"
+
+[status]
+text = "现行有效：eCFR 截至 2026-12-22 的现行条文收录本部分（出处 75 FR 15998，2010-03-31）；eCFR 版本记录显示最近修订日期为 2016-10-02。罚款上限按 15 U.S.C. 2069(a)(3) 每五年调整一次，现行数额见核心义务，下一次调整见待生效。"
+sources = ["S1", "S2", "S3"]
+
+[[scope]]
+strength = "catch_all"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
+text = "兜底：适用于 CPSC 依 CPSA、联邦危险物质法（FHSA）、燃烧性纺织品法（FFA）寻求或和解的全部民事罚款决定，与品类、年龄无关；四个类目的产品只要违反这三部法律中的任何一项要求，都在罚款考量范围内。"
+sources = ["S1"]
+
+[[obligations]]
+text = "谁会被罚：明知违反 CPSA 第 19 条、FHSA 第 4 条或 FFA 第 5(e) 条所列行为的人，可被处民事罚款；「人」包括制造商（含进口商）、经销商、零售商和其他法律责任方。按 CPSA，「明知」包括实际知道，以及尽合理注意查证即可知道的推定知道。"
+sources = ["S1", "S3"]
+
+[[obligations]]
+text = "法定因素：违法的性质、情节、范围和严重程度，包括缺陷性质、伤害风险的严重程度、是否发生伤害、分销的缺陷产品数量、罚款与企业规模是否相称（含如何减轻对小企业的过度经济影响）及其他适当因素。未提供证书这类不以缺陷为前提的违法，缺陷相关因素不适用，其他因素照样考虑。"
+sources = ["S1", "S3"]
+
+[[obligations]]
+text = "其他可考虑因素：违法时是否有合理有效的安全与合规体系（收集分析事故报告、诉讼、保修索赔、退货维修信息；做了充分的上市前和生产检测；有持续符合强制和自愿标准的计划），举证责任在企业；违规历史；因不合规（含拖延合规）获得的经济利益；未及时完整回应 CPSC 的信息或纠正行动要求。"
+sources = ["S1"]
+
+[[obligations]]
+text = "罚款上限：15 U.S.C. 2069(a) 规定每项违法基数不超过 10 万美元、相关系列违法合计不超过 1500 万美元，每五年按通胀调整。现行调整额（适用于 2022-01-01 之后发生的违法）为每项 120,000 美元、系列合计 17,150,000 美元；CPSC 公告说明调整同时适用于 CPSA、FHSA、FFA。"
+sources = ["S3", "S4"]
+
+[[obligations]]
+text = "程序：CPSC 认为某人违法并打算寻求民事罚款时会书面通知，收到通知的一方可以提交证据和论点，说明不应罚款或不应罚到所寻求的数额。"
+sources = ["S1"]
+
+[[pending]]
+stage = "published"
+text = "已发布，2027-01-01 起适用：CPSC 2026-11-27 公告（FR 文件 2026-24153，91 FR 76758）把民事罚款上限调整为每项 140,000 美元、相关系列违法合计 20,350,000 美元，适用于 2027-01-01 之后发生的违法。"
+sources = ["S3", "S5"]
+
+[[not_found]]
+what = "FR 文件 2021-26082 和 2026-24153 的全文未读：FR 全文页面要求人机验证；本卡的数额和生效时点取自 FR 官方接口返回的 abstract、dates 字段。FHSA 和 FFA 的罚款上限法条（15 U.S.C. 1264(c)、1194(e)）本卡也没有读原文。"
+need = "两份公告的全文或官方 PDF：https://www.federalregister.gov/d/2021-26082 、https://www.federalregister.gov/d/2026-24153 （或 govinfo 的 PDF），由仓库主人下载；15 U.S.C. 1264、1194 可经 uscode.house.gov 补读。"
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1119 Civil Penalty Factors（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1119"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1119.1–1119.5。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1119"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1119"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "latest_amendment_date 2016-10-02。"
+
+[[sources]]
+id = "S3"
+title = "15 U.S.C. 2069 Civil penalties（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2069/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读 (a) 罚款上限及通胀调整、(b) 考量因素、(c) 和解、(d)「明知」定义；现行至 Pub. L. 119-162。"
+
+[[sources]]
+id = "S4"
+title = "Civil Penalties; Notice of Adjusted Maximum Amounts（86 FR 68244，2021-12-01，FR 文件 2021-26082）"
+url = "https://www.federalregister.gov/d/2021-26082"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR 接口读取元数据：abstract（120,000 / 17,150,000 美元）、dates（2022-01-01 之后生效）；全文页面被人机验证拦住，未读。"
+
+[[sources]]
+id = "S5"
+title = "Civil Penalties; Notice of Adjusted Maximum Amounts（91 FR 76758，2026-11-27，FR 文件 2026-24153）"
+url = "https://www.federalregister.gov/d/2026-24153"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR 接口读取元数据：abstract（140,000 / 20,350,000 美元）、dates（2027-01-01 之后生效）；全文页面被人机验证拦住，未读。"

@@ -1,0 +1,165 @@
+# 消费品安全改进法（CPSIA，Pub. L. 110-314）：卡片正文（101 第二步 A 批）。以编入 U.S. Code 的条文为原文；只写法律层义务和边界，规则细节见 16 CFR 1107、1110、1112、1200 等卡。
+reg_id = "L-CPSIA"
+batch = "101 第二步 A 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：CPSIA（2008-08-14）的主要条文已编入 15 U.S.C.；uscode.house.gov 现行文本（收录至 Public Law 119-162）显示 §1278a、§2057c 最后一次修正为 2011 年 Pub. L. 112-28，§2063 最后一次修正为 2016 年 Pub. L. 114-125。公法原文本批未读（见 not_found）。"
+sources = ["S2", "S3", "S4"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["AP-03", "AP-04", "AP-05", "HT-08", "HT-09", "AC-02", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-06"]
+text = "条文不按品类列名，管的是「儿童产品」：主要为 12 岁及以下儿童设计或面向其使用的消费品，按制造商的合理声明、包装和广告定位、消费者通常认知、CPSC 年龄判定指南四个因素判定。这些子品类按品类树是儿童用途，落入该定义时适用第三方检测与证书、追踪标签和铅限值。邻苯条款只管其中的儿童玩具和儿童护理用品；耐用婴幼儿产品条款只管法律列名或 CPSC 规则覆盖的产品（如婴儿背带）。"
+sources = ["S1", "S2", "S3", "S4", "S5"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["TY-05"]
+text = "边界：14 岁以上定位的收藏型毛绒、潮玩是否属儿童产品，要按上述四个因素逐款判断（细则见 16 CFR 1200）；判为儿童产品才适用本法的儿童产品条款。"
+sources = ["S1"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["AP-01", "AP-02", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "AC-01", "AC-03", "AC-04"]
+text = "按品类树，这些子品类是 12 岁以上用途或一般用途产品，本卡登记的儿童产品条款不适用；具体某款若主要面向 12 岁及以下，要按儿童产品定义重新判定。注意：§2063(a)(1) 的一般合规证书要求对受安全规则约束的非儿童产品也适用，矩阵把这部分放在 16 CFR 1110 卡。"
+sources = ["S1", "S2"]
+
+[[obligations]]
+text = "第三方检测与认证（§2063(a)(2)）：受儿童产品安全规则约束的儿童产品，在进口（供消费或入库）或在商业中分销前，制造商（贴牌产品还包括贴牌方）须把足够样品（或在所有实质方面相同的样品）送 CPSC 认可的第三方合格评定机构检测，并据此出具证书；可每条规则一张证书，或一张合并证书列明全部适用规则。执行细则见 16 CFR 1107、1109、1112。"
+sources = ["S2"]
+
+[[obligations]]
+text = "证书内容与随附（§2063(g)）：证书须写明签发的制造商或贴牌方和所依据的第三方机构，至少含生产日期和地点、检测日期和地点、各方名称、完整邮寄地址、电话，以及检测记录保管人的联系方式；必须有英文、清晰可读；须随附产品或同一证书覆盖的货物，副本交每个分销商、零售商，CPSC 要求时提供。证书的具体规则见 16 CFR 1110。"
+sources = ["S2"]
+
+[[obligations]]
+text = "追踪标签（§2063(a)(5)）：自 2009-08-14 起，儿童产品的制造商须在可行范围内，在产品和包装上加永久性识别标记，使制造商能查明生产地点、日期和批次等信息，使最终购买者能查明制造商或贴牌方、生产地点、日期和批次信息。CPSC 可就确实不可行的产品以规则排除并另定替代要求。"
+sources = ["S2"]
+
+[[obligations]]
+text = "铅（§1278a）：儿童产品任何部件的总铅含量（按重量）超过限值即按 FHSA 被禁危险物质处理；限值自 2011-08-14 起为 100 ppm，适用于该日后生产的产品。儿童正常使用和合理滥用下接触不到的部件不适用，但涂料、涂层、电镀不能算作使基材不可接触的屏障；二手儿童产品不适用（儿童金属首饰除外）。涂料中的铅另由 §1278a(f) 要求 16 CFR 1303 把限值降为 0.009%（见 C-1303 卡）。"
+sources = ["S3"]
+
+[[obligations]]
+text = "邻苯（§2057c）：儿童玩具或儿童护理用品含 DEHP、DBP、BBP 任一超过 0.1% 的，不得为销售而制造、许诺销售、分销或进口；可塑化部件和其他可能含邻苯的材料部件都适用，儿童接触不到的部件除外。儿童玩具指为 12 岁及以下儿童玩耍设计的产品；儿童护理用品指帮助 3 岁及以下儿童睡眠、喂食、吮吸或出牙的产品。法律授权 CPSC 以规则增列其他邻苯，现行规则见 16 CFR 1307。"
+sources = ["S4", "S9"]
+
+[[points]]
+kind = "检测"
+text = "小批量制造商（上一年全部消费品销售总收入不超过 100 万美元，按 CPI 年度调整；同一产品上一年不超过 7,500 件）可按 CPSC 规定使用替代检测要求或豁免，使用前须向 CPSC 登记；但铅涂料、婴儿床和安抚奶嘴、小部件、儿童金属首饰、婴儿弹跳椅等 §2063(a)(3)(B)(i)–(v) 所列规则，以及耐用婴幼儿产品，不得替代或豁免（§2063(d)(4)）。"
+sources = ["S2"]
+
+[[points]]
+kind = "认证"
+text = "通过第三方检测和认证，不等于免除产品实际符合全部适用规则、标准、禁令的义务（§2063(h)）。"
+sources = ["S2"]
+
+[[points]]
+kind = "声明"
+text = "广告、标签或包装提到消费品安全规则或自愿安全标准的，产品必须确实符合该规则或标准（§2063(i)）。"
+sources = ["S2"]
+
+[[points]]
+kind = "标签"
+text = "耐用婴幼儿产品（供 5 岁以下儿童使用的耐用产品，法律列名含婴儿床、高脚椅、婴儿背带、推车、摇篮等）：CPSC 须制定强制标准；制造商须随产品附邮资已付的消费者注册卡、保存注册信息用于安全纠正行动的通知，并在产品上永久标注制造商名称和联系方式、型号名称和编号、生产日期（§2056a）。注册卡规则见 16 CFR 1130。"
+sources = ["S5"]
+
+[[points]]
+kind = "检测"
+text = "玩具：自 2009-02-10 起，ASTM F963 玩具安全规范（除第 4.2 节和附录 4 等）作为 CPSC 消费品安全标准强制执行；ASTM 修订后除 CPSC 在 90 日内表示不采纳外，180 日后自动成为强制标准（§2056b）。现行玩具规则见 16 CFR 1250。"
+sources = ["S6"]
+
+[[points]]
+kind = "进口"
+text = "进口儿童产品缺少 §2063 要求的证书或追踪标签、或证书虚假的，可被拒绝入境（§2066(a)(2)）；不出具证书、出具虚假证书、违反追踪标签要求，属 §2068(a)(6) 禁止行为；违反邻苯条款按 §2068(a)(1) 处理。"
+sources = ["S4", "S7", "S8"]
+
+[[not_found]]
+what = "CPSIA 公法 Pub. L. 110-314 的完整原文（含未编入 U.S. Code 的生效日期、过渡和执行条款）本批未读：www.govinfo.gov 被代理拦截。卡片内容只依据已编入 15 U.S.C. 的条文。"
+need = "公法原文 PDF：https://www.govinfo.gov/app/details/PLAW-110publ314 ，由仓库主人下载后核对未编入法典的条款。"
+
+[[not_found]]
+what = "CPSC 年龄判定指南（2002 年及后续版本）和 CPSC 认可实验室名单本批未读：在 www.cpsc.gov，不在本手册来源白名单内。"
+need = "如要在卡上引用，先把 cpsc.gov 提案加入 sources.toml 白名单，再读取指南原文和实验室名单页面。"
+
+[[sources]]
+id = "S1"
+title = "15 U.S.C. 2052 Definitions（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2052/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)(2) children's product 定义和四个判定因素。"
+
+[[sources]]
+id = "S2"
+title = "15 U.S.C. 2063 Product certification and labeling（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2063/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)(1)–(5)、(d)(4)、(f)、(g)、(h)、(i) 和出处注（最后修正 Pub. L. 114-125，2016）。"
+
+[[sources]]
+id = "S3"
+title = "15 U.S.C. 1278a Children's products containing lead; lead paint rule（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s1278a/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)、(b)(2)(3)(7)、(f)(1)、(g) 和出处注（最后修正 Pub. L. 112-28，2011）。"
+
+[[sources]]
+id = "S4"
+title = "15 U.S.C. 2057c Prohibition on sale of certain products containing specified phthalates（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2057c/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)、(b)(3)、(c)、(d)(1)、(e)、(g) 和出处注（最后修正 Pub. L. 112-28，2011）。"
+
+[[sources]]
+id = "S5"
+title = "15 U.S.C. 2056a Standards and consumer registration of durable nursery products（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2056a/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (b)(1)、(d)(1)(2)、(f) 定义。"
+
+[[sources]]
+id = "S6"
+title = "15 U.S.C. 2056b Mandatory toy safety standards（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2056b/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)、(f)、(g)。"
+
+[[sources]]
+id = "S7"
+title = "15 U.S.C. 2066 Imported products（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2066/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)(2)。"
+
+[[sources]]
+id = "S8"
+title = "15 U.S.C. 2068 Prohibited acts（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2068/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)(1)、(a)(6)。"
+
+[[sources]]
+id = "S9"
+title = "16 CFR part 1307 Prohibition of Children's Toys and Child Care Articles Containing Specified Phthalates（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1307"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：只核对了本部分现行存在和 1307.3(a) 开头（DEHP、DBP、BBP 0.1%），细节见 C-PHTH 卡。"

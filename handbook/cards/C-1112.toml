@@ -1,0 +1,93 @@
+# 16 CFR 1112 第三方检测机构（实验室）要求：卡片正文（101 第二步 A 批）。只写 101 要点，不写测试方法细节，不抄原文。
+reg_id = "C-1112"
+batch = "101 第二步 A 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：eCFR 截至 2026-12-22 的现行条文收录本部分；eCFR 版本记录显示最近修订日期为 2026-09-22。本部分 1112.15(b) 的认可范围清单会随新的儿童产品安全规则增补。"
+sources = ["S1", "S2"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["AP-03", "AP-04", "AP-05", "HT-08", "HT-09", "AC-02", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-06"]
+text = "本部分直接约束的是检测机构，条文不按品类列名。对产品方的意义：落入 16 CFR 1200 儿童产品定义、受儿童产品安全规则约束的产品，第三方检测只能交给 CPSC 已接受、且接受范围包含该规则或检测方法的机构做。"
+sources = ["S1", "S3"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["TY-05"]
+text = "边界：14 岁以上定位的收藏型毛绒、潮玩，按 16 CFR 1200 判为儿童产品的才须用本部分规定的 CPSC 接受机构做第三方检测。"
+sources = ["S1", "S3"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["AP-01", "AP-02", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "AC-01", "AC-03", "AC-04"]
+text = "按品类树这些是 12 岁以上用途或一般用途产品。15 U.S.C. 2063(a)(1) 的一般合规证书以逐件检测或合理检测程序为依据，法条本身不要求使用 CPSC 接受的第三方机构。某款若主要面向 12 岁及以下，要按 16 CFR 1200 重新判定。"
+sources = ["S1", "S3"]
+
+[[obligations]]
+text = "机构类型：分独立、防火墙、政府三类。制造商或贴牌商直接或间接持股 10% 以上、与之同属一个母公司、或有权任命其董事会或决定人事薪酬的，属防火墙机构，须经委员会命令接受，才能为关联方的产品做支持 CPC 的检测；政府持股 1% 以上等情形属政府机构，另有接受条件。"
+sources = ["S1"]
+
+[[obligations]]
+text = "接受条件：机构须提交 CPSC Form 223，具备 ISO/IEC 17025 认可，认可机构须是 ILAC-MRA 签署方，认可范围声明须列明所申请的 CPSC 规则或检测方法；只能在 CPSC 已接受的范围内出具 CPSA 第 14 条用途的检测结果。"
+sources = ["S1"]
+
+[[obligations]]
+text = "方法与分包：CPSC 指定了检测方法的，必须用指定方法；CPSA 第 14 条用途的检测只能分包给接受范围覆盖该项目的其他 CPSC 接受机构，总包报告须注明哪些项目由分包机构完成。"
+sources = ["S1"]
+
+[[obligations]]
+text = "持续条件与处分：机构须按认可机构规定的频次接受复评，并至少每两年向 CPSC 重新提交 Form 223；须允许 CPSC 为调查进入检查。受不当影响、违反本部分 B 或 C 子部分的，CPSC 可拒绝申请、暂停或撤销对其认可的接受。"
+sources = ["S1"]
+
+[[points]]
+kind = "检测"
+text = "选机构：CPSC 在官网维护已接受机构及其接受范围的名单（1112.19）；送检前应核对该机构的接受范围是否包含所需规则或方法。"
+sources = ["S1"]
+
+[[points]]
+kind = "检测"
+text = "已公布认可要求、与四类目相关的规则（摘自 1112.15(b)）：服装纺织品燃烧性 1610、儿童睡衣 1615/1616、地毯 1630/1631、床垫 1632/1633、含铅涂料 1303、儿童金属与非金属产品总铅、邻苯 1307、玩具 1250（只限 ASTM F963-23 指定条款，含填充材料、小物件、毛绒和豆袋类玩具、绒球等）、小部件 1501、摇铃 1510、纽扣电池 1263、磁铁 1262、婴儿床垫 1241、哺乳枕 1242、婴儿支撑垫 1243、婴儿睡眠产品 1236、软体背带 1226、背巾 1228、框架背带 1230。"
+sources = ["S1"]
+
+[[points]]
+kind = "检测"
+text = "时间点：按 15 U.S.C. 2063(a)(3)(A)，儿童产品的第三方检测要求适用于 CPSC 公布对应规则的机构认可要求 90 天之后生产的产品；CPSC 在接受机构数量不足时可延长不超过 60 天。"
+sources = ["S3"]
+
+[[points]]
+kind = "记录"
+text = "机构须保存 CPSA 第 14 条用途的检测报告和技术记录、交给客户的报告（与检测记录不同时）、所用的内部程序文件，自检测之日起至少 5 年；CPSC 要求时提供，非英文的须提供原件副本。"
+sources = ["S1"]
+
+[[not_found]]
+what = "CPSC 已接受的第三方检测机构名单及各机构接受范围：本卡没有核对名单本身。"
+need = "CPSC 官网实验室名单页面（www.cpsc.gov，主机不在手册链接白名单内）；加入白名单后再核实。"
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1112 Requirements Pertaining to Third Party Conformity Assessment Bodies（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1112"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1112.3、1112.11–1112.27、1112.33–1112.35、1112.41–1112.47。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1112"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1112"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "latest_amendment_date 2026-09-22。"
+
+[[sources]]
+id = "S3"
+title = "15 U.S.C. 2063 Product certification and labeling（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2063/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读 (a)(1)、(a)(2)、(a)(3)(A) 和 (F)；现行至 Pub. L. 119-162。"
