@@ -6,6 +6,17 @@
 
 **CPSC 召回已于 2026-12-25 移出本仓库**（JAX 定案：召回提醒和统计和另一个项目「CPSC 召回看板」重叠，交给那边；本仓库只管法规变化）。不再抓召回、不开召回 issue、看板上没有召回页，看门狗也不再查召回。`data/` 里以前留下的召回数据已删除（JAX 定案），git 历史里还在。设计决定、和方案的偏离、延后项及其触发条件见 `docs/decisions.md`。
 
+## 101 手册（看板的另一半，2026-12-25 起）
+
+看板是一个整体两部分：**101 手册**讲「这个产品应该遵守什么」（服装、家纺、配饰、纺织玩具四个类目，每个子品类涉及哪些美国法规），**监测**讲「什么变了、什么时候生效」。两部分同仓库、一起构建，网址上的「101 手册」就是它。
+
+- 数据在 `handbook/`（法规清单、适用矩阵、品类树、材料触发、加州清单），是 101 页面唯一的数据来源，页面从数据生成，不手写表格。格式、强度定义、标记规则见 `handbook/README.md`。
+- 校验：`python -m monitor check-handbook`（`check-config` 也会跑），CI 每次推送都跑，发布前也跑。
+- 监测只给法规卡**打标记**（拟议中未生效 / 已发布 X 日生效待更新 / 已生效待更新），不改写卡片正文；正文改写走批次复核。
+- 每张法规卡带监测编号和监测状态（已在监测 / 来源已接只缺配置 / 没有来源）；不在监测范围的汇总在缺口表，扩不扩等批准。
+- 每张法规卡预留 cpsc-cases 联动键（CFR 编号 + 品类标签），本批不联动。
+- 第一步只有骨架数据（核心义务一句话、适用强度、监测状态），卡片正文第二步再填。
+
 ## 它做什么
 
 1. 每个来源一个适配器（`monitor/adapters/`），把官方数据整理成统一的「变更事件」（`schema/event.schema.json`）。
@@ -60,10 +71,10 @@ python -m monitor check-config --online
 
 网址：`https://sappororonin.github.io/us-reg-monitor/`（仓库名小写化后的 Pages 默认地址，以开启后 GitHub 显示的为准）。
 
-- 页面：首页、事件、日历、CFR 条文、系统健康、关注范围，另外每条有事件的官方记录一页（`r/<记录>.html`）。召回页已随召回一起去掉（2026-12-25）。内容预渲染进 HTML，生成时就按默认筛选（只看相关）把其余行藏好，不开 JavaScript 看到的和线上默认视图一样；一小段原生 JS 只做切换和筛选、把筛选条件写进网址 `#` 后面（可收藏、可分享）、按浏览器当前时间判断来源是否超时（超过 `scope/sources.toml` 的 `watchdog_hours` 就变红）。不用任何前端库、不连 CDN，页面不发外部请求（每页带 Content-Security-Policy）。
+- 页面：首页、101 手册（`handbook/` 下每部法规、每个子品类各一页，另有总览、四个类目页、法规清单、适用矩阵、横切层、材料触发、加州清单、缺口表，见上一节）、事件、日历、CFR 条文、系统健康、关注范围，另外每条有事件的官方记录一页（`r/<记录>.html`，页上写这条记录落到了哪张 101 法规卡）。召回页已随召回一起去掉（2026-12-25）。内容预渲染进 HTML，生成时就按默认筛选（只看相关）把其余行藏好，不开 JavaScript 看到的和线上默认视图一样；一小段原生 JS 只做切换和筛选、把筛选条件写进网址 `#` 后面（可收藏、可分享）、按浏览器当前时间判断来源是否超时（超过 `scope/sources.toml` 的 `watchdog_hours` 就变红）。不用任何前端库、不连 CDN，页面不发外部请求（每页带 Content-Security-Policy）。
 - 事件列表默认「只看相关」（P1、P2 和任何有品类的事件），可切「全部」。
 - 首页「P1 待跟进」的口径写在页面上：最高级别为 P1 的 Federal Register 记录中，当前状态不是「已撤回」「已生效」，且至少有一个今天或以后的关键日期。**它不是 GitHub issue 开着的数量**：issue 开关状态不在数据里，看板只给 issue 链接。
-- 发布：`.github/workflows/pages.yml` 在 monitor、watchdog 每次运行结束后、有人推 main 时、或手动运行时，检出 main 最新提交，跑看板测试，构建 `site/` 并自检，用 GitHub Actions 方式发布。构建只有读权限，写权限（pages、id-token）只给发布那一步。网站不提交进仓库。
+- 发布：`.github/workflows/pages.yml` 在 monitor、watchdog 每次运行结束后、有人推 main 时、或手动运行时，检出 main 最新提交，跑看板和 101 手册测试、校验 101 手册数据，构建 `site/` 并自检，用 GitHub Actions 方式发布。构建只有读权限，写权限（pages、id-token）只给发布那一步。网站不提交进仓库。
 - **开启 Pages（仓库主人手动做一次）**：Settings › Pages › Build and deployment › Source 选 **GitHub Actions**，不用选分支、不用填自定义域名。开启后到 Actions › pages 点 Run workflow 手动跑一次。
 - 看板自己停更：看门狗每天读一次线上的 `data/build.json`（网址在 `scope/sources.toml` 的 `[dashboard]`），看板的数据比仓库里最近一次运行落后超过 24 小时就开单独的看板健康 issue（标签 monitor、health），追上后看门狗自己评论并关闭。`[dashboard]` 的 `expect_live = true`（本批设定）时，网站返回 404（Pages 被关或部署被删）也开这个 issue；设成 false 时 404 只记警告（网站还没开的阶段用）。
 - 本地构建：`python -m monitor site --out site --check`，打开 `site/index.html` 即可（不需要服务器）。直接从本地文件打开时，有的浏览器按安全策略不运行页面脚本，这时只能看默认视图（切换和筛选不起作用）；发布到 Pages 后不受影响。

@@ -1,0 +1,128 @@
+"""101 handbook pages inside the dashboard (monitor/site/handbook.py): built from handbook/ only, same constraints as
+the monitor pages (pre-rendered, no library, no outside request, whitelist links), monitor flags on the cards."""
+import re
+import unittest
+
+from monitor.handbook.data import load_handbook
+from monitor.site.model import build_model, safe_url
+from monitor.site.render import build_site, check_site
+
+from .helpers import TempEnv
+from .site_fixture import build
+
+NOW = "2026-12-25T01:00:00Z"
+
+
+class HandbookPages(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.env = TempEnv(NOW)
+        cls.tmp = cls.env.__enter__()
+        cls.data, cls.cal = build(cls.tmp)
+        cls.model = build_model(cls.data, cls.cal)
+        cls.out = cls.tmp / "site"
+        build_site(cls.model, cls.out, cls.cal)
+        cls.hb = load_handbook()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.env.__exit__(None, None, None)
+
+    def page(self, rel: str) -> str:
+        return (self.out / rel).read_text(encoding="utf-8")
+
+    def test_one_page_per_regulation_subcategory_category(self):
+        hb, h = self.hb, self.out / "handbook"
+        self.assertEqual(sorted(p.stem for p in (h / "reg").glob("*.html")), sorted(r["id"] for r in hb.regs))
+        self.assertEqual(sorted(p.stem for p in (h / "sub").glob("*.html")), sorted(s["id"] for s in hb.subcategories))
+        for name in ("index", "AP", "HT", "AC", "TY", "regs", "matrix", "crosscut", "materials", "california", "gaps"):
+            self.assertTrue((h / f"{name}.html").exists(), name)
+        self.assertEqual(len(list(h.rglob("*.html"))), 11 + len(hb.regs) + len(hb.subcategories))
+
+    def test_self_check_covers_handbook_pages(self):
+        self.assertEqual(check_site(self.out), [])
+
+    def test_navigation(self):
+        self.assertIn('href="handbook/index.html">101 手册</a>', self.page("index.html"))
+        reg = self.page("handbook/reg/C-1263.html")
+        self.assertIn('href="../../handbook/index.html" class="on">101 手册</a>', reg)
+        for target in ("matrix.html", "gaps.html", "california.html", "crosscut.html", "AP.html"):
+            self.assertIn(f'href="../../handbook/{target}"', reg)
+
+    def test_matrix_has_every_cell(self):
+        mx = self.page("handbook/matrix.html")
+        self.assertEqual(len(re.findall(r'<td data-col="[A-Z]{2}"><span class="st st-', mx)), len(self.hb.matrix))
+        self.assertNotIn("st-missing", mx)
+
+    def test_strengths_shown_apart(self):
+        sub = self.page("handbook/sub/AP-04.html")
+        for label in ("明文适用（", "通用范围推定适用（", "兜底条款（", "不适用（"):
+            self.assertIn(f"<h2>{label}", sub)
+        unverified = [c for c in self.hb.matrix if c["subcat_id"] == "AP-04" and c["strength"] == "unverified"]
+        if unverified:
+            self.assertIn("<h2>待核实（强度未定）（", sub)
+
+    def test_legend_definitions_match_the_decision(self):
+        """JAX 2026-12-25 09:24Z：「推」只管落入通用定义或作声明时；含材料、部件或化学物质才适用的记「材」。"""
+        page = self.page("handbook/index.html")
+        legend = page[page.index('<details class="legend">'):page.index("</details>", page.index('<details class="legend">'))]
+        self.assertIn("通用范围推定适用（条文没点名，落入通用定义，或只在作某种声明时适用）", legend)
+        presumed = re.search(r"通用范围推定适用（[^）]*）", legend).group(0)
+        self.assertNotIn("材料", presumed)
+        self.assertIn("产品含某种材料、部件或化学物质时才适用", legend)
+
+    def test_card_skeleton_fields(self):
+        reg = next(r for r in self.hb.regs if r["id"] == "C-1263")
+        card = self.page("handbook/reg/C-1263.html")
+        for text in (reg["core_obligation"], "已在监测", "16 CFR 1263", "案卷 CPSC-2023-0004", "联动键（为 cpsc-cases 预留",
+                     "textile_toys（纺织玩具）", "第二步填"):
+            self.assertIn(text.replace("'", "&#x27;").replace('"', "&quot;"), card)
+
+    def test_flag_lands_on_card_and_record_page(self):
+        card = self.page("handbook/reg/C-1263.html")
+        # the fixture's second snapshot moves the DFR effective date to 2027-03-01
+        self.assertIn("已发布，2027-03-01 生效，待更新", card)
+        self.assertIn('href="../../r/fr_2026-23435.html"', card)
+        rec = self.page("r/fr_2026-23435.html")
+        self.assertIn("落到 101 法规卡", rec)
+        self.assertIn('href="../handbook/reg/C-1263.html"', rec)
+        index = self.page("handbook/index.html")
+        self.assertIn('<a href="../handbook/reg/C-1263.html">C-1263', index)
+        self.assertIn("生效 2027-03-01", index)  # dates from the record's latest snapshot, same as the flag label
+        self.assertNotIn("生效 2027-02-13", index)
+        self.assertIn('<a href="handbook/reg/C-1263.html">C-1263</a>', self.page("cfr.html"))
+
+    def test_gap_and_california_pages_follow_the_data(self):
+        gaps = self.page("handbook/gaps.html")
+        n = sum(1 for r in self.hb.regs if r["monitor_status"] != "in_scope")
+        self.assertEqual(gaps.count('<tr><td><a href="../handbook/reg/'), n)
+        cal = self.page("handbook/california.html")
+        self.assertEqual(len(re.findall(r"<tr><td>CA-\d{2}</td>", cal)), len(self.hb.california["laws"]))
+
+    def test_links_whitelist(self):
+        self.assertEqual(safe_url("https://www.ecfr.gov/current/title-16/part-1263"), "https://www.ecfr.gov/current/title-16/part-1263")
+        self.assertEqual(safe_url("https://www.revisor.mn.gov/statutes/cite/325F.071"), "https://www.revisor.mn.gov/statutes/cite/325F.071")
+        self.assertIsNone(safe_url("https://www.example-lawfirm.com/pfas"))
+        self.assertIsNone(safe_url("https://github.com/SAPPORORONIN/some-other-repo"))
+        for d in self.hb.deep_handbooks().values():
+            self.assertEqual(safe_url(d["url"]), d["url"])
+        text = "\n".join(p.read_text(encoding="utf-8") for p in (self.out / "handbook").rglob("*.html"))
+        for href in re.findall(r'href="(https?://[^"]+)"', text):
+            self.assertIsNotNone(safe_url(href.replace("&amp;", "&")), href)
+
+    def test_same_bytes_twice(self):
+        out2 = self.tmp / "site2"
+        build_site(build_model(self.data, self.cal), out2, self.cal)
+        for p in sorted((self.out / "handbook").rglob("*.html")):
+            self.assertEqual(p.read_bytes(), (out2 / p.relative_to(self.out)).read_bytes(), p)
+
+    def test_no_script_or_style_inline(self):
+        for p in (self.out / "handbook").rglob("*.html"):
+            t = p.read_text(encoding="utf-8")
+            self.assertEqual(len(re.findall(r"<script", t)), 1, p)
+            self.assertNotIn("style=", t, p)
+            self.assertNotIn("<style", t, p)
+
+
+if __name__ == "__main__":
+    unittest.main()

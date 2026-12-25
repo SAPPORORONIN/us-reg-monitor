@@ -1,0 +1,97 @@
+# 101 手册的来源说明、链接白名单和深度手册链接。手写维护（不由 tools/import_handbook.py 生成）。
+# 校验（python -m monitor check-config，CI 每次推送都跑）会核对：registry.json 的每个官方链接都是 https、
+# 主机在 official_hosts 里；official_hosts 只收政府网站（以 .gov 结尾），要加非 .gov 的官方网站先提案。
+
+[meta]
+title = "品类 × 美国法规 101 手册"
+skeleton = "101 手册第一步体系骨架（研究线程 2026-12-25 编制，JAX 2026-12-25 批准方向、三处判断按研究方推荐定案）"
+imported_from = "共享文件夹 us-reg-monitor/handbook-101-v2/（骨架冻结版 v2：skeleton.md、registry.csv、matrix.csv、material-matrix.csv、california-list.csv）"
+imported_on = "2026-12-25"
+source_version = "handbook-101-v2"
+state_layer_note = "州层不完整：只收已有全国影响或多州成片的法规（65 号提案、州 PFAS、填充物注册等），以「群」登记；加州单州法规单列加州清单，不进矩阵。"
+step = "第一步骨架：卡片和品类页只有骨架数据（核心义务一句话、适用强度、监测状态），正文第二步再填。"
+
+# 导入所用的骨架冻结版文件和 sha256（与共享文件夹 us-reg-monitor/handbook-101-v2.sha256 一致）。
+# 以后更新数据走同样流程：研究方出新的冻结版（v2 …）和 sha256 清单，sha256sum -c 校验通过后用
+# tools/import_handbook.py 重新导入，改这里的版本和 sha256，跑全部检查，复核后上线。
+[[source_files]]
+name = "skeleton.md"
+sha256 = "37524d221fac6c1ab38a16129bab0d8c7303adef7cf51385bda3e5f106fe10a1"
+
+[[source_files]]
+name = "registry.csv"
+sha256 = "0bb413900cb58a746edeb239dc8d4d28b6077ee677b7cf83dd6d234ff7260507"
+
+[[source_files]]
+name = "matrix.csv"
+sha256 = "9247056cdd7770f86d0c674689142914909a664f81b834ad2e5d13a294189275"
+
+[[source_files]]
+name = "material-matrix.csv"
+sha256 = "1b8ea69b40df21e45939ed27e9ed886cc55827286d1781668ea5636a799857ae"
+
+[[source_files]]
+name = "california-list.csv"
+sha256 = "eded1eaf8ea8abd9e08c9856ad3d47e7bc7761507b567d4a891946392da5d773"
+
+# 手册页面上允许出现的官方链接主机（这台主机本身或它的子域名）。只收政府网站。
+[[official_hosts]]
+host = "ecfr.gov"
+why = "eCFR（联邦法规现行条文）"
+
+[[official_hosts]]
+host = "uscode.house.gov"
+why = "美国法典（众议院法律修订顾问办公室）"
+
+[[official_hosts]]
+host = "federalregister.gov"
+why = "Federal Register"
+
+[[official_hosts]]
+host = "govinfo.gov"
+why = "GovInfo（FR、CFR、公法的官方 PDF）"
+
+[[official_hosts]]
+host = "dhs.gov"
+why = "国土安全部（UFLPA 实体清单）"
+
+[[official_hosts]]
+host = "oehha.ca.gov"
+why = "加州环境健康危害评估办公室（65 号提案）"
+
+[[official_hosts]]
+host = "bhgs.dca.ca.gov"
+why = "加州家居用品与服务局（床品、软垫家具执照和标签）"
+
+[[official_hosts]]
+host = "calrecycle.ca.gov"
+why = "加州资源回收局（纺织品 EPR）"
+
+[[official_hosts]]
+host = "legislature.maine.gov"
+why = "缅因州议会法典"
+
+[[official_hosts]]
+host = "revisor.mn.gov"
+why = "明尼苏达州法典"
+
+[[official_hosts]]
+host = "ecology.wa.gov"
+why = "华盛顿州生态部"
+
+[[official_hosts]]
+host = "app.leg.wa.gov"
+why = "华盛顿州法典（RCW）"
+
+# 已有的深度手册（JAX 自己的公开仓库）。101 只到适用地图层，细节链过去。
+# 本批只链到仓库首页；逐章对链在第二步建卡时做，链不上的格子标「深度手册未覆盖」。
+# 两个仓库 2026-12-25 用 git ls-remote 确认存在；它们的 GitHub Pages 网址这台机器打不开，没有核对。
+[[deep_handbooks]]
+id = "睡衣手册"
+name = "美国儿童睡衣合规手册"
+url = "https://github.com/SAPPORORONIN/us-childrens-sleepwear-compliance"
+
+[[deep_handbooks]]
+id = "潮玩手册"
+name = "美国潮玩合规手册"
+url = "https://github.com/SAPPORORONIN/us-toy-compliance"

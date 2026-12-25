@@ -1,5 +1,5 @@
 name: ci
-# 每次推送和合并请求都跑：单元测试、故障注入、验收回测 A/B/C、配置检查（含 eCFR 在线核对）、看板构建自检。只读，不写数据、不开 issue、不发布网站。
+# 每次推送和合并请求都跑：单元测试、故障注入、验收回测 A/B/C、101 手册数据校验、配置检查（含 eCFR 在线核对）、看板构建自检。只读，不写数据、不开 issue、不发布网站。
 on:
   push:
   pull_request:
@@ -17,6 +17,8 @@ jobs:
           python-version: "3.12"
       - name: 测试（含验收回测）
         run: python -m unittest discover -s tests -t . -v
+      - name: 101 手册数据校验（id 唯一、引用存在、强度合法、监测编号格式、链接白名单、法规与矩阵双向计数、监测状态与范围配置一致）
+        run: python -m monitor check-handbook
       - name: 配置检查（离线）
         run: python -m monitor check-config
       - name: 配置检查（在线：每个 CFR 部分在 eCFR 当前目录中存在，FR 机构 slug 有效）

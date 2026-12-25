@@ -35,7 +35,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: 看板测试
-        run: python -m unittest tests.test_site_model tests.test_site_render -v
+        run: python -m unittest tests.test_site_model tests.test_site_render tests.test_handbook_data tests.test_handbook_validate tests.test_handbook_flags tests.test_handbook_site -v
+      - name: 101 手册数据校验
+        run: python -m monitor check-handbook
       - name: 构建看板并自检（链接白名单、无外部资源、内部链接、无 consumer_contact）
         run: python -m monitor site --out site --commit "$(git rev-parse HEAD)" --check
       - uses: actions/upload-pages-artifact@v3

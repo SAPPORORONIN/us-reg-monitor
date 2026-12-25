@@ -1,0 +1,265 @@
+# 101 手册品类树：由 tools/import_handbook.py 从骨架 skeleton.md 第 1.1、1.2 节转换，不手改事实。
+# 子品类按法规适用边界（年龄、用途、材料）划分，不按零售货架划分。
+
+[[categories]]
+code = "AP"
+label = "服装"
+scope_id = "apparel"
+
+[[categories]]
+code = "HT"
+label = "家纺"
+scope_id = "home_textiles"
+
+[[categories]]
+code = "AC"
+label = "配饰"
+scope_id = "accessories"
+
+[[categories]]
+code = "TY"
+label = "纺织玩具"
+scope_id = "textile_toys"
+
+[[subcategories]]
+id = "AP-01"
+category = "AP"
+name = "成人日常服装"
+boundary = "12 岁以上用途的外衣、裤装、上衣等（非睡衣）"
+
+[[subcategories]]
+id = "AP-02"
+category = "AP"
+name = "成人睡衣、家居服、浴袍"
+boundary = "成人睡衣不受 1615/1616 管，只到 1610"
+
+[[subcategories]]
+id = "AP-03"
+category = "AP"
+name = "儿童服装 3–12 岁（非睡衣）"
+boundary = "「儿童产品」看 16 CFR 1200 四要素；上衣外套 2T–16 另受抽绳规定"
+
+[[subcategories]]
+id = "AP-04"
+category = "AP"
+name = "婴幼儿服装 0–3 岁（非睡衣）"
+boundary = "3 岁以下用途；9 个月及以下合规婴儿服装是睡衣标准的豁免边界"
+
+[[subcategories]]
+id = "AP-05"
+category = "AP"
+name = "儿童睡衣 0–14 码"
+boundary = "16 CFR 1615（0–6X）/1616（7–14）；紧身睡衣、9 个月以下婴儿服装有豁免"
+
+[[subcategories]]
+id = "AP-06"
+category = "AP"
+name = "户外严苛湿冷环境服装"
+boundary = "多个州 PFAS 法把它单列为延后或披露类别"
+
+[[subcategories]]
+id = "AP-07"
+category = "AP"
+name = "内衣与经期内裤"
+boundary = "个别州 PFAS 法单列内衣或经期产品"
+
+[[subcategories]]
+id = "HT-01"
+category = "HT"
+name = "非填充床品"
+boundary = "床单、被套、枕套、毯子、床罩（不含隐藏填充物）"
+
+[[subcategories]]
+id = "HT-02"
+category = "HT"
+name = "填充床品"
+boundary = "枕头、被子、羽绒被、靠垫、睡袋（含隐藏填充物，州填充物法规的核心对象）"
+
+[[subcategories]]
+id = "HT-03"
+category = "HT"
+name = "床垫、床垫护垫/褥垫（成人）"
+boundary = "16 CFR 1632/1633；床垫回收法"
+
+[[subcategories]]
+id = "HT-04"
+category = "HT"
+name = "软垫家具及其靠垫"
+boundary = "16 CFR 1640 定义：室内软垫座椅家具；州阻燃剂法"
+
+[[subcategories]]
+id = "HT-05"
+category = "HT"
+name = "地毯、地垫"
+boundary = "16 CFR 1630（大）/1631（小）"
+
+[[subcategories]]
+id = "HT-06"
+category = "HT"
+name = "窗帘、窗饰"
+boundary = "窗饰拉绳（1120、1260）；部分州阻燃剂法含窗帘"
+
+[[subcategories]]
+id = "HT-07"
+category = "HT"
+name = "毛巾、桌布、厨浴纺织品"
+boundary = "主要是标签类法规"
+
+[[subcategories]]
+id = "HT-08"
+category = "HT"
+name = "婴幼儿睡眠与护理纺织品"
+boundary = "婴儿床床垫、婴儿床品、床围、婴儿睡眠产品、哺乳枕、婴儿支撑垫"
+
+[[subcategories]]
+id = "HT-09"
+category = "HT"
+name = "儿童床品（3–12 岁，非婴儿）"
+boundary = "按 1200 判定为儿童产品的床品"
+
+[[subcategories]]
+id = "AC-01"
+category = "AC"
+name = "成人首饰"
+boundary = "时尚首饰、贵金属首饰"
+
+[[subcategories]]
+id = "AC-02"
+category = "AC"
+name = "儿童首饰（12 岁及以下）"
+boundary = "按 1200 判定"
+
+[[subcategories]]
+id = "AC-03"
+category = "AC"
+name = "成人包袋、钱包、皮具"
+boundary = "手袋、背包、钱包、皮带"
+
+[[subcategories]]
+id = "AC-04"
+category = "AC"
+name = "成人纺织配饰"
+boundary = "帽、围巾、手套、发饰、伞"
+
+[[subcategories]]
+id = "AC-05"
+category = "AC"
+name = "儿童配饰（非首饰）"
+boundary = "儿童帽、围巾、背包、发饰"
+
+[[subcategories]]
+id = "AC-06"
+category = "AC"
+name = "婴儿背带、背巾"
+boundary = "耐用婴幼儿产品"
+
+[[subcategories]]
+id = "TY-01"
+category = "TY"
+name = "毛绒、布艺玩具（3 岁及以上）"
+boundary = "受 16 CFR 1250（ASTM F963）管的玩具"
+
+[[subcategories]]
+id = "TY-02"
+category = "TY"
+name = "3 岁以下毛绒、布玩具"
+boundary = "16 CFR 1501.2 明文列名毛绒动物、布娃娃"
+
+[[subcategories]]
+id = "TY-03"
+category = "TY"
+name = "布摇铃、牙胶类布玩具"
+boundary = "16 CFR 1510；牙胶属「儿童护理用品」"
+
+[[subcategories]]
+id = "TY-04"
+category = "TY"
+name = "含电子或电池的毛绒玩具"
+boundary = "电池仓按 1250 管，1263 对合规玩具豁免；1505 只管 120V 市电玩具"
+
+[[subcategories]]
+id = "TY-05"
+category = "TY"
+name = "成人收藏型毛绒、潮玩（14+ 定位）"
+boundary = "是否儿童产品、是否玩具按 1200 和 F963 年龄判定（→潮玩手册）"
+
+[[subcategories]]
+id = "TY-06"
+category = "TY"
+name = "边界品"
+boundary = "安抚巾、玩偶服装、角色服装：玩具/床品/服装边界：角色服装按服装管（1610），安抚巾看定位"
+
+[[materials]]
+id = "M-01"
+name = "羊毛或含羊毛"
+optional = false
+
+[[materials]]
+id = "M-02"
+name = "毛皮（含毛皮饰边）"
+optional = false
+
+[[materials]]
+id = "M-03"
+name = "皮革、仿皮"
+optional = false
+
+[[materials]]
+id = "M-04"
+name = "乙烯塑料薄膜（如 PVC 雨衣）"
+optional = false
+
+[[materials]]
+id = "M-05"
+name = "隐藏填充物（絮料、羽绒、泡沫）"
+optional = false
+
+[[materials]]
+id = "M-06"
+name = "纽扣/硬币电池"
+optional = false
+
+[[materials]]
+id = "M-07"
+name = "可分离小磁铁"
+optional = false
+
+[[materials]]
+id = "M-08"
+name = "涂料或表面涂层（印花、涂层）"
+optional = false
+
+[[materials]]
+id = "M-09"
+name = "可塑化塑料部件（PVC 等）"
+optional = false
+
+[[materials]]
+id = "M-10"
+name = "PFAS 防水防污处理"
+optional = false
+
+[[materials]]
+id = "M-11"
+name = "抗菌、防虫、防螨处理"
+optional = false
+
+[[materials]]
+id = "M-12"
+name = "金属部件（首饰金属、拉链、扣件）"
+optional = false
+
+[[materials]]
+id = "M-13"
+name = "高风险原料来源或清单实体供应（新疆、土库曼斯坦棉等）"
+optional = false
+
+[[materials]]
+id = "M-14"
+name = "野生动植物材料（可选，暂无登记法规）"
+optional = false
+
+[[materials]]
+id = "M-15"
+name = "电子振荡、无线或联网功能"
+optional = false

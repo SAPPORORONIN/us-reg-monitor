@@ -1,0 +1,2844 @@
+[
+ {
+  "id": "L-CPSA",
+  "name": "消费品安全法",
+  "citation": "15 U.S.C. 2051 et seq.（§2064 报告、§2066 进口、§2068 禁止行为）",
+  "agency": "CPSC",
+  "level": "法律",
+  "layer": "crosscut",
+  "monitor_key_text": "15 U.S.C. 2051；2064；2066；2068",
+  "monitor_keys": [
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "2051"
+   },
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "2064"
+   },
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "2066"
+   },
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "2068"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增法典来源（uscode.house.gov 或 Congress.gov）；多数修法也会经 FR 规则体现",
+  "core_obligation": "受管消费品不得违反 CPSC 规则；获知可能构成重大危害的信息须报告；不合规进口品可拒绝入境。",
+  "official_url": "https://uscode.house.gov/us/usc/t15/s2051/",
+  "other_official_urls": [],
+  "evidence": "F-01 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 28,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "L-CPSIA",
+  "name": "消费品安全改进法（CPSIA）",
+  "citation": "Pub. L. 110-314；主要编入 15 U.S.C. 1278a、2056a、2056b、2057c、2063",
+  "agency": "CPSC",
+  "level": "法律",
+  "layer": "crosscut",
+  "monitor_key_text": "15 U.S.C. 1278a；2056a；2056b；2057c；2063",
+  "monitor_keys": [
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "1278a"
+   },
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "2056a"
+   },
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "2056b"
+   },
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "2057c"
+   },
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "2063"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增法典来源（uscode.house.gov 或 Congress.gov）；多数修法也会经 FR 规则体现",
+  "core_obligation": "儿童产品铅、邻苯、第三方检测、证书、追踪标签、耐用婴幼儿产品和玩具强制标准的法律依据；具体义务见下列各条。",
+  "official_url": "https://uscode.house.gov/us/usc/t15/s2063/",
+  "other_official_urls": [
+   "https://uscode.house.gov/us/usc/t15/s1278a/",
+   "https://uscode.house.gov/us/usc/t15/s2056a/",
+   "https://uscode.house.gov/us/usc/t15/s2056b/",
+   "https://uscode.house.gov/us/usc/t15/s2057c/"
+  ],
+  "evidence": "F-02/F-04/F-05/F-06/F-11/F-15 已读原文；Pub. L. 110-314 原文本批未读，暂列各编入条文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 14,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "L-FHSA",
+  "name": "联邦危险物质法",
+  "citation": "15 U.S.C. 1261 et seq.",
+  "agency": "CPSC",
+  "level": "法律",
+  "layer": "crosscut",
+  "monitor_key_text": "15 U.S.C. 1261",
+  "monitor_keys": [
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "1261"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增法典来源（uscode.house.gov 或 Congress.gov）；多数修法也会经 FR 规则体现",
+  "core_obligation": "危险物质须按法定标签；被禁危险物质（含有危险的儿童用品）不得进入商业。",
+  "official_url": "https://uscode.house.gov/us/usc/t15/s1261/",
+  "other_official_urls": [],
+  "evidence": "F-08 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 28,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "L-FFA",
+  "name": "易燃织物法",
+  "citation": "15 U.S.C. 1191 et seq.；规则 16 CFR 1602、1605、1608、1609",
+  "agency": "CPSC",
+  "level": "法律",
+  "layer": "specific",
+  "monitor_key_text": "15 U.S.C. 1191；16 CFR 1602/1605/1608/1609",
+  "monitor_keys": [
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "1191"
+   },
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1602"
+   },
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1605"
+   },
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1608"
+   },
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1609"
+   }
+  ],
+  "monitor_status": "config_only",
+  "monitor_gap_need": "只改范围配置（来源已接入：FR 机构全量或关键词查询已抓到，但 CFR 部分未列入，eCFR 也不比对）",
+  "core_obligation": "违反易燃性标准的织物、服装、室内陈设品不得进入商业；可凭合理检测出具保证书。",
+  "official_url": "https://uscode.house.gov/us/usc/t15/s1191/",
+  "other_official_urls": [],
+  "evidence": "F-26 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 19,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "L-SSBA",
+  "name": "安全婴儿睡眠法",
+  "citation": "15 U.S.C. 2057d、2057e",
+  "agency": "CPSC",
+  "level": "法律",
+  "layer": "specific",
+  "monitor_key_text": "15 U.S.C. 2057d；2057e（规则见 C-1309、C-1310）",
+  "monitor_keys": [
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "2057d"
+   },
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "2057e",
+    "note": "规则见 C-1309、C-1310"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增法典来源（uscode.house.gov 或 Congress.gov）；多数修法也会经 FR 规则体现",
+  "core_obligation": "婴儿床围和倾斜睡眠产品不论生产日期一律为禁售危险产品。",
+  "official_url": "https://uscode.house.gov/us/usc/t15/s2057d/",
+  "other_official_urls": [],
+  "evidence": "F-23 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 1,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "home_textiles"
+  ]
+ },
+ {
+  "id": "L-REESE",
+  "name": "Reese's Law（纽扣/硬币电池）",
+  "citation": "15 U.S.C. 2056e",
+  "agency": "CPSC",
+  "level": "法律",
+  "layer": "material",
+  "monitor_key_text": "15 U.S.C. 2056e（规则见 C-1263）",
+  "monitor_keys": [
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "2056e",
+    "note": "规则见 C-1263"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增法典来源（uscode.house.gov 或 Congress.gov）；多数修法也会经 FR 规则体现",
+  "core_obligation": "要求 CPSC 为含纽扣/硬币电池的消费品制定电池仓和警示强制标准。",
+  "official_url": "https://uscode.house.gov/us/usc/t15/s2056e/",
+  "other_official_urls": [],
+  "evidence": "F-25 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 0,
+   "material_trigger": 24,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "L-UPH",
+  "name": "软垫家具阻燃标准立法（COVID-19 救济法 §2101）",
+  "citation": "Pub. L. 116-260 §2101（编入位置待核实）",
+  "agency": "CPSC",
+  "level": "法律",
+  "layer": "specific",
+  "monitor_key_text": "Pub. L. 116-260 §2101（规则见 C-1640）",
+  "monitor_keys": [
+   {
+    "kind": "public_law",
+    "id": "116-260",
+    "section": "2101",
+    "note": "规则见 C-1640"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增法典来源（uscode.house.gov 或 Congress.gov）；多数修法也会经 FR 规则体现",
+  "core_obligation": "把加州 TB 117-2013 定为联邦软垫家具易燃性标准。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1640",
+  "other_official_urls": [],
+  "evidence": "F-33 部分核实；法律原文待补，链接暂指实施规则 16 CFR 1640（其 Authority 行写 Sec. 2101, Pub. L. 116-260, 15 U.S.C. 1193）；15 U.S.C. 1193 注释里未找到 116-260",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 1,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "home_textiles"
+  ]
+ },
+ {
+  "id": "L-1278",
+  "name": "儿童安全保护法警示标签",
+  "citation": "15 U.S.C. 1278",
+  "agency": "CPSC",
+  "level": "法律",
+  "layer": "specific",
+  "monitor_key_text": "15 U.S.C. 1278",
+  "monitor_keys": [
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "1278"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增法典来源（uscode.house.gov 或 Congress.gov）；多数修法也会经 FR 规则体现",
+  "core_obligation": "供 3–6 岁儿童、含小部件/小球/气球/弹珠的玩具和游戏，包装须有法定窒息警示。",
+  "official_url": "https://uscode.house.gov/us/usc/t15/s1278/",
+  "other_official_urls": [],
+  "evidence": "F-09 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 2,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "L-TFPIA",
+  "name": "纺织纤维产品标识法",
+  "citation": "15 U.S.C. 70 et seq.（规则见 T-303）",
+  "agency": "FTC",
+  "level": "法律",
+  "layer": "crosscut",
+  "monitor_key_text": "15 U.S.C. 70",
+  "monitor_keys": [
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "70"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增法典来源（uscode.house.gov 或 Congress.gov）；多数修法也会经 FR 规则体现",
+  "core_obligation": "纺织纤维产品须标纤维成分、原产国、责任方。",
+  "official_url": "https://uscode.house.gov/us/usc/t15/s70/",
+  "other_official_urls": [],
+  "evidence": "F-36 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 16,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories"
+  ]
+ },
+ {
+  "id": "L-WPLA",
+  "name": "羊毛产品标签法",
+  "citation": "15 U.S.C. 68 et seq.（规则见 T-300）",
+  "agency": "FTC",
+  "level": "法律",
+  "layer": "material",
+  "monitor_key_text": "15 U.S.C. 68",
+  "monitor_keys": [
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "68"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增法典来源（uscode.house.gov 或 Congress.gov）；多数修法也会经 FR 规则体现",
+  "core_obligation": "含羊毛产品须标羊毛与其他纤维成分、原产国、责任方。",
+  "official_url": "https://uscode.house.gov/us/usc/t15/s68/",
+  "other_official_urls": [],
+  "evidence": "F-37 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 0,
+   "material_trigger": 26,
+   "unverified": 1
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "L-FPLA",
+  "name": "毛皮产品标签法",
+  "citation": "15 U.S.C. 69 et seq.（规则见 T-301）",
+  "agency": "FTC",
+  "level": "法律",
+  "layer": "material",
+  "monitor_key_text": "15 U.S.C. 69",
+  "monitor_keys": [
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "69"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增法典来源（uscode.house.gov 或 Congress.gov）；多数修法也会经 FR 规则体现",
+  "core_obligation": "毛皮产品须标动物名、原产国、是否染色等。",
+  "official_url": "https://uscode.house.gov/us/usc/t15/s69/",
+  "other_official_urls": [],
+  "evidence": "F-38 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 0,
+   "material_trigger": 10,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "L-FTC5",
+  "name": "联邦贸易委员会法第 5 条与美国制造条款",
+  "citation": "15 U.S.C. 45、45a",
+  "agency": "FTC",
+  "level": "法律",
+  "layer": "crosscut",
+  "monitor_key_text": "15 U.S.C. 45；45a",
+  "monitor_keys": [
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "45"
+   },
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "45a"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增法典来源（uscode.house.gov 或 Congress.gov）；多数修法也会经 FR 规则体现",
+  "core_obligation": "禁止不公平或欺骗性做法；兜住标签、宣称类的一切误导。",
+  "official_url": "https://uscode.house.gov/us/usc/t15/s45a/",
+  "other_official_urls": [
+   "https://uscode.house.gov/us/usc/t15/s45/"
+  ],
+  "evidence": "F-40 已读 45a 原文；§45 本身未单独读（兜底条款）",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 28,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "L-TSCA",
+  "name": "有毒物质控制法",
+  "citation": "15 U.S.C. 2601 et seq.（规则见 E-705、E-721、E-751）",
+  "agency": "EPA",
+  "level": "法律",
+  "layer": "crosscut",
+  "monitor_key_text": "15 U.S.C. 2601",
+  "monitor_keys": [
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "2601"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增法典来源（uscode.house.gov 或 Congress.gov）；多数修法也会经 FR 规则体现",
+  "core_obligation": "化学品（含物品中的化学品）申报、重要新用途通知和限制的法律依据。",
+  "official_url": "https://uscode.house.gov/us/usc/t15/s2601/",
+  "other_official_urls": [],
+  "evidence": "F-46/F-47/F-48（规则已读；法律条文本身未单独读）",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 0,
+   "material_trigger": 28,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "L-UFLPA",
+  "name": "维吾尔强迫劳动预防法",
+  "citation": "Pub. L. 117-78，135 Stat. 1525（2021-12-23；法律文本边注 22 U.S.C. 6901 note）",
+  "agency": "DHS/CBP",
+  "level": "法律",
+  "layer": "crosscut",
+  "monitor_key_text": "FR：DHS UFLPA 实体清单通知（fr_lists: uflpa_entity_list）",
+  "monitor_keys": [
+   {
+    "kind": "fr_list",
+    "id": "uflpa_entity_list",
+    "label": "FR：DHS UFLPA 实体清单通知"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "新疆生产或清单实体生产的货物推定为强迫劳动产品，禁止进口，除非进口商完全遵守 CBP 指南、完整回答询问，并以清楚且令人信服的证据反驳（§3）。推定自 2022-06-21 起适用（颁布后 180 天）；§3–§5 在颁布 8 年后（2029-12-23）或总统认定中国已终止相关侵权时失效，以较早者为准（§6）。",
+  "official_url": "https://www.govinfo.gov/content/pkg/PLAW-117publ78/pdf/PLAW-117publ78.pdf",
+  "other_official_urls": [
+   "https://www.dhs.gov/uflpa-entity-list"
+  ],
+  "evidence": "法律原文已读（JAX 2026-12-25 下载的 govinfo Public Law 117-78 PDF，8 页）；实体清单见 DHS 页和 FR（F-50 已读）",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 28,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "L-1307",
+  "name": "强迫劳动货物进口禁令",
+  "citation": "19 U.S.C. 1307；19 CFR 12.42–12.45",
+  "agency": "CBP",
+  "level": "法律",
+  "layer": "crosscut",
+  "monitor_key_text": "19 U.S.C. 1307；19 CFR 12（弱匹配）；CBP WRO/Finding 清单",
+  "monitor_keys": [
+   {
+    "kind": "usc",
+    "title": 19,
+    "section": "1307"
+   },
+   {
+    "kind": "cfr",
+    "title": 19,
+    "part": "12",
+    "weak": true
+   },
+   {
+    "kind": "text",
+    "text": "CBP WRO/Finding 清单"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "强迫劳动等生产的货物禁止进口；CBP 可发暂扣令和认定。现行清单中与本项目相关的：土库曼斯坦棉及含该棉产品（2018 起，有效）、新疆维吾尔自治区棉等（2021，已由 UFLPA 推定取代执行）、多家服装/发制品企业、尼泊尔手工地毯（部分修改）。",
+  "official_url": "https://uscode.house.gov/us/usc/t19/s1307/",
+  "other_official_urls": [],
+  "evidence": "F-51 已核实：JAX 2026-12-25 下载的 CBP WRO/Finding 清单 CSV（63 条，最新生效日 2025-11-18）",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 28,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "L-1304",
+  "name": "原产地标记",
+  "citation": "19 U.S.C. 1304；19 CFR 134",
+  "agency": "CBP",
+  "level": "法律",
+  "layer": "crosscut",
+  "monitor_key_text": "19 U.S.C. 1304；19 CFR 134（弱匹配）",
+  "monitor_keys": [
+   {
+    "kind": "usc",
+    "title": 19,
+    "section": "1304"
+   },
+   {
+    "kind": "cfr",
+    "title": 19,
+    "part": "134",
+    "weak": true
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "外国原产物品或其容器须以英文清晰、永久标示原产国。",
+  "official_url": "https://uscode.house.gov/us/usc/t19/s1304/",
+  "other_official_urls": [],
+  "evidence": "F-52 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 28,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "L-1308",
+  "name": "狗猫毛皮禁令",
+  "citation": "19 U.S.C. 1308",
+  "agency": "CBP",
+  "level": "法律",
+  "layer": "material",
+  "monitor_key_text": "19 U.S.C. 1308",
+  "monitor_keys": [
+   {
+    "kind": "usc",
+    "title": 19,
+    "section": "1308"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增法典来源（uscode.house.gov 或 Congress.gov）；多数修法也会经 FR 规则体现",
+  "core_obligation": "禁止进口、制造、销售含狗猫毛皮的产品。",
+  "official_url": "https://uscode.house.gov/us/usc/t19/s1308/",
+  "other_official_urls": [],
+  "evidence": "F-54 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 0,
+   "material_trigger": 28,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "C-1107",
+  "name": "儿童产品检测与认证",
+  "citation": "16 CFR 1107",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "crosscut",
+  "monitor_key_text": "16 CFR 1107",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1107"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "儿童产品须经 CPSC 认可第三方实验室检测并定期复测，按规则认证。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1107",
+  "other_official_urls": [],
+  "evidence": "F-06 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 14,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "C-1109",
+  "name": "零部件检测的依赖条件",
+  "citation": "16 CFR 1109",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "crosscut",
+  "monitor_key_text": "16 CFR 1109",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1109"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "可在符合条件时依赖零部件检测或他人成品检测来认证。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1109",
+  "other_official_urls": [],
+  "evidence": "F-06 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 20,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "C-1110",
+  "name": "合规证书与电子申报",
+  "citation": "16 CFR 1110",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "crosscut",
+  "monitor_key_text": "16 CFR 1110",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1110"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "受规则约束的成品须有 GCC/CPC；进口成品须电子申报证书数据（非 FTZ 2026-07-08 起，FTZ 2027-01-08 起）。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1110",
+  "other_official_urls": [],
+  "evidence": "F-07 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 21,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "C-1112",
+  "name": "第三方实验室要求",
+  "citation": "16 CFR 1112",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "crosscut",
+  "monitor_key_text": "16 CFR 1112（弱匹配）",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1112",
+    "weak": true
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "规定实验室认可条件和每项规则的认可范围。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1112",
+  "other_official_urls": [],
+  "evidence": "F-06 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 14,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "C-1115",
+  "name": "重大产品危害报告",
+  "citation": "16 CFR 1115",
+  "agency": "CPSC",
+  "level": "法规（兜底）",
+  "layer": "crosscut",
+  "monitor_key_text": "16 CFR 1115",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1115"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "获知产品缺陷可能构成重大危害或违反规则时须按时限报告。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1115",
+  "other_official_urls": [],
+  "evidence": "F-14 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 28,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "C-1117",
+  "name": "窒息事件报告",
+  "citation": "16 CFR 1117",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1117",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1117"
+   }
+  ],
+  "monitor_status": "config_only",
+  "monitor_gap_need": "只改范围配置（来源已接入：FR 机构全量或关键词查询已抓到，但 CFR 部分未列入，eCFR 也不比对）",
+  "core_obligation": "含小球、气球、弹珠、小部件的产品发生窒息事件须报告。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1117",
+  "other_official_urls": [],
+  "evidence": "F-14 只读版本历史",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 4,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "C-1119",
+  "name": "民事罚款因素",
+  "citation": "16 CFR 1119",
+  "agency": "CPSC",
+  "level": "法规（兜底）",
+  "layer": "crosscut",
+  "monitor_key_text": "16 CFR 1119",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1119"
+   }
+  ],
+  "monitor_status": "config_only",
+  "monitor_gap_need": "只改范围配置（来源已接入：FR 机构全量或关键词查询已抓到，但 CFR 部分未列入，eCFR 也不比对）",
+  "core_obligation": "确定违反 CPSA/FHSA/FFA 时罚款额的考量因素。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1119",
+  "other_official_urls": [],
+  "evidence": "eCFR 目录（本批只确认存在）",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 28,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "C-1120",
+  "name": "重大产品危害清单",
+  "citation": "16 CFR 1120",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1120",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1120"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "2T–16 码儿童上衣外套抽绳不合 ASTM F1816-97、窗饰拉绳不合 ANSI/WCMA A100 即视为重大危害。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1120",
+  "other_official_urls": [],
+  "evidence": "F-13 已读原文；2026-09-24 窗饰拟议修订（FR 2026-19579）",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 3,
+   "material_trigger": 0,
+   "unverified": 1
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles"
+  ]
+ },
+ {
+  "id": "C-1130",
+  "name": "耐用婴幼儿产品注册卡",
+  "citation": "16 CFR 1130",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1130",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1130"
+   }
+  ],
+  "monitor_status": "config_only",
+  "monitor_gap_need": "只改范围配置（来源已接入：FR 机构全量或关键词查询已抓到，但 CFR 部分未列入，eCFR 也不比对）",
+  "core_obligation": "耐用婴幼儿产品须随附产品注册卡。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1130",
+  "other_official_urls": [],
+  "evidence": "F-15 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 2,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "home_textiles",
+   "accessories"
+  ]
+ },
+ {
+  "id": "C-1199",
+  "name": "邻苯不可接触部件指南",
+  "citation": "16 CFR 1199",
+  "agency": "CPSC",
+  "level": "指南",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1199",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1199"
+   }
+  ],
+  "monitor_status": "config_only",
+  "monitor_gap_need": "只改范围配置（来源已接入：FR 机构全量或关键词查询已抓到，但 CFR 部分未列入，eCFR 也不比对）",
+  "core_obligation": "说明哪些部件被视为不可接触而无需邻苯检测（指南）。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1199",
+  "other_official_urls": [],
+  "evidence": "F-04 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 0,
+   "material_trigger": 5,
+   "unverified": 0
+  },
+  "category_tags": [
+   "home_textiles",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "C-1200",
+  "name": "儿童产品定义",
+  "citation": "16 CFR 1200",
+  "agency": "CPSC",
+  "level": "法规（定义）",
+  "layer": "crosscut",
+  "monitor_key_text": "16 CFR 1200",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1200"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "12 岁及以下儿童主要使用的消费品为儿童产品，按四要素判定。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1200",
+  "other_official_urls": [],
+  "evidence": "F-06 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 14,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "C-INF",
+  "name": "含纺织部件的耐用婴幼儿产品标准群",
+  "citation": "16 CFR 1218、1221、1222、1225、1229、1230、1235",
+  "agency": "CPSC",
+  "level": "强制标准引用",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1218；1221；1222；1225；1229；1230；1235",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1218"
+   },
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1221"
+   },
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1222"
+   },
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1225"
+   },
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1229"
+   },
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1230"
+   },
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1235"
+   }
+  ],
+  "monitor_status": "config_only",
+  "monitor_gap_need": "只改范围配置（来源已接入：FR 机构全量或关键词查询已抓到，但 CFR 部分未列入，eCFR 也不比对）",
+  "core_obligation": "摇篮、游戏围栏、床边睡篮、手提婴儿篮、弹跳椅、框架背架、换尿布产品须符合各自引用的 ASTM 标准，织物垫、侧网、织物座在测试范围内。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1218",
+  "other_official_urls": [],
+  "evidence": "F-22 部分核实；1225、1230 只从 eCFR 目录确认存在",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 2,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "home_textiles",
+   "accessories"
+  ]
+ },
+ {
+  "id": "C-1226",
+  "name": "软质婴幼儿背带",
+  "citation": "16 CFR 1226",
+  "agency": "CPSC",
+  "level": "强制标准引用",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1226",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1226"
+   }
+  ],
+  "monitor_status": "config_only",
+  "monitor_gap_need": "只改范围配置（来源已接入：FR 机构全量或关键词查询已抓到，但 CFR 部分未列入，eCFR 也不比对）",
+  "core_obligation": "须符合 ASTM F2236-24（2025-02-22 起）。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1226",
+  "other_official_urls": [],
+  "evidence": "F-16 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 1,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "accessories"
+  ]
+ },
+ {
+  "id": "C-1228",
+  "name": "背巾式婴儿背带",
+  "citation": "16 CFR 1228",
+  "agency": "CPSC",
+  "level": "强制标准引用",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1228",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1228"
+   }
+  ],
+  "monitor_status": "config_only",
+  "monitor_gap_need": "只改范围配置（来源已接入：FR 机构全量或关键词查询已抓到，但 CFR 部分未列入，eCFR 也不比对）",
+  "core_obligation": "须符合 ASTM F2907-22。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1228",
+  "other_official_urls": [],
+  "evidence": "F-17 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 1,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "accessories"
+  ]
+ },
+ {
+  "id": "C-1236",
+  "name": "婴儿睡眠产品",
+  "citation": "16 CFR 1236",
+  "agency": "CPSC",
+  "level": "强制标准引用",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1236",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1236"
+   }
+  ],
+  "monitor_status": "config_only",
+  "monitor_gap_need": "只改范围配置（来源已接入：FR 机构全量或关键词查询已抓到，但 CFR 部分未列入，eCFR 也不比对）",
+  "core_obligation": "其他睡眠标准以外的婴儿睡眠产品须符合 ASTM F3118 加 CPSC 修改（含倾角限制）。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1236",
+  "other_official_urls": [],
+  "evidence": "F-18 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 1,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "home_textiles"
+  ]
+ },
+ {
+  "id": "C-1241",
+  "name": "婴儿床床垫",
+  "citation": "16 CFR 1241",
+  "agency": "CPSC",
+  "level": "强制标准引用",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1241",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1241"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "须符合 ASTM F2933-25 及 CPSC 附加要求（2026-05-03 起）。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1241",
+  "other_official_urls": [],
+  "evidence": "F-19 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 1,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "home_textiles"
+  ]
+ },
+ {
+  "id": "C-1242",
+  "name": "哺乳枕",
+  "citation": "16 CFR 1242",
+  "agency": "CPSC",
+  "level": "强制标准引用",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1242",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1242"
+   }
+  ],
+  "monitor_status": "config_only",
+  "monitor_gap_need": "只改范围配置（来源已接入：FR 机构全量或关键词查询已抓到，但 CFR 部分未列入，eCFR 也不比对）",
+  "core_obligation": "2025-04-23 后制造的哺乳枕须满足本部分要求。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1242",
+  "other_official_urls": [],
+  "evidence": "F-20 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 1,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "home_textiles"
+  ]
+ },
+ {
+  "id": "C-1243",
+  "name": "婴儿支撑垫",
+  "citation": "16 CFR 1243",
+  "agency": "CPSC",
+  "level": "强制标准引用",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1243",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1243"
+   }
+  ],
+  "monitor_status": "config_only",
+  "monitor_gap_need": "只改范围配置（来源已接入：FR 机构全量或关键词查询已抓到，但 CFR 部分未列入，eCFR 也不比对）",
+  "core_obligation": "2025-05-05 后制造的婴儿支撑垫须满足本部分要求。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1243",
+  "other_official_urls": [],
+  "evidence": "F-21 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 1,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "home_textiles"
+  ]
+ },
+ {
+  "id": "C-1250",
+  "name": "玩具强制标准（ASTM F963）",
+  "citation": "16 CFR 1250",
+  "agency": "CPSC",
+  "level": "强制标准引用",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1250",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1250"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "所有玩具须符合 ASTM F963-23 适用条款及水珠、颈部漂浮玩具附加要求；电池仓也按本部分管。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1250",
+  "other_official_urls": [],
+  "evidence": "F-11 已读原文",
+  "deep_handbook": "潮玩手册",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 6,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "C-DET",
+  "name": "铅、F963 元素、邻苯检测豁免认定",
+  "citation": "16 CFR 1251、1252、1253",
+  "agency": "CPSC",
+  "level": "法规（认定）",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1251；1252；1253",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1251"
+   },
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1252"
+   },
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1253"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "认定未处理木材、工程木、未经处理的人造纤维不会超限，可免第三方检测。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1253",
+  "other_official_urls": [],
+  "evidence": "F-12 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 0,
+   "material_trigger": 5,
+   "unverified": 0
+  },
+  "category_tags": [
+   "home_textiles",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "C-1260",
+  "name": "定制窗饰操作拉绳（已被法院撤销）",
+  "citation": "16 CFR 1260",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1260",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1260"
+   }
+  ],
+  "monitor_status": "config_only",
+  "monitor_gap_need": "规则已被撤销，不需扩范围；观察 CPSC 是否重新立规（CPSC FR 全量查询已能看到）。现行窗饰拉绳要求的拟议修订（FR 2026-19579）走已在监测的 16 CFR 1120",
+  "core_obligation": "已被法院撤销，eCFR 仍保留条文，不是现行义务：哥伦比亚特区巡回上诉法院 2023-09-12 在 No. 22-1300 案中批准复审申请、撤销该最终规则并发回 CPSC。判决后 FR 上没有针对 part 1260 的新文件（未见删除条文或重新立规）；CPSC 2026-09-24 另有拟议修订 1120 窗饰拉绳要求（FR 2026-19579）。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1260",
+  "other_official_urls": [],
+  "evidence": "判决原文已读（JAX 2026-12-25 下载，D.C. Cir. No. 22-1300，2023-09-12）；FR API part 1260 查询 3 条，最新 2022-11-28 最终规则 2022-25041；eCFR 版本历史只有 2023-05-30 一个版本",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 0,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": []
+ },
+ {
+  "id": "C-1262",
+  "name": "磁铁",
+  "citation": "16 CFR 1262",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "material",
+  "monitor_key_text": "16 CFR 1262",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1262"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "用于娱乐、首饰、减压等的含可分离磁铁产品，小磁铁磁通指数须低于 50 kG²mm²；受 1250 管的玩具豁免。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1262",
+  "other_official_urls": [],
+  "evidence": "F-24 已读原文；诉讼结果待核实",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 2,
+   "material_trigger": 1,
+   "unverified": 0
+  },
+  "category_tags": [
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "C-1263",
+  "name": "纽扣/硬币电池及含此类电池的产品",
+  "citation": "16 CFR 1263",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "material",
+  "monitor_key_text": "16 CFR 1263；案卷 CPSC-2023-0004",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1263"
+   },
+   {
+    "kind": "docket",
+    "id": "CPSC-2023-0004"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "含此类电池的消费品须有安全电池仓和警示；符合 1250 电池要求的玩具豁免；拟 2027-02-13 改用 UL 4200A-2026。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1263",
+  "other_official_urls": [],
+  "evidence": "F-25 已读原文；1263.1(c) 玩具豁免已读",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 0,
+   "material_trigger": 24,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "C-1303",
+  "name": "含铅涂料禁令",
+  "citation": "16 CFR 1303",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1303",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1303"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "涂料及类似表面涂层铅 ≤90 ppm；玩具、儿童用品、家具上不得有含铅涂层。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1303",
+  "other_official_urls": [],
+  "evidence": "F-03 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 5,
+   "material_trigger": 10,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "C-PHTH",
+  "name": "儿童玩具与儿童护理用品邻苯禁令",
+  "citation": "16 CFR 1307、1308（15 U.S.C. 2057c）",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1307；1308",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1307"
+   },
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1308"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "儿童玩具和 3 岁及以下儿童护理用品的可塑化部件 8 种邻苯各 ≤0.1%；1308 认定部分塑料无需检测。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1307",
+  "other_official_urls": [],
+  "evidence": "F-04 已读原文；1307.2 护理用品定义已读",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 4,
+   "material_trigger": 3,
+   "unverified": 2
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "C-1309",
+  "name": "婴儿床围禁令",
+  "citation": "16 CFR 1309",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1309",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1309"
+   }
+  ],
+  "monitor_status": "config_only",
+  "monitor_gap_need": "只改范围配置（来源已接入：FR 机构全量或关键词查询已抓到，但 CFR 部分未列入，eCFR 也不比对）",
+  "core_obligation": "任何婴儿床围（含竖杆套）为禁售产品，无软垫网状床围除外。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1309",
+  "other_official_urls": [],
+  "evidence": "F-23 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 1,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "home_textiles"
+  ]
+ },
+ {
+  "id": "C-1310",
+  "name": "婴儿倾斜睡眠产品禁令",
+  "citation": "16 CFR 1310",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1310",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1310"
+   }
+  ],
+  "monitor_status": "config_only",
+  "monitor_gap_need": "只改范围配置（来源已接入：FR 机构全量或关键词查询已抓到，但 CFR 部分未列入，eCFR 也不比对）",
+  "core_obligation": "倾角超过 10° 的婴儿倾斜睡眠产品禁售。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1310",
+  "other_official_urls": [],
+  "evidence": "F-23 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 1,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "home_textiles"
+  ]
+ },
+ {
+  "id": "C-1500",
+  "name": "危险物质管理规则（尖点、利边、被禁儿童用品、警示、广告）",
+  "citation": "16 CFR 1500",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1500（重点 1500.18、1500.19、1500.20、1500.48–.53、1500.87–.91）",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1500",
+    "note": "重点 1500.18、1500.19、1500.20、1500.48–.53、1500.87–.91"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "8 岁以下儿童用品不得有危险尖点利边；1500.18 列出被禁儿童用品；1500.19/1500.20 规定小部件警示及广告警示；1500.87–.91 为铅含量规定与认定。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1500",
+  "other_official_urls": [],
+  "evidence": "F-02/F-08 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 13,
+   "material_trigger": 1,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "C-1501",
+  "name": "三岁以下小部件判定",
+  "citation": "16 CFR 1501",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1501",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1501"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "供 3 岁以下儿童的玩具和物品不得含小部件；1501.2 明文列名毛绒动物、布娃娃、牙胶；1501.3 豁免儿童服装及附件、摇铃、发夹等。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1501",
+  "other_official_urls": [],
+  "evidence": "F-09 已读原文；1501.2、1501.3 已读（本批更正：F-09 把婴童服装纽扣列为适用，1501.3(d) 实为豁免）",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 4,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "C-1505",
+  "name": "电动玩具",
+  "citation": "16 CFR 1505",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1505",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1505"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "120V 市电供电的儿童玩具和物品的电气、结构、标签要求；30V 以下电路部件不在定义内。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1505",
+  "other_official_urls": [],
+  "evidence": "1505.1 定义已读（本批）",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 1,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "C-1510",
+  "name": "摇铃",
+  "citation": "16 CFR 1510",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1510",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1510"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "摇铃须满足尺寸要求，否则按 1500.18(a)(15) 被禁。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1510",
+  "other_official_urls": [],
+  "evidence": "F-10 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 1,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "C-1610",
+  "name": "服装纺织品易燃性",
+  "citation": "16 CFR 1610",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1610",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1610"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "服装用纺织品第 3 类（快速剧烈燃烧）不得用于服装；帽、≤14 英寸手套、鞋、衬料除外。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1610",
+  "other_official_urls": [],
+  "evidence": "F-27 已读原文；1610.1(c) 例外已读",
+  "deep_handbook": "睡衣手册",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 9,
+   "material_trigger": 0,
+   "unverified": 1
+  },
+  "category_tags": [
+   "apparel",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "C-1611",
+  "name": "乙烯塑料薄膜易燃性",
+  "citation": "16 CFR 1611",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "material",
+  "monitor_key_text": "16 CFR 1611",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1611"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "用于服装的乙烯塑料薄膜须满足燃烧速率要求。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1611",
+  "other_official_urls": [],
+  "evidence": "F-28 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 7,
+   "material_trigger": 3,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "C-SLEEP",
+  "name": "儿童睡衣易燃性标准",
+  "citation": "16 CFR 1615（0–6X）、1616（7–14）",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1615；1616",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1615"
+   },
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1616"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "儿童睡衣须通过垂直燃烧测试并满足标签、保证书要求；紧身睡衣、9 个月以下婴儿服装等有豁免。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1615",
+  "other_official_urls": [],
+  "evidence": "F-29 已读原文",
+  "deep_handbook": "睡衣手册",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 1,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel"
+  ]
+ },
+ {
+  "id": "C-RUG",
+  "name": "地毯与小地毯表面易燃性",
+  "citation": "16 CFR 1630、1631",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1630；1631",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1630"
+   },
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1631"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "大地毯须通过表面易燃性测试；小地毯不合格须加警示标签。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1630",
+  "other_official_urls": [],
+  "evidence": "F-30 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 1,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "home_textiles"
+  ]
+ },
+ {
+  "id": "C-1632",
+  "name": "床垫与床垫护垫易燃性（香烟）",
+  "citation": "16 CFR 1632",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1632",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1632"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "床垫（含婴儿床床垫、蒲团、可拆沙发床床垫）和床垫护垫须通过香烟引燃测试；枕头、睡袋明文排除。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1632",
+  "other_official_urls": [],
+  "evidence": "F-31 已读原文；1632.1 定义已读；FR 2023-09744 会议通知已读（2005 年起议题为可能撤销或修订 1632，撤销或修订议题之后未见拟议规则；另有 2020–2021 年更换标准香烟（SRM 1196a）的修订：FR 2020-22747 拟议，FR 2021-13070 终版，2021-07-23 生效）",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 3,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "home_textiles"
+  ]
+ },
+ {
+  "id": "C-1633",
+  "name": "床垫套明火易燃性",
+  "citation": "16 CFR 1633",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1633",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1633"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "床垫套装须在 30 分钟明火测试中限制火势，含标签与记录要求；定义含婴儿床床垫和软垫家具中的床垫，排除床垫护垫、顶垫、睡袋、枕头。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1633",
+  "other_official_urls": [],
+  "evidence": "F-32 已读原文；1633.2 定义已读",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 3,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "home_textiles"
+  ]
+ },
+ {
+  "id": "C-1640",
+  "name": "软垫家具易燃性（TB 117-2013）",
+  "citation": "16 CFR 1640",
+  "agency": "CPSC",
+  "level": "法规",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 1640",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "1640"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "室内软垫座椅家具须满足 TB 117-2013 阴燃要求并加永久合规标签；床品另有定义。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-1640",
+  "other_official_urls": [],
+  "evidence": "F-33 已读原文；1640.3 定义已读开头",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 1,
+   "material_trigger": 0,
+   "unverified": 1
+  },
+  "category_tags": [
+   "home_textiles"
+  ]
+ },
+ {
+  "id": "G-CPSC-OFR",
+  "name": "CPSC 有机卤素阻燃剂指南",
+  "citation": "82 FR 45268（FR 2017-20733）",
+  "agency": "CPSC",
+  "level": "指南",
+  "layer": "specific",
+  "monitor_key_text": "FR 2017-20733；CPSC FR 关键词 organohalogen / flame retardant",
+  "monitor_keys": [
+   {
+    "kind": "fr_doc",
+    "id": "2017-20733"
+   },
+   {
+    "kind": "text",
+    "text": "CPSC FR 关键词 organohalogen / flame retardant"
+   }
+  ],
+  "monitor_status": "config_only",
+  "monitor_gap_need": "只改范围配置（来源已接入：FR 机构全量或关键词查询已抓到，但 CFR 部分未列入，eCFR 也不比对）",
+  "core_obligation": "建议儿童产品、住宅软垫家具、床垫和床垫护垫不要有意添加非聚合有机卤素阻燃剂（非强制）。",
+  "official_url": "https://www.federalregister.gov/d/2017-20733",
+  "other_official_urls": [],
+  "evidence": "F-34 已读 FR 元数据",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 0,
+   "material_trigger": 11,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "T-303",
+  "name": "纺织纤维产品标识规则",
+  "citation": "16 CFR 303",
+  "agency": "FTC",
+  "level": "法规",
+  "layer": "crosscut",
+  "monitor_key_text": "16 CFR 303",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "303"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "303.45(a) 所列纺织产品须标纤维成分、原产国、责任方；未列入者被排除。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-303",
+  "other_official_urls": [],
+  "evidence": "F-36 已读原文；303.45 已读",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 18,
+   "material_trigger": 0,
+   "unverified": 2
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "T-300",
+  "name": "羊毛产品标签规则",
+  "citation": "16 CFR 300",
+  "agency": "FTC",
+  "level": "法规",
+  "layer": "material",
+  "monitor_key_text": "16 CFR 300",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "300"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "含羊毛产品按规则标注成分、原产国、责任方。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-300",
+  "other_official_urls": [],
+  "evidence": "F-37 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 0,
+   "material_trigger": 26,
+   "unverified": 1
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "T-301",
+  "name": "毛皮产品标签规则",
+  "citation": "16 CFR 301",
+  "agency": "FTC",
+  "level": "法规",
+  "layer": "material",
+  "monitor_key_text": "16 CFR 301",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "301"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "毛皮产品按名称指南标注动物名称、原产国、染色等。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-301",
+  "other_official_urls": [],
+  "evidence": "F-38 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 0,
+   "material_trigger": 10,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "T-423",
+  "name": "护理标签规则",
+  "citation": "16 CFR 423",
+  "agency": "FTC",
+  "level": "法规",
+  "layer": "crosscut",
+  "monitor_key_text": "16 CFR 423",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "423"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "纺织服装（不含鞋、手套、帽）和部分匹头布须有永久护理标签。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-423",
+  "other_official_urls": [],
+  "evidence": "F-39 已读原文；423.1 定义已读",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 10,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "T-323",
+  "name": "美国制造标签规则",
+  "citation": "16 CFR 323",
+  "agency": "FTC",
+  "level": "法规",
+  "layer": "crosscut",
+  "monitor_key_text": "16 CFR 323",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "323"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "标签上作无限定 Made in USA 声明须几乎全部在美国生产。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-323",
+  "other_official_urls": [],
+  "evidence": "F-40 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 28,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "T-260",
+  "name": "环保声明指南（Green Guides）",
+  "citation": "16 CFR 260",
+  "agency": "FTC",
+  "level": "指南",
+  "layer": "crosscut",
+  "monitor_key_text": "16 CFR 260",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "260"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "环保声明须真实、有依据（指南；在审查中）。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-260",
+  "other_official_urls": [],
+  "evidence": "F-41 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 28,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "T-23",
+  "name": "首饰、贵金属指南",
+  "citation": "16 CFR 23",
+  "agency": "FTC",
+  "level": "指南",
+  "layer": "specific",
+  "monitor_key_text": "16 CFR 23",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "23"
+   }
+  ],
+  "monitor_status": "config_only",
+  "monitor_gap_need": "只改范围配置（来源已接入：FR 机构全量或关键词查询已抓到，但 CFR 部分未列入，eCFR 也不比对）",
+  "core_obligation": "首饰金属成色、镀层、宝石和珍珠描述不得误导（指南）。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-23",
+  "other_official_urls": [],
+  "evidence": "F-42 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 2,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "accessories"
+  ]
+ },
+ {
+  "id": "T-24",
+  "name": "皮革与仿皮产品指南",
+  "citation": "16 CFR 24",
+  "agency": "FTC",
+  "level": "指南",
+  "layer": "material",
+  "monitor_key_text": "16 CFR 24",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "24"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "皮革、仿皮描述不得误导（指南；在审查中）。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-24",
+  "other_official_urls": [],
+  "evidence": "F-43 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 2,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "accessories"
+  ]
+ },
+ {
+  "id": "T-312",
+  "name": "儿童网络隐私保护规则（COPPA）",
+  "citation": "16 CFR 312",
+  "agency": "FTC",
+  "level": "法规",
+  "layer": "material",
+  "monitor_key_text": "16 CFR 312",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 16,
+    "part": "312"
+   }
+  ],
+  "monitor_status": "config_only",
+  "monitor_gap_need": "只改范围配置（来源已接入：FR 机构全量或关键词查询已抓到，但 CFR 部分未列入，eCFR 也不比对）",
+  "core_obligation": "面向儿童的联网服务收集儿童个人信息须按规则告知和取得家长同意。",
+  "official_url": "https://www.ecfr.gov/current/title-16/part-312",
+  "other_official_urls": [],
+  "evidence": "312.1 范围已读（本批）",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 0,
+   "material_trigger": 28,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "E-705",
+  "name": "TSCA 8(a)(7) PFAS 一次性申报",
+  "citation": "40 CFR 705",
+  "agency": "EPA",
+  "level": "法规",
+  "layer": "crosscut",
+  "monitor_key_text": "40 CFR 705",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 40,
+    "part": "705"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "2011–2022 年制造（含以物品形式进口）PFAS 的须一次性申报；申报期自 2027-01-31 或 EPA 在 FR 公布日期后 60 天起（较早者），一般 6 个月，只作为物品进口商申报的小企业 12 个月（§705.20）；进口物品豁免为拟议，未定案。",
+  "official_url": "https://www.ecfr.gov/current/title-40/part-705",
+  "other_official_urls": [],
+  "evidence": "F-46 已读原文；§705.20 复核后重读",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 0,
+   "material_trigger": 28,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "E-721",
+  "name": "长链 PFAS 与 PFOS 类重要新用途规则",
+  "citation": "40 CFR 721.10536、721.9582",
+  "agency": "EPA",
+  "level": "法规",
+  "layer": "material",
+  "monitor_key_text": "40 CFR 721.10536；721.9582",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 40,
+    "part": "721",
+    "section": "721.10536"
+   },
+   {
+    "kind": "cfr",
+    "title": 40,
+    "part": "721",
+    "section": "721.9582"
+   }
+  ],
+  "monitor_status": "config_only",
+  "monitor_gap_need": "只改范围配置（来源已接入：FR 机构全量或关键词查询已抓到，但 CFR 部分未列入，eCFR 也不比对）",
+  "core_obligation": "进口地毯含 LCPFAC、或进口物品表面涂层含所列物质，须提前提交重要新用途通知。",
+  "official_url": "https://www.ecfr.gov/current/title-40/section-721.10536",
+  "other_official_urls": [],
+  "evidence": "F-47 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 1,
+   "material_trigger": 27,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "E-751",
+  "name": "TSCA 6(h) PBT 化学品限制（decaBDE、PIP(3:1)）",
+  "citation": "40 CFR 751 Subpart E",
+  "agency": "EPA",
+  "level": "法规",
+  "layer": "material",
+  "monitor_key_text": "40 CFR 751（弱匹配）",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 40,
+    "part": "751",
+    "weak": true
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "含 decaBDE 物品原则禁止（酒店业窗帘 2022-07-06 起）；含 PIP(3:1) 物品 2026-10-31 后禁止流通。",
+  "official_url": "https://www.ecfr.gov/current/title-40/part-751",
+  "other_official_urls": [],
+  "evidence": "F-48 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 1,
+   "material_trigger": 27,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "E-152",
+  "name": "FIFRA 处理过物品豁免",
+  "citation": "40 CFR 152.25(a)",
+  "agency": "EPA",
+  "level": "法规",
+  "layer": "material",
+  "monitor_key_text": "40 CFR 152",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 40,
+    "part": "152"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增来源（该机构 FR 查询或 eCFR 部分）",
+  "core_obligation": "用已登记农药处理、只保护物品本身的可免登记；宣称保护人体的可能须作为农药登记。",
+  "official_url": "https://www.ecfr.gov/current/title-40/section-152.25",
+  "other_official_urls": [],
+  "evidence": "F-49 已读原文",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 0,
+   "material_trigger": 28,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "B-102",
+  "name": "纺织品原产地规则、制造商识别码、发票信息",
+  "citation": "19 CFR 102.21、102.23、141.89",
+  "agency": "CBP",
+  "level": "法规",
+  "layer": "crosscut",
+  "monitor_key_text": "19 CFR 102（弱匹配）；19 CFR 141.89",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 19,
+    "part": "102",
+    "weak": true
+   },
+   {
+    "kind": "cfr",
+    "title": 19,
+    "part": "141",
+    "section": "141.89"
+   }
+  ],
+  "monitor_status": "in_scope",
+  "monitor_gap_need": "",
+  "core_obligation": "进口纺织品服装按 102.21 定原产国；报关须用 MID 标明制造商；部分纺织品发票须补充信息。",
+  "official_url": "https://www.ecfr.gov/current/title-19/section-102.21",
+  "other_official_urls": [],
+  "evidence": "F-53 已读原文；141.89 未在监测配置（◐/✗ 见缺口表）",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 19,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories"
+  ]
+ },
+ {
+  "id": "X-FCC15",
+  "name": "FCC 射频设备规则",
+  "citation": "47 CFR 15",
+  "agency": "FCC",
+  "level": "法规",
+  "layer": "material",
+  "monitor_key_text": "47 CFR 15",
+  "monitor_keys": [
+   {
+    "kind": "cfr",
+    "title": 47,
+    "part": "15"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增来源（该机构 FR 查询或 eCFR 部分）",
+  "core_obligation": "有意、无意或附带辐射体的销售和使用须符合本部分技术和管理要求。",
+  "official_url": "https://www.ecfr.gov/current/title-47/part-15",
+  "other_official_urls": [],
+  "evidence": "15.1 范围已读（本批）；对毛绒玩具的具体适用待核实",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 0,
+   "material_trigger": 28,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "S-P65",
+  "name": "加州 65 号提案",
+  "citation": "Cal. HSC 25249.5 起；27 CCR 25600 起（警告）、25705/25805（安全港）",
+  "agency": "OEHHA；州检察长",
+  "level": "州法律/规章（群）",
+  "layer": "crosscut",
+  "monitor_key_text": "OEHHA 清单与通知；27 CCR Art. 6；州检察长 60 天通知",
+  "monitor_keys": [
+   {
+    "kind": "text",
+    "text": "OEHHA 清单与通知"
+   },
+   {
+    "kind": "text",
+    "text": "27 CCR Art. 6"
+   },
+   {
+    "kind": "text",
+    "text": "州检察长 60 天通知"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增州来源（州议会法案 + 机构规则/清单页面）",
+  "core_obligation": "在加州销售的产品让人接触清单上的致癌或生殖毒性化学品，须先给清楚合理的警告；全国供货商普遍按它做。",
+  "official_url": "https://oehha.ca.gov/proposition-65",
+  "other_official_urls": [],
+  "evidence": "CA-01～CA-05 已读原文",
+  "deep_handbook": "",
+  "state_members": "CA（单州，但全国影响）",
+  "subcat_counts": {
+   "applies": 0,
+   "material_trigger": 28,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "S-PFAS",
+  "name": "州产品 PFAS 法（群）",
+  "citation": "见成员表",
+  "agency": "各州环保/卫生部门",
+  "level": "州法律/规章（群）",
+  "layer": "crosscut",
+  "monitor_key_text": "州法规标识见成员表",
+  "monitor_keys": [
+   {
+    "kind": "text",
+    "text": "州法规标识见成员表"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增州来源（州议会法案 + 机构规则/清单页面）",
+  "core_obligation": "多州分阶段禁售含有意添加 PFAS（或超总有机氟阈值）的服装、纺织品、地毯、软垫家具、儿童产品等，部分州要求申报或标签。",
+  "official_url": "https://legislature.maine.gov/statutes/38/title38sec1614.html",
+  "other_official_urls": [],
+  "evidence": "PF-01～PF-15、CA-06～CA-08、CA-10 已读原文为主；CA 四部法用 JAX 下载的 leginfo 打印件补核，VT 用 AGO 指南（2025-11）补核，NH 用 NHDES 页和 RSA 149-M:64 补核",
+  "deep_handbook": "",
+  "state_members": "ME、MN、NY、CO、CT、VT、RI、NM、MD、NJ、IL、NH、WA、CA（AB 1817/AB 652/AB 347/AB 2515）",
+  "subcat_counts": {
+   "applies": 19,
+   "material_trigger": 9,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "S-STUFF",
+  "name": "州床品、软垫家具、毛绒玩具注册与法律标签（群）",
+  "citation": "见成员表",
+  "agency": "各州卫生/劳工/商务部门；加州 BHGS",
+  "level": "州法律/规章（群）",
+  "layer": "specific",
+  "monitor_key_text": "州法规标识见成员表",
+  "monitor_keys": [
+   {
+    "kind": "text",
+    "text": "州法规标识见成员表"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增州来源（州议会法案 + 机构规则/清单页面）",
+  "core_obligation": "多州要求含隐藏填充物的床品、软垫家具（部分州含毛绒玩具、填充服装）的制造商或进口商注册取证、挂法律标签、遵守填充物新旧规定。",
+  "official_url": "https://bhgs.dca.ca.gov/forms_pubs/laws_regs.html",
+  "other_official_urls": [],
+  "evidence": "SF-01～SF-18、CA-11 已读原文为主",
+  "deep_handbook": "",
+  "state_members": "CA、PA、OH、MA、CT、DE、DC、NC、OK、RI、UT、VA、WV、NY（只管床垫）、底特律市；已废止 TX、ME、MD",
+  "subcat_counts": {
+   "applies": 11,
+   "material_trigger": 3,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "S-FR",
+  "name": "州阻燃剂禁令（群）",
+  "citation": "见成员表",
+  "agency": "各州环保/卫生部门；加州 BHGS",
+  "level": "州法律/规章（群）",
+  "layer": "specific",
+  "monitor_key_text": "州法规标识见成员表",
+  "monitor_keys": [
+   {
+    "kind": "text",
+    "text": "州法规标识见成员表"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增州来源（州议会法案 + 机构规则/清单页面）",
+  "core_obligation": "多州禁止或限制软垫家具、床垫、床品、儿童产品、窗帘、地毯中添加特定或全部类别阻燃剂；加州另要求 TB 117-2013 和阻燃剂声明标签。",
+  "official_url": "https://www.revisor.mn.gov/statutes/cite/325F.071",
+  "other_official_urls": [],
+  "evidence": "FR-01～FR-14、CA-12/CA-13 已读原文为主",
+  "deep_handbook": "",
+  "state_members": "CA（TB 117-2013、BPC 19094、AB 2998）、WA、MN、NY、ME、VT、RI、MD、NH、DC、MA、IL",
+  "subcat_counts": {
+   "applies": 6,
+   "material_trigger": 12,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "S-CHEM",
+  "name": "州儿童产品化学品申报与清单（群）",
+  "citation": "见成员表",
+  "agency": "WA Ecology；OR OHA；VT DOH；ME DEP；MN MDH；NY DEC",
+  "level": "州法律/规章（群）",
+  "layer": "crosscut",
+  "monitor_key_text": "州法规标识见成员表",
+  "monitor_keys": [
+   {
+    "kind": "text",
+    "text": "州法规标识见成员表"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增州来源（州议会法案 + 机构规则/清单页面）",
+  "core_obligation": "多州要求儿童产品含清单化学品时申报（WA 每年 1 月 31 日、OR 双年），并维护高关注化学品清单；WA 另设铅镉邻苯限值。",
+  "official_url": "https://ecology.wa.gov/regulations-permits/reporting-requirements/childrens-safe-products-act-reporting",
+  "other_official_urls": [],
+  "evidence": "CH-01～CH-08 已读原文为主",
+  "deep_handbook": "",
+  "state_members": "WA（CSPA、Safer Products）、OR、VT、ME、MN、NY（规则制定中）",
+  "subcat_counts": {
+   "applies": 0,
+   "material_trigger": 13,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "S-HM",
+  "name": "州首饰与消费品重金属限值（群）",
+  "citation": "见成员表",
+  "agency": "各州环保/卫生部门；加州 DTSC",
+  "level": "州法律/规章（群）",
+  "layer": "specific",
+  "monitor_key_text": "州法规标识见成员表",
+  "monitor_keys": [
+   {
+    "kind": "text",
+    "text": "州法规标识见成员表"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增州来源（州议会法案 + 机构规则/清单页面）",
+  "core_obligation": "多州限制儿童首饰镉/铅；明尼苏达 325E.3892 对首饰、服装鞋帽、配饰、玩具等 15 类不限年龄限铅 90 ppm、镉 75 ppm；加州对全部首饰限铅。",
+  "official_url": "https://www.revisor.mn.gov/statutes/cite/325E.3892/pdf",
+  "other_official_urls": [],
+  "evidence": "JW-01～JW-07、CA-15/CA-16；IL 已用 JAX 下载的 430 ILCS 140 全文补核",
+  "deep_handbook": "",
+  "state_members": "CA、CT、IL、MD、MN、WA、VT",
+  "subcat_counts": {
+   "applies": 17,
+   "material_trigger": 3,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "S-PKG",
+  "name": "州包装重金属法（群）",
+  "citation": "见成员表",
+  "agency": "各州",
+  "level": "州法律/规章（群）",
+  "layer": "crosscut",
+  "monitor_key_text": "州法规标识见成员表",
+  "monitor_keys": [
+   {
+    "kind": "text",
+    "text": "州法规标识见成员表"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增州来源（州议会法案 + 机构规则/清单页面）",
+  "core_obligation": "包装不得有意添加铅、镉、汞、六价铬，偶然存在总和 ≤100 ppm（19 州，已核实 WA、NY、CA 三州）。",
+  "official_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=70A.222&full=true",
+  "other_official_urls": [],
+  "evidence": "PK-01、CA-24 部分核实",
+  "deep_handbook": "",
+  "state_members": "19 州（已核实 WA、NY、CA）",
+  "subcat_counts": {
+   "applies": 0,
+   "material_trigger": 28,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories",
+   "textile_toys"
+  ]
+ },
+ {
+  "id": "S-EPR",
+  "name": "州纺织品、床垫、地毯生产者责任（群）",
+  "citation": "见成员表",
+  "agency": "CalRecycle；各州环保部门",
+  "level": "州法律/规章（群）",
+  "layer": "specific",
+  "monitor_key_text": "州法规标识见成员表",
+  "monitor_keys": [
+   {
+    "kind": "text",
+    "text": "州法规标识见成员表"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增州来源（州议会法案 + 机构规则/清单页面）",
+  "core_obligation": "加州 SB 707 要求服装纺织品生产者加入 PRO；CA、CT、RI、OR 床垫回收；CA、NY 地毯生产者责任（NY 2026-12-31 计划截止）。",
+  "official_url": "https://calrecycle.ca.gov/epr/textiles/",
+  "other_official_urls": [],
+  "evidence": "CA-22/CA-29/CA-30、EP-01～EP-07",
+  "deep_handbook": "",
+  "state_members": "纺织：CA；床垫：CA、CT、RI、OR；地毯：CA、NY",
+  "subcat_counts": {
+   "applies": 16,
+   "material_trigger": 0,
+   "unverified": 0
+  },
+  "category_tags": [
+   "apparel",
+   "home_textiles",
+   "accessories"
+  ]
+ }
+]

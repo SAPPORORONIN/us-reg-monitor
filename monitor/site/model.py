@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import datetime as dt
 import difflib
+import functools
 import re
+import tomllib
 import urllib.parse
 from collections import Counter
 from pathlib import Path
@@ -62,8 +64,22 @@ def current_wording(text):
     return text
 
 
+@functools.lru_cache(maxsize=None)
+def _handbook_links() -> tuple[tuple[str, ...], frozenset[str]]:
+    """101 handbook: official hosts and deep handbook URLs listed in handbook/sources.toml (validated: .gov hosts only,
+    deep handbooks only the owner's GitHub repositories)."""
+    try:
+        src = tomllib.loads((ROOT / "handbook" / "sources.toml").read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return (), frozenset()
+    hosts = tuple(str(h["host"]).lower() for h in src.get("official_hosts", []) if str(h.get("host", "")).endswith(".gov"))
+    deep = frozenset(str(d["url"]) for d in src.get("deep_handbooks", [])
+                     if re.fullmatch(r"https://github\.com/SAPPORORONIN/[A-Za-z0-9._-]+", str(d.get("url", ""))))
+    return hosts, deep
+
+
 def safe_url(url: str | None, repo: str = DEFAULT_REPO) -> str | None:
-    """https and an official host (or this repository's issues), else None."""
+    """https and an official host (or this repository's issues, or a 101 handbook host / deep handbook), else None."""
     if not url or not isinstance(url, str):
         return None
     try:
@@ -73,7 +89,10 @@ def safe_url(url: str | None, repo: str = DEFAULT_REPO) -> str | None:
     host = (p.hostname or "").lower()
     if p.scheme != "https" or p.username or p.password or p.port:
         return None
-    if any(host == h or host.endswith("." + h) for h in ALLOWED_HOSTS):
+    hb_hosts, hb_deep = _handbook_links()
+    if any(host == h or host.endswith("." + h) for h in ALLOWED_HOSTS + hb_hosts):
+        return url
+    if url in hb_deep:
         return url
     if host == "github.com" and not p.fragment:
         if re.fullmatch(rf"/{re.escape(repo)}/issues/\d+", p.path, re.I) and not p.query:
@@ -199,7 +218,7 @@ def _ts(value: str | None) -> dt.datetime | None:
 
 
 def build_model(data_dir: Path | None = None, calendar_dir: Path | None = None, scope: Scope | None = None,
-                repo: str = DEFAULT_REPO, commit: str | None = None) -> dict:
+                repo: str = DEFAULT_REPO, commit: str | None = None, handbook_dir: Path | None = None) -> dict:
     data_dir = Path(data_dir or ROOT / "data")
     calendar_dir = Path(calendar_dir or ROOT / "calendar")
     scope = scope or load_scope()
@@ -407,7 +426,20 @@ def build_model(data_dir: Path | None = None, calendar_dir: Path | None = None, 
             "related": related, "url": f"https://www.ecfr.gov/current/title-{key[0]}/part-{key[1]}",
         })
 
+    # ---- 101 handbook (static data in handbook/) + monitor flags on its cards ----
+    from ..handbook.data import load_handbook
+    from ..handbook.flags import build_flags
+    from .handbook import handbook_view
+    hb = load_handbook(handbook_dir) if handbook_dir else load_handbook()
+    hb_flags = build_flags(hb, store, today, safe_url=lambda u: safe_url(u, repo))
+    handbook = handbook_view(hb, hb_flags, records)
+    for p in cfr_parts:
+        p["cards"] = handbook["cfr_cards"].get(p["name"], [])
+    for rid, rec in records.items():
+        rec["cards"] = handbook["by_record"].get(rid, [])
+
     return {
+        "handbook": handbook,
         "meta": {"generated_at": ref_ts, "generated_display": to_display(ref_ts), "today": today.isoformat(),
                  "run_id": last_run.get("run_id"), "repo": repo, "commit": commit, "event_count": len(events),
                  "record_count": len(records)},

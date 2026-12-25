@@ -18,7 +18,7 @@ from pathlib import Path
 from .model import CATEGORY_EXTRA, SOURCES, safe_url
 
 ASSETS = Path(__file__).parent / "assets"
-NAV = [("index.html", "首页"), ("events.html", "事件"), ("calendar.html", "日历"),
+NAV = [("index.html", "首页"), ("handbook/index.html", "101 手册"), ("events.html", "事件"), ("calendar.html", "日历"),
        ("cfr.html", "CFR 条文"), ("health.html", "系统健康"), ("scope.html", "关注范围")]
 WEEKDAY = "一二三四五六日"
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; "
@@ -62,10 +62,14 @@ def issue_link(n: int | None, repo: str) -> str:
 
 
 # ---------------------------------------------------------------- frame
-def frame(model: dict, page: str, title: str, body: str, depth: int = 0) -> str:
+FOOTER = "本页由程序从官方公开数据（Federal Register、eCFR）自动生成，不构成法律意见，以官方原文为准。"
+
+
+def frame(model: dict, page: str, title: str, body: str, depth: int = 0, footer: str | None = None) -> str:
     up = "../" * depth
     on = ' class="on"'
-    nav = " ".join(f'<a href="{up}{href}"{on if href == page else ""}>{e(lab)}</a>' for href, lab in NAV)
+    current = lambda href: href == page or (href == "handbook/index.html" and page.startswith("handbook/"))
+    nav = " ".join(f'<a href="{up}{href}"{on if current(href) else ""}>{e(lab)}</a>' for href, lab in NAV)
     meta = model["meta"]
     banner = []
     for s in model["sources"]:
@@ -96,7 +100,7 @@ def frame(model: dict, page: str, title: str, body: str, depth: int = 0) -> str:
 {body}
 </main>
 <footer>
-<p>本页由程序从官方公开数据（Federal Register、eCFR）自动生成，不构成法律意见，以官方原文为准。页面不加载任何外部资源。</p>
+<p>{e(footer or FOOTER)}页面不加载任何外部资源。</p>
 <p>数据截至最近一次运行 {e(meta["generated_display"] or "未知")}（新加坡时间）{f" · 构建自提交 {e(commit[:7])}" if commit else ""} · 共 {meta["event_count"]} 条事件、{meta["record_count"]} 条官方记录。</p>
 </footer>
 </body>
@@ -198,8 +202,19 @@ def page_index(model: dict) -> str:
 <div class="tw"><table class="matrix"><tr><th></th><th>P1</th><th>P2</th><th>P3</th></tr>{rows}</table></div>
 <h2>各来源</h2>
 <div class="tw"><table><tr><th>来源</th><th>最近成功（新加坡时间）</th><th>本次条数</th><th>近 7 天重试</th><th>金丝雀</th></tr>{src}</table></div>
-<p><a href="health.html">系统健康详情</a></p>"""
+<p><a href="health.html">系统健康详情</a></p>
+{_handbook_box(model)}"""
     return frame(model, "index.html", "首页", body)
+
+
+def _handbook_box(model: dict) -> str:
+    hb = model.get("handbook")
+    if not hb:
+        return ""
+    fs = hb["flag_summary"]
+    return (f'<h2>101 手册</h2><p>品类 × 美国法规适用地图：{len(hb["regs"])} 部法规、{len(hb["subcategories"])} 个子品类。'
+            f'监测标记落在 {len(fs["flagged_cards"])} 张法规卡上（已生效待更新 {fs["counts"]["in_effect"]}、已发布待生效 {fs["counts"]["published"]}、'
+            f'拟议中 {fs["counts"]["proposed"]}）。<a href="handbook/index.html">进入 101 手册</a> · <a href="handbook/index.html#flags">看监测标记</a></p>')
 
 
 def _rec_link(c: dict) -> str:
@@ -282,13 +297,18 @@ def page_cfr(model: dict) -> str:
                        f'<td>{e(", ".join(s["version_dates"]))}</td><td>{"已删除" if s["removed"] else ""}</td></tr>' for s in p["sections"])
         rel = " ".join(f'<a href="r/{e(_slug(r))}.html">{e(r)}</a>' for r in p["related"])
         rows.append(f'<tr><td><a href="{e(safe_url(p["url"]) or "")}" rel="noopener noreferrer">{e(p["name"])}</a></td><td>{why}</td>'
-                    f'<td>{e(p["latest_date"] or "未记录")}</td><td>{p["section_count"]}</td><td>{len(p["related"])}</td></tr>'
-                    f'<tr class="sub"><td colspan="5"><details><summary>各小节和相关记录</summary>'
+                    f'<td>{e(p["latest_date"] or "未记录")}</td><td>{p["section_count"]}</td><td>{len(p["related"])}</td>'
+                    f'<td>{_card_links(p.get("cards") or [], "")}</td></tr>'
+                    f'<tr class="sub"><td colspan="6"><details><summary>各小节和相关记录</summary>'
                     f'{f"<p>相关记录：{rel}</p>" if rel else ""}'
                     f'<table><tr><th>小节</th><th>名称（eCFR）</th><th>最近修订</th><th>版本日期</th><th></th></tr>{secs}</table></details></td></tr>')
     body = f"""<p class="note">关注范围内的 CFR 部分（来自 scope/categories.toml），每个部分的小节和版本日期来自 eCFR 版本接口的最近一次快照。部分名称请看 eCFR 原文链接。</p>
-<div class="tw"><table><tr><th>部分</th><th>纳入理由（配置）</th><th>最近修订</th><th>小节数</th><th>相关事件记录</th></tr>{"".join(rows)}</table></div>"""
+<div class="tw"><table><tr><th>部分</th><th>纳入理由（配置）</th><th>最近修订</th><th>小节数</th><th>相关事件记录</th><th>101 法规卡</th></tr>{"".join(rows)}</table></div>"""
     return frame(model, "cfr.html", "CFR 条文", body)
+
+
+def _card_links(ids: list[str], up: str) -> str:
+    return " ".join(f'<a href="{up}handbook/reg/{e(i)}.html">{e(i)}</a>' for i in ids)
 
 
 def _slug(record_id: str) -> str:
@@ -391,9 +411,22 @@ def page_record(model: dict, rec: dict) -> str:
 <h2>为什么判为相关</h2>
 <p>{e(rec["explanation"]) or "没有命中任何相关度规则。"}</p>
 {f'<div class="tw"><table><tr><th>规则</th><th>字段</th><th>命中值</th><th>品类</th><th>配置位置</th><th>级别</th></tr>{rules}</table></div>' if rules else ""}
+{_record_cards(rec)}
 <h2>本记录的事件</h2><ul>{evs}</ul>
 <h2>历史快照</h2><ul>{"".join(hist) or "<li>没有快照。</li>"}</ul>"""
     return frame(model, rec["page"], rec["title"] or rec["record_id"], body, depth=1)
+
+
+def _record_cards(rec: dict) -> str:
+    """Which 101 regulation cards this record lands on (by CFR number, docket, FR document or watch list)."""
+    cards = rec.get("cards") or []
+    if not cards:
+        return ""
+    items = []
+    for c in cards:
+        what = (f'标记「{e(c["stage_label"])}」' + ("（已按批次清除）" if c["cleared"] else "")) if c["stage_label"] and not c["reason"] else f'不标记：{e(c["reason"])}'
+        items.append(f'<li><a href="../{e(c["page"])}">{e(c["reg_id"])} {e(c["name"])}</a>：{what}</li>')
+    return f'<h2>落到 101 法规卡</h2><p class="note">只标记，不改写卡片正文。</p><ul>{"".join(items)}</ul>'
 
 
 def _short(v) -> str:
@@ -450,6 +483,10 @@ def build_site(model: dict, out: Path, calendar_dir: Path | None = None) -> list
         _write(out / name, fn(model))
     for rec in model["records"].values():
         _write(out / rec["page"], page_record(model, rec))
+    if model.get("handbook"):
+        from .handbook import build_pages
+        for path, text in build_pages(model).items():
+            _write(out / path, text)
     for name in ("site.css", "site.js"):
         _write(out / "assets" / name, (ASSETS / name).read_text(encoding="utf-8"))
     _write(out / "data" / "build.json", _dump(build_json(model)))

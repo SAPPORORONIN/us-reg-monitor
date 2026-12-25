@@ -1,0 +1,301 @@
+{
+ "laws": [
+  {
+   "id": "CA-01",
+   "name": "65 号提案化学品清单",
+   "citation": "HSC 25249.5 起",
+   "subcategories_ref": "全部",
+   "status_dates": "现行；清单文档版本 2026-07-31；PFHxA 拟列名评论截止 2027-01-14",
+   "verification": "已读原文",
+   "placement": "进群 S-P65"
+  },
+  {
+   "id": "CA-02",
+   "name": "65 号提案安全港水平",
+   "citation": "27 CCR 25705、25709、25805",
+   "subcategories_ref": "全部",
+   "status_dates": "现行；页面 2026-04-30 更新；铅、PFOA、PFOS 数值未读到",
+   "verification": "已读原文（部分数值未读到）",
+   "placement": "进群 S-P65"
+  },
+  {
+   "id": "CA-03",
+   "name": "65 号提案警告规定（含 2025 短格式修订）",
+   "citation": "27 CCR 25600 起",
+   "subcategories_ref": "全部",
+   "status_dates": "2025-01-01 生效；2028-01-01 前制造并贴标的产品可用旧短格式",
+   "verification": "已读原文",
+   "placement": "进群 S-P65"
+  },
+  {
+   "id": "CA-04",
+   "name": "OEHHA 通知与规则制定",
+   "citation": "OEHHA 通知列表",
+   "subcategories_ref": "全部",
+   "status_dates": "变化来源条目",
+   "verification": "已读原文",
+   "placement": "进群 S-P65（变化来源）"
+  },
+  {
+   "id": "CA-05",
+   "name": "州检察长 60 天违规通知与和解",
+   "citation": "HSC 25249.7",
+   "subcategories_ref": "全部",
+   "status_dates": "可按产品、化学品检索；AB 2577 生效日待核实",
+   "verification": "已读原文",
+   "placement": "进群 S-P65（执法预警）"
+  },
+  {
+   "id": "CA-06",
+   "name": "纺织品 PFAS 禁令（AB 1817）",
+   "citation": "HSC 108970–108971",
+   "subcategories_ref": "服装、家纺、配饰（地毯地垫明文排除）",
+   "status_dates": "2025-01-01 起 100 ppm，2027-01-01 起 50 ppm；严苛潮湿户外服装 2025-01-01 起须标示、禁令豁免到 2028-01-01",
+   "verification": "已读原文（JAX 下载的 leginfo 打印件）",
+   "placement": "进群 S-PFAS"
+  },
+  {
+   "id": "CA-07",
+   "name": "儿童产品 PFAS 禁令（AB 652）",
+   "citation": "HSC 108945 起",
+   "subcategories_ref": "HT-08、AC-06（穷尽列举，不含玩具和儿童服装）",
+   "status_dates": "2023-07-01 起；AB 347 把定义改为穷尽列举",
+   "verification": "已读原文（JAX 下载的 leginfo 打印件）",
+   "placement": "进群 S-PFAS"
+  },
+  {
+   "id": "CA-08",
+   "name": "PFAS 执法、注册与检测（AB 347）",
+   "citation": "HSC 108075 起",
+   "subcategories_ref": "同 CA-06/07",
+   "status_dates": "DTSC 规章和检测方法 2029-01-01 前；制造商注册 2029-07-01 前；DTSC 执法自 2030-07-01",
+   "verification": "已读原文（JAX 下载的 leginfo 打印件）",
+   "placement": "进群 S-PFAS"
+  },
+  {
+   "id": "CA-09",
+   "name": "已否决/未通过的相关法案（SB 682 等）",
+   "citation": "—",
+   "subcategories_ref": "—",
+   "status_dates": "SB 682 被否决；同类法案常重提",
+   "verification": "已读原文",
+   "placement": "观察项，不进矩阵"
+  },
+  {
+   "id": "CA-10",
+   "name": "经期产品 PFAS 禁令（AB 2515）",
+   "citation": "HSC 25258 起",
+   "subcategories_ref": "AP-07（明文含经期内裤）",
+   "status_dates": "有意添加自 2025-01-01；2027-01-01 起加 DTSC 总有机氟限值；DTSC 规章 2029-01-01 前，注册 2029-07-01 前",
+   "verification": "已读原文（JAX 下载的 leginfo 打印件）",
+   "placement": "进群 S-PFAS"
+  },
+  {
+   "id": "CA-11",
+   "name": "床品与软垫家具执照、法律标签、填充物",
+   "citation": "BPC 19000 起；4 CCR 1101 起",
+   "subcategories_ref": "HT-02、HT-03、HT-04",
+   "status_dates": "现行；毛绒玩具是否适用待核实",
+   "verification": "已读原文",
+   "placement": "进群 S-STUFF"
+  },
+  {
+   "id": "CA-12",
+   "name": "TB 117-2013 与阻燃剂标签声明",
+   "citation": "BPC 19094；4 CCR 1374 起",
+   "subcategories_ref": "HT-04",
+   "status_dates": "现行",
+   "verification": "已读原文",
+   "placement": "进群 S-FR"
+  },
+  {
+   "id": "CA-13",
+   "name": "儿童产品、床垫、软垫家具阻燃剂禁令（AB 2998）",
+   "citation": "BPC 19100–19101",
+   "subcategories_ref": "HT-03、HT-04、HT-08",
+   "status_dates": "2020-01-01 起；成人床垫非泡沫部件豁免到 2027-01-01",
+   "verification": "已读原文",
+   "placement": "进群 S-FR"
+  },
+  {
+   "id": "CA-14",
+   "name": "纺织玻璃纤维禁令（AB 1059）",
+   "citation": "BPC 19101.5",
+   "subcategories_ref": "HT-03、HT-04、儿童产品",
+   "status_dates": "2027-01-01 生效",
+   "verification": "已读原文",
+   "placement": "单州，未进矩阵（建议作 S-FR 加州成员挂入，待提案）"
+  },
+  {
+   "id": "CA-15",
+   "name": "首饰含铅限制",
+   "citation": "HSC 25214.1–25214.4.2",
+   "subcategories_ref": "AC-01、AC-02",
+   "status_dates": "2020-06-01 起现行限值",
+   "verification": "部分核实",
+   "placement": "进群 S-HM"
+  },
+  {
+   "id": "CA-16",
+   "name": "儿童首饰含镉限制",
+   "citation": "HSC 25214.2(d)",
+   "subcategories_ref": "AC-02",
+   "status_dates": "300 ppm 自 2012-01-01；可溶镉 75 ppm 自 2020-06-01",
+   "verification": "部分核实",
+   "placement": "进群 S-HM"
+  },
+  {
+   "id": "CA-17",
+   "name": "玩具与儿童护理用品邻苯限制",
+   "citation": "HSC 108935–108939",
+   "subcategories_ref": "TY-01～TY-04、HT-08",
+   "status_dates": "2009-01-01 起；DTSC 2026-10 草案表 21 旁证现行限制与 2007 版一致；现行法条仍未读",
+   "verification": "已读 2007 成文法案",
+   "placement": "单州，未进矩阵"
+  },
+  {
+   "id": "CA-18",
+   "name": "玩具有毒材料",
+   "citation": "HSC 108550–108585",
+   "subcategories_ref": "TY-01～TY-04",
+   "status_dates": "只见 DTSC 说明页，时效存疑",
+   "verification": "部分核实",
+   "placement": "单州，未进矩阵"
+  },
+  {
+   "id": "CA-19",
+   "name": "DTSC 已采纳优先产品（纺织品 PFAS 处理剂、PFAS 地毯、TDCPP/TCEP 儿童泡沫睡眠产品）",
+   "citation": "22 CCR 69501 起",
+   "subcategories_ref": "HT-05、HT-08、处理剂",
+   "status_dates": "2021-07-01、2022-04-01 等；PFAS 地毯合规报告 2024-10",
+   "verification": "已读原文",
+   "placement": "单州，未进矩阵（建议作 S-PFAS/S-FR 加州成员挂入，待提案）"
+  },
+  {
+   "id": "CA-20",
+   "name": "DTSC 候选化学品清单",
+   "citation": "22 CCR 69502",
+   "subcategories_ref": "—",
+   "status_dates": "每季度审查更新",
+   "verification": "已读原文",
+   "placement": "单州，未进矩阵（动向）"
+  },
+  {
+   "id": "CA-21",
+   "name": "DTSC 工作计划与早期项目（邻苯儿童产品草案）",
+   "citation": "—",
+   "subcategories_ref": "儿童服装鞋、儿童睡眠用品、儿童首饰、围嘴、玩具戏服",
+   "status_dates": "邻苯概况草案 2026-10（非规章，评论截止日文件未写）；2027–2029 计划讨论稿列儿童产品并研究邻苯、甲醛",
+   "verification": "已读原文（JAX 下载的两份 PDF）",
+   "placement": "单州，未进矩阵（动向）"
+  },
+  {
+   "id": "CA-22",
+   "name": "纺织品生产者责任（SB 707）",
+   "citation": "PRC 42984 起",
+   "subcategories_ref": "服装、家纺、纺织配饰",
+   "status_dates": "2026-07-01 生产者须加入 Landbell USA；规章 2028-07",
+   "verification": "已读原文",
+   "placement": "进群 S-EPR"
+  },
+  {
+   "id": "CA-23",
+   "name": "包装生产者责任（SB 54）",
+   "citation": "PRC 42040 起",
+   "subcategories_ref": "全部（包装）",
+   "status_dates": "2026-05-01 规章生效；受管材料清单 2027-01-01 前更新",
+   "verification": "已读原文",
+   "placement": "单州，未进矩阵"
+  },
+  {
+   "id": "CA-24",
+   "name": "包装有毒物质",
+   "citation": "HSC 25214.11 起",
+   "subcategories_ref": "全部（包装）",
+   "status_dates": "2006-01-01 起须合规证明",
+   "verification": "部分核实",
+   "placement": "进群 S-PKG"
+  },
+  {
+   "id": "CA-25",
+   "name": "可回收声明（SB 343）",
+   "citation": "PRC 42355.51；BPC 17580.5",
+   "subcategories_ref": "全部（宣称时）",
+   "status_dates": "原定 2026-10-04 后制造适用；2026-07-14 联邦法院初步禁令阻止执行",
+   "verification": "已读原文",
+   "placement": "单州，未进矩阵"
+  },
+  {
+   "id": "CA-26",
+   "name": "Made in U.S.A. 标示",
+   "citation": "BPC 17533.7",
+   "subcategories_ref": "全部（宣称时）",
+   "status_dates": "2015 修订现行；之后是否再修订待核实",
+   "verification": "已读 2015 成文法案",
+   "placement": "单州，未进矩阵"
+  },
+  {
+   "id": "CA-27",
+   "name": "供应链透明法",
+   "citation": "Civil Code 1714.43",
+   "subcategories_ref": "企业层面",
+   "status_dates": "现行",
+   "verification": "已读原文",
+   "placement": "单州，未进矩阵（企业义务，不是产品要求）"
+  },
+  {
+   "id": "CA-28",
+   "name": "服装工人保护法（SB 62）",
+   "citation": "Labor Code 2670 起",
+   "subcategories_ref": "AP（仅加州境内生产）",
+   "status_dates": "2022-01-01 生效",
+   "verification": "已读原文",
+   "placement": "单州，未进矩阵（劳动法）"
+  },
+  {
+   "id": "CA-29",
+   "name": "废旧床垫回收",
+   "citation": "PRC 42985 起",
+   "subcategories_ref": "HT-03",
+   "status_dates": "现行；回收费 10.50 美元/件；排除婴儿床床垫",
+   "verification": "部分核实",
+   "placement": "进群 S-EPR"
+  },
+  {
+   "id": "CA-30",
+   "name": "地毯生产者责任",
+   "citation": "PRC 42970 起",
+   "subcategories_ref": "HT-05",
+   "status_dates": "计划覆盖 2023–2027",
+   "verification": "部分核实",
+   "placement": "进群 S-EPR"
+  },
+  {
+   "id": "CA-31",
+   "name": "婴幼儿喂食/出牙产品双酚禁令（SB 1266）",
+   "citation": "Ch. 790, Stats. 2024",
+   "subcategories_ref": "TY-03（有出牙功能时）",
+   "status_dates": "2026-01-01 起",
+   "verification": "部分核实",
+   "placement": "单州，未进矩阵"
+  },
+  {
+   "id": "CA-32",
+   "name": "州议会法案与法典（leginfo、pubinfo 数据）",
+   "citation": "—",
+   "subcategories_ref": "—",
+   "status_dates": "变化来源条目；leginfo 本环境读不到",
+   "verification": "部分核实",
+   "placement": "变化来源"
+  },
+  {
+   "id": "CA-33",
+   "name": "加州监管通知登记（OAL）",
+   "citation": "—",
+   "subcategories_ref": "—",
+   "status_dates": "变化来源条目；每周五出版",
+   "verification": "已读原文",
+   "placement": "变化来源"
+  }
+ ]
+}

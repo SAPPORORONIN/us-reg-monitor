@@ -218,6 +218,26 @@
 - **作废的延后项**：L3 里「召回金丝雀加核 Products[].Type 与 LastPublishDate 格式」一半、L7（召回产品类型在线核对）随召回一起作废；G2、G3、G5 里关于召回的部分、G13 里「召回页藏旧召回」作废。
 - **测试**（加 schema 拦召回事件 1 个后共 182 个）：删 38 个只测召回的用例（`tests/test_recall_sanity_retry.py` 9 个，`test_relevance_scope.py` 11 个，`test_data_safety.py` 5 个，`test_health.py` 4 个，`test_retry_counts.py` 3 个，`test_site_model.py` 3 个，`test_site_render.py` 2 个，`test_units.py` 1 个）；召回当载体的通用用例（一条坏事件不堵队列、14 天发布窗口、schema、看板 fixture、排除词降级）改用 FR、eCFR 数据；加 18 个：`tests/test_recall_removed.py` 11 个（来源已移除、recall 报错、召回历史进不了 issue 和日历、旧召回健康记录不误开不卡住、看门狗不查召回、配置写回召回键报错），看板和重试计数测试里补的 7 个（召回历史不上看板、没有召回页、自检认出召回页、只看相关默认值、旧说法换新说法、重试只算 HTTP）。
 
+## 101 手册地基（2026-12-25，JAX 定案）
+
+- **定案**：看板是一个整体两部分，101 手册讲「应该遵守什么」，监测讲「什么变了」，同仓库一起构建（JAX 08:35Z、08:36Z）；监测只标记不改写（08:37Z）；本批五项地基（09:08Z）：骨架数据以结构化文件进仓库作唯一数据源、数据校验进 CI、页面地基、监测标记数据层、cpsc-cases 联动键预留。骨架三处判断按研究方推荐：监测状态保留「来源已接，只缺配置」一档；HT-08、AC-06 两个子品类保留；加州单州法规不进矩阵、单列加州清单。「材」= 含某种材料、部件或化学物质时才适用（JAX 定案），「推」只管落入通用定义。
+- **数据来源版本**：骨架冻结版 `handbook-101-v1`（复核方确认无必须改后冻结），导入前 `sha256sum -c handbook-101-v1.sha256` 通过，五个数据文件的 sha256 记在 `handbook/sources.toml`。以后更新走同样流程。
+- **格式**：`handbook/` 下 TOML（品类树、来源）、JSON（法规清单、加州清单、标记确认）、CSV（矩阵、材料触发，便于逐格对比）；`schema/handbook.schema.json`。强度存英文代码，页面显示中文。工具 `tools/import_handbook.py` 只做结构转换，不认识的强度、记号或列一律停下。
+- **「待」和「材」怎么处理**：都不是第五档强度。「待」= 本批没读到决定性原文，页面单列「待核实（强度未定）」，绝不显示或计为不适用，校验要求写明缺什么原文；「材」单列，不并入推定。
+- **监测编号**：保留研究原文，另按确定规则解析成结构（U.S.C.、CFR 部分 / 节、案卷号、FR 文件号、FR 清单、公法、文字），校验两者一致；州法规等没有机器格式的保留为文字。
+- **监测状态与监测配置一致**（本批新加的检查）：「已在监测」至少一个编号在 `scope/categories.toml` 里，另两档一个都没有，监测配置的每个 CFR 部分都对应一部「已在监测」法规，（弱匹配）标注与配置的宽口径一致。试跑时它查出了骨架的两处问题（C-1112 漏标弱匹配、材料触发引用了清单外的 X-CITES），研究方已在 v1 改掉。
+- **标记规则**（确定性，写在 `monitor/handbook/flags.py` 和 `handbook/README.md`）：按编号落卡，不按文字；拟议 / 终版待生效 / 已生效三档；通知、会议、征求意见公告、清单更新、意见期变更、撤回、已撤回 DFR、eCFR 无条文变化不标记，列为卡上「相关监测动态」并写原因。
+  - 只经宽口径 CFR 部分（19 CFR 12/102/134、16 CFR 1112、40 CFR 751）命中的规则不自动标记，列为相关动态：这些部分管很多与卡片无关的内容（例：40 CFR 751 的 TCE 规则会落到 decaBDE/PIP 卡）。这是本批的判断，复核时请看。
+  - 写着某一节的编号（40 CFR 721.10536）只匹配 eCFR 里同一节，FR 只给到部分号，不按部分匹配。
+  - 标记的日期取 FR 记录的最新快照（事件保留首次发现时的日期，生效日改了会不一致）。
+  - 清除：`handbook/flag-acks.json` 按（卡、记录、档）确认；记录升档时标记以新档重现。
+  - 现有数据：落 1 张卡（C-1263「已发布，2027-02-13 生效，待更新」，按 16 CFR 1263 和案卷 CPSC-2023-0004）；UFLPA 清单更新落 L-UFLPA 为相关动态。
+- **深度手册**：只链到两个仓库首页（github.com/SAPPORORONIN/…，2026-12-25 用 git ls-remote 确认存在）；GitHub Pages 网址这台机器打不开，没有核对；逐章对链在第二步。
+- **页面**：118 页并入看板，导航加「101 手册」，记录页写落到哪张卡，CFR 页加「101 法规卡」列。默认视图都是「全部」，没有需要预先藏起的行。
+- **复核后修改（2026-12-25）**：必须改 1 条：图例「推」的定义去掉「含某种材料时」，改为「条文没点名，落入通用定义，或只在作某种声明时适用」（与 JAX 09:24Z 定案和骨架第 3 节一致），handbook/README.md 同步，加测试防回退；建议改 1 条：「材」格也必须写依据（校验规则）。CLAUDE.md 措辞、HT-08/AC-06 说明两项等 JAX 定，未动。
+- **数据第二版（JAX 09:50Z 定案：上线前导入）**：冻结版 `handbook-101-v2`（sha256 校验通过，记在 `handbook/sources.toml`）。和 v1 比：2,212 格强度和记号一格不变（明 161、推 317、兜 140、材 477、— 1,108、待 9）；依据改 26 格（S-PFAS 24 格补加州 AB 1817 等；S-HM 的 AC-02、AC-05 补伊利诺伊 430 ILCS 140）；registry 改 C-1632 证据、S-PFAS 证据和成员州（加 AB 2515）、S-HM 证据；加州清单改 CA-06、07、08、10、17、19、21 七行（多数按 JAX 下载的 leginfo 打印件和 DTSC 两份 PDF 补核，CA-10 改为进群 S-PFAS）；品类树 HT-08、AC-06 去掉「边界子品类，请定是否保留」。下载件本身不进仓库。
+- **测试**：首交加 49 个（`test_handbook_data.py` 6、`test_handbook_validate.py` 19、`test_handbook_flags.py` 12、`test_handbook_site.py` 11、`test_workflows.py` 1）；复核后修改加 2 个（「推」图例定义防回退、「材」格必须写依据），共 51 个。
+
 ## 测试数
 
-基线 dfa1e91：唯一测试 45 个，`test_health.py` 重复导入 `AcceptanceB` 导致跑 50 次。第一批修复去掉了重复导入，之后都按唯一测试数报告。批 1 上线时 114 个；批 2 加 28 个（`tests/test_fr_horizon.py` 8 个、`tests/test_autoclose.py` 12 个、`tests/test_dfr_link.py` 4 个、`tests/test_recall_sanity_retry.py` 9 个），共 147 个。批 3a 加 51 个（`tests/test_retry_counts.py` 7 个、`tests/test_site_model.py` 18 个、`tests/test_site_render.py` 18 个、`tests/test_dashboard_watchdog.py` 9 个、`tests/test_workflows.py` 2 个），共 201 个。召回移除（2026-12-25）删 38 个、加 19 个，共 182 个。
+基线 dfa1e91：唯一测试 45 个，`test_health.py` 重复导入 `AcceptanceB` 导致跑 50 次。第一批修复去掉了重复导入，之后都按唯一测试数报告。批 1 上线时 114 个；批 2 加 28 个（`tests/test_fr_horizon.py` 8 个、`tests/test_autoclose.py` 12 个、`tests/test_dfr_link.py` 4 个、`tests/test_recall_sanity_retry.py` 9 个），共 147 个。批 3a 加 51 个（`tests/test_retry_counts.py` 7 个、`tests/test_site_model.py` 18 个、`tests/test_site_render.py` 18 个、`tests/test_dashboard_watchdog.py` 9 个、`tests/test_workflows.py` 2 个），共 201 个。召回移除（2026-12-25）删 38 个、加 19 个，共 182 个。101 手册地基（2026-12-25）加 51 个（含复核后修改 2 个），共 233 个。
