@@ -9,7 +9,7 @@ sources = ["S1", "S2", "S3", "S4"]
 
 [[scope]]
 strength = "presumed"
-subcats = ["AP-01", "AP-02", "AP-06", "AP-07", "HT-03", "HT-04", "HT-05"]
+subcats = ["AP-01", "AP-02", "AP-06", "AP-07", "HT-03", "HT-04", "HT-05", "HT-10"]
 text = "条文不按品类列名：受 CPSA 消费品安全规则，或 CPSC 执行的其他法律下类似规则、禁令、标准、法规约束的成品须附证书（1110.5）。这些非儿童子品类在矩阵里被判为受此类规则约束，出具一般合规证书（GCC），依据逐件检测或合理检测程序；不受任何此类规则约束的具体款式不需要证书。"
 sources = ["S1", "S5"]
 
@@ -24,6 +24,12 @@ strength = "presumed"
 subcats = ["TY-05"]
 text = "边界：14 岁以上定位的收藏型毛绒、潮玩，按 16 CFR 1200 判为儿童产品的出 CPC；判为非儿童产品的，看是否受其他须认证的 CPSC 规则约束，受约束才出 GCC。"
 sources = ["S1", "S5"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["AC-04"]
+text = "边界：围巾等可穿戴纺织配饰受 16 CFR 1610 管，按 1110.5 须附成品证书，出一般合规证书（GCC）。1610 明文不管不遮颈、面、肩的帽子和不超过 14 英寸的手套（1610.1(c)），这类款式不受 1610 约束，也就不因 1610 须出证书。"
+sources = ["S1", "S6"]
 
 [[obligations]]
 text = "须附证书：受上述规则约束、进口供消费或仓储、或在美国流通的成品，须附成品证书；儿童产品为 CPC，其他为 GCC。证书须随每件成品或每批货，每份证书只描述一种产品，须提供给每个经销商和零售商，CPSC 或 CBP 要求时在 24 小时内提供。"
@@ -73,16 +79,12 @@ sources = ["S1"]
 
 [[pending]]
 stage = "published"
-text = "已发布，2027-01-08 起适用：从对外贸易区（FTZ）进入消费或仓储的成品，电子申报证书数据的要求自 2027-01-08 起适用（现行条文 1110.13(a)(1) 已含 FTZ 字样，适用日见 FR 文件 2024-30826 的日期说明及 2025-18521 技术更正）。"
+text = "已发布，2027-01-08 起适用：从对外贸易区（FTZ）进入消费或仓储的成品，整份最终规则（含电子申报证书数据）自 2027-01-08 起适用；其余受管产品 2026-07-08 起适用（FR 文件 2024-30826 的 DATES 段及 2025-18521 技术更正原文）。现行条文 1110.13(a)(1) 已含 FTZ 字样。"
 sources = ["S1", "S3", "S4"]
 
 [[not_found]]
-what = "FR 文件 2024-30826（最终规则）和 2025-18521（技术更正）的全文未读：FR 全文页面要求人机验证；本卡的生效日、适用日取自 FR 官方接口返回的 dates 和 abstract 字段。"
-need = "两份文件的全文或官方 PDF：https://www.federalregister.gov/d/2024-30826 、https://www.federalregister.gov/d/2025-18521 （或 govinfo 的 PDF），由仓库主人下载后核对 DATES 段原文措辞。"
-
-[[not_found]]
 what = "CPSC 的 PGA Message Set（CATAIR）实施指南和 Product Registry 的具体数据要素、操作方式：条文引用但未收录，本卡没有核对。"
-need = "CPSC 官网 eFiling 页面（https://www.cpsc.gov/eFiling ，主机不在手册链接白名单内）；加入白名单或由仓库主人下载指南后再核实。"
+need = "CPSC 的 eFiling 文件库（PGA Message Set 实施指南、Product Registry 说明）。仓库主人已下载的 CPSC eFiling 页面只是入口页，没有数据要素；cpsc.gov 也还不在本手册链接白名单里。"
 
 [[sources]]
 id = "S1"
@@ -108,8 +110,8 @@ title = "Certificates of Compliance（最终规则，90 FR 1800，2025-01-08，F
 url = "https://www.federalregister.gov/d/2024-30826"
 accessed = "2026-12-25"
 kind = "FR 原文"
-channel = "在线读取"
-note = "经 FR 接口读取元数据：dates 字段（一般产品 2026-07-08，FTZ 入境产品 2027-01-08）、docket CPSC-2013-0017；全文页面被人机验证拦住，未读。"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 下载的 FR 文本版（GPO 发布）全文已读：DATES 段原文为一般产品 2026-07-08 生效，从对外贸易区（FTZ）进入消费或仓储的产品 2027-01-08 生效；docket CPSC-2013-0017。"
 
 [[sources]]
 id = "S4"
@@ -117,8 +119,8 @@ title = "Certificates of Compliance; Correction（90 FR 45917，2025-09-24，FR 
 url = "https://www.federalregister.gov/d/2025-18521"
 accessed = "2026-12-25"
 kind = "FR 原文"
-channel = "在线读取"
-note = "经 FR 接口读取元数据：abstract（改为一个生效日加两个适用日，实质日期不变）、dates（生效日 2026-07-08）；全文页面被人机验证拦住，未读。"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 下载的 FR 文本版（GPO 发布）全文已读：把规则生效日统一为 2026-07-08，另设两个适用日（一般产品 2026-07-08，FTZ 入境产品 2027-01-08），说明不改变合规日期。"
 
 [[sources]]
 id = "S5"
@@ -128,3 +130,12 @@ accessed = "2026-12-25"
 kind = "条文原文"
 channel = "在线读取"
 note = "读 (a)(1) 一般合规证书（逐件检测或合理检测程序）、(a)(2) 儿童产品第三方检测；现行至 Pub. L. 119-162。"
+
+[[sources]]
+id = "S6"
+title = "16 CFR 1610.1 Purpose, scope and applicability（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1610.1"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1610.1(c) 例外含不遮颈、面、肩的帽子，不超过 14 英寸且不与其他服装连成一体的手套，鞋类等。"

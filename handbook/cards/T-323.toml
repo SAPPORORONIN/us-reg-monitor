@@ -9,7 +9,7 @@ sources = ["S1", "S2", "S3", "S4"]
 
 [[scope]]
 strength = "presumed"
-subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-06", "TY-05"]
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "HT-10", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-06", "TY-05"]
 text = "不分品类，作声明时才适用：产品标签上作无限定的美国原产宣称时适用。323.1(a)「Made in the United States」指任何明示或暗示产品（或其某个部件）为美国原产的无限定表述，包括在美国或 America「制造、生产、建造、创作、手工制作」等说法。不作这类宣称的产品不受本规则约束。"
 sources = ["S1"]
 
@@ -40,8 +40,8 @@ text = "限定宣称：本规则只管无限定宣称。法律（15 U.S.C. 45a�
 sources = ["S1", "S5"]
 
 [[not_found]]
-what = "FTC 关于「几乎全部」（all or virtually all）的解释和限定宣称写法：终版规则前言（86 FR 37022）和 FTC 美国原产宣称执法政策声明、Made in USA 业务指南都未读。FR 全文页面被机器人验证拦，www.ftc.gov 代理返回 403。"
-need = "仓库主人下载 FR 2021-14610 正文（federalregister.gov 或 govinfo.gov）和 www.ftc.gov 上的 Enforcement Policy Statement on U.S. Origin Claims、Complying with the Made in USA Standard。"
+what = "FTC 对「几乎全部」（all or virtually all）的解释：仓库主人下载的 Made in USA 业务指南已读，卡上暂不引用（ftc.gov 不在白名单）；终版规则前言（86 FR 37022）和 FTC 美国原产宣称执法政策声明仍未读。"
+need = "仓库主人已下载 FTC「Complying with the Made in USA Standard」：「all or virtually all」指最终组装或加工在美国、所有重要加工在美国、全部或几乎全部成分和部件在美国制造和取得，外国成分应没有或可忽略；纺织、羊毛、毛皮产品另有法律要求披露美国成分；为工作人员观点。（下载件内容和核对结果登记在 docs/sources.md；ftc.gov 还不在本手册链接白名单里，卡上暂不引用，加不加白名单等仓库主人定）"
 
 [[sources]]
 id = "S1"

@@ -9,7 +9,7 @@ sources = ["S1", "S2"]
 
 [[scope]]
 strength = "catch_all"
-subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "HT-10", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
 text = "兜底条款，不分品类：第 5(a)(1) 条宣布在商业中或影响商业的不公平竞争方法和不公平或欺骗性做法违法，适用于一切产品的标签、广告、宣称和销售做法。涉外交易只要可能在美国造成可合理预见的损害，或有实质行为发生在美国境内，也在范围内。第 45a 条只管 Made in U.S.A. / Made in America 及同义标签。"
 sources = ["S1", "S2"]
 
@@ -44,8 +44,8 @@ what = "FTC 关于「欺骗」和「广告宣称须有依据」的两份政策�
 need = "仓库主人在 www.ftc.gov 下载这两份政策声明原文；用于补写「欺骗」的判定要素和宣称依据的要求。"
 
 [[not_found]]
-what = "FTC 关于美国原产宣称的执法政策声明和「Made in USA」业务指南未读：www.ftc.gov 代理返回 403。"
-need = "仓库主人在 www.ftc.gov 下载 Enforcement Policy Statement on U.S. Origin Claims 和 Complying with the Made in USA Standard；用于补写限定宣称（qualified claims）的写法。"
+what = "FTC 关于美国原产宣称的执法政策声明未读；Made in USA 业务指南仓库主人已下载，卡上暂不引用（ftc.gov 不在白名单）。"
+need = "仓库主人已下载 FTC Made in USA 业务指南（内容见 T-323 卡的查不到项）；执法政策声明原文仍未读。（下载件内容和核对结果登记在 docs/sources.md；ftc.gov 还不在本手册链接白名单里，卡上暂不引用，加不加白名单等仓库主人定）"
 
 [[sources]]
 id = "S1"

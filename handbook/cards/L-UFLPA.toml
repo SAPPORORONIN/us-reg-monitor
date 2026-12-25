@@ -9,7 +9,7 @@ sources = ["S1", "S2", "S3", "S4"]
 
 [[scope]]
 strength = "presumed"
-subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "HT-10", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
 text = "法律不按品类列名：凡全部或部分在新疆维吾尔自治区开采、生产或制造的货物，或由实体清单 §2(d)(2)(B) 第 (i)(ii)(iv)(v) 项所列实体生产的货物，都适用推定。四个类目是否触发取决于原料来源和供应链（纤维、纱线、面料、辅料、填充物等任何环节），与品类本身无关。法律要求的执法战略须把棉列为高优先执法行业之一。"
 sources = ["S1", "S3"]
 
@@ -31,7 +31,7 @@ sources = ["S1", "S3", "S4"]
 
 [[points]]
 kind = "进口"
-text = "放行的证据标准是「清楚且令人信服」，并以完全遵守进口商指南、完整回答 CBP 询问为前提；法律本身不列具体文件清单，CBP 的操作指南本卡未读到（见查不到）。"
+text = "放行的证据标准是「清楚且令人信服」，并以完全遵守进口商指南、完整回答 CBP 询问为前提；法律本身不列具体文件清单，CBP 的进口商指南给出了文件类型（见下一条）。"
 sources = ["S1"]
 
 [[points]]
@@ -49,17 +49,19 @@ kind = "进口"
 text = "法律第 7 条把强迫劳动的含义定为 19 U.S.C. 1307 的定义，并明确包括囚犯劳动和受刑事制裁的契约劳动；推定之外的强迫劳动货物仍按 1307 处理（见 L-1307 卡）。"
 sources = ["S1"]
 
-[[not_found]]
-what = "CBP 的 UFLPA 进口商操作指南（被扣货物要提交哪些类型的文件、适用性审查流程）本卡未读到。"
-need = "CBP 官网 UFLPA 专页及进口商操作指南（www.cbp.gov 被拦，具体网址请仓库主人从 CBP 官网 Forced Labor / UFLPA 栏目确认并下载）。"
+[[points]]
+kind = "进口"
+text = "CBP 进口商指南（2026 年版）：按 UFLPA 扣货后，进口商有 30 天选择出口或销毁、申请推定例外，或申请适用性审查（证明货物并非在新疆或由清单实体生产），可申请最多两次各 30 天延期、总计不超过 90 天。服装的追溯资料要从纤维（棉、毛、化纤）原料产地一直写到纺纱、织造、染整、裁剪缝制和出口，列明每个环节的企业和地点，并附订单、发票、付款记录等。"
+sources = ["S1", "S6"]
+
+[[points]]
+kind = "进口"
+text = "2026-10-29 的清单通知（FR 2026-22094）新增的三个实体是三家基因测序企业，都列入 §2(d)(2)(B)(ii)，其中两家同时列入 (v)；与四个类目没有直接关系。"
+sources = ["S4"]
 
 [[not_found]]
 what = "FLETF 执法战略（2022）及 2023、2024、2025 年更新的 PDF 正文本卡未读，进口商指南的具体内容待核实。"
 need = "DHS 页面 https://www.dhs.gov/uflpa-strategy 所附四份 PDF（页面可在线读取；如需写入指南细节，另批读取 PDF 正文）。"
-
-[[not_found]]
-what = "FR 2026-22094 清单通知正文未能读取（federalregister.gov 全文链接被重定向到验证页），本卡只用了 FR API 元数据和摘要。"
-need = "FR 2026-22094 全文（91 FR 68159）；或由仓库主人下载 https://www.federalregister.gov/d/2026-22094 的 PDF。"
 
 [[sources]]
 id = "S1"
@@ -94,8 +96,8 @@ title = "Notice Regarding the Uyghur Forced Labor Prevention Act Entity List（F
 url = "https://www.federalregister.gov/d/2026-22094"
 accessed = "2026-12-25"
 kind = "FR 原文"
-channel = "在线读取"
-note = "经 FR API 读取元数据和摘要（全文链接被重定向到验证页未读）；FR API 检索 DHS「UFLPA Entity List」通知，最新两期为 2026-22094、2026-15628。"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 下载的 FR 文本版（GPO 发布）全文已读：本次更新新增三个实体到 §2(d)(2)(B)(ii) 清单，其中两个同时列入 (v)；附录为更新后的完整清单。"
 
 [[sources]]
 id = "S5"
@@ -105,3 +107,12 @@ accessed = "2026-12-25"
 kind = "机构官网"
 channel = "在线读取"
 note = "在线读取页面正文：列出 2022-06-17 战略及 2023、2024、2025（2025-08-19）年更新 PDF；PDF 正文未读。"
+
+[[sources]]
+id = "S6"
+title = "CBP Forced Labor Enforcement Operational Guidance for Importers（CBP Publication No. 5560-0526）"
+url = "https://www.cbp.gov/document/guides/cbp-forced-labor-enforcement-operational-guidance-importers"
+accessed = "2026-12-25"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 下载的 PDF（79 页，2026 年版）已读。网址由网页检索定位（cbp.gov 本环境被拦，未能在线打开），标题与下载件一致；指南写明取代 2022-06-13 的 UFLPA 进口商指南。"

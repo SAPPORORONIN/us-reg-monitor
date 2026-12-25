@@ -15,6 +15,7 @@ L-CPSA,HT-06,catch_all,,CPSA 管辖的一切消费品；§15(b) 报告义务
 L-CPSA,HT-07,catch_all,,CPSA 管辖的一切消费品；§15(b) 报告义务
 L-CPSA,HT-08,catch_all,,CPSA 管辖的一切消费品；§15(b) 报告义务
 L-CPSA,HT-09,catch_all,,CPSA 管辖的一切消费品；§15(b) 报告义务
+L-CPSA,HT-10,catch_all,,CPSA 管辖的一切消费品；§15(b) 报告义务
 L-CPSA,AC-01,catch_all,,CPSA 管辖的一切消费品；§15(b) 报告义务
 L-CPSA,AC-02,catch_all,,CPSA 管辖的一切消费品；§15(b) 报告义务
 L-CPSA,AC-03,catch_all,,CPSA 管辖的一切消费品；§15(b) 报告义务
@@ -43,6 +44,7 @@ L-CPSIA,HT-06,not_applicable,,
 L-CPSIA,HT-07,not_applicable,,
 L-CPSIA,HT-08,presumed,,儿童产品通用要求（第三方检测、证书）；铅限值部分按成分口径属材，因同格含通用义务记推
 L-CPSIA,HT-09,presumed,,儿童产品通用要求（第三方检测、证书）；铅限值部分按成分口径属材，因同格含通用义务记推
+L-CPSIA,HT-10,not_applicable,,
 L-CPSIA,AC-01,not_applicable,,
 L-CPSIA,AC-02,presumed,,儿童产品通用要求（第三方检测、证书）；铅限值部分按成分口径属材，因同格含通用义务记推
 L-CPSIA,AC-03,not_applicable,,
@@ -71,6 +73,7 @@ L-FHSA,HT-06,catch_all,,成为「危险物质」时适用（标签、禁售）
 L-FHSA,HT-07,catch_all,,成为「危险物质」时适用（标签、禁售）
 L-FHSA,HT-08,catch_all,,成为「危险物质」时适用（标签、禁售）
 L-FHSA,HT-09,catch_all,,成为「危险物质」时适用（标签、禁售）
+L-FHSA,HT-10,catch_all,,成为「危险物质」时适用（标签、禁售）
 L-FHSA,AC-01,catch_all,,成为「危险物质」时适用（标签、禁售）
 L-FHSA,AC-02,catch_all,,成为「危险物质」时适用（标签、禁售）
 L-FHSA,AC-03,catch_all,,成为「危险物质」时适用（标签、禁售）
@@ -99,6 +102,7 @@ L-FFA,HT-06,presumed,,服装和室内陈设织物的上位法；保证书制度
 L-FFA,HT-07,presumed,,服装和室内陈设织物的上位法；保证书制度
 L-FFA,HT-08,presumed,,服装和室内陈设织物的上位法；保证书制度
 L-FFA,HT-09,presumed,,服装和室内陈设织物的上位法；保证书制度
+L-FFA,HT-10,presumed,,服装和室内陈设织物的上位法；保证书制度
 L-FFA,AC-01,not_applicable,,
 L-FFA,AC-02,not_applicable,,
 L-FFA,AC-03,not_applicable,,
@@ -127,6 +131,7 @@ L-SSBA,HT-06,not_applicable,,
 L-SSBA,HT-07,not_applicable,,
 L-SSBA,HT-08,explicit,,婴儿床围、倾斜睡眠产品
 L-SSBA,HT-09,not_applicable,,
+L-SSBA,HT-10,not_applicable,,
 L-SSBA,AC-01,not_applicable,,
 L-SSBA,AC-02,not_applicable,,
 L-SSBA,AC-03,not_applicable,,
@@ -155,6 +160,7 @@ L-REESE,HT-06,material_trigger,,按材料/构造触发，见 3.2 M-06
 L-REESE,HT-07,material_trigger,,按材料/构造触发，见 3.2 M-06
 L-REESE,HT-08,material_trigger,,按材料/构造触发，见 3.2 M-06
 L-REESE,HT-09,material_trigger,,按材料/构造触发，见 3.2 M-06
+L-REESE,HT-10,material_trigger,,按材料/构造触发，见 3.2 M-06
 L-REESE,AC-01,material_trigger,,按材料/构造触发，见 3.2 M-06
 L-REESE,AC-02,material_trigger,,按材料/构造触发，见 3.2 M-06
 L-REESE,AC-03,material_trigger,,按材料/构造触发，见 3.2 M-06
@@ -183,6 +189,7 @@ L-UPH,HT-06,not_applicable,,
 L-UPH,HT-07,not_applicable,,
 L-UPH,HT-08,not_applicable,,
 L-UPH,HT-09,not_applicable,,
+L-UPH,HT-10,not_applicable,,
 L-UPH,AC-01,not_applicable,,
 L-UPH,AC-02,not_applicable,,
 L-UPH,AC-03,not_applicable,,
@@ -211,6 +218,7 @@ L-1278,HT-06,not_applicable,,
 L-1278,HT-07,not_applicable,,
 L-1278,HT-08,not_applicable,,
 L-1278,HT-09,not_applicable,,
+L-1278,HT-10,not_applicable,,
 L-1278,AC-01,not_applicable,,
 L-1278,AC-02,not_applicable,,
 L-1278,AC-03,not_applicable,,
@@ -232,25 +240,26 @@ L-TFPIA,AP-06,presumed,,上位法；具体范围见 T-303
 L-TFPIA,AP-07,presumed,,上位法；具体范围见 T-303
 L-TFPIA,HT-01,presumed,,上位法；具体范围见 T-303
 L-TFPIA,HT-02,presumed,,上位法；具体范围见 T-303
-L-TFPIA,HT-03,not_applicable,,
-L-TFPIA,HT-04,not_applicable,,
+L-TFPIA,HT-03,material_trigger,boundary,†同 T-303：床垫外罩和软垫填充物豁免（70j(a)(1)(2)），不须标纤维成分；含再用填充物时须标示（70b(h)）
+L-TFPIA,HT-04,presumed,boundary,†同 T-303：只限家具套、靠垫等；家具固定外罩按 70j(a)(2) 豁免
 L-TFPIA,HT-05,presumed,,上位法；具体范围见 T-303
 L-TFPIA,HT-06,presumed,,上位法；具体范围见 T-303
 L-TFPIA,HT-07,presumed,,上位法；具体范围见 T-303
 L-TFPIA,HT-08,presumed,,上位法；具体范围见 T-303
 L-TFPIA,HT-09,presumed,,上位法；具体范围见 T-303
+L-TFPIA,HT-10,presumed,,上位法；具体范围见 T-303
 L-TFPIA,AC-01,not_applicable,,
 L-TFPIA,AC-02,not_applicable,,
 L-TFPIA,AC-03,not_applicable,,
 L-TFPIA,AC-04,presumed,,上位法；具体范围见 T-303
 L-TFPIA,AC-05,presumed,,上位法；具体范围见 T-303
-L-TFPIA,AC-06,not_applicable,,
+L-TFPIA,AC-06,unverified,,同 T-303：背带是否属「服装」本批未判定（FTC 纺织品标签业务指南被拦未读）
 L-TFPIA,TY-01,not_applicable,,
 L-TFPIA,TY-02,not_applicable,,
 L-TFPIA,TY-03,not_applicable,,
 L-TFPIA,TY-04,not_applicable,,
 L-TFPIA,TY-05,not_applicable,,
-L-TFPIA,TY-06,not_applicable,,
+L-TFPIA,TY-06,presumed,boundary,†同 T-303：角色服装属服装（303.1(j)）；玩偶服装未列入，玩具按 70j(a)(11) 豁免
 L-WPLA,AP-01,material_trigger,,按材料/构造触发，见 3.2 M-01
 L-WPLA,AP-02,material_trigger,,按材料/构造触发，见 3.2 M-01
 L-WPLA,AP-03,material_trigger,,按材料/构造触发，见 3.2 M-01
@@ -267,6 +276,7 @@ L-WPLA,HT-06,material_trigger,,按材料/构造触发，见 3.2 M-01
 L-WPLA,HT-07,material_trigger,,按材料/构造触发，见 3.2 M-01
 L-WPLA,HT-08,material_trigger,,按材料/构造触发，见 3.2 M-01
 L-WPLA,HT-09,material_trigger,,按材料/构造触发，见 3.2 M-01
+L-WPLA,HT-10,material_trigger,,按材料/构造触发，见 3.2 M-01
 L-WPLA,AC-01,material_trigger,,按材料/构造触发，见 3.2 M-01
 L-WPLA,AC-02,material_trigger,,按材料/构造触发，见 3.2 M-01
 L-WPLA,AC-03,material_trigger,,按材料/构造触发，见 3.2 M-01
@@ -295,6 +305,7 @@ L-FPLA,HT-06,not_applicable,,15 U.S.C. 69(d)：毛皮产品只指穿着物品
 L-FPLA,HT-07,not_applicable,,15 U.S.C. 69(d)：毛皮产品只指穿着物品
 L-FPLA,HT-08,not_applicable,,15 U.S.C. 69(d)：毛皮产品只指穿着物品
 L-FPLA,HT-09,not_applicable,,15 U.S.C. 69(d)：毛皮产品只指穿着物品
+L-FPLA,HT-10,not_applicable,,15 U.S.C. 69(d)：毛皮产品只指穿着物品
 L-FPLA,AC-01,not_applicable,,15 U.S.C. 69(d)：毛皮产品只指穿着物品
 L-FPLA,AC-02,not_applicable,,15 U.S.C. 69(d)：毛皮产品只指穿着物品
 L-FPLA,AC-03,not_applicable,,15 U.S.C. 69(d)：毛皮产品只指穿着物品
@@ -323,6 +334,7 @@ L-FTC5,HT-06,catch_all,,不公平或欺骗性做法
 L-FTC5,HT-07,catch_all,,不公平或欺骗性做法
 L-FTC5,HT-08,catch_all,,不公平或欺骗性做法
 L-FTC5,HT-09,catch_all,,不公平或欺骗性做法
+L-FTC5,HT-10,catch_all,,不公平或欺骗性做法
 L-FTC5,AC-01,catch_all,,不公平或欺骗性做法
 L-FTC5,AC-02,catch_all,,不公平或欺骗性做法
 L-FTC5,AC-03,catch_all,,不公平或欺骗性做法
@@ -351,6 +363,7 @@ L-TSCA,HT-06,material_trigger,,看成分：物品中含所管化学物质时；�
 L-TSCA,HT-07,material_trigger,,看成分：物品中含所管化学物质时；物品中的化学品
 L-TSCA,HT-08,material_trigger,,看成分：物品中含所管化学物质时；物品中的化学品
 L-TSCA,HT-09,material_trigger,,看成分：物品中含所管化学物质时；物品中的化学品
+L-TSCA,HT-10,material_trigger,,看成分：物品中含所管化学物质时；物品中的化学品
 L-TSCA,AC-01,material_trigger,,看成分：物品中含所管化学物质时；物品中的化学品
 L-TSCA,AC-02,material_trigger,,看成分：物品中含所管化学物质时；物品中的化学品
 L-TSCA,AC-03,material_trigger,,看成分：物品中含所管化学物质时；物品中的化学品
@@ -379,6 +392,7 @@ L-UFLPA,HT-06,presumed,,按原料来源和供应链推定，不按品类列名
 L-UFLPA,HT-07,presumed,,按原料来源和供应链推定，不按品类列名
 L-UFLPA,HT-08,presumed,,按原料来源和供应链推定，不按品类列名
 L-UFLPA,HT-09,presumed,,按原料来源和供应链推定，不按品类列名
+L-UFLPA,HT-10,presumed,,按原料来源和供应链推定，不按品类列名
 L-UFLPA,AC-01,presumed,,按原料来源和供应链推定，不按品类列名
 L-UFLPA,AC-02,presumed,,按原料来源和供应链推定，不按品类列名
 L-UFLPA,AC-03,presumed,,按原料来源和供应链推定，不按品类列名
@@ -407,6 +421,7 @@ L-1307,HT-06,presumed,,按生产条件，不按品类列名
 L-1307,HT-07,presumed,,按生产条件，不按品类列名
 L-1307,HT-08,presumed,,按生产条件，不按品类列名
 L-1307,HT-09,presumed,,按生产条件，不按品类列名
+L-1307,HT-10,presumed,,按生产条件，不按品类列名
 L-1307,AC-01,presumed,,按生产条件，不按品类列名
 L-1307,AC-02,presumed,,按生产条件，不按品类列名
 L-1307,AC-03,presumed,,按生产条件，不按品类列名
@@ -435,6 +450,7 @@ L-1304,HT-06,presumed,,一切外国原产物品
 L-1304,HT-07,presumed,,一切外国原产物品
 L-1304,HT-08,presumed,,一切外国原产物品
 L-1304,HT-09,presumed,,一切外国原产物品
+L-1304,HT-10,presumed,,一切外国原产物品
 L-1304,AC-01,presumed,,一切外国原产物品
 L-1304,AC-02,presumed,,一切外国原产物品
 L-1304,AC-03,presumed,,一切外国原产物品
@@ -463,6 +479,7 @@ L-1308,HT-06,material_trigger,,按材料/构造触发，见 3.2 M-02
 L-1308,HT-07,material_trigger,,按材料/构造触发，见 3.2 M-02
 L-1308,HT-08,material_trigger,,按材料/构造触发，见 3.2 M-02
 L-1308,HT-09,material_trigger,,按材料/构造触发，见 3.2 M-02
+L-1308,HT-10,material_trigger,,按材料/构造触发，见 3.2 M-02
 L-1308,AC-01,material_trigger,,按材料/构造触发，见 3.2 M-02
 L-1308,AC-02,material_trigger,,按材料/构造触发，见 3.2 M-02
 L-1308,AC-03,material_trigger,,按材料/构造触发，见 3.2 M-02
@@ -491,6 +508,7 @@ C-1107,HT-06,not_applicable,,
 C-1107,HT-07,not_applicable,,
 C-1107,HT-08,presumed,,儿童产品通用要求（第三方检测、证书）
 C-1107,HT-09,presumed,,儿童产品通用要求（第三方检测、证书）
+C-1107,HT-10,not_applicable,,
 C-1107,AC-01,not_applicable,,
 C-1107,AC-02,presumed,,儿童产品通用要求（第三方检测、证书）
 C-1107,AC-03,not_applicable,,
@@ -519,17 +537,18 @@ C-1109,HT-06,not_applicable,,
 C-1109,HT-07,not_applicable,,
 C-1109,HT-08,presumed,,须认证的产品可依赖零部件检测
 C-1109,HT-09,presumed,,须认证的产品可依赖零部件检测
+C-1109,HT-10,presumed,,须认证的产品可依赖零部件检测
 C-1109,AC-01,not_applicable,,
 C-1109,AC-02,presumed,,须认证的产品可依赖零部件检测
 C-1109,AC-03,not_applicable,,
-C-1109,AC-04,not_applicable,,
+C-1109,AC-04,presumed,boundary,†围巾等可穿戴纺织品受 1610 管、须出 GCC 时可依赖零部件检测；帽（不遮颈面肩）、≤14 英寸手套不在 1610 内（1610.1(c)）
 C-1109,AC-05,presumed,,须认证的产品可依赖零部件检测
 C-1109,AC-06,presumed,,须认证的产品可依赖零部件检测
 C-1109,TY-01,presumed,,须认证的产品可依赖零部件检测
 C-1109,TY-02,presumed,,须认证的产品可依赖零部件检测
 C-1109,TY-03,presumed,,须认证的产品可依赖零部件检测
 C-1109,TY-04,presumed,,须认证的产品可依赖零部件检测
-C-1109,TY-05,not_applicable,,
+C-1109,TY-05,presumed,boundary,†同 C-1110：判为儿童产品出 CPC，或受其他规则约束出 GCC 时，可依赖零部件检测
 C-1109,TY-06,presumed,,须认证的产品可依赖零部件检测
 C-1110,AP-01,presumed,,儿童产品出 CPC；受成人强制规则约束的出 GCC；进口须电子申报
 C-1110,AP-02,presumed,,儿童产品出 CPC；受成人强制规则约束的出 GCC；进口须电子申报
@@ -547,10 +566,11 @@ C-1110,HT-06,not_applicable,,
 C-1110,HT-07,not_applicable,,
 C-1110,HT-08,presumed,,儿童产品出 CPC；受成人强制规则约束的出 GCC；进口须电子申报
 C-1110,HT-09,presumed,,儿童产品出 CPC；受成人强制规则约束的出 GCC；进口须电子申报
+C-1110,HT-10,presumed,,儿童产品出 CPC；受成人强制规则约束的出 GCC；进口须电子申报
 C-1110,AC-01,not_applicable,,
 C-1110,AC-02,presumed,,儿童产品出 CPC；受成人强制规则约束的出 GCC；进口须电子申报
 C-1110,AC-03,not_applicable,,
-C-1110,AC-04,not_applicable,,
+C-1110,AC-04,presumed,boundary,†围巾等可穿戴纺织品受 1610 管，须出 GCC（1110.5）；帽（不遮颈面肩）、≤14 英寸手套不在 1610 内（1610.1(c)）
 C-1110,AC-05,presumed,,儿童产品出 CPC；受成人强制规则约束的出 GCC；进口须电子申报
 C-1110,AC-06,presumed,,儿童产品出 CPC；受成人强制规则约束的出 GCC；进口须电子申报
 C-1110,TY-01,presumed,,儿童产品出 CPC；受成人强制规则约束的出 GCC；进口须电子申报
@@ -575,6 +595,7 @@ C-1112,HT-06,not_applicable,,
 C-1112,HT-07,not_applicable,,
 C-1112,HT-08,presumed,,儿童产品通用要求（第三方检测、证书）
 C-1112,HT-09,presumed,,儿童产品通用要求（第三方检测、证书）
+C-1112,HT-10,not_applicable,,
 C-1112,AC-01,not_applicable,,
 C-1112,AC-02,presumed,,儿童产品通用要求（第三方检测、证书）
 C-1112,AC-03,not_applicable,,
@@ -603,6 +624,7 @@ C-1115,HT-06,catch_all,,报告义务覆盖一切受管消费品
 C-1115,HT-07,catch_all,,报告义务覆盖一切受管消费品
 C-1115,HT-08,catch_all,,报告义务覆盖一切受管消费品
 C-1115,HT-09,catch_all,,报告义务覆盖一切受管消费品
+C-1115,HT-10,catch_all,,报告义务覆盖一切受管消费品
 C-1115,AC-01,catch_all,,报告义务覆盖一切受管消费品
 C-1115,AC-02,catch_all,,报告义务覆盖一切受管消费品
 C-1115,AC-03,catch_all,,报告义务覆盖一切受管消费品
@@ -631,6 +653,7 @@ C-1117,HT-06,not_applicable,,
 C-1117,HT-07,not_applicable,,
 C-1117,HT-08,not_applicable,,
 C-1117,HT-09,not_applicable,,
+C-1117,HT-10,not_applicable,,
 C-1117,AC-01,not_applicable,,
 C-1117,AC-02,not_applicable,,
 C-1117,AC-03,not_applicable,,
@@ -659,6 +682,7 @@ C-1119,HT-06,catch_all,,罚款因素
 C-1119,HT-07,catch_all,,罚款因素
 C-1119,HT-08,catch_all,,罚款因素
 C-1119,HT-09,catch_all,,罚款因素
+C-1119,HT-10,catch_all,,罚款因素
 C-1119,AC-01,catch_all,,罚款因素
 C-1119,AC-02,catch_all,,罚款因素
 C-1119,AC-03,catch_all,,罚款因素
@@ -687,6 +711,7 @@ C-1120,HT-06,explicit,,窗饰拉绳（2026-09 拟议修订）
 C-1120,HT-07,not_applicable,,
 C-1120,HT-08,not_applicable,,
 C-1120,HT-09,not_applicable,,
+C-1120,HT-10,not_applicable,,
 C-1120,AC-01,not_applicable,,
 C-1120,AC-02,not_applicable,,
 C-1120,AC-03,not_applicable,,
@@ -715,6 +740,7 @@ C-1130,HT-06,not_applicable,,
 C-1130,HT-07,not_applicable,,
 C-1130,HT-08,explicit,boundary,†按具体产品：清单内的耐用婴幼儿产品
 C-1130,HT-09,not_applicable,,
+C-1130,HT-10,not_applicable,,
 C-1130,AC-01,not_applicable,,
 C-1130,AC-02,not_applicable,,
 C-1130,AC-03,not_applicable,,
@@ -743,6 +769,7 @@ C-1199,HT-06,not_applicable,,
 C-1199,HT-07,not_applicable,,
 C-1199,HT-08,material_trigger,,看成分：含可塑化部件时；配合 1307 使用的指南
 C-1199,HT-09,not_applicable,,
+C-1199,HT-10,not_applicable,,
 C-1199,AC-01,not_applicable,,
 C-1199,AC-02,not_applicable,,
 C-1199,AC-03,not_applicable,,
@@ -771,16 +798,17 @@ C-1200,HT-06,not_applicable,,
 C-1200,HT-07,not_applicable,,
 C-1200,HT-08,presumed,,定义本身：按四要素判定是否儿童产品
 C-1200,HT-09,presumed,,定义本身：按四要素判定是否儿童产品
+C-1200,HT-10,not_applicable,,
 C-1200,AC-01,not_applicable,,
 C-1200,AC-02,presumed,,定义本身：按四要素判定是否儿童产品
 C-1200,AC-03,not_applicable,,
 C-1200,AC-04,not_applicable,,
 C-1200,AC-05,presumed,,定义本身：按四要素判定是否儿童产品
 C-1200,AC-06,presumed,,定义本身：按四要素判定是否儿童产品
-C-1200,TY-01,presumed,,定义本身：按四要素判定是否儿童产品
-C-1200,TY-02,presumed,,定义本身：按四要素判定是否儿童产品
-C-1200,TY-03,presumed,,定义本身：按四要素判定是否儿童产品
-C-1200,TY-04,presumed,,定义本身：按四要素判定是否儿童产品
+C-1200,TY-01,explicit,,1200.2 写明受 1501 和 ASTM F963 管的玩具属儿童产品；毛绒动物公认主要供儿童使用
+C-1200,TY-02,explicit,,1200.2 写明受 1501 和 ASTM F963 管的玩具属儿童产品；毛绒动物公认主要供儿童使用
+C-1200,TY-03,explicit,,1200.2 写明受 1501 和 ASTM F963 管的玩具属儿童产品；毛绒动物公认主要供儿童使用
+C-1200,TY-04,explicit,,1200.2 写明受 1501 和 ASTM F963 管的玩具属儿童产品；毛绒动物公认主要供儿童使用
 C-1200,TY-05,presumed,boundary,†14+ 定位收藏品通常不属儿童产品，按 1200 四要素逐案判定（→潮玩手册）
 C-1200,TY-06,presumed,,定义本身：按四要素判定是否儿童产品
 C-INF,AP-01,not_applicable,,
@@ -799,6 +827,7 @@ C-INF,HT-06,not_applicable,,
 C-INF,HT-07,not_applicable,,
 C-INF,HT-08,presumed,boundary,†硬件为主的婴幼儿产品，纺织部件在标准测试范围内
 C-INF,HT-09,not_applicable,,
+C-INF,HT-10,not_applicable,,
 C-INF,AC-01,not_applicable,,
 C-INF,AC-02,not_applicable,,
 C-INF,AC-03,not_applicable,,
@@ -827,6 +856,7 @@ C-1226,HT-06,not_applicable,,
 C-1226,HT-07,not_applicable,,
 C-1226,HT-08,not_applicable,,
 C-1226,HT-09,not_applicable,,
+C-1226,HT-10,not_applicable,,
 C-1226,AC-01,not_applicable,,
 C-1226,AC-02,not_applicable,,
 C-1226,AC-03,not_applicable,,
@@ -855,6 +885,7 @@ C-1228,HT-06,not_applicable,,
 C-1228,HT-07,not_applicable,,
 C-1228,HT-08,not_applicable,,
 C-1228,HT-09,not_applicable,,
+C-1228,HT-10,not_applicable,,
 C-1228,AC-01,not_applicable,,
 C-1228,AC-02,not_applicable,,
 C-1228,AC-03,not_applicable,,
@@ -883,6 +914,7 @@ C-1236,HT-06,not_applicable,,
 C-1236,HT-07,not_applicable,,
 C-1236,HT-08,explicit,,婴儿睡眠产品
 C-1236,HT-09,not_applicable,,
+C-1236,HT-10,not_applicable,,
 C-1236,AC-01,not_applicable,,
 C-1236,AC-02,not_applicable,,
 C-1236,AC-03,not_applicable,,
@@ -911,6 +943,7 @@ C-1241,HT-06,not_applicable,,
 C-1241,HT-07,not_applicable,,
 C-1241,HT-08,explicit,,婴儿床床垫
 C-1241,HT-09,not_applicable,,
+C-1241,HT-10,not_applicable,,
 C-1241,AC-01,not_applicable,,
 C-1241,AC-02,not_applicable,,
 C-1241,AC-03,not_applicable,,
@@ -939,6 +972,7 @@ C-1242,HT-06,not_applicable,,
 C-1242,HT-07,not_applicable,,
 C-1242,HT-08,explicit,,哺乳枕
 C-1242,HT-09,not_applicable,,
+C-1242,HT-10,not_applicable,,
 C-1242,AC-01,not_applicable,,
 C-1242,AC-02,not_applicable,,
 C-1242,AC-03,not_applicable,,
@@ -967,6 +1001,7 @@ C-1243,HT-06,not_applicable,,
 C-1243,HT-07,not_applicable,,
 C-1243,HT-08,explicit,,婴儿支撑垫
 C-1243,HT-09,not_applicable,,
+C-1243,HT-10,not_applicable,,
 C-1243,AC-01,not_applicable,,
 C-1243,AC-02,not_applicable,,
 C-1243,AC-03,not_applicable,,
@@ -995,6 +1030,7 @@ C-1250,HT-06,not_applicable,,
 C-1250,HT-07,not_applicable,,
 C-1250,HT-08,not_applicable,,
 C-1250,HT-09,not_applicable,,
+C-1250,HT-10,not_applicable,,
 C-1250,AC-01,not_applicable,,
 C-1250,AC-02,not_applicable,,
 C-1250,AC-03,not_applicable,,
@@ -1023,6 +1059,7 @@ C-DET,HT-06,not_applicable,,
 C-DET,HT-07,not_applicable,,
 C-DET,HT-08,material_trigger,,看成分：使用所认定的材料时；1253 未经处理人造纤维认定（玩具和护理用品）；1251/1252 只涉及木材部件
 C-DET,HT-09,not_applicable,,
+C-DET,HT-10,not_applicable,,
 C-DET,AC-01,not_applicable,,
 C-DET,AC-02,not_applicable,,
 C-DET,AC-03,not_applicable,,
@@ -1051,6 +1088,7 @@ C-1260,HT-06,not_applicable,,已被法院撤销，eCFR 仍保留条文（D.C. Ci
 C-1260,HT-07,not_applicable,,
 C-1260,HT-08,not_applicable,,
 C-1260,HT-09,not_applicable,,
+C-1260,HT-10,not_applicable,,
 C-1260,AC-01,not_applicable,,
 C-1260,AC-02,not_applicable,,
 C-1260,AC-03,not_applicable,,
@@ -1079,6 +1117,7 @@ C-1262,HT-06,not_applicable,,1262.2(b) 只管娱乐、首饰、益智、减压�
 C-1262,HT-07,not_applicable,,1262.2(b) 只管娱乐、首饰、益智、减压类产品；服装、家纺、包袋里的磁扣不在范围
 C-1262,HT-08,not_applicable,,1262.2(b) 只管娱乐、首饰、益智、减压类产品；服装、家纺、包袋里的磁扣不在范围
 C-1262,HT-09,not_applicable,,1262.2(b) 只管娱乐、首饰、益智、减压类产品；服装、家纺、包袋里的磁扣不在范围
+C-1262,HT-10,not_applicable,,1262.2(b) 只管娱乐、首饰、益智、减压类产品；服装、家纺、包袋里的磁扣不在范围
 C-1262,AC-01,explicit,boundary,†1262.2(b) 明文列 jewelry（含儿童首饰）；含可分离小磁铁时适用
 C-1262,AC-02,explicit,boundary,†1262.2(b) 明文列 jewelry（含儿童首饰）；含可分离小磁铁时适用
 C-1262,AC-03,not_applicable,,1262.2(b) 只管娱乐、首饰、益智、减压类产品；服装、家纺、包袋里的磁扣不在范围
@@ -1107,6 +1146,7 @@ C-1263,HT-06,material_trigger,,按材料/构造触发，见 3.2 M-06
 C-1263,HT-07,material_trigger,,按材料/构造触发，见 3.2 M-06
 C-1263,HT-08,material_trigger,,按材料/构造触发，见 3.2 M-06
 C-1263,HT-09,material_trigger,,按材料/构造触发，见 3.2 M-06
+C-1263,HT-10,material_trigger,,按材料/构造触发，见 3.2 M-06
 C-1263,AC-01,material_trigger,,按材料/构造触发，见 3.2 M-06
 C-1263,AC-02,material_trigger,,按材料/构造触发，见 3.2 M-06
 C-1263,AC-03,material_trigger,,按材料/构造触发，见 3.2 M-06
@@ -1135,6 +1175,7 @@ C-1303,HT-06,not_applicable,,
 C-1303,HT-07,not_applicable,,
 C-1303,HT-08,material_trigger,,看成分：有涂料或表面涂层时；「儿童使用的物品」上的涂层（仅印花/涂层部件）
 C-1303,HT-09,material_trigger,,看成分：有涂料或表面涂层时；「儿童使用的物品」上的涂层（仅印花/涂层部件）
+C-1303,HT-10,not_applicable,,
 C-1303,AC-01,not_applicable,,
 C-1303,AC-02,material_trigger,,看成分：有涂料或表面涂层时；「儿童使用的物品」上的涂层（仅印花/涂层部件）
 C-1303,AC-03,not_applicable,,
@@ -1163,6 +1204,7 @@ C-PHTH,HT-06,not_applicable,,
 C-PHTH,HT-07,not_applicable,,
 C-PHTH,HT-08,material_trigger,,看成分：含可塑化部件时；帮助 3 岁以下睡眠的护理用品；只管可塑化部件
 C-PHTH,HT-09,not_applicable,,
+C-PHTH,HT-10,not_applicable,,
 C-PHTH,AC-01,not_applicable,,
 C-PHTH,AC-02,not_applicable,,
 C-PHTH,AC-03,not_applicable,,
@@ -1191,6 +1233,7 @@ C-1309,HT-06,not_applicable,,
 C-1309,HT-07,not_applicable,,
 C-1309,HT-08,explicit,,婴儿床围（含竖杆套）
 C-1309,HT-09,not_applicable,,
+C-1309,HT-10,not_applicable,,
 C-1309,AC-01,not_applicable,,
 C-1309,AC-02,not_applicable,,
 C-1309,AC-03,not_applicable,,
@@ -1219,6 +1262,7 @@ C-1310,HT-06,not_applicable,,
 C-1310,HT-07,not_applicable,,
 C-1310,HT-08,explicit,,倾斜睡眠产品
 C-1310,HT-09,not_applicable,,
+C-1310,HT-10,not_applicable,,
 C-1310,AC-01,not_applicable,,
 C-1310,AC-02,not_applicable,,
 C-1310,AC-03,not_applicable,,
@@ -1233,9 +1277,9 @@ C-1310,TY-05,not_applicable,,
 C-1310,TY-06,not_applicable,,
 C-1500,AP-01,not_applicable,,
 C-1500,AP-02,not_applicable,,
-C-1500,AP-03,presumed,,8 岁以下儿童物品落入尖点利边条款；儿童产品铅 100 ppm（1500.91(d)(7) 染色纺织品认定）；铅限值部分按成分口径属材，因同格含通用义务记推
-C-1500,AP-04,presumed,,8 岁以下儿童物品落入尖点利边条款；儿童产品铅 100 ppm（1500.91(d)(7) 染色纺织品认定）；铅限值部分按成分口径属材，因同格含通用义务记推
-C-1500,AP-05,presumed,,8 岁以下儿童物品落入尖点利边条款；儿童产品铅 100 ppm（1500.91(d)(7) 染色纺织品认定）；铅限值部分按成分口径属材，因同格含通用义务记推
+C-1500,AP-03,presumed,,8 岁以下儿童物品落入尖点利边条款；儿童产品铅 100 ppm（限值在 15 U.S.C. 1278a；1500.91(d)(7) 认定未处理或仅染色的纺织品不超限）；铅限值部分按成分口径属材，因同格含通用义务记推
+C-1500,AP-04,presumed,,8 岁以下儿童物品落入尖点利边条款；儿童产品铅 100 ppm（限值在 15 U.S.C. 1278a；1500.91(d)(7) 认定未处理或仅染色的纺织品不超限）；铅限值部分按成分口径属材，因同格含通用义务记推
+C-1500,AP-05,presumed,,8 岁以下儿童物品落入尖点利边条款；儿童产品铅 100 ppm（限值在 15 U.S.C. 1278a；1500.91(d)(7) 认定未处理或仅染色的纺织品不超限）；铅限值部分按成分口径属材，因同格含通用义务记推
 C-1500,AP-06,not_applicable,,
 C-1500,AP-07,not_applicable,,
 C-1500,HT-01,not_applicable,,
@@ -1245,14 +1289,15 @@ C-1500,HT-04,not_applicable,,
 C-1500,HT-05,not_applicable,,
 C-1500,HT-06,not_applicable,,
 C-1500,HT-07,not_applicable,,
-C-1500,HT-08,presumed,,8 岁以下儿童物品落入尖点利边条款；儿童产品铅 100 ppm（1500.91(d)(7) 染色纺织品认定）
-C-1500,HT-09,presumed,,8 岁以下儿童物品落入尖点利边条款；儿童产品铅 100 ppm（1500.91(d)(7) 染色纺织品认定）
+C-1500,HT-08,presumed,,8 岁以下儿童物品落入尖点利边条款；儿童产品铅 100 ppm（限值在 15 U.S.C. 1278a；1500.91(d)(7) 认定未处理或仅染色的纺织品不超限）
+C-1500,HT-09,presumed,,8 岁以下儿童物品落入尖点利边条款；儿童产品铅 100 ppm（限值在 15 U.S.C. 1278a；1500.91(d)(7) 认定未处理或仅染色的纺织品不超限）
+C-1500,HT-10,not_applicable,,
 C-1500,AC-01,not_applicable,,
-C-1500,AC-02,presumed,,8 岁以下儿童物品落入尖点利边条款；儿童产品铅 100 ppm（1500.91(d)(7) 染色纺织品认定）
+C-1500,AC-02,presumed,,8 岁以下儿童物品落入尖点利边条款；儿童产品铅 100 ppm（限值在 15 U.S.C. 1278a；1500.91(d)(7) 认定未处理或仅染色的纺织品不超限）
 C-1500,AC-03,not_applicable,,
 C-1500,AC-04,not_applicable,,
-C-1500,AC-05,presumed,,8 岁以下儿童物品落入尖点利边条款；儿童产品铅 100 ppm（1500.91(d)(7) 染色纺织品认定）
-C-1500,AC-06,presumed,,8 岁以下儿童物品落入尖点利边条款；儿童产品铅 100 ppm（1500.91(d)(7) 染色纺织品认定）
+C-1500,AC-05,presumed,,8 岁以下儿童物品落入尖点利边条款；儿童产品铅 100 ppm（限值在 15 U.S.C. 1278a；1500.91(d)(7) 认定未处理或仅染色的纺织品不超限）
+C-1500,AC-06,presumed,,8 岁以下儿童物品落入尖点利边条款；儿童产品铅 100 ppm（限值在 15 U.S.C. 1278a；1500.91(d)(7) 认定未处理或仅染色的纺织品不超限）
 C-1500,TY-01,explicit,,1500.48/49 明文对象：8 岁以下儿童使用的玩具和物品；1500.87–.91 铅
 C-1500,TY-02,explicit,,1500.48/49 明文对象：8 岁以下儿童使用的玩具和物品；1500.87–.91 铅
 C-1500,TY-03,explicit,,1500.48/49 明文对象：8 岁以下儿童使用的玩具和物品；1500.87–.91 铅
@@ -1275,6 +1320,7 @@ C-1501,HT-06,not_applicable,,
 C-1501,HT-07,not_applicable,,
 C-1501,HT-08,presumed,,供 3 岁以下使用的物品（1501.2(a) 涵盖到「其他供 3 岁以下使用的物品」）
 C-1501,HT-09,not_applicable,,
+C-1501,HT-10,not_applicable,,
 C-1501,AC-01,not_applicable,,
 C-1501,AC-02,not_applicable,,
 C-1501,AC-03,not_applicable,,
@@ -1303,6 +1349,7 @@ C-1505,HT-06,not_applicable,,
 C-1505,HT-07,not_applicable,,
 C-1505,HT-08,not_applicable,,
 C-1505,HT-09,not_applicable,,
+C-1505,HT-10,not_applicable,,
 C-1505,AC-01,not_applicable,,
 C-1505,AC-02,not_applicable,,
 C-1505,AC-03,not_applicable,,
@@ -1331,6 +1378,7 @@ C-1510,HT-06,not_applicable,,
 C-1510,HT-07,not_applicable,,
 C-1510,HT-08,not_applicable,,
 C-1510,HT-09,not_applicable,,
+C-1510,HT-10,not_applicable,,
 C-1510,AC-01,not_applicable,,
 C-1510,AC-02,not_applicable,,
 C-1510,AC-03,not_applicable,,
@@ -1359,6 +1407,7 @@ C-1610,HT-06,not_applicable,,
 C-1610,HT-07,not_applicable,,
 C-1610,HT-08,not_applicable,,
 C-1610,HT-09,not_applicable,,
+C-1610,HT-10,not_applicable,,
 C-1610,AC-01,not_applicable,,
 C-1610,AC-02,not_applicable,,
 C-1610,AC-03,not_applicable,,
@@ -1387,6 +1436,7 @@ C-1611,HT-06,not_applicable,,1611 只管服装用乙烯塑料薄膜
 C-1611,HT-07,not_applicable,,1611 只管服装用乙烯塑料薄膜
 C-1611,HT-08,not_applicable,,1611 只管服装用乙烯塑料薄膜
 C-1611,HT-09,not_applicable,,1611 只管服装用乙烯塑料薄膜
+C-1611,HT-10,not_applicable,,1611 只管服装用乙烯塑料薄膜
 C-1611,AC-01,not_applicable,,1611 只管服装用乙烯塑料薄膜
 C-1611,AC-02,not_applicable,,1611 只管服装用乙烯塑料薄膜
 C-1611,AC-03,not_applicable,,1611 只管服装用乙烯塑料薄膜
@@ -1415,6 +1465,7 @@ C-SLEEP,HT-06,not_applicable,,
 C-SLEEP,HT-07,not_applicable,,
 C-SLEEP,HT-08,not_applicable,,
 C-SLEEP,HT-09,not_applicable,,
+C-SLEEP,HT-10,not_applicable,,
 C-SLEEP,AC-01,not_applicable,,
 C-SLEEP,AC-02,not_applicable,,
 C-SLEEP,AC-03,not_applicable,,
@@ -1443,6 +1494,7 @@ C-RUG,HT-06,not_applicable,,
 C-RUG,HT-07,not_applicable,,
 C-RUG,HT-08,not_applicable,,
 C-RUG,HT-09,not_applicable,,
+C-RUG,HT-10,not_applicable,,
 C-RUG,AC-01,not_applicable,,
 C-RUG,AC-02,not_applicable,,
 C-RUG,AC-03,not_applicable,,
@@ -1464,13 +1516,14 @@ C-1632,AP-06,not_applicable,,
 C-1632,AP-07,not_applicable,,
 C-1632,HT-01,not_applicable,,
 C-1632,HT-02,not_applicable,,1632.1(a)(2) 明文排除枕头、睡袋
-C-1632,HT-03,explicit,,床垫和床垫护垫
+C-1632,HT-03,explicit,,床垫（1632.1(a)：含成人床垫、蒲团、含软垫层的气垫和水床、可拆的沙发床床垫等）
 C-1632,HT-04,explicit,boundary,†仅含可拆床垫的沙发床等
 C-1632,HT-05,not_applicable,,
 C-1632,HT-06,not_applicable,,
 C-1632,HT-07,not_applicable,,
 C-1632,HT-08,explicit,,婴儿床床垫明文列入定义
 C-1632,HT-09,not_applicable,,
+C-1632,HT-10,explicit,boundary,†床垫护垫（1632.1(b)：铺在床垫上的薄平垫，含吸水护垫）；未完全包覆在面料里的波纹泡沫垫除外；顶垫是否属「薄、平」垫看具体产品
 C-1632,AC-01,not_applicable,,
 C-1632,AC-02,not_applicable,,
 C-1632,AC-03,not_applicable,,
@@ -1492,13 +1545,14 @@ C-1633,AP-06,not_applicable,,
 C-1633,AP-07,not_applicable,,
 C-1633,HT-01,not_applicable,,
 C-1633,HT-02,not_applicable,,1633.2(a)(2) 明文排除睡袋、枕头
-C-1633,HT-03,explicit,,床垫套装（1633.2(a)(2) 排除床垫护垫、顶垫）
+C-1633,HT-03,explicit,,床垫套装（1633.2(a)、(c)）
 C-1633,HT-04,explicit,boundary,†1633.2(a)(1)：用于或作为软垫家具一部分的床垫（如沙发床床垫）
 C-1633,HT-05,not_applicable,,
 C-1633,HT-06,not_applicable,,
 C-1633,HT-07,not_applicable,,
 C-1633,HT-08,explicit,,1633.2(a)(1) 明文列入婴儿床床垫（含便携式）
 C-1633,HT-09,not_applicable,,
+C-1633,HT-10,not_applicable,,1633.2(a)(2) 明文排除床垫护垫、床垫顶垫
 C-1633,AC-01,not_applicable,,
 C-1633,AC-02,not_applicable,,
 C-1633,AC-03,not_applicable,,
@@ -1527,6 +1581,7 @@ C-1640,HT-06,not_applicable,,
 C-1640,HT-07,not_applicable,,
 C-1640,HT-08,not_applicable,,
 C-1640,HT-09,not_applicable,,
+C-1640,HT-10,not_applicable,,
 C-1640,AC-01,not_applicable,,
 C-1640,AC-02,not_applicable,,
 C-1640,AC-03,not_applicable,,
@@ -1555,6 +1610,7 @@ G-CPSC-OFR,HT-06,not_applicable,,
 G-CPSC-OFR,HT-07,not_applicable,,
 G-CPSC-OFR,HT-08,material_trigger,,看成分：添加有机卤素阻燃剂时；建议性指南：儿童产品、软垫家具、床垫
 G-CPSC-OFR,HT-09,material_trigger,,看成分：添加有机卤素阻燃剂时；建议性指南：儿童产品、软垫家具、床垫
+G-CPSC-OFR,HT-10,material_trigger,,看成分：添加有机卤素阻燃剂时；建议性指南明文列床垫护垫（82 FR 45268 摘要：mattresses (and mattress pads)）
 G-CPSC-OFR,AC-01,not_applicable,,
 G-CPSC-OFR,AC-02,not_applicable,,
 G-CPSC-OFR,AC-03,not_applicable,,
@@ -1576,18 +1632,19 @@ T-303,AP-06,explicit,,303.45(a)(1) 服装
 T-303,AP-07,explicit,,303.45(a)(1) 服装
 T-303,HT-01,explicit,,303.45(a)(4) 床品；(20) 睡袋；(16) 靠垫
 T-303,HT-02,explicit,,303.45(a)(4) 床品；(20) 睡袋；(16) 靠垫
-T-303,HT-03,unverified,,床垫本体是否属「床品」，303.1(k) 只列床垫护垫（pads）
+T-303,HT-03,material_trigger,boundary,†303.1(k) 床品不含床垫，床垫外罩和软垫填充物由法律豁免（15 U.S.C. 70j(a)(1)(2)），不须标纤维成分；含再用填充物时须挂再用填充物标签（70b(h)、303.32）
 T-303,HT-04,explicit,boundary,†只限家具套、靠垫（303.45(a)(16)(18)）；家具本体未列入即排除
 T-303,HT-05,explicit,,303.45(a)(8) 地面覆盖物
 T-303,HT-06,explicit,,303.45(a)(5)(6) 窗帘
 T-303,HT-07,explicit,,303.45(a)(7)(9)(10) 桌布、毛巾、洗碗布
 T-303,HT-08,explicit,,303.45(a)(4) 床品；(20) 睡袋；(16) 靠垫
 T-303,HT-09,explicit,,303.45(a)(4) 床品；(20) 睡袋；(16) 靠垫
+T-303,HT-10,explicit,,303.1(k) 床品明文含 pads；303.45(a)(4) 床品
 T-303,AC-01,not_applicable,,
 T-303,AC-02,not_applicable,,
 T-303,AC-03,not_applicable,,包袋未列入 303.45(a)，按 (b) 排除
-T-303,AC-04,explicit,,围巾、服装类帽手套、伞（303.45(a)(1)(3)(12)）
-T-303,AC-05,explicit,boundary,†儿童帽、围巾明文；背包未列入
+T-303,AC-04,explicit,,围巾、手帕、伞明文（303.45(a)(2)(3)(12)）；手套按服装（303.1(j)）；帽类按 15 U.S.C. 70j(a)(11) 豁免
+T-303,AC-05,explicit,boundary,†儿童围巾明文；儿童帽按 15 U.S.C. 70j(a)(11) 豁免；背包未列入
 T-303,AC-06,unverified,,背带是否属「服装」本批未判定
 T-303,TY-01,not_applicable,,玩具未列入 303.45(a)
 T-303,TY-02,not_applicable,,玩具未列入 303.45(a)
@@ -1611,6 +1668,7 @@ T-300,HT-06,material_trigger,,按材料/构造触发，见 3.2 M-01
 T-300,HT-07,material_trigger,,按材料/构造触发，见 3.2 M-01
 T-300,HT-08,material_trigger,,按材料/构造触发，见 3.2 M-01
 T-300,HT-09,material_trigger,,按材料/构造触发，见 3.2 M-01
+T-300,HT-10,material_trigger,,按材料/构造触发，见 3.2 M-01
 T-300,AC-01,material_trigger,,按材料/构造触发，见 3.2 M-01
 T-300,AC-02,material_trigger,,按材料/构造触发，见 3.2 M-01
 T-300,AC-03,material_trigger,,按材料/构造触发，见 3.2 M-01
@@ -1639,6 +1697,7 @@ T-301,HT-06,not_applicable,,15 U.S.C. 69(d)：毛皮产品只指穿着物品
 T-301,HT-07,not_applicable,,15 U.S.C. 69(d)：毛皮产品只指穿着物品
 T-301,HT-08,not_applicable,,15 U.S.C. 69(d)：毛皮产品只指穿着物品
 T-301,HT-09,not_applicable,,15 U.S.C. 69(d)：毛皮产品只指穿着物品
+T-301,HT-10,not_applicable,,15 U.S.C. 69(d)：毛皮产品只指穿着物品
 T-301,AC-01,not_applicable,,15 U.S.C. 69(d)：毛皮产品只指穿着物品
 T-301,AC-02,not_applicable,,15 U.S.C. 69(d)：毛皮产品只指穿着物品
 T-301,AC-03,not_applicable,,15 U.S.C. 69(d)：毛皮产品只指穿着物品
@@ -1667,6 +1726,7 @@ T-423,HT-06,not_applicable,,
 T-423,HT-07,not_applicable,,
 T-423,HT-08,not_applicable,,
 T-423,HT-09,not_applicable,,
+T-423,HT-10,not_applicable,,
 T-423,AC-01,not_applicable,,
 T-423,AC-02,not_applicable,,
 T-423,AC-03,not_applicable,,
@@ -1695,6 +1755,7 @@ T-323,HT-06,presumed,,只在作 Made in USA 声明时适用
 T-323,HT-07,presumed,,只在作 Made in USA 声明时适用
 T-323,HT-08,presumed,,只在作 Made in USA 声明时适用
 T-323,HT-09,presumed,,只在作 Made in USA 声明时适用
+T-323,HT-10,presumed,,只在作 Made in USA 声明时适用
 T-323,AC-01,presumed,,只在作 Made in USA 声明时适用
 T-323,AC-02,presumed,,只在作 Made in USA 声明时适用
 T-323,AC-03,presumed,,只在作 Made in USA 声明时适用
@@ -1723,6 +1784,7 @@ T-260,HT-06,presumed,,只在作环保声明时适用（指南）
 T-260,HT-07,presumed,,只在作环保声明时适用（指南）
 T-260,HT-08,presumed,,只在作环保声明时适用（指南）
 T-260,HT-09,presumed,,只在作环保声明时适用（指南）
+T-260,HT-10,presumed,,只在作环保声明时适用（指南）
 T-260,AC-01,presumed,,只在作环保声明时适用（指南）
 T-260,AC-02,presumed,,只在作环保声明时适用（指南）
 T-260,AC-03,presumed,,只在作环保声明时适用（指南）
@@ -1751,6 +1813,7 @@ T-23,HT-06,not_applicable,,
 T-23,HT-07,not_applicable,,
 T-23,HT-08,not_applicable,,
 T-23,HT-09,not_applicable,,
+T-23,HT-10,not_applicable,,
 T-23,AC-01,explicit,,首饰明文对象（指南）
 T-23,AC-02,explicit,,首饰明文对象（指南）
 T-23,AC-03,not_applicable,,
@@ -1779,6 +1842,7 @@ T-24,HT-06,not_applicable,,24.0(a) 只列箱包、钱包、手袋、鞋、皮带
 T-24,HT-07,not_applicable,,24.0(a) 只列箱包、钱包、手袋、鞋、皮带（不作服装一部分出售时）等
 T-24,HT-08,not_applicable,,24.0(a) 只列箱包、钱包、手袋、鞋、皮带（不作服装一部分出售时）等
 T-24,HT-09,not_applicable,,24.0(a) 只列箱包、钱包、手袋、鞋、皮带（不作服装一部分出售时）等
+T-24,HT-10,not_applicable,,24.0(a) 只列箱包、钱包、手袋、鞋、皮带（不作服装一部分出售时）等
 T-24,AC-01,not_applicable,,24.0(a) 只列箱包、钱包、手袋、鞋、皮带（不作服装一部分出售时）等
 T-24,AC-02,not_applicable,,24.0(a) 只列箱包、钱包、手袋、鞋、皮带（不作服装一部分出售时）等
 T-24,AC-03,explicit,boundary,†24.0(a) 明文列手袋、肩包、钱包、旅行包、皮带等（皮革/仿皮时）
@@ -1807,6 +1871,7 @@ T-312,HT-06,material_trigger,,按材料/构造触发，见 3.2 M-15
 T-312,HT-07,material_trigger,,按材料/构造触发，见 3.2 M-15
 T-312,HT-08,material_trigger,,按材料/构造触发，见 3.2 M-15
 T-312,HT-09,material_trigger,,按材料/构造触发，见 3.2 M-15
+T-312,HT-10,material_trigger,,按材料/构造触发，见 3.2 M-15
 T-312,AC-01,material_trigger,,按材料/构造触发，见 3.2 M-15
 T-312,AC-02,material_trigger,,按材料/构造触发，见 3.2 M-15
 T-312,AC-03,material_trigger,,按材料/构造触发，见 3.2 M-15
@@ -1835,6 +1900,7 @@ E-705,HT-06,material_trigger,,以物品形式进口、含 PFAS 的产品属申�
 E-705,HT-07,material_trigger,,以物品形式进口、含 PFAS 的产品属申报范围（进口物品豁免为拟议）
 E-705,HT-08,material_trigger,,以物品形式进口、含 PFAS 的产品属申报范围（进口物品豁免为拟议）
 E-705,HT-09,material_trigger,,以物品形式进口、含 PFAS 的产品属申报范围（进口物品豁免为拟议）
+E-705,HT-10,material_trigger,,以物品形式进口、含 PFAS 的产品属申报范围（进口物品豁免为拟议）
 E-705,AC-01,material_trigger,,以物品形式进口、含 PFAS 的产品属申报范围（进口物品豁免为拟议）
 E-705,AC-02,material_trigger,,以物品形式进口、含 PFAS 的产品属申报范围（进口物品豁免为拟议）
 E-705,AC-03,material_trigger,,以物品形式进口、含 PFAS 的产品属申报范围（进口物品豁免为拟议）
@@ -1863,6 +1929,7 @@ E-721,HT-06,material_trigger,,按材料/构造触发，见 3.2 M-10
 E-721,HT-07,material_trigger,,按材料/构造触发，见 3.2 M-10
 E-721,HT-08,material_trigger,,按材料/构造触发，见 3.2 M-10
 E-721,HT-09,material_trigger,,按材料/构造触发，见 3.2 M-10
+E-721,HT-10,material_trigger,,按材料/构造触发，见 3.2 M-10
 E-721,AC-01,material_trigger,,按材料/构造触发，见 3.2 M-10
 E-721,AC-02,material_trigger,,按材料/构造触发，见 3.2 M-10
 E-721,AC-03,material_trigger,,按材料/构造触发，见 3.2 M-10
@@ -1891,6 +1958,7 @@ E-751,HT-06,explicit,boundary,†751 Subpart E 明文列酒店业窗帘中的 de
 E-751,HT-07,material_trigger,,按材料/构造触发，见 3.2 M-09
 E-751,HT-08,material_trigger,,按材料/构造触发，见 3.2 M-09
 E-751,HT-09,material_trigger,,按材料/构造触发，见 3.2 M-09
+E-751,HT-10,material_trigger,,按材料/构造触发，见 3.2 M-09
 E-751,AC-01,material_trigger,,按材料/构造触发，见 3.2 M-09
 E-751,AC-02,material_trigger,,按材料/构造触发，见 3.2 M-09
 E-751,AC-03,material_trigger,,按材料/构造触发，见 3.2 M-09
@@ -1919,6 +1987,7 @@ E-152,HT-06,material_trigger,,按材料/构造触发，见 3.2 M-11
 E-152,HT-07,material_trigger,,按材料/构造触发，见 3.2 M-11
 E-152,HT-08,material_trigger,,按材料/构造触发，见 3.2 M-11
 E-152,HT-09,material_trigger,,按材料/构造触发，见 3.2 M-11
+E-152,HT-10,material_trigger,,按材料/构造触发，见 3.2 M-11
 E-152,AC-01,material_trigger,,按材料/构造触发，见 3.2 M-11
 E-152,AC-02,material_trigger,,按材料/构造触发，见 3.2 M-11
 E-152,AC-03,material_trigger,,按材料/构造触发，见 3.2 M-11
@@ -1940,25 +2009,26 @@ B-102,AP-06,presumed,,纺织品原产地规则（按 HTS 品目）
 B-102,AP-07,presumed,,纺织品原产地规则（按 HTS 品目）
 B-102,HT-01,presumed,,纺织品原产地规则（按 HTS 品目）
 B-102,HT-02,presumed,,纺织品原产地规则（按 HTS 品目）
-B-102,HT-03,presumed,,纺织品原产地规则（按 HTS 品目）
-B-102,HT-04,presumed,,纺织品原产地规则（按 HTS 品目）
+B-102,HT-03,presumed,boundary,†视 HTS 品目：102.21(b)(5) 只列第 50–63 章和列明品目，含 9404.90，不含 9404.21/.29 床垫；归入所列章节、品目的才适用
+B-102,HT-04,presumed,boundary,†视 HTS 品目：家具套等落入第 63 章的适用；9401 座椅家具不在 102.21(b)(5) 列明范围
 B-102,HT-05,presumed,,纺织品原产地规则（按 HTS 品目）
 B-102,HT-06,presumed,,纺织品原产地规则（按 HTS 品目）
 B-102,HT-07,presumed,,纺织品原产地规则（按 HTS 品目）
 B-102,HT-08,presumed,,纺织品原产地规则（按 HTS 品目）
 B-102,HT-09,presumed,,纺织品原产地规则（按 HTS 品目）
+B-102,HT-10,presumed,boundary,†视 HTS 品目：落入第 63 章或 9404.90 的床垫护垫、褥垫适用（102.21(b)(5)）
 B-102,AC-01,not_applicable,,
 B-102,AC-02,not_applicable,,
 B-102,AC-03,presumed,boundary,†纺织包袋视 HTS 品目
 B-102,AC-04,presumed,,纺织品原产地规则（按 HTS 品目）
 B-102,AC-05,presumed,,纺织品原产地规则（按 HTS 品目）
-B-102,AC-06,not_applicable,,
+B-102,AC-06,presumed,boundary,†视 HTS 品目：背带、角色服装归第 61–63 章的适用（102.21(b)(5)）；具体归类看 CBP 裁定
 B-102,TY-01,not_applicable,,
 B-102,TY-02,not_applicable,,
 B-102,TY-03,not_applicable,,
 B-102,TY-04,not_applicable,,
 B-102,TY-05,not_applicable,,
-B-102,TY-06,not_applicable,,
+B-102,TY-06,presumed,boundary,†视 HTS 品目：背带、角色服装归第 61–63 章的适用（102.21(b)(5)）；具体归类看 CBP 裁定
 X-FCC15,AP-01,material_trigger,,按材料/构造触发，见 3.2 M-15
 X-FCC15,AP-02,material_trigger,,按材料/构造触发，见 3.2 M-15
 X-FCC15,AP-03,material_trigger,,按材料/构造触发，见 3.2 M-15
@@ -1975,6 +2045,7 @@ X-FCC15,HT-06,material_trigger,,按材料/构造触发，见 3.2 M-15
 X-FCC15,HT-07,material_trigger,,按材料/构造触发，见 3.2 M-15
 X-FCC15,HT-08,material_trigger,,按材料/构造触发，见 3.2 M-15
 X-FCC15,HT-09,material_trigger,,按材料/构造触发，见 3.2 M-15
+X-FCC15,HT-10,material_trigger,,按材料/构造触发，见 3.2 M-15
 X-FCC15,AC-01,material_trigger,,按材料/构造触发，见 3.2 M-15
 X-FCC15,AC-02,material_trigger,,按材料/构造触发，见 3.2 M-15
 X-FCC15,AC-03,material_trigger,,按材料/构造触发，见 3.2 M-15
@@ -2003,6 +2074,7 @@ S-P65,HT-06,material_trigger,,看成分：产品让人接触清单化学品时�
 S-P65,HT-07,material_trigger,,看成分：产品让人接触清单化学品时；按暴露清单化学品触发警告，法律不按品类列名
 S-P65,HT-08,material_trigger,,看成分：产品让人接触清单化学品时；按暴露清单化学品触发警告，法律不按品类列名
 S-P65,HT-09,material_trigger,,看成分：产品让人接触清单化学品时；按暴露清单化学品触发警告，法律不按品类列名
+S-P65,HT-10,material_trigger,,看成分：产品让人接触清单化学品时；按暴露清单化学品触发警告，法律不按品类列名
 S-P65,AC-01,material_trigger,,看成分：产品让人接触清单化学品时；按暴露清单化学品触发警告，法律不按品类列名
 S-P65,AC-02,material_trigger,,看成分：产品让人接触清单化学品时；按暴露清单化学品触发警告，法律不按品类列名
 S-P65,AC-03,material_trigger,,看成分：产品让人接触清单化学品时；按暴露清单化学品触发警告，法律不按品类列名
@@ -2031,6 +2103,7 @@ S-PFAS,HT-06,explicit,,纺织品、纺织家居用品、软垫家具（ME、MN�
 S-PFAS,HT-07,explicit,,纺织品、纺织家居用品、软垫家具（ME、MN、CO、CT、VT、NM、NH、CA 等；VT「textile articles」和 CA AB 1817「纺织制品」明文含窗帘、浴帘、床品、毛巾、桌布、软垫面料；NH 纺织家居用品、软垫家具 2027-01-01）
 S-PFAS,HT-08,explicit,,儿童产品/juvenile products（ME、MN、CO、CT、VT、RI、NM、NH；CA AB 652 经 AB 347 改为穷尽列举，明文含婴儿床床垫、换尿布垫、哺乳枕、游戏垫、泡沫枕等）
 S-PFAS,HT-09,explicit,,纺织品、纺织家居用品、软垫家具（ME、MN、CO、CT、VT、NM、NH、CA 等；VT「textile articles」和 CA AB 1817「纺织制品」明文含窗帘、浴帘、床品、毛巾、桌布、软垫面料；NH 纺织家居用品、软垫家具 2027-01-01）
+S-PFAS,HT-10,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；床垫护垫、褥垫按「纺织制品/床品」通用定义推定（VT、CA AB 1817 纺织制品明文含床品，未点名床垫护垫；逐州核对）
 S-PFAS,AC-01,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；ME/MN/NM 2032 起全面禁售（CUU 除外）
 S-PFAS,AC-02,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；ME/MN/NM 2032 起全面禁售（CUU 除外）
 S-PFAS,AC-03,explicit,,CO、VT、CA（AB 1817）明文列配饰、手袋、背包；WA 服装配饰
@@ -2059,6 +2132,7 @@ S-STUFF,HT-06,not_applicable,,
 S-STUFF,HT-07,not_applicable,,
 S-STUFF,HT-08,material_trigger,,看成分：含隐藏填充物时；†填充类婴儿/儿童床品落入床品定义
 S-STUFF,HT-09,material_trigger,,看成分：含隐藏填充物时；†填充类婴儿/儿童床品落入床品定义
+S-STUFF,HT-10,explicit,boundary,†含隐藏填充物的床垫垫：加州 BHGS 标签要求明文列床垫垫（Type No. 6）；其他成员州按「床品」定义逐州核对
 S-STUFF,AC-01,not_applicable,,
 S-STUFF,AC-02,not_applicable,,
 S-STUFF,AC-03,not_applicable,,
@@ -2087,6 +2161,7 @@ S-FR,HT-06,explicit,,窗帘（MN、MA）
 S-FR,HT-07,not_applicable,,
 S-FR,HT-08,explicit,,儿童产品/juvenile products（WA、MN、VT、MD、DC、CA AB 2998）
 S-FR,HT-09,material_trigger,,看成分：含所禁阻燃剂时；MA「床品」、各州儿童产品
+S-FR,HT-10,material_trigger,,看成分：含所禁阻燃剂时；MA「床品」；成人床垫护垫是否属各州「床垫」定义逐州核对
 S-FR,AC-01,not_applicable,,
 S-FR,AC-02,material_trigger,,看成分：含所禁阻燃剂时；儿童产品（WA、MN、VT、DC 等）；服装是否在定义内逐州核对
 S-FR,AC-03,not_applicable,,
@@ -2115,6 +2190,7 @@ S-CHEM,HT-06,not_applicable,,
 S-CHEM,HT-07,not_applicable,,
 S-CHEM,HT-08,material_trigger,,看成分：儿童产品含清单化学品或超限金属、邻苯时；儿童产品定义（WA CSPA 等）；第二步逐州核对定义原文
 S-CHEM,HT-09,material_trigger,,看成分：儿童产品含清单化学品或超限金属、邻苯时；儿童产品定义（WA CSPA 等）；第二步逐州核对定义原文
+S-CHEM,HT-10,not_applicable,,
 S-CHEM,AC-01,not_applicable,,
 S-CHEM,AC-02,material_trigger,,看成分：儿童产品含清单化学品或超限金属、邻苯时；儿童产品定义（WA CSPA 等）；第二步逐州核对定义原文
 S-CHEM,AC-03,not_applicable,,
@@ -2143,6 +2219,7 @@ S-HM,HT-06,not_applicable,,
 S-HM,HT-07,not_applicable,,
 S-HM,HT-08,material_trigger,,看成分：含铅、镉超限时；WA、VT 儿童产品铅
 S-HM,HT-09,material_trigger,,看成分：含铅、镉超限时；WA、VT 儿童产品铅
+S-HM,HT-10,not_applicable,,
 S-HM,AC-01,explicit,,CA 首饰铅；MN 325E.3892 首饰
 S-HM,AC-02,explicit,,儿童首饰（CA、CT、IL、MD、MN）；IL 430 ILCS 140 镉 75 ppm，管 2011-07-01 后制造的，ASTM F963 已管的类别除外；联邦另有适用于儿童首饰的标准时让位（unless superseded by a federal standard applicable to children's jewelry）
 S-HM,AC-03,explicit,boundary,†仅明尼苏达 325E.3892：服装、鞋帽、配饰（不限年龄）
@@ -2171,6 +2248,7 @@ S-PKG,HT-06,material_trigger,,看成分：包装含铅镉汞六价铬时；销�
 S-PKG,HT-07,material_trigger,,看成分：包装含铅镉汞六价铬时；销售包装
 S-PKG,HT-08,material_trigger,,看成分：包装含铅镉汞六价铬时；销售包装
 S-PKG,HT-09,material_trigger,,看成分：包装含铅镉汞六价铬时；销售包装
+S-PKG,HT-10,material_trigger,,看成分：包装含铅镉汞六价铬时；销售包装
 S-PKG,AC-01,material_trigger,,看成分：包装含铅镉汞六价铬时；销售包装
 S-PKG,AC-02,material_trigger,,看成分：包装含铅镉汞六价铬时；销售包装
 S-PKG,AC-03,material_trigger,,看成分：包装含铅镉汞六价铬时；销售包装
@@ -2199,6 +2277,7 @@ S-EPR,HT-06,explicit,boundary,†仅加州 SB 707：服装、纺织品
 S-EPR,HT-07,explicit,boundary,†仅加州 SB 707：服装、纺织品
 S-EPR,HT-08,not_applicable,boundary,†加州床垫回收明文排除婴儿床床垫
 S-EPR,HT-09,not_applicable,,
+S-EPR,HT-10,unverified,,加州床垫回收定义排除未固定的床垫垫、顶垫（CalRecycle 计划文件，部分核实）；CT、RI、OR 的床垫定义本批未读
 S-EPR,AC-01,not_applicable,,
 S-EPR,AC-02,not_applicable,,
 S-EPR,AC-03,explicit,boundary,†仅加州 SB 707：服装、纺织品

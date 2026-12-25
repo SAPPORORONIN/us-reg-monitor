@@ -38,7 +38,7 @@
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
-   "applies": 28,
+   "applies": 29,
    "material_trigger": 0,
    "unverified": 0
   },
@@ -133,7 +133,7 @@
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
-   "applies": 28,
+   "applies": 29,
    "material_trigger": 0,
    "unverified": 0
   },
@@ -188,7 +188,7 @@
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
-   "applies": 19,
+   "applies": 20,
    "material_trigger": 0,
    "unverified": 0
   },
@@ -263,7 +263,7 @@
   "state_members": "",
   "subcat_counts": {
    "applies": 0,
-   "material_trigger": 24,
+   "material_trigger": 25,
    "unverified": 0
   },
   "category_tags": [
@@ -362,14 +362,15 @@
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
-   "applies": 16,
-   "material_trigger": 0,
-   "unverified": 0
+   "applies": 19,
+   "material_trigger": 1,
+   "unverified": 1
   },
   "category_tags": [
    "apparel",
    "home_textiles",
-   "accessories"
+   "accessories",
+   "textile_toys"
   ]
  },
  {
@@ -397,7 +398,7 @@
   "state_members": "",
   "subcat_counts": {
    "applies": 0,
-   "material_trigger": 26,
+   "material_trigger": 27,
    "unverified": 1
   },
   "category_tags": [
@@ -472,7 +473,7 @@
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
-   "applies": 28,
+   "applies": 29,
    "material_trigger": 0,
    "unverified": 0
   },
@@ -508,7 +509,7 @@
   "state_members": "",
   "subcat_counts": {
    "applies": 0,
-   "material_trigger": 28,
+   "material_trigger": 29,
    "unverified": 0
   },
   "category_tags": [
@@ -544,7 +545,7 @@
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
-   "applies": 28,
+   "applies": 29,
    "material_trigger": 0,
    "unverified": 0
   },
@@ -589,7 +590,7 @@
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
-   "applies": 28,
+   "applies": 29,
    "material_trigger": 0,
    "unverified": 0
   },
@@ -630,7 +631,7 @@
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
-   "applies": 28,
+   "applies": 29,
    "material_trigger": 0,
    "unverified": 0
   },
@@ -666,7 +667,7 @@
   "state_members": "",
   "subcat_counts": {
    "applies": 0,
-   "material_trigger": 28,
+   "material_trigger": 29,
    "unverified": 0
   },
   "category_tags": [
@@ -735,7 +736,7 @@
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
-   "applies": 20,
+   "applies": 23,
    "material_trigger": 0,
    "unverified": 0
   },
@@ -770,7 +771,7 @@
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
-   "applies": 21,
+   "applies": 23,
    "material_trigger": 0,
    "unverified": 0
   },
@@ -841,7 +842,7 @@
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
-   "applies": 28,
+   "applies": 29,
    "material_trigger": 0,
    "unverified": 0
   },
@@ -908,7 +909,7 @@
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
-   "applies": 28,
+   "applies": 29,
    "material_trigger": 0,
    "unverified": 0
   },
@@ -1475,7 +1476,7 @@
   "state_members": "",
   "subcat_counts": {
    "applies": 0,
-   "material_trigger": 24,
+   "material_trigger": 25,
    "unverified": 0
   },
   "category_tags": [
@@ -1923,7 +1924,7 @@
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
-   "applies": 3,
+   "applies": 4,
    "material_trigger": 0,
    "unverified": 0
   },
@@ -2023,7 +2024,7 @@
   "state_members": "",
   "subcat_counts": {
    "applies": 0,
-   "material_trigger": 11,
+   "material_trigger": 12,
    "unverified": 0
   },
   "category_tags": [
@@ -2056,9 +2057,9 @@
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
-   "applies": 18,
-   "material_trigger": 0,
-   "unverified": 2
+   "applies": 19,
+   "material_trigger": 1,
+   "unverified": 1
   },
   "category_tags": [
    "apparel",
@@ -2092,7 +2093,7 @@
   "state_members": "",
   "subcat_counts": {
    "applies": 0,
-   "material_trigger": 26,
+   "material_trigger": 27,
    "unverified": 1
   },
   "category_tags": [
@@ -2194,7 +2195,7 @@
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
-   "applies": 28,
+   "applies": 29,
    "material_trigger": 0,
    "unverified": 0
   },
@@ -2229,7 +2230,7 @@
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
-   "applies": 28,
+   "applies": 29,
    "material_trigger": 0,
    "unverified": 0
   },
@@ -2329,7 +2330,7 @@
   "state_members": "",
   "subcat_counts": {
    "applies": 0,
-   "material_trigger": 28,
+   "material_trigger": 29,
    "unverified": 0
   },
   "category_tags": [
@@ -2364,7 +2365,7 @@
   "state_members": "",
   "subcat_counts": {
    "applies": 0,
-   "material_trigger": 28,
+   "material_trigger": 29,
    "unverified": 0
   },
   "category_tags": [
@@ -2406,7 +2407,7 @@
   "state_members": "",
   "subcat_counts": {
    "applies": 1,
-   "material_trigger": 27,
+   "material_trigger": 28,
    "unverified": 0
   },
   "category_tags": [
@@ -2442,7 +2443,7 @@
   "state_members": "",
   "subcat_counts": {
    "applies": 1,
-   "material_trigger": 27,
+   "material_trigger": 28,
    "unverified": 0
   },
   "category_tags": [
@@ -2477,7 +2478,7 @@
   "state_members": "",
   "subcat_counts": {
    "applies": 0,
-   "material_trigger": 28,
+   "material_trigger": 29,
    "unverified": 0
   },
   "category_tags": [
@@ -2518,14 +2519,15 @@
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
-   "applies": 19,
+   "applies": 22,
    "material_trigger": 0,
    "unverified": 0
   },
   "category_tags": [
    "apparel",
    "home_textiles",
-   "accessories"
+   "accessories",
+   "textile_toys"
   ]
  },
  {
@@ -2553,7 +2555,7 @@
   "state_members": "",
   "subcat_counts": {
    "applies": 0,
-   "material_trigger": 28,
+   "material_trigger": 29,
    "unverified": 0
   },
   "category_tags": [
@@ -2595,7 +2597,7 @@
   "state_members": "CA（单州，但全国影响）",
   "subcat_counts": {
    "applies": 0,
-   "material_trigger": 28,
+   "material_trigger": 29,
    "unverified": 0
   },
   "category_tags": [
@@ -2629,7 +2631,7 @@
   "state_members": "ME、MN、NY、CO、CT、VT、RI、NM、MD、NJ、IL、NH、WA、CA（AB 1817/AB 652/AB 347/AB 2515）",
   "subcat_counts": {
    "applies": 19,
-   "material_trigger": 9,
+   "material_trigger": 10,
    "unverified": 0
   },
   "category_tags": [
@@ -2662,7 +2664,7 @@
   "deep_handbook": "",
   "state_members": "CA、PA、OH、MA、CT、DE、DC、NC、OK、RI、UT、VA、WV、NY（只管床垫）、底特律市；已废止 TX、ME、MD",
   "subcat_counts": {
-   "applies": 11,
+   "applies": 12,
    "material_trigger": 3,
    "unverified": 0
   },
@@ -2696,7 +2698,7 @@
   "state_members": "CA（TB 117-2013、BPC 19094、AB 2998）、WA、MN、NY、ME、VT、RI、MD、NH、DC、MA、IL",
   "subcat_counts": {
    "applies": 6,
-   "material_trigger": 12,
+   "material_trigger": 13,
    "unverified": 0
   },
   "category_tags": [
@@ -2798,7 +2800,7 @@
   "state_members": "19 州（已核实 WA、NY、CA）",
   "subcat_counts": {
    "applies": 0,
-   "material_trigger": 28,
+   "material_trigger": 29,
    "unverified": 0
   },
   "category_tags": [
@@ -2833,7 +2835,7 @@
   "subcat_counts": {
    "applies": 16,
    "material_trigger": 0,
-   "unverified": 0
+   "unverified": 1
   },
   "category_tags": [
    "apparel",
