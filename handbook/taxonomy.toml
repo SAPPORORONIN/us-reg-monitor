@@ -109,7 +109,7 @@ boundary = "主要是标签类法规"
 id = "HT-08"
 category = "HT"
 name = "婴幼儿睡眠与护理纺织品"
-boundary = "婴儿床床垫、婴儿床品、床围、婴儿睡眠产品、哺乳枕、婴儿支撑垫（边界子品类，请定是否保留）"
+boundary = "婴儿床床垫、婴儿床品、床围、婴儿睡眠产品、哺乳枕、婴儿支撑垫"
 
 [[subcategories]]
 id = "HT-09"
@@ -151,7 +151,7 @@ boundary = "儿童帽、围巾、背包、发饰"
 id = "AC-06"
 category = "AC"
 name = "婴儿背带、背巾"
-boundary = "耐用婴幼儿产品（边界子品类，请定是否保留）"
+boundary = "耐用婴幼儿产品"
 
 [[subcategories]]
 id = "TY-01"

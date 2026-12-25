@@ -2015,34 +2015,34 @@ S-P65,TY-03,material_trigger,,看成分：产品让人接触清单化学品时�
 S-P65,TY-04,material_trigger,,看成分：产品让人接触清单化学品时；按暴露清单化学品触发警告，法律不按品类列名
 S-P65,TY-05,material_trigger,,看成分：产品让人接触清单化学品时；按暴露清单化学品触发警告，法律不按品类列名
 S-P65,TY-06,material_trigger,,看成分：产品让人接触清单化学品时；按暴露清单化学品触发警告，法律不按品类列名
-S-PFAS,AP-01,explicit,,多州明文列服装（NY、CO、CT、VT、WA、IL 等；VT「apparel」定义含内衣、连体衣、围嘴、戏服、鞋）
-S-PFAS,AP-02,explicit,,多州明文列服装（NY、CO、CT、VT、WA、IL 等；VT「apparel」定义含内衣、连体衣、围嘴、戏服、鞋）
-S-PFAS,AP-03,explicit,,多州明文列服装（NY、CO、CT、VT、WA、IL 等；VT「apparel」定义含内衣、连体衣、围嘴、戏服、鞋）
-S-PFAS,AP-04,explicit,,多州明文列服装（NY、CO、CT、VT、WA、IL 等；VT「apparel」定义含内衣、连体衣、围嘴、戏服、鞋）
-S-PFAS,AP-05,explicit,,多州明文列服装（NY、CO、CT、VT、WA、IL 等；VT「apparel」定义含内衣、连体衣、围嘴、戏服、鞋）
-S-PFAS,AP-06,explicit,,多州单列严苛湿冷户外服装（ME、CO、RI、NY 等；VT 2028-07-01 起纳入）
-S-PFAS,AP-07,explicit,,VT 经期产品明文含经期内裤（2026-01-01）；IL 内衣；CA AB 2515 经期产品
-S-PFAS,HT-01,explicit,,纺织品、纺织家居用品、软垫家具、地毯（ME、MN、CO、CT、VT、NM 等；VT「textile articles」明文含窗帘、浴帘、床品、毛巾、桌布）
-S-PFAS,HT-02,explicit,,纺织品、纺织家居用品、软垫家具、地毯（ME、MN、CO、CT、VT、NM 等；VT「textile articles」明文含窗帘、浴帘、床品、毛巾、桌布）
+S-PFAS,AP-01,explicit,,多州明文列服装（NY、CO、CT、VT、WA、IL、CA 等；VT「apparel」定义含内衣、连体衣、围嘴、戏服、鞋；CA AB 1817「服装」明文含内衣、连体衣、围嘴、尿布、戏服、围巾、鞋，2025-01-01 起）；NH 未列服装
+S-PFAS,AP-02,explicit,,多州明文列服装（NY、CO、CT、VT、WA、IL、CA 等；VT「apparel」定义含内衣、连体衣、围嘴、戏服、鞋；CA AB 1817「服装」明文含内衣、连体衣、围嘴、尿布、戏服、围巾、鞋，2025-01-01 起）；NH 未列服装
+S-PFAS,AP-03,explicit,,多州明文列服装（NY、CO、CT、VT、WA、IL、CA 等；VT「apparel」定义含内衣、连体衣、围嘴、戏服、鞋；CA AB 1817「服装」明文含内衣、连体衣、围嘴、尿布、戏服、围巾、鞋，2025-01-01 起）；NH 未列服装
+S-PFAS,AP-04,explicit,,多州明文列服装（NY、CO、CT、VT、WA、IL、CA 等；VT「apparel」定义含内衣、连体衣、围嘴、戏服、鞋；CA AB 1817「服装」明文含内衣、连体衣、围嘴、尿布、戏服、围巾、鞋，2025-01-01 起）；NH 未列服装
+S-PFAS,AP-05,explicit,,多州明文列服装（NY、CO、CT、VT、WA、IL、CA 等；VT「apparel」定义含内衣、连体衣、围嘴、戏服、鞋；CA AB 1817「服装」明文含内衣、连体衣、围嘴、尿布、戏服、围巾、鞋，2025-01-01 起）；NH 未列服装
+S-PFAS,AP-06,explicit,,多州单列严苛湿冷户外服装（ME、CO、RI、NY 等；VT 2028-07-01 起纳入；CA 禁令豁免到 2028-01-01，但 2025-01-01 起须标「Made with PFAS chemicals」，网店同样适用）
+S-PFAS,AP-07,explicit,,经期产品明文含经期内裤：VT（2026-01-01）、CA AB 2515（有意添加自 2025-01-01；2027-01-01 起另加 DTSC 定的总有机氟限值）、NH 女性卫生用品（2027-01-01）；IL 内衣
+S-PFAS,HT-01,explicit,,纺织品、纺织家居用品、软垫家具（ME、MN、CO、CT、VT、NM、NH、CA 等；VT「textile articles」和 CA AB 1817「纺织制品」明文含窗帘、浴帘、床品、毛巾、桌布、软垫面料；NH 纺织家居用品、软垫家具 2027-01-01）
+S-PFAS,HT-02,explicit,,纺织品、纺织家居用品、软垫家具（ME、MN、CO、CT、VT、NM、NH、CA 等；VT「textile articles」和 CA AB 1817「纺织制品」明文含窗帘、浴帘、床品、毛巾、桌布、软垫面料；NH 纺织家居用品、软垫家具 2027-01-01）
 S-PFAS,HT-03,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；成人床垫是否属「纺织品」逐州不同（第二步逐州核对）
-S-PFAS,HT-04,explicit,,纺织品、纺织家居用品、软垫家具、地毯（ME、MN、CO、CT、VT、NM 等；VT「textile articles」明文含窗帘、浴帘、床品、毛巾、桌布）
-S-PFAS,HT-05,explicit,,纺织品、纺织家居用品、软垫家具、地毯（ME、MN、CO、CT、VT、NM 等；VT「textile articles」明文含窗帘、浴帘、床品、毛巾、桌布）
-S-PFAS,HT-06,explicit,,纺织品、纺织家居用品、软垫家具、地毯（ME、MN、CO、CT、VT、NM 等；VT「textile articles」明文含窗帘、浴帘、床品、毛巾、桌布）
-S-PFAS,HT-07,explicit,,纺织品、纺织家居用品、软垫家具、地毯（ME、MN、CO、CT、VT、NM 等；VT「textile articles」明文含窗帘、浴帘、床品、毛巾、桌布）
-S-PFAS,HT-08,explicit,,儿童产品/juvenile products（ME、MN、CO、CT、VT、RI、NM、CA AB 652）
-S-PFAS,HT-09,explicit,,纺织品、纺织家居用品、软垫家具、地毯（ME、MN、CO、CT、VT、NM 等；VT「textile articles」明文含窗帘、浴帘、床品、毛巾、桌布）
+S-PFAS,HT-04,explicit,,纺织品、纺织家居用品、软垫家具（ME、MN、CO、CT、VT、NM、NH、CA 等；VT「textile articles」和 CA AB 1817「纺织制品」明文含窗帘、浴帘、床品、毛巾、桌布、软垫面料；NH 纺织家居用品、软垫家具 2027-01-01）
+S-PFAS,HT-05,explicit,,地毯地垫（ME、MN、CO、CT、VT、NM、MD、NH 等）；CA AB 1817 明文排除地毯地垫，归 DTSC 安全消费品优先产品管（加州清单 CA-19，单州未进矩阵）
+S-PFAS,HT-06,explicit,,纺织品、纺织家居用品、软垫家具（ME、MN、CO、CT、VT、NM、NH、CA 等；VT「textile articles」和 CA AB 1817「纺织制品」明文含窗帘、浴帘、床品、毛巾、桌布、软垫面料；NH 纺织家居用品、软垫家具 2027-01-01）
+S-PFAS,HT-07,explicit,,纺织品、纺织家居用品、软垫家具（ME、MN、CO、CT、VT、NM、NH、CA 等；VT「textile articles」和 CA AB 1817「纺织制品」明文含窗帘、浴帘、床品、毛巾、桌布、软垫面料；NH 纺织家居用品、软垫家具 2027-01-01）
+S-PFAS,HT-08,explicit,,儿童产品/juvenile products（ME、MN、CO、CT、VT、RI、NM、NH；CA AB 652 经 AB 347 改为穷尽列举，明文含婴儿床床垫、换尿布垫、哺乳枕、游戏垫、泡沫枕等）
+S-PFAS,HT-09,explicit,,纺织品、纺织家居用品、软垫家具（ME、MN、CO、CT、VT、NM、NH、CA 等；VT「textile articles」和 CA AB 1817「纺织制品」明文含窗帘、浴帘、床品、毛巾、桌布、软垫面料；NH 纺织家居用品、软垫家具 2027-01-01）
 S-PFAS,AC-01,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；ME/MN/NM 2032 起全面禁售（CUU 除外）
 S-PFAS,AC-02,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；ME/MN/NM 2032 起全面禁售（CUU 除外）
-S-PFAS,AC-03,explicit,,CO、VT 明文列配饰、手袋、背包；WA 服装配饰
-S-PFAS,AC-04,explicit,,CO、VT 明文列配饰、手袋、背包；WA 服装配饰
-S-PFAS,AC-05,explicit,,CO、VT 明文列配饰、手袋、背包；WA 服装配饰
-S-PFAS,AC-06,explicit,boundary,†VT juvenile product 定义明文列 infant carrier；其他州逐州核对
-S-PFAS,TY-01,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；多以 juvenile/children's products 覆盖，是否含玩具逐州不同（VT 定义为「为 12 岁以下设计或营销的产品，包括……」，列举里没有玩具）
-S-PFAS,TY-02,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；多以 juvenile/children's products 覆盖，是否含玩具逐州不同（VT 定义为「为 12 岁以下设计或营销的产品，包括……」，列举里没有玩具）
-S-PFAS,TY-03,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；多以 juvenile/children's products 覆盖，是否含玩具逐州不同（VT 定义为「为 12 岁以下设计或营销的产品，包括……」，列举里没有玩具）
-S-PFAS,TY-04,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；多以 juvenile/children's products 覆盖，是否含玩具逐州不同（VT 定义为「为 12 岁以下设计或营销的产品，包括……」，列举里没有玩具）
+S-PFAS,AC-03,explicit,,CO、VT、CA（AB 1817）明文列配饰、手袋、背包；WA 服装配饰
+S-PFAS,AC-04,explicit,,CO、VT、CA（AB 1817）明文列配饰、手袋、背包；WA 服装配饰
+S-PFAS,AC-05,explicit,,CO、VT、CA（AB 1817）明文列配饰、手袋、背包；WA 服装配饰
+S-PFAS,AC-06,explicit,boundary,†VT、NH、CA（AB 652 穷尽列举）juvenile product 定义明文列 infant carrier；其他州逐州核对
+S-PFAS,TY-01,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；多以 juvenile/children's products 覆盖，是否含玩具逐州不同（VT 定义为「为 12 岁以下设计或营销的产品，包括……」，列举里没有玩具；CA AB 652 经 AB 347 改为穷尽列举，不含玩具；NH 为「包括但不限于」列举，未点名玩具）
+S-PFAS,TY-02,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；多以 juvenile/children's products 覆盖，是否含玩具逐州不同（VT 定义为「为 12 岁以下设计或营销的产品，包括……」，列举里没有玩具；CA AB 652 经 AB 347 改为穷尽列举，不含玩具；NH 为「包括但不限于」列举，未点名玩具）
+S-PFAS,TY-03,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；多以 juvenile/children's products 覆盖，是否含玩具逐州不同（VT 定义为「为 12 岁以下设计或营销的产品，包括……」，列举里没有玩具；CA AB 652 经 AB 347 改为穷尽列举，不含玩具；NH 为「包括但不限于」列举，未点名玩具）
+S-PFAS,TY-04,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；多以 juvenile/children's products 覆盖，是否含玩具逐州不同（VT 定义为「为 12 岁以下设计或营销的产品，包括……」，列举里没有玩具；CA AB 652 经 AB 347 改为穷尽列举，不含玩具；NH 为「包括但不限于」列举，未点名玩具）
 S-PFAS,TY-05,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；†2032 起全面禁售州覆盖
-S-PFAS,TY-06,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；多以 juvenile/children's products 覆盖，是否含玩具逐州不同（VT 定义为「为 12 岁以下设计或营销的产品，包括……」，列举里没有玩具）
+S-PFAS,TY-06,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；多以 juvenile/children's products 覆盖，是否含玩具逐州不同（VT 定义为「为 12 岁以下设计或营销的产品，包括……」，列举里没有玩具；CA AB 652 经 AB 347 改为穷尽列举，不含玩具；NH 为「包括但不限于」列举，未点名玩具）
 S-STUFF,AP-01,explicit,boundary,†仅犹他州：填充服装（quilted clothing）
 S-STUFF,AP-02,not_applicable,,
 S-STUFF,AP-03,explicit,boundary,†仅犹他州：填充服装（quilted clothing）
@@ -2144,10 +2144,10 @@ S-HM,HT-07,not_applicable,,
 S-HM,HT-08,material_trigger,,看成分：含铅、镉超限时；WA、VT 儿童产品铅
 S-HM,HT-09,material_trigger,,看成分：含铅、镉超限时；WA、VT 儿童产品铅
 S-HM,AC-01,explicit,,CA 首饰铅；MN 325E.3892 首饰
-S-HM,AC-02,explicit,,儿童首饰（CA、CT、IL、MD、MN）
+S-HM,AC-02,explicit,,儿童首饰（CA、CT、IL、MD、MN）；IL 430 ILCS 140 镉 75 ppm，管 2011-07-01 后制造的，ASTM F963 已管的类别除外；联邦另有适用于儿童首饰的标准时让位（unless superseded by a federal standard applicable to children's jewelry）
 S-HM,AC-03,explicit,boundary,†仅明尼苏达 325E.3892：服装、鞋帽、配饰（不限年龄）
 S-HM,AC-04,explicit,boundary,†仅明尼苏达 325E.3892：服装、鞋帽、配饰（不限年龄）
-S-HM,AC-05,explicit,boundary,†仅明尼苏达 325E.3892：服装、鞋帽、配饰（不限年龄）
+S-HM,AC-05,explicit,boundary,†明尼苏达 325E.3892：服装、鞋帽、配饰（不限年龄）；IL 儿童首饰定义明文含发饰和可拆鞋服挂件
 S-HM,AC-06,not_applicable,,
 S-HM,TY-01,explicit,,MN 325E.3892 玩具、戏服；WA 70A.430.020 儿童产品
 S-HM,TY-02,explicit,,MN 325E.3892 玩具、戏服；WA 70A.430.020 儿童产品

@@ -48,28 +48,28 @@
   {
    "id": "CA-06",
    "name": "纺织品 PFAS 禁令（AB 1817）",
-   "citation": "HSC 108970 起",
-   "subcategories_ref": "服装、家纺、配饰",
-   "status_dates": "2025-01-01 起 100 ppm；州议会分析写 2027-01-01 起 50 ppm（法条原文待核实）",
-   "verification": "部分核实（leginfo 读不到）",
+   "citation": "HSC 108970–108971",
+   "subcategories_ref": "服装、家纺、配饰（地毯地垫明文排除）",
+   "status_dates": "2025-01-01 起 100 ppm，2027-01-01 起 50 ppm；严苛潮湿户外服装 2025-01-01 起须标示、禁令豁免到 2028-01-01",
+   "verification": "已读原文（JAX 下载的 leginfo 打印件）",
    "placement": "进群 S-PFAS"
   },
   {
    "id": "CA-07",
    "name": "儿童产品 PFAS 禁令（AB 652）",
    "citation": "HSC 108945 起",
-   "subcategories_ref": "HT-08、儿童产品",
-   "status_dates": "2023-07-01 起",
-   "verification": "部分核实（leginfo 读不到）",
+   "subcategories_ref": "HT-08、AC-06（穷尽列举，不含玩具和儿童服装）",
+   "status_dates": "2023-07-01 起；AB 347 把定义改为穷尽列举",
+   "verification": "已读原文（JAX 下载的 leginfo 打印件）",
    "placement": "进群 S-PFAS"
   },
   {
    "id": "CA-08",
    "name": "PFAS 执法、注册与检测（AB 347）",
-   "citation": "HSC 108075 起（替换）",
+   "citation": "HSC 108075 起",
    "subcategories_ref": "同 CA-06/07",
-   "status_dates": "DTSC 执行；注册与执法日期只有非官方线索",
-   "verification": "部分核实",
+   "status_dates": "DTSC 规章和检测方法 2029-01-01 前；制造商注册 2029-07-01 前；DTSC 执法自 2030-07-01",
+   "verification": "已读原文（JAX 下载的 leginfo 打印件）",
    "placement": "进群 S-PFAS"
   },
   {
@@ -84,11 +84,11 @@
   {
    "id": "CA-10",
    "name": "经期产品 PFAS 禁令（AB 2515）",
-   "citation": "Ch. 1008, Stats. 2024",
-   "subcategories_ref": "AP-07（是否含经期内裤待核实）",
-   "status_dates": "生效日、阈值待核实",
-   "verification": "部分核实",
-   "placement": "单州，未进矩阵（AP-07 的 S-PFAS 格已提及）"
+   "citation": "HSC 25258 起",
+   "subcategories_ref": "AP-07（明文含经期内裤）",
+   "status_dates": "有意添加自 2025-01-01；2027-01-01 起加 DTSC 总有机氟限值；DTSC 规章 2029-01-01 前，注册 2029-07-01 前",
+   "verification": "已读原文（JAX 下载的 leginfo 打印件）",
+   "placement": "进群 S-PFAS"
   },
   {
    "id": "CA-11",
@@ -149,7 +149,7 @@
    "name": "玩具与儿童护理用品邻苯限制",
    "citation": "HSC 108935–108939",
    "subcategories_ref": "TY-01～TY-04、HT-08",
-   "status_dates": "2009-01-01 起；之后是否修订待核实",
+   "status_dates": "2009-01-01 起；DTSC 2026-10 草案表 21 旁证现行限制与 2007 版一致；现行法条仍未读",
    "verification": "已读 2007 成文法案",
    "placement": "单州，未进矩阵"
   },
@@ -167,7 +167,7 @@
    "name": "DTSC 已采纳优先产品（纺织品 PFAS 处理剂、PFAS 地毯、TDCPP/TCEP 儿童泡沫睡眠产品）",
    "citation": "22 CCR 69501 起",
    "subcategories_ref": "HT-05、HT-08、处理剂",
-   "status_dates": "2021-07-01、2022-04-01 等",
+   "status_dates": "2021-07-01、2022-04-01 等；PFAS 地毯合规报告 2024-10",
    "verification": "已读原文",
    "placement": "单州，未进矩阵（建议作 S-PFAS/S-FR 加州成员挂入，待提案）"
   },
@@ -184,9 +184,9 @@
    "id": "CA-21",
    "name": "DTSC 工作计划与早期项目（邻苯儿童产品草案）",
    "citation": "—",
-   "subcategories_ref": "儿童产品",
-   "status_dates": "2026-10 草案、2026-11 讨论稿（PDF 读不到）",
-   "verification": "部分核实",
+   "subcategories_ref": "儿童服装鞋、儿童睡眠用品、儿童首饰、围嘴、玩具戏服",
+   "status_dates": "邻苯概况草案 2026-10（非规章，评论截止日文件未写）；2027–2029 计划讨论稿列儿童产品并研究邻苯、甲醛",
+   "verification": "已读原文（JAX 下载的两份 PDF）",
    "placement": "单州，未进矩阵（动向）"
   },
   {

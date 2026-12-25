@@ -5,26 +5,26 @@
 [meta]
 title = "品类 × 美国法规 101 手册"
 skeleton = "101 手册第一步体系骨架（研究线程 2026-12-25 编制，JAX 2026-12-25 批准方向、三处判断按研究方推荐定案）"
-imported_from = "共享文件夹 us-reg-monitor/handbook-101-v1/（骨架冻结版 v1：skeleton.md、registry.csv、matrix.csv、material-matrix.csv、california-list.csv）"
+imported_from = "共享文件夹 us-reg-monitor/handbook-101-v2/（骨架冻结版 v2：skeleton.md、registry.csv、matrix.csv、material-matrix.csv、california-list.csv）"
 imported_on = "2026-12-25"
-source_version = "handbook-101-v1"
+source_version = "handbook-101-v2"
 state_layer_note = "州层不完整：只收已有全国影响或多州成片的法规（65 号提案、州 PFAS、填充物注册等），以「群」登记；加州单州法规单列加州清单，不进矩阵。"
 step = "第一步骨架：卡片和品类页只有骨架数据（核心义务一句话、适用强度、监测状态），正文第二步再填。"
 
-# 导入所用的骨架冻结版文件和 sha256（与共享文件夹 us-reg-monitor/handbook-101-v1.sha256 一致）。
+# 导入所用的骨架冻结版文件和 sha256（与共享文件夹 us-reg-monitor/handbook-101-v2.sha256 一致）。
 # 以后更新数据走同样流程：研究方出新的冻结版（v2 …）和 sha256 清单，sha256sum -c 校验通过后用
 # tools/import_handbook.py 重新导入，改这里的版本和 sha256，跑全部检查，复核后上线。
 [[source_files]]
 name = "skeleton.md"
-sha256 = "6cb7d62d9ac59885974e9e7d380cc9921921dfea9f682497b4b484bff122dad1"
+sha256 = "37524d221fac6c1ab38a16129bab0d8c7303adef7cf51385bda3e5f106fe10a1"
 
 [[source_files]]
 name = "registry.csv"
-sha256 = "7f0893887a793d2b2b725659f83a710d97a2480493b98fe141e29e4a1e1d52fc"
+sha256 = "0bb413900cb58a746edeb239dc8d4d28b6077ee677b7cf83dd6d234ff7260507"
 
 [[source_files]]
 name = "matrix.csv"
-sha256 = "b83a33b425013c7986fa715f65068f8ab09a1c31e08cbff8829f5f159b88971c"
+sha256 = "9247056cdd7770f86d0c674689142914909a664f81b834ad2e5d13a294189275"
 
 [[source_files]]
 name = "material-matrix.csv"
@@ -32,7 +32,7 @@ sha256 = "1b8ea69b40df21e45939ed27e9ed886cc55827286d1781668ea5636a799857ae"
 
 [[source_files]]
 name = "california-list.csv"
-sha256 = "a30a9275990a566e5ff17031037337275629e7f4d2c9e70d7ee889d30257cb47"
+sha256 = "eded1eaf8ea8abd9e08c9856ad3d47e7bc7761507b567d4a891946392da5d773"
 
 # 手册页面上允许出现的官方链接主机（这台主机本身或它的子域名）。只收政府网站。
 [[official_hosts]]

@@ -23,7 +23,7 @@ python -m monitor check-handbook                   # 校验
 
 转换遇到不认识的强度、记号或列会停下报错，不猜。
 
-**数据版本**：只从研究方的冻结版导入（当前 `handbook-101-v1`），导入前用它的 sha256 清单校验（`sha256sum -c handbook-101-v1.sha256`）；导入工具会打印每个输入文件的 sha256，写进 `sources.toml` 的 `source_files`，看板总览页显示版本。更新数据走同样流程：新冻结版 → 校验 sha256 → 重新导入 → 全部检查 → 复核 → 上线。
+**数据版本**：只从研究方的冻结版导入（当前 `handbook-101-v2`），导入前用它的 sha256 清单校验（`sha256sum -c handbook-101-v2.sha256`）；导入工具会打印每个输入文件的 sha256，写进 `sources.toml` 的 `source_files`，看板总览页显示版本。更新数据走同样流程：新冻结版 → 校验 sha256 → 重新导入 → 全部检查 → 复核 → 上线。
 
 ## 适用强度
 

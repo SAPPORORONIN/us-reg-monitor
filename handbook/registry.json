@@ -1919,7 +1919,7 @@
   "core_obligation": "床垫（含婴儿床床垫、蒲团、可拆沙发床床垫）和床垫护垫须通过香烟引燃测试；枕头、睡袋明文排除。",
   "official_url": "https://www.ecfr.gov/current/title-16/part-1632",
   "other_official_urls": [],
-  "evidence": "F-31 已读原文；1632.1 定义已读",
+  "evidence": "F-31 已读原文；1632.1 定义已读；FR 2023-09744 会议通知已读（2005 年起议题为可能撤销或修订 1632，撤销或修订议题之后未见拟议规则；另有 2020–2021 年更换标准香烟（SRM 1196a）的修订：FR 2020-22747 拟议，FR 2021-13070 终版，2021-07-23 生效）",
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
@@ -2624,9 +2624,9 @@
   "core_obligation": "多州分阶段禁售含有意添加 PFAS（或超总有机氟阈值）的服装、纺织品、地毯、软垫家具、儿童产品等，部分州要求申报或标签。",
   "official_url": "https://legislature.maine.gov/statutes/38/title38sec1614.html",
   "other_official_urls": [],
-  "evidence": "PF-01～PF-15、CA-06～CA-08；多数已读原文，CA 法条部分核实；VT 已用 JAX 下载的 AGO 指南（2025-11）补核",
+  "evidence": "PF-01～PF-15、CA-06～CA-08、CA-10 已读原文为主；CA 四部法用 JAX 下载的 leginfo 打印件补核，VT 用 AGO 指南（2025-11）补核，NH 用 NHDES 页和 RSA 149-M:64 补核",
   "deep_handbook": "",
-  "state_members": "ME、MN、NY、CO、CT、VT、RI、NM、MD、NJ、IL、NH、WA、CA（AB 1817/AB 652/AB 347）",
+  "state_members": "ME、MN、NY、CO、CT、VT、RI、NM、MD、NJ、IL、NH、WA、CA（AB 1817/AB 652/AB 347/AB 2515）",
   "subcat_counts": {
    "applies": 19,
    "material_trigger": 9,
@@ -2759,7 +2759,7 @@
   "core_obligation": "多州限制儿童首饰镉/铅；明尼苏达 325E.3892 对首饰、服装鞋帽、配饰、玩具等 15 类不限年龄限铅 90 ppm、镉 75 ppm；加州对全部首饰限铅。",
   "official_url": "https://www.revisor.mn.gov/statutes/cite/325E.3892/pdf",
   "other_official_urls": [],
-  "evidence": "JW-01～JW-07、CA-15/CA-16；IL 待核实",
+  "evidence": "JW-01～JW-07、CA-15/CA-16；IL 已用 JAX 下载的 430 ILCS 140 全文补核",
   "deep_handbook": "",
   "state_members": "CA、CT、IL、MD、MN、WA、VT",
   "subcat_counts": {
