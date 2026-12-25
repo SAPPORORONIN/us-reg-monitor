@@ -12,6 +12,9 @@ Files (all in handbook/, the only source for the handbook pages):
                     conditions per strength (明 / 推 / 兜 / 材 / 待 kept apart, consistent with the matrix), core
                     obligations, testing / certification / labeling points, current status, pending changes (never
                     written as current law), what could not be found, and the source register
+  categories/<CAT>.toml  category page bodies (step 2), one file per category, filled batch by batch: quick-reference
+                    points per subcategory (the regulations and strengths per subcategory come from the matrix, not
+                    from this file), common misclassifications, and the source register
 
 Facts in these files come from the skeleton research (official sources, evidence noted per entry). This module only
 reads them; it never fills in or changes a fact.
@@ -202,6 +205,8 @@ class Handbook:
     sources: dict
     cards: dict = field(default_factory=dict)       # reg_id -> card body (handbook/cards/<reg_id>.toml)
     card_files: dict = field(default_factory=dict)  # reg_id -> file name, for messages
+    category_pages: dict = field(default_factory=dict)  # category code -> page body (handbook/categories/<code>.toml)
+    category_page_files: dict = field(default_factory=dict)  # category code -> file name, for messages
     reg_by_id: dict = field(default_factory=dict)
     sub_by_id: dict = field(default_factory=dict)
 
@@ -247,7 +252,14 @@ def load_handbook(hb_dir: Path | None = None) -> Handbook:
         if key in cards:  # the validator reports duplicates by file name
             key = f"{key}#{path.name}"
         cards[key], card_files[key] = body, path.name
+    pages, page_files = {}, {}
+    for path in sorted((d / "categories").glob("*.toml")) if (d / "categories").is_dir() else []:
+        body = tomllib.loads(path.read_text(encoding="utf-8"))
+        key = str(body.get("category") or path.stem)
+        if key in pages:  # the validator reports duplicates by file name
+            key = f"{key}#{path.name}"
+        pages[key], page_files[key] = body, path.name
     return Handbook(meta=tax.get("meta", {}), categories=tax.get("categories", []),
                     subcategories=tax.get("subcategories", []), materials=tax.get("materials", []), regs=regs,
                     matrix=matrix, material_links=mats, california=california, acks=acks, sources=sources, cards=cards,
-                    card_files=card_files)
+                    card_files=card_files, category_pages=pages, category_page_files=page_files)

@@ -100,6 +100,30 @@ class HandbookPages(unittest.TestCase):
         card = self.page("handbook/reg/S-P65.html")
         self.assertIn("本卡正文还没有填，排在后续批次", card)
 
+    def test_category_page_quickref_and_misclass(self):
+        ap = self.page("handbook/AP.html")
+        self.assertIn('id="quickref"', ap)
+        self.assertIn('id="misclass"', ap)
+        self.assertIn("本页来源登记（8 条）", ap)
+        self.assertIn("儿童浴袍当家居服或普通服装", ap)
+        self.assertNotIn("第二步填（如成人/儿童边界", ap)
+        # the strength column comes from the matrix: AP-05 lists C-SLEEP under 明, never as text from the page file
+        row = ap[ap.index('<a href="sub/AP-05.html">AP-05</a> 儿童睡衣'):]
+        row = row[:row.index("</tr>")]
+        self.assertIn('st-explicit', row)
+        self.assertIn("C-SLEEP 儿童睡衣易燃性标准", row)
+        self.assertIn("st-unverified", row)  # C-1610 and C-1120 are 待 for AP-05
+
+    def test_category_page_without_file_says_so(self):
+        ht = self.page("handbook/HT.html")
+        self.assertIn("还没有写，排在本类目的填卡批次", ht)
+        self.assertNotIn('id="quickref"', ht)
+
+    def test_category_table_shows_body_state(self):
+        ap = self.page("handbook/AP.html")
+        self.assertIn("专属 · 正文已填", ap)
+        self.assertIn("正文待填", ap)
+
     def test_pending_kept_apart_from_current(self):
         card = self.page("handbook/reg/C-1119.html")
         body = card[card.index('id="body"'):card.index("<h2>监测</h2>")]

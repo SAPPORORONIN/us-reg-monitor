@@ -82,6 +82,7 @@ def handbook_view(hb: Handbook, flags: dict, records: dict) -> dict:
         "flag_summary": flag_summary(flags), "by_record": by_record,
         "cfr_cards": cfr_cards,
         "filled": [r["id"] for r in regs if r["card"]],
+        "category_pages": dict(hb.category_pages),
         "counts": {"cells": Counter(c["strength"] for c in hb.matrix), "status": Counter(r["monitor_status"] for r in hb.regs),
                    "layer": Counter(r["layer"] for r in hb.regs), "state_groups": sum(1 for r in hb.regs if r["id"].startswith("S-")),
                    "boundary": sum(1 for c in hb.matrix if "boundary" in c["markers"])},
@@ -253,7 +254,8 @@ def page_category(model: dict, cat: dict) -> str:
         cs = [reg["cells"][s["id"]] for s in subs]
         if not any(c["strength"] in APPLIES + (UNVERIFIED,) or (c["strength"] == "not_applicable" and c["note"]) for c in cs):
             continue
-        rows.append(f'<tr><th>{reg_link(reg, up)}<br><span class="muted">{e(LAYERS[reg["layer"]])} · {status_badge(reg["monitor_status"])}</span></th>'
+        filled = "正文已填" if reg["card"] else "正文待填"
+        rows.append(f'<tr><th>{reg_link(reg, up)}<br><span class="muted">{e(LAYERS[reg["layer"]])} · {e(filled)} · {status_badge(reg["monitor_status"])}</span></th>'
                     + "".join(f"<td>{cell_badge(c)}</td>" for c in cs) + f'<td>{flag_badges(reg, up)}</td></tr>')
     head = "".join(f'<th><a href="sub/{e(s["id"])}.html" title="{e(s["name"])}">{e(s["id"])}</a></th>' for s in subs)
     notes = []
@@ -280,9 +282,60 @@ def page_category(model: dict, cat: dict) -> str:
 <details><summary>格子依据</summary><ul>{"".join(notes)}</ul></details>
 <h2>横切层（跨品类，在<a href="crosscut.html">横切层</a>单列，不在这里重复）</h2>
 <div class="tw"><table><tr><th>法规</th><th>本类目各子品类的强度个数</th><th>监测</th></tr>{"".join(cross)}</table></div>
-<h2>常见误判</h2>
-<p class="note">第二步填（如成人/儿童边界、玩具/非玩具边界）。</p>"""
+{category_extra(model, cat, subs)}"""
     return hb_frame(model, cat_page(cat["code"]), f'{cat["label"]}（{cat["code"]}）', body, depth=1)
+
+
+def _strength_groups(view: dict, sub: dict, up: str) -> str:
+    """Specific- and material-layer regulations of one subcategory, grouped by strength (from the matrix)."""
+    e = _r().e
+    parts = []
+    for k in CELL_ORDER:
+        if k == "not_applicable":
+            continue
+        regs = [g for g in view["regs"] if g["layer"] != "crosscut" and g["cells"][sub["id"]]["strength"] == k]
+        if not regs:
+            continue
+        if k == MATERIAL_TRIGGER:
+            inner = "、".join(reg_link(g, up, name=False) for g in regs)
+        else:
+            inner = "、".join(reg_link(g, up) for g in regs)
+        parts.append(f'{cell_badge({"strength": k, "markers": [], "note": ""}, with_note=False)} {inner}')
+    return "<br>".join(parts) or '<span class="muted">没有</span>'
+
+
+def category_extra(model: dict, cat: dict, subs: list[dict]) -> str:
+    """Quick reference per subcategory, common misclassifications and the page's source register (step 2,
+    handbook/categories/<CAT>.toml). Strengths come from the matrix; the file only adds points and misclassifications."""
+    r, view = _r(), model["handbook"]
+    e, repo = r.e, model["meta"]["repo"]
+    up = "../"
+    page = view["category_pages"].get(cat["code"])
+    if not page:
+        return ('<h2>子品类速查和常见误判</h2>'
+                '<p class="note">本类目的子品类速查要点和常见误判还没有写，排在本类目的填卡批次（101 第二步分批填）。'
+                '上面的表已经按矩阵列出每个子品类适用的法规。</p>')
+    notes = {it["subcat"]: it for it in page["quickref"]}
+    quick = "".join(
+        f'<tr><td><a href="sub/{e(s["id"])}.html">{e(s["id"])}</a> {e(s["name"])}</td>'
+        f'<td>{_strength_groups(view, s, up)}</td>'
+        f'<td>{e(notes[s["id"]]["text"]) + " " + _refs(notes[s["id"]]["sources"]) if s["id"] in notes else ""}</td></tr>'
+        for s in subs)
+    mis_items = []
+    for it in page["misclass"]:
+        subs_l = "、".join(f'<a href="sub/{e(x)}.html">{e(x)}</a>' for x in it["subcats"])
+        regs_l = "、".join(reg_link(view["reg_by_id"][x], up, name=False) for x in it["regs"] if x in view["reg_by_id"])
+        rel = f"相关子品类：{subs_l}" + (f"；相关法规卡：{regs_l}" if regs_l else "")
+        mis_items.append(f'<li><b>{e(it["title"])}</b><br>{e(it["text"])} {_refs(it["sources"])}<br>'
+                         f'<span class="muted">{rel}</span></li>')
+    mis = "".join(mis_items)
+    return f"""<h2 id="quickref">子品类速查</h2>
+<p class="note">{e(page["batch"])}，{e(page["updated_on"])} 填。中间一栏从矩阵自动生成（专属层和材料层，按强度分开；材料层只列编号，横切层见上表和<a href="crosscut.html">横切层</a>）；右边一栏是要点，每句后面的［S1］指向本页来源登记。</p>
+<div class="tw"><table><tr><th>子品类</th><th>专属层、材料层法规（按强度）</th><th>要点</th></tr>{quick}</table></div>
+<h2 id="misclass">常见误判</h2>
+<ul class="misclass">{mis}</ul>
+<h3 id="sources">本页来源登记（{len(page["sources"])} 条）</h3>
+<div class="tw"><table>{SOURCE_HEAD}{_source_rows(page["sources"], repo)}</table></div>"""
 
 
 def page_subcategory(model: dict, sub: dict) -> str:
@@ -393,6 +446,19 @@ def _sub_links(ids: list[str]) -> str:
     return "、".join(f'<a href="../sub/{e(x)}.html">{e(x)}</a>' for x in ids)
 
 
+def _source_rows(sources: list[dict], repo: str) -> str:
+    r = _r()
+    e = r.e
+    return "".join(
+        f'<tr id="src-{e(s["id"])}"><td>{e(s["id"])}</td><td>{r.link(s["url"], s["title"], repo) or e(s["title"])}</td>'
+        f'<td>{e(s["accessed"])}</td><td>{e(s["kind"])}<br><span class="muted">{e(EVIDENCE[s["kind"]])}</span></td>'
+        f'<td>{e(s["channel"])}<br><span class="muted">{e(CHANNELS[s["channel"]])}</span></td><td>{e(s.get("note", ""))}</td></tr>'
+        for s in sources)
+
+
+SOURCE_HEAD = "<tr><th>编号</th><th>来源</th><th>读取日期</th><th>证据强度</th><th>取得方式</th><th>读了什么</th></tr>"
+
+
 def card_body(model: dict, reg: dict) -> str:
     """The card body (step 2) from handbook/cards/<REG>.toml; strengths kept apart, every line with its sources."""
     r = _r()
@@ -422,11 +488,7 @@ def card_body(model: dict, reg: dict) -> str:
         if u not in urls and "/api/" not in u:
             urls.add(u)
             links.append(r.link(u, u, repo) or e(u))
-    src_rows = "".join(
-        f'<tr id="src-{e(s["id"])}"><td>{e(s["id"])}</td><td>{r.link(s["url"], s["title"], repo) or e(s["title"])}</td>'
-        f'<td>{e(s["accessed"])}</td><td>{e(s["kind"])}<br><span class="muted">{e(EVIDENCE[s["kind"]])}</span></td>'
-        f'<td>{e(s["channel"])}<br><span class="muted">{e(CHANNELS[s["channel"]])}</span></td><td>{e(s.get("note", ""))}</td></tr>'
-        for s in card["sources"])
+    src_rows = _source_rows(card["sources"], repo)
     return f"""<h2 id="body">正文</h2>
 <p class="note">{e(card["batch"])}，{e(card["updated_on"])} 填。每句后面的［S1］指向本卡来源登记；只写 101 要点，不写测试方法细节，不抄标准原文；适用范围按强度分开写，和矩阵逐格一致。</p>
 <h3>现行状态</h3>
@@ -443,7 +505,7 @@ def card_body(model: dict, reg: dict) -> str:
 <h3>官方链接</h3>
 <ul>{"".join(f"<li>{x}</li>" for x in links)}</ul>
 <h3 id="sources">来源登记（{len(card["sources"])} 条）</h3>
-<div class="tw"><table><tr><th>编号</th><th>来源</th><th>读取日期</th><th>证据强度</th><th>取得方式</th><th>读了什么</th></tr>{src_rows}</table></div>"""
+<div class="tw"><table>{SOURCE_HEAD}{src_rows}</table></div>"""
 
 
 def page_regs(model: dict) -> str:
