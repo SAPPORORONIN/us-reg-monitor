@@ -69,7 +69,7 @@ class MatrixDataBatch(unittest.TestCase):
     def test_source_version(self):
         import tomllib
         src = tomllib.loads((ROOT / "handbook" / "sources.toml").read_text(encoding="utf-8"))
-        self.assertEqual(src["meta"]["source_version"], "handbook-101-v6")
+        self.assertEqual(src["meta"]["source_version"], "handbook-101-v7")
         hosts = [h["host"] for h in src["official_hosts"]]
         for h in ("cbp.gov", "cpsc.gov", "ftc.gov"):
             self.assertIn(h, hosts)
@@ -145,6 +145,71 @@ class MatrixDataBatch2(unittest.TestCase):
         self.assertEqual(c["strength"], "unverified")
         self.assertIn("upper outerwear", c["note"])
         self.assertIn("FAQ 未提浴袍", c["note"])
+
+
+
+class MatrixDataBatch3(unittest.TestCase):
+    """101 数据小批 3（handbook-101-v7，JAX 2026-12-25 定案）：复核方对家纺 C 批的矩阵和登记表意见。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.hb = load_handbook()
+        cls.cell = {(c["reg_id"], c["subcat_id"]): c for c in cls.hb.matrix}
+        cls.reg = {r["id"]: r for r in cls.hb.regs}
+
+    def sm(self, reg, sub):
+        c = self.cell[(reg, sub)]
+        return c["strength"], "boundary" in c["markers"]
+
+    def test_1640_bedding_not_applicable_and_seat_cushions(self):  # 1：HT-02 待 → —，供坐坐垫写进 HT-04
+        self.assertEqual(self.sm("C-1640", "HT-02"), ("not_applicable", False))
+        note = self.cell[("C-1640", "HT-02")]["note"]
+        for k in ("1640.3(e)(3)(iii)", "1640.3(a)", "软垫家具 FAQ", "不供坐"):
+            self.assertIn(k, note)
+        self.assertEqual(self.sm("C-1640", "HT-04"), ("explicit", False))
+        self.assertIn("供室内坐的坐垫", self.cell[("C-1640", "HT-04")]["note"])
+        self.assertIn("1374.2", self.cell[("C-1640", "HT-04")]["note"])
+        card = self.hb.cards["C-1640"]
+        self.assertFalse(card.get("not_found"))
+        self.assertIn("https://www.cpsc.gov/FAQ/Upholstered-Furniture", {x["url"] for x in card["sources"]})
+
+    def test_robe_belts_not_drawstrings(self):  # 2：浴袍格仍待，依据补腰带不算抽绳
+        c = self.cell[("C-1120", "AP-05")]
+        self.assertEqual(c["strength"], "unverified")
+        self.assertIn("腰带不算抽绳", c["note"])
+        self.assertIn("FAQ 未提浴袍", c["note"])
+
+    def test_rug_curtain_chemical_layer_hint(self):  # 3：HT-05、HT-06 速查提化学物质层，随材料层批次
+        import tomllib
+        page = tomllib.loads((ROOT / "handbook" / "categories" / "HT.toml").read_text(encoding="utf-8"))
+        q = {x["subcat"]: x["text"] for x in page["quickref"]}
+        for sub, reg in (("HT-05", "E-721"), ("HT-06", "E-751")):
+            self.assertIn("化学物质层", q[sub])
+            self.assertIn(reg, q[sub])
+            self.assertIn("随材料层批次", q[sub])
+        self.assertNotIn("E-721", self.hb.cards)
+        self.assertNotIn("E-751", self.hb.cards)
+
+    def test_inf_two_cells_explicit_boundary(self):  # 4：C-INF HT-08、AC-06 推† → 明†
+        self.assertEqual(self.sm("C-INF", "HT-08"), ("explicit", True))
+        self.assertEqual(self.sm("C-INF", "AC-06"), ("explicit", True))
+        for k in ("1130.1(c)", "1235", "其他纺织部件"):
+            self.assertIn(k, self.cell[("C-INF", "HT-08")]["note"])
+        for k in ("1230", "1225", "C-1226", "C-1228"):
+            self.assertIn(k, self.cell[("C-INF", "AC-06")]["note"])
+
+    def test_registry_three_updates(self):  # 5：L-UPH 法典位置、C-1242/C-1243 层级、C-INF 证据
+        self.assertIn("15 U.S.C. 1191 note", self.reg["L-UPH"]["citation"])
+        self.assertEqual(self.reg["C-1242"]["level"], "法规")
+        self.assertEqual(self.reg["C-1243"]["level"], "法规")
+        self.assertIn("已读 eCFR", self.reg["C-INF"]["evidence"])
+        self.assertNotIn("只从 eCFR 目录确认存在", self.reg["C-INF"]["evidence"])
+
+    def test_cell_totals(self):  # 明 163→165、推 329→327、待 9→8、— 1,142→1,143
+        from collections import Counter
+        self.assertEqual(Counter(c["strength"] for c in self.hb.matrix),
+                         Counter(explicit=165, presumed=327, catch_all=145, material_trigger=503,
+                                 not_applicable=1143, unverified=8))
 
 
 class Keys(unittest.TestCase):
