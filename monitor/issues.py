@@ -203,6 +203,7 @@ def close_candidates(store: Store, today: dt.date) -> dict[str, dict]:
     """FR rule records whose monitoring issue can be closed, with the reason and the official basis.
 
     withdrawn: a withdrawal document on the same docket has been published (the DFR link of status.py).
+    withdrawal_notice: that withdrawal document's own issue; it closes together with the rule's issue.
     in_effect: the effective date has passed (today is after it) and nothing is pending:
       - no other key date (comment deadline, DFR deadline, IBR approval) is today or later;
       - no later delay / withdrawal / comment-period document on the same docket;
@@ -230,10 +231,16 @@ def close_candidates(store: Store, today: dt.date) -> dict[str, dict]:
         rid, f = rec["record_id"], rec["fields"]
         status = fr_status(f, today, links.get(rid))
         if status == "dfr_withdrawn":
-            basis = [o["fields"] for o in links.get(rid, []) if o["fields"].get("event_type") in WITHDRAWAL_TYPES
-                     and o.get("link") == "cited"]
-            out[rid] = {"reason": "withdrawn", "status": status, "withdrawals": [
-                {k: b.get(k) for k in ("document_number", "action", "publication_date", "citation", "html_url")} for b in basis]}
+            notices = [o for o in links.get(rid, []) if o["fields"].get("event_type") in WITHDRAWAL_TYPES
+                       and o.get("link") == "cited"]
+            out[rid] = {"reason": "withdrawn", "status": status, "notice_records": [o["record_id"] for o in notices],
+                        "withdrawals": [_doc_basis(o["fields"]) for o in notices]}
+            # the withdrawal notice's own issue closes together with the rule's (JAX 2026-12-25)
+            for o in notices:
+                c = out.setdefault(o["record_id"], {"reason": "withdrawal_notice", "status": "published", "rules": [],
+                                                    "withdrawal": _doc_basis(o["fields"])})
+                if c["reason"] == "withdrawal_notice":
+                    c["rules"].append({"record_id": rid, **_doc_basis(f)})
             continue
         eff = parse_date(f.get("effective_on"))
         if f.get("event_type") not in CLOSE_ON_EFFECTIVE_TYPES or not eff or today <= eff:
@@ -259,12 +266,30 @@ def close_candidates(store: Store, today: dt.date) -> dict[str, dict]:
     return out
 
 
-def close_comment(record_id: str, c: dict) -> str:
+def _doc_basis(f: dict) -> dict:
+    return {k: f.get(k) for k in ("document_number", "action", "publication_date", "citation", "html_url")}
+
+
+def _doc_line(w: dict) -> str:
+    return (f"FR {w['document_number']}（{w.get('action') or '—'}，{w.get('publication_date')} 发布"
+            + (f"，{w['citation']}" if w.get("citation") else "") + "）" + (f" {w['html_url']}" if w.get("html_url") else ""))
+
+
+def _issue_ref(issues: dict | None, record_id: str) -> str:
+    it = (issues or {}).get(record_id)
+    return f"#{it['number']}" if it and it.get("number") else "（没有单独的 issue）"
+
+
+def close_comment(record_id: str, c: dict, issues: dict | None = None) -> str:
     if c["reason"] == "withdrawn":
         lines = ["🔒 **自动关闭：规则已撤回。**", "", "依据（FR 已发布的撤回文件）："]
-        for w in c["withdrawals"]:
-            lines.append(f"- FR {w['document_number']}（{w.get('action') or '—'}，{w.get('publication_date')} 发布"
-                         + (f"，{w['citation']}" if w.get("citation") else "") + "）" + (f" {w['html_url']}" if w.get("html_url") else ""))
+        for w, nrid in zip(c["withdrawals"], c.get("notice_records") or [None] * len(c["withdrawals"])):
+            ref = f"；撤回通知的 issue：{_issue_ref(issues, nrid)}，一并自动关闭" if nrid and (issues or {}).get(nrid) else ""
+            lines.append(f"- {_doc_line(w)}{ref}")
+    elif c["reason"] == "withdrawal_notice":
+        lines = ["🔒 **自动关闭：本撤回通知对应的原规则已标记为撤回，两个 issue 一并关闭。**", "",
+                 f"- 本通知：{_doc_line(c['withdrawal'])}", "- 被撤回的原规则："]
+        lines += [f"  - {_doc_line(r)}；原规则的 issue：{_issue_ref(issues, r['record_id'])}" for r in c["rules"]]
     else:
         lines = [f"🔒 **自动关闭：规则已于 {c['effective']} 生效，没有待确认事项。**", "",
                  f"- 生效日：{c['effective']}（出处：FR {c['document_number']} 的 `effective_on`"
@@ -418,8 +443,11 @@ def publish(store: Store, cal: dict, today: dt.date, health: dict | None, *, cli
         for rid, c in close_candidates(store, today).items():
             if rid not in with_issue:
                 continue
+            if c["reason"] == "withdrawal_notice" and not any(r["record_id"] in with_issue for r in c["rules"]):
+                continue
             if preview_dir:
-                (preview_dir / f"close-{safe_name(rid)}.md").write_text(f"# 自动关闭 → {rid}\n\n{close_comment(rid, c)}\n", encoding="utf-8")
+                refs = {r: {"number": n} for r, n in with_issue.items()}
+                (preview_dir / f"close-{safe_name(rid)}.md").write_text(f"# 自动关闭 → {rid}\n\n{close_comment(rid, c, refs)}\n", encoding="utf-8")
             out.append({"kind": "close", "record_id": rid, "reason": c["reason"], "issue": with_issue[rid], "dry_run": True})
         return out
     issues = client.find_issues()
@@ -463,17 +491,23 @@ def auto_close(client, store: Store, issues: dict, comments_cache: dict, today: 
     An issue that was auto-closed before and has been reopened (by a P1 follow-up or by a person) is left alone.
     A record whose follow-up failed to post in this run waits for the next run."""
     log = []
-    for rid, c in close_candidates(store, today).items():
+    cands = close_candidates(store, today)
+    # rules first: a withdrawal notice closes only once every rule it withdraws that has an issue is closed
+    for rid, c in sorted(cands.items(), key=lambda kv: kv[1]["reason"] == "withdrawal_notice"):
         it = issues.get(rid)
         if not it or rid == "__health__" or it.get("state") != "open" or rid in skip:
             continue
+        if c["reason"] == "withdrawal_notice":
+            rule_issues = [issues.get(r["record_id"]) for r in c["rules"] if issues.get(r["record_id"])]
+            if not rule_issues or any(ri.get("state") != "closed" for ri in rule_issues):
+                continue
         try:
             number = it["number"]
             if number not in comments_cache:
                 comments_cache[number] = "\n".join(cm.get("body") or "" for cm in client.list_comments(number))
             if AUTOCLOSE_PREFIX in comments_cache[number] or AUTOCLOSE_PREFIX in (it.get("body") or ""):
                 continue
-            body = close_comment(rid, c)
+            body = close_comment(rid, c, issues)
             client.comment(number, body)
             comments_cache[number] += "\n" + body
             client.set_state(number, "closed")

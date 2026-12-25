@@ -85,6 +85,46 @@ class AutoClose(unittest.TestCase):
             self.assertLess(next(i for i, b in enumerate(bodies) if "status:dfr_withdrawal:2026-19065" in b),
                             next(i for i, b in enumerate(bodies) if "自动关闭" in b))
 
+    def test_withdrawal_notice_issue_closes_with_the_rule_and_the_comments_cross_reference(self):
+        # JAX 2026-12-25 定案：撤回通知自己的 issue 随原规则 issue 一起自动关闭，两条关闭评论互相引用。
+        cpsc = lambda docs: (lambda p: [fr_search_row(d) for d in docs]
+                             if p.get("conditions[agencies][]") == "consumer-product-safety-commission" else [])
+        with TempEnv("2026-07-23T01:00:00Z") as tmp:
+            store = Store(tmp / "data")
+            gh = FakeGitHub()
+            run_and_publish(store, cpsc(["2026-14822"]), gh)
+            TempEnv.current.set_now("2026-09-18T01:00:00Z")
+            log = run_and_publish(store, cpsc(["2026-14822", "2026-19065"]), gh)
+            rule = next(n for n, it in gh.issues.items() if "<!-- record: fr:2026-14822 -->" in it["body"])
+            notice = next(n for n, it in gh.issues.items() if "<!-- record: fr:2026-19065 -->" in it["body"])
+            self.assertEqual(gh.issues[rule]["state"], "closed")
+            self.assertEqual(gh.issues[notice]["state"], "closed")
+            rule_note, = close_comments(gh, rule)
+            notice_note, = close_comments(gh, notice)
+            self.assertIn(f"#{notice}", rule_note)
+            self.assertIn(f"#{rule}", notice_note)
+            self.assertIn("2026-14822", notice_note)
+            self.assertIn("2026-19065", notice_note)
+            self.assertIn({"action": "auto_close", "record_id": "fr:2026-19065", "issue": notice, "reason": "withdrawal_notice"},
+                          [{k: r.get(k) for k in ("action", "record_id", "issue", "reason")} for r in log])
+
+    def test_withdrawal_notice_stays_open_while_the_rule_issue_stays_open(self):
+        # 原规则 issue 以前自动关过、被重开（不再自动关）→ 撤回通知也不单独关，两个都留给人工。
+        cpsc = lambda docs: (lambda p: [fr_search_row(d) for d in docs]
+                             if p.get("conditions[agencies][]") == "consumer-product-safety-commission" else [])
+        with TempEnv("2026-07-23T01:00:00Z") as tmp:
+            store = Store(tmp / "data")
+            gh = FakeGitHub()
+            run_and_publish(store, cpsc(["2026-14822"]), gh)
+            rule = next(n for n, it in gh.issues.items() if "<!-- record: fr:2026-14822 -->" in it["body"])
+            gh.comment(rule, "<!-- autoclose: fr:2026-14822 in_effect -->")  # 合成：以前自动关过、已被重开
+            TempEnv.current.set_now("2026-09-18T01:00:00Z")
+            run_and_publish(store, cpsc(["2026-14822", "2026-19065"]), gh)
+            notice = next(n for n, it in gh.issues.items() if "<!-- record: fr:2026-19065 -->" in it["body"])
+            self.assertEqual(gh.issues[rule]["state"], "open")
+            self.assertEqual(gh.issues[notice]["state"], "open")
+            self.assertEqual(close_comments(gh, notice), [])
+
     def test_effective_date_passed_with_nothing_pending_closes_the_issue(self):
         with TempEnv("2026-12-01T01:00:00Z") as tmp:
             store, gh = opened_1263(tmp)

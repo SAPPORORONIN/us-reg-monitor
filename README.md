@@ -50,7 +50,7 @@ python -m monitor check-config --online
 
 ## 需要人工做的事
 
-- **关 issue**：FR 规则 issue 在规则撤回、或生效日已过且没有待确认事项时自动关闭，关前留评论写明原因和依据（批 2，规则见 `docs/decisions.md`「批 2」）。下面这些仍要人工关：召回 issue、只跟踪 eCFR 条文的 issue、撤回通知自己的 issue、健康以外你自己开的 issue，以及自动关过又被 P1 跟进重开的 issue（重开后不再自动关）。关掉的 issue 以后收到 P1 跟进会自动重开。
+- **关 issue**：FR 规则 issue 在规则撤回、或生效日已过且没有待确认事项时自动关闭，关前留评论写明原因和依据；撤回通知自己的 issue 随原规则一起关，两条评论互相引用（批 2，规则见 `docs/decisions.md`「批 2」）。下面这些仍要人工关：召回 issue、只跟踪 eCFR 条文的 issue、关联不上原规则的撤回通知 issue、健康以外你自己开的 issue，以及自动关过又被 P1 跟进重开的 issue（重开后不再自动关）。关掉的 issue 以后收到 P1 跟进会自动重开。
 - **每月看一次是否还在跑**：GitHub 对公开仓库「60 天没有仓库活动」会停用所有定时工作流，机器人提交算不算活动官方没有写明（未验证）。被停用时看门狗也一起停用，所以每月第一天看一眼 `data/health/last_run.json` 的提交时间或 Actions 页；超过两天没有新提交，就到 Actions 页把 monitor 和 watchdog 点 Enable。详见 `docs/decisions.md` F-5。
 - **P2 暂时没有出口**：周报在批 3，现在 P2 只在 `data/events/` 里。
 
