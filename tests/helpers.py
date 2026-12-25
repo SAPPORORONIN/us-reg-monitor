@@ -35,6 +35,7 @@ class FakeHttp:
         self.routes = list(routes)
         self.calls: list[CallLog] = []
         self.requested: list[tuple[str, dict]] = []
+        self.slept: list[float] = []  # adapters pause through http.sleep when it exists; tests record, never wait
 
     def _dispatch(self, url: str, params):
         parsed = urllib.parse.urlparse(url)
@@ -57,6 +58,9 @@ class FakeHttp:
 
     def get_json(self, url, params=None):
         return self._dispatch(url, params)
+
+    def sleep(self, seconds):
+        self.slept.append(seconds)
 
     def get_text(self, url, params=None, accept="application/xml"):
         return self._dispatch(url, params)

@@ -33,13 +33,13 @@ SOURCE_KEYS = {
     "ecfr": {"base_url", "freshness_days", "watchdog_hours", "schedule_note", "canary"},
     "ecfr.canary": {"title", "part", "section", "expect_version_date"},
     "cpsc_recall": {"base_url", "backfill_days", "overlap_days", "sanity_days", "freshness_days", "watchdog_hours",
-                    "schedule_note", "canary"},
+                    "schedule_note", "canary", "sanity_min_count", "sanity_retry_seconds"},
     "cpsc_recall.canary": {"recall_number", "expect_title_contains"},
 }
 # FR API search conditions usable for the catch-up queries (verified 2026-12-25; comments_close_date returns 400)
 HORIZON_CONDITIONS = {"effective_date", "comment_date"}
-NON_NEGATIVE = {"backfill_days", "overlap_days", "freshness_business_days", "freshness_days", "sanity_days"}
-POSITIVE = {"per_page", "max_pages", "watchdog_hours"}
+NON_NEGATIVE = {"backfill_days", "overlap_days", "freshness_business_days", "freshness_days", "sanity_days", "sanity_retry_seconds"}
+POSITIVE = {"per_page", "max_pages", "watchdog_hours", "sanity_min_count"}
 US_STATES = set("AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK "
                 "OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC PR GU VI AS MP".split())
 _SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")

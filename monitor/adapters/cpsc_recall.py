@@ -6,6 +6,7 @@ The API returns HTTP 200 with [] when nothing matches, so an unfiltered sanity q
 from __future__ import annotations
 
 import datetime as dt
+import time
 
 from ..config import Scope
 from ..events import change_event_id, date_entry, diff_fields, make_event
@@ -120,17 +121,38 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
     result.records_seen = len(rows)
 
     s_since = today - dt.timedelta(days=cfg["sanity_days"])
-    sanity = http.get_json(base, {"format": "json", "RecallDateStart": s_since.isoformat(), "RecallDateEnd": today.isoformat()})
-    count = len(sanity) if isinstance(sanity, list) else 0
-    result.sanity = {"query": f"{s_since} 至 {today} 全部召回", "count": count, "ok": count > 0}
-    if count == 0:
-        result.fail(f"合理性查询为 0：{s_since} 至 {today} 没有任何召回，接口可能异常（API 无结果时也返回 200 和 []）")
-    newest = max((parse_date(r.get("LastPublishDate")) for r in (sanity if isinstance(sanity, list) else []) if parse_date(r.get("LastPublishDate"))), default=None)
-    lag = (today - newest).days if newest else None
+    min_count = cfg.get("sanity_min_count", 1)
+
+    def judge(sanity):
+        rows_ = sanity if isinstance(sanity, list) else []
+        newest_ = max((parse_date(r.get("LastPublishDate")) for r in rows_ if parse_date(r.get("LastPublishDate"))), default=None)
+        lag_ = (today - newest_).days if newest_ else None
+        bad = []
+        if not rows_:
+            bad.append(f"合理性查询为 0：{s_since} 至 {today} 没有任何召回，接口可能异常（API 无结果时也返回 200 和 []）")
+        elif len(rows_) < min_count:
+            bad.append(f"合理性查询只返回 {len(rows_)} 条，少于 {min_count} 条：{s_since} 至 {today}，接口可能只回了部分结果")
+        if newest_ is None or lag_ > cfg["freshness_days"]:
+            bad.append(f"新鲜度告警：最新召回发布日 {newest_}，已 {lag_} 天（阈值 {cfg['freshness_days']}）")
+        return rows_, newest_, lag_, bad
+
+    # One bad answer (0 rows, too few rows, or a stale newest date) is retried once after a short pause: the API now and
+    # then returns a single old record and is fine a few seconds later. Two bad answers in a row are a failure.
+    query = {"format": "json", "RecallDateStart": s_since.isoformat(), "RecallDateEnd": today.isoformat()}
+    s_rows, newest, lag, bad = judge(http.get_json(base, query))
+    attempts = 1
+    if bad:
+        result.warnings.append("合理性查询第一次不通过，已重试：" + "；".join(bad))
+        getattr(http, "sleep", time.sleep)(cfg.get("sanity_retry_seconds", 5))
+        s_rows, newest, lag, bad = judge(http.get_json(base, query))
+        attempts = 2
+    count = len(s_rows)
+    result.sanity = {"query": f"{s_since} 至 {today} 全部召回", "count": count, "min_count": min_count,
+                     "ok": count >= max(min_count, 1), "attempts": attempts}
     result.freshness = {"newest_last_publish_date": newest.isoformat() if newest else None, "days_behind": lag,
                         "threshold": cfg["freshness_days"], "ok": newest is not None and lag <= cfg["freshness_days"]}
-    if not result.freshness["ok"]:
-        result.fail(f"新鲜度告警：最新召回发布日 {newest}，已 {lag} 天（阈值 {cfg['freshness_days']}）")
+    for msg in bad:
+        result.fail(msg)
 
     can = cfg["canary"]
     try:
