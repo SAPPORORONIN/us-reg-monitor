@@ -21,7 +21,7 @@ sources = ["S1"]
 [[scope]]
 strength = "unverified"
 subcats = ["AP-05"]
-text = "带抽绳的儿童浴袍是否属「上衣外套」，条文没有定义。CPSC 抽绳 FAQ 引标准的定义：upper outerwear 指一般穿在其他衣服外面的服装，如夹克、运动衫；不含内衣和内层，含适合暖和地区的轻薄外套；裤、短裤、裙不在内。FAQ 和业务指南页都没有提浴袍，矩阵维持待核实。0–14 码浴袍本身属儿童睡衣，易燃性按 C-SLEEP 卡（1615.1(a)、1616.2(a)）。"
+text = "带抽绳的儿童浴袍是否属「上衣外套」，条文没有定义。CPSC 抽绳 FAQ 引标准的定义：upper outerwear 指一般穿在其他衣服外面的服装，如夹克、运动衫；不含内衣和内层，含适合暖和地区的轻薄外套；裤、短裤、裙不在内。FAQ 另答「腰带算不算抽绳」：不算，腰带不在自愿标准和委员会 15(j) 抽绳规则内；委员会若认定某种腰带构成重大产品危害，另按 CPSA 第 15 条或 FHSA 第 15 条要求纠正行动。浴袍常见的系腰带因此一般不按抽绳规定管；FAQ 和业务指南页都没有提浴袍，真正带抽绳的浴袍算不算上衣外套仍查不到，矩阵维持待核实。0–14 码浴袍本身属儿童睡衣，易燃性按 C-SLEEP 卡（1615.1(a)、1616.2(a)）。"
 sources = ["S1", "S6", "S7"]
 
 [[scope]]
@@ -63,7 +63,7 @@ sources = ["S1", "S6"]
 
 [[not_found]]
 what = "带抽绳的儿童浴袍算不算上衣外套：CPSC 抽绳 FAQ 给了 upper outerwear 的定义，但没有提浴袍；CPSC 对浴袍的明确说法本批查不到。"
-need = "CPSC 对浴袍是否属上衣外套的明确说明，或抽绳 FAQ「Are belts considered drawstrings?」一问的展开答案（仓库主人 2026-12-25 的打印件里这一问仍折叠），或 ASTM F1816-97 原文（ASTM 版权，不入库，只按条款号写要点）。"
+need = "CPSC 对浴袍是否属上衣外套的明确说明，或 ASTM F1816-97 原文（ASTM 版权，不入库，只按条款号写要点）。抽绳 FAQ「Are belts considered drawstrings?」一问已补读（腰带不算抽绳），没有提浴袍。"
 
 
 [[sources]]
@@ -127,4 +127,4 @@ url = "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-
 accessed = "2026-12-25"
 kind = "机构官网"
 channel = "仓库主人下载件"
-note = "仓库主人 2026-12-25 下载的展开答案打印件已读（101 第二步 C 批核对）：「What does \"upper outerwear\" include?」一问的答案印出，与复核方 2026-12-25 在线读取的内容和卡上写法一致；其余各问在打印件里仍折叠。cpsc.gov 本环境返回 403。用到这一问；复核方在线读取的全文没有提浴袍。页面是 CPSC 工作人员说明，证据强度为中。"
+note = "仓库主人 2026-12-25 下载的展开答案打印件已读，用到两问：「What does \"upper outerwear\" include?」（101 第二步 C 批核对）和「Are belts considered drawstrings?」（101 数据小批 3 补交的打印件：腰带不在自愿标准和 15(j) 抽绳规则内）。两问答案与复核方 2026-12-25 在线读取的内容一致；数据小批 3 时本环境也在线打开了这页（网址跳到 https://www.cpsc.gov/FAQ/Drawstrings-in-Children%E2%80%99s-Upper-Outerwear），答案相同，全文没有提浴袍。页面是 CPSC 工作人员说明，证据强度为中。"
