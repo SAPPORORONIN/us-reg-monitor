@@ -4,7 +4,7 @@
 
 **当前是批 3a**（批 1 含第一批修复；批 2 的 FR 长合规期补抓和 issue 自动关闭；批 3a 的静态看板）：接入 Federal Register API、eCFR API 两个来源（都不需要 key），外加看门狗和发布到 GitHub Pages 的静态看板。月度汇总、对外导出文件（批 3b）和州来源按方案放在后续批次。
 
-**CPSC 召回已于 2026-12-25 移出本仓库**（JAX 定案：召回提醒和统计和另一个项目「CPSC 召回看板」重叠，交给那边；本仓库只管法规变化）。不再抓召回、不开召回 issue、看板上没有召回页，看门狗也不再查召回。`data/` 里以前留下的召回记录程序不再读取，见下文「召回留下的历史数据」。设计决定、和方案的偏离、延后项及其触发条件见 `docs/decisions.md`。
+**CPSC 召回已于 2026-12-25 移出本仓库**（JAX 定案：召回提醒和统计和另一个项目「CPSC 召回看板」重叠，交给那边；本仓库只管法规变化）。不再抓召回、不开召回 issue、看板上没有召回页，看门狗也不再查召回。`data/` 里以前留下的召回数据已删除（JAX 定案），git 历史里还在。设计决定、和方案的偏离、延后项及其触发条件见 `docs/decisions.md`。
 
 ## 它做什么
 
@@ -96,7 +96,7 @@ docs/               来源登记、设计决定和与方案的偏离、issue 样
 
 ## 召回留下的历史数据
 
-召回移除前写进 `data/` 的召回数据还在仓库里，程序不再读取：`data/records/cpsc_recall/`（每条召回一个文件）、`data/state/cpsc_recall.json`、`data/events/` 里来源为 `cpsc_recall` 的事件行、`data/health/runs-*.jsonl` 里来源为 `cpsc_recall` 的运行记录。读事件时跳过这些行，健康汇总不算这个来源（`monitor/store.py` 的 `RETIRED_SOURCES`），所以它们进不了 issue、日历和看板，也不会开或卡住健康 issue；`data/health/latest.json` 里的召回条目在下一次运行时自动去掉。是否从 main 删掉这些文件由 JAX 定，见 `docs/decisions.md`「召回移出本仓库」。
+召回移除前写进 `data/` 的召回数据已按 JAX 定案从 main 删除（`data/records/cpsc_recall/`、`data/state/cpsc_recall.json`、`data/events/` 和 `data/health/runs-*.jsonl` 里的召回行、`data/health/latest.json` 的召回条目），git 历史里还在。程序仍保留一道防线（`monitor/store.py` 的 `RETIRED_SOURCES`）：万一旧的召回行回到 `data/`，读事件时跳过、健康汇总不算，进不了 issue、日历和看板，也不会开或卡住健康 issue。
 
 ## 对外接口（预留）
 
