@@ -156,8 +156,8 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
     since = (cursor - dt.timedelta(days=cfg["overlap_days"])) if cursor else today - dt.timedelta(days=cfg["backfill_days"])
 
     delays = list(cfg.get("retry_delays_seconds", [2, 5, 10]))
-    rows, bad_rows, _ = _fetch_with_retries(http, base, {"format": "json", "LastPublishDateStart": since.isoformat()},
-                                            delays, result, "业务查询")
+    rows, bad_rows, result.query_attempts["business"] = _fetch_with_retries(
+        http, base, {"format": "json", "LastPublishDateStart": since.isoformat()}, delays, result, "业务查询")
     api_error = bool(bad_rows)
     if api_error:  # a transient API error, not a contract failure: nothing to quarantine, nothing merged, cursor stays
         for msg in bad_rows:
@@ -188,6 +188,7 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
     # the API now and then answers with an error row and is fine a few seconds later.
     query = {"format": "json", "RecallDateStart": s_since.isoformat(), "RecallDateEnd": today.isoformat()}
     sanity, bad, attempts = _fetch_with_retries(http, base, query, delays, result, "合理性查询", judge)
+    result.query_attempts["sanity"] = attempts
     s_rows = [] if is_error_response(sanity) or not isinstance(sanity, list) else sanity
     newest = max((parse_date(r.get("LastPublishDate")) for r in s_rows if parse_date(r.get("LastPublishDate"))), default=None)
     lag = (today - newest).days if newest else None
@@ -201,8 +202,8 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
 
     can = cfg["canary"]
     try:
-        crow, cbad, _ = _fetch_with_retries(http, base, {"format": "json", "RecallNumber": can["recall_number"]},
-                                            delays, result, "金丝雀查询")
+        crow, cbad, result.query_attempts["canary"] = _fetch_with_retries(
+            http, base, {"format": "json", "RecallNumber": can["recall_number"]}, delays, result, "金丝雀查询")
         if cbad:
             result.canary = {"recall_number": can["recall_number"], "ok": False, "error": cbad[0]}
             for msg in cbad:
