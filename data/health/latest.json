@@ -7,10 +7,10 @@
     "records_seen": 706
   },
   "federal_register": {
-    "last_run_at": "2026-12-25T05:34:16Z",
-    "last_success_at": "2026-12-25T05:34:16Z",
+    "last_run_at": "2026-12-25T18:44:04Z",
+    "last_success_at": "2026-12-25T18:44:04Z",
     "ok": true,
     "problems": [],
-    "records_seen": 21
+    "records_seen": 13
   }
 }
