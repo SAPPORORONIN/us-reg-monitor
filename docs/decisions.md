@@ -1,4 +1,4 @@
-# 设计决定与和方案 v1 的偏离（批 1、批 2）
+# 设计决定与和方案 v1 的偏离（批 1、批 2、批 3a）
 
 方案见 `/mnt/project-files/us-reg-monitor/plan.md`（项目共享文件夹，不在仓库里）。JAX 2026-12-25 选了「全按推荐」，接受方案里的 9 条推荐；其中 MVP 第一批接 FR、eCFR、召回三个来源。
 
@@ -165,6 +165,43 @@
   4. 「少于 5 条」是新加的判定（30 天实测 46 条）；新鲜度失败照旧保留已取到的数据、不推进游标。
 - 重试次数和间隔是 JAX 05:18Z 定的（原话：「重试定为最多 3 次，间隔递增（2/5/10 秒）」）；a38e801 里的第一版是「重试 1 次、隔 5 秒」，已由本节取代。
 
+## 批 3a（2026-12-25）：静态看板
+
+方案见 `/mnt/project-files/us-reg-monitor/dashboard-plan.md`（基于 main 05e07fe）。JAX 2026-12-25 07:38Z 整包批准，7 个待定问题全按推荐，另加两处修正（原话摘录）。08:09Z 上线定案：expect_live 打开（复核必须改）；pages 权限收窄（G12）和页面预先隐藏（G13）上线前做；G3 按写作方算法；G2、G11 保留。
+
+- 「首页『P1 未结』数据里没有 issue 开关状态，须写清口径（如状态未关闭且有未来关键日期的 P1），不得呈现为 issue 未结数。」
+- 「开启 Pages 由仓库主人在合并前手动完成（Settings → Pages → Source 选 GitHub Actions）；合并后手动跑一次 pages 工作流验证部署。」
+
+分支上五步，每步一个提交：①健康记录补结构化重试次数；②看板数据模型 `monitor/site/model.py`；③渲染 `monitor/site/render.py` + `assets/`；④`pages.yml` 和文档；⑤看门狗读线上 `build.json`。不改事件格式、不改分级规则。
+
+### 和方案不一致或方案没写细的地方
+
+| # | 方案写的 | 实际做的 | 原因 |
+|---|---|---|---|
+| G1 | 首页「P1 未结」 | 改名「P1 待跟进」，页面上写明口径：最高级别为 P1 的 FR 记录，当前状态不是「已撤回」「已生效」，且至少有一个今天或以后的关键日期（生效日、意见截止、DFR 撤回截止、引用标准批准日）；并写明不是 issue 开着的数量 | JAX 修正一。召回和清单类 P1 没有未来日期，不计入 |
+| G2（JAX 08:09Z 定案保留） | 召回不显示 `consumer_contact` | 另外把补救、危害、描述原文里的邮箱和电话换成「（联系方式见 CPSC 原文）」 | 2026-12-25 数据里补救原文也写了企业邮箱（例如「Consumers will be asked to email …」），只去掉字段达不到「不显示企业联系方式」的本意。要原样显示就删 `redact_contacts` 一处 |
+| G3（JAX 08:09Z 定案） | 「召回日早于一年的标旧召回重新发布」 | 召回日比该召回的发布日（LastPublishDate）早 365 天以上才标 | 和「重新发布」的意思一致，也不随看板构建日期变化 |
+| G4 | CFR 条文页列「名称（eCFR）」 | 部分名称不列，给 eCFR 原文链接；小节名称照列 | 本地数据只有小节名称（`data/records/ecfr/`），构建不联网，取不到部分名称 |
+| G5 | 「近 7 天重试次数」 | 重试次数 = HTTP 重试（`http_retries`）+ 召回三个请求多试的次数（`query_attempts`）；批 3a 之前的运行没有这两个字段，显示「未记录」 | 方案第 5 节第 1 步 |
+| G6 | 页面时间 | 统一显示新加坡时间（UTC+8），「每天重试次数」也按新加坡日期分天 | 方案线框写的是新加坡时间 |
+| G7 | 事件的「当前状态」 | FR 记录按参考时间（最近一次运行）用 `status.fr_status` 重新算，不用事件写入时的旧状态；召回、eCFR 用事件自带状态 | 事件里的状态是写入那一刻的，DFR 撤回截止过后会过时 |
+| G8 | 输出转义 | HTML 全部转义；JSON 里的 `<` `>` `&` 也写成 `\u` 转义；每页带 Content-Security-Policy（只允许本站资源，禁止任何网络请求） | 多一道保险，确保页面不发外部请求 |
+| G9 | 健康页「健康 issue 链接」 | 链接到本仓库带 health 标签的 issue 列表（白名单里只放这一个带查询的 GitHub 地址） | 健康 issue 编号不在数据里 |
+| G11（JAX 08:09Z 定案保留） | 「看板落后数据超过 24 小时开健康 issue」 | 开一个单独的看板健康 issue（标记 `<!-- dashboard -->`，标签 monitor + health），看门狗自己开、评论、重开，看板追上后自己评论并关闭。落后 = 仓库 `data/health/last_run.json` 的 `run_at` 减线上 `build.json` 的 `data_as_of`。404：`[dashboard].expect_live = true`（本批设定，复核必须改：上线后 Pages 被关或部署被删也要告警）时算问题，false 时只记警告；其他取不到（网络错误、5xx、不是 JSON、没有 data_as_of）算问题。网址和阈值放在 `scope/sources.toml` 的 `[dashboard]` | monitor 会在所有来源都健康时关掉它自己的健康 issue，并评论「所有来源都恢复」，看板问题如果共用那个 issue，会被它误关 |
+| G12（JAX 08:09Z 定案，复核建议） | pages 工作流权限 contents read / pages write / id-token write 放在顶层 | 顶层和构建只有 `contents: read`；`pages: write`、`id-token: write` 只给发布那一步（deploy job）。去掉了 `configure-pages`（它要读 Pages 设置，只读构建用不上） | 最小权限：构建跑的是仓库代码，不该拿到发布权限 |
+| G13（JAX 08:09Z 定案，复核建议） | 「不开 JS 也能看全」 | 生成页面时就按默认筛选把行藏好：事件页藏不相关的，召回页藏不相关的和旧召回重新发布；计数也预先算好。脚本只管切换。没开 JS 时只能看默认视图 | 本地预览和线上默认看到的一样，不会先闪出全部再收起 |
+| G10 | pages 工作流步骤 | 构建前先跑一遍看板测试，构建时 `--check` 自检；CI 也加了一步构建自检（不发布） | 方案第 2.2 节「构建自检」 |
+
+### 第 1 步：重试次数字段
+
+- `monitor/http.py`：`HttpClient.retries_done` 每次运行累计重试次数（429/5xx、断流、解压错误、HTML 验证页），运行记录写 `http_retries`。
+- `monitor/adapters/cpsc_recall.py`：业务查询、合理性查询、金丝雀各记尝试次数，运行记录写 `query_attempts`（`sanity.attempts` 照旧保留）。
+- `monitor/adapters/base.py`：`retries_of(row)` 旧记录返回 None（看板显示「未记录」）。
+
+### 第 5 步：看门狗读线上 build.json
+
+- `monitor/watchdog.py`：`dashboard_state` 读线上 `build.json`、算落后小时数；`publish_dashboard` 管看板健康 issue（见 G11）。`python -m monitor watchdog` 两项检查都做，任一有问题就以失败结束；`--skip-dashboard` 可跳过看板检查。
+
 ## 测试数
 
-基线 dfa1e91：唯一测试 45 个，`test_health.py` 重复导入 `AcceptanceB` 导致跑 50 次。第一批修复去掉了重复导入，之后都按唯一测试数报告。批 1 上线时 114 个；批 2 加 28 个（`tests/test_fr_horizon.py` 8 个、`tests/test_autoclose.py` 12 个、`tests/test_dfr_link.py` 4 个、`tests/test_recall_sanity_retry.py` 9 个），共 147 个。
+基线 dfa1e91：唯一测试 45 个，`test_health.py` 重复导入 `AcceptanceB` 导致跑 50 次。第一批修复去掉了重复导入，之后都按唯一测试数报告。批 1 上线时 114 个；批 2 加 28 个（`tests/test_fr_horizon.py` 8 个、`tests/test_autoclose.py` 12 个、`tests/test_dfr_link.py` 4 个、`tests/test_recall_sanity_retry.py` 9 个），共 147 个。批 3a 加 51 个（`tests/test_retry_counts.py` 7 个、`tests/test_site_model.py` 18 个、`tests/test_site_render.py` 18 个、`tests/test_dashboard_watchdog.py` 9 个、`tests/test_workflows.py` 2 个），共 201 个。

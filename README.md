@@ -2,20 +2,20 @@
 
 定时检查美国联邦层面与服装、家纺、配饰、纺织玩具相关的法规变化，只在真正有变化时提醒，来源出故障时一定会报出来。
 
-**当前是批 2**（批 1 含第一批修复，加上批 2 的 FR 长合规期补抓和 issue 自动关闭）：接入 Federal Register API、eCFR API、CPSC 召回 API 三个来源（都不需要 key），外加看门狗。州来源、周报、静态看板、对外导出文件按方案放在后续批次。设计决定、和方案的偏离、延后项及其触发条件见 `docs/decisions.md`。
+**当前是批 3a**（批 1 含第一批修复；批 2 的 FR 长合规期补抓和 issue 自动关闭；批 3a 的静态看板）：接入 Federal Register API、eCFR API、CPSC 召回 API 三个来源（都不需要 key），外加看门狗和发布到 GitHub Pages 的静态看板。月度汇总、对外导出文件（批 3b）和州来源按方案放在后续批次。设计决定、和方案的偏离、延后项及其触发条件见 `docs/decisions.md`。
 
 ## 它做什么
 
 1. 每个来源一个适配器（`monitor/adapters/`），把官方数据整理成统一的「变更事件」（`schema/event.schema.json`）。
 2. 每条官方记录保留历史快照（`data/records/`），只在实质字段变化时追加一行，能回答「哪天、从什么变成了什么」。
 3. 相关度用确定性规则判断（`monitor/relevance.py`），每条事件都写明命中了哪条规则、哪个字段、哪个值、对应配置里哪个品类。
-4. 分三级：P1 开 GitHub issue；P2 进周报（周报在批 3）；P3 只入库。
+4. 分三级：P1 开 GitHub issue；P2 进月度汇总（批 3b，JAX 2026-12-25 改为月度）；P3 只入库。三级都在看板上可查。
 5. FR 除了按发布日回看，还对每条查询用「生效日 ≥ 今天」「意见截止 ≥ 今天」各补抓一次（每条查询只在第一次出现时跑），抓发布很早但日期还在以后的长合规期规则。
 6. 生成未来 90 天关键日期日历（`calendar/upcoming.json`、`calendar/upcoming.ics`），含生效日、意见截止、DFR 撤回截止，以及「撤回截止已过、FR 上未见撤回通知」的待确认条目。P1 记录在 T-30、T-7、T-1 各提醒一次（作为 issue 评论）。
 7. 每次运行都留下健康记录：返回条数、不带过滤的合理性查询、金丝雀记录、字段契约、新鲜度。任何一项不通过：工作流以失败结束（GitHub 发邮件）、健康 issue 打开、增量游标不前进（下次从旧游标往回看）；字段契约、合理性查询、金丝雀失败或翻页超上限时，这次数据进隔离区不并入正式记录。健康 issue 看的是每个来源最近一次运行的状态（eCFR 一天一次，FR 和召回一天两次），所有来源都恢复才关闭；本次运行没留下健康记录也算故障。
 8. 事件先写、快照后写：建事件失败或取不到条文全文时不写新快照，下次运行补报。
 9. 整轮时限 20 分钟，到时不再发请求，照常写健康记录和发布，不会被工作流 30 分钟上限直接杀掉。
-10. 看门狗（`.github/workflows/watchdog.yml`）每天检查一次：超过 36 小时没有任何运行，或某个来源太久没成功，就开或评论健康 issue。
+10. 看门狗（`.github/workflows/watchdog.yml`）每天检查一次：超过 36 小时没有任何运行，或某个来源太久没成功，就开或评论健康 issue。批 3a 起还读一次线上看板的 `data/build.json`，看板数据比仓库里最近一次运行落后超过 24 小时，就开或评论单独的看板健康 issue（追上后自己关；`expect_live = true` 时网站返回 404 也告警）。
 11. FR 规则撤回后、或生效日已过且没有待确认事项时，自动关闭对应 issue，关前评论写明依据。
 
 ## 改关注范围
@@ -52,7 +52,19 @@ python -m monitor check-config --online
 
 - **关 issue**：FR 规则 issue 在规则撤回、或生效日已过且没有待确认事项时自动关闭，关前留评论写明原因和依据；撤回通知自己的 issue 随原规则一起关，两条评论互相引用（批 2，规则见 `docs/decisions.md`「批 2」）。下面这些仍要人工关：召回 issue、只跟踪 eCFR 条文的 issue、关联不上原规则的撤回通知 issue、健康以外你自己开的 issue，以及自动关过又被 P1 跟进重开的 issue（重开后不再自动关）。关掉的 issue 以后收到 P1 跟进会自动重开。
 - **每月看一次是否还在跑**：GitHub 对公开仓库「60 天没有仓库活动」会停用所有定时工作流，机器人提交算不算活动官方没有写明（未验证）。被停用时看门狗也一起停用，所以每月第一天看一眼 `data/health/last_run.json` 的提交时间或 Actions 页；超过两天没有新提交，就到 Actions 页把 monitor 和 watchdog 点 Enable。详见 `docs/decisions.md` F-5。
-- **P2 暂时没有出口**：周报在批 3，现在 P2 只在 `data/events/` 里。
+- **P2 在看板上看**：月度汇总在批 3b；在那之前 P2 只在看板的事件列表（默认「只看相关」就包含 P2）和 `data/events/` 里。
+
+## 静态看板（批 3a）
+
+网址：`https://sappororonin.github.io/us-reg-monitor/`（仓库名小写化后的 Pages 默认地址，以开启后 GitHub 显示的为准）。
+
+- 页面：首页、事件、日历、召回、CFR 条文、系统健康、关注范围，另外每条有事件的官方记录一页（`r/<记录>.html`）。内容预渲染进 HTML，生成时就按默认筛选（只看相关、隐藏旧召回）把其余行藏好，不开 JavaScript 看到的和线上默认视图一样；一小段原生 JS 只做切换和筛选、把筛选条件写进网址 `#` 后面（可收藏、可分享）、按浏览器当前时间判断来源是否超时（超过 `scope/sources.toml` 的 `watchdog_hours` 就变红）。不用任何前端库、不连 CDN，页面不发外部请求（每页带 Content-Security-Policy）。
+- 事件列表和召回页默认「只看相关」（P1、P2 和任何有品类的事件），可切「全部」。召回不显示企业联系方式（`consumer_contact`），补救、危害、描述原文里的邮箱和电话换成「联系方式见 CPSC 原文」；召回日比 CPSC 发布日（LastPublishDate）早一年以上的标「旧召回重新发布」，召回页默认隐藏。
+- 首页「P1 待跟进」的口径写在页面上：最高级别为 P1 的 Federal Register 记录中，当前状态不是「已撤回」「已生效」，且至少有一个今天或以后的关键日期。**它不是 GitHub issue 开着的数量**：issue 开关状态不在数据里，看板只给 issue 链接。
+- 发布：`.github/workflows/pages.yml` 在 monitor、watchdog 每次运行结束后、有人推 main 时、或手动运行时，检出 main 最新提交，跑看板测试，构建 `site/` 并自检，用 GitHub Actions 方式发布。构建只有读权限，写权限（pages、id-token）只给发布那一步。网站不提交进仓库。
+- **开启 Pages（仓库主人手动做一次）**：Settings › Pages › Build and deployment › Source 选 **GitHub Actions**，不用选分支、不用填自定义域名。开启后到 Actions › pages 点 Run workflow 手动跑一次。
+- 看板自己停更：看门狗每天读一次线上的 `data/build.json`（网址在 `scope/sources.toml` 的 `[dashboard]`），看板的数据比仓库里最近一次运行落后超过 24 小时就开单独的看板健康 issue（标签 monitor、health），追上后看门狗自己评论并关闭。`[dashboard]` 的 `expect_live = true`（本批设定）时，网站返回 404（Pages 被关或部署被删）也开这个 issue；设成 false 时 404 只记警告（网站还没开的阶段用）。
+- 本地构建：`python -m monitor site --out site --check`，打开 `site/index.html` 即可（不需要服务器）。直接从本地文件打开时，有的浏览器按安全策略不运行页面脚本，这时只能看默认视图（切换和筛选不起作用）；发布到 Pages 后不受影响。
 
 ## 本地运行
 
@@ -65,12 +77,13 @@ python -m monitor run --sources fr,ecfr,recall # 抓取（默认写入 data/、c
 python -m monitor publish                       # 没有 ISSUES_ENABLED 时只写预览到 out/issues-preview/
 python -m monitor watchdog                      # 看门狗：最近运行是否按时
 python -m monitor check-config --online         # 配置检查（未知键、品类、州代码、FR 清单、查询 id 等）+ 在线核对
+python -m monitor site --out site --check       # 构建静态看板并自检（不联网，只读 data/、calendar/、scope/）
 ```
 
 ## 目录
 
 ```
-monitor/            代码（adapters/ 三个适配器；relevance 相关度；calendar 日历；issues issue 渲染与发布）
+monitor/            代码（adapters/ 三个适配器；relevance 相关度；calendar 日历；issues issue 渲染与发布；site/ 静态看板）
 scope/              关注范围和来源配置（TOML）
 schema/             事件格式 JSON Schema（schema_version 1.0）
 data/  calendar/    由定时任务写入

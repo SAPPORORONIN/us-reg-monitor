@@ -2,6 +2,9 @@ name: watchdog
 # 看门狗：每天检查一次 monitor 是否还在按时运行（看 data/health/ 里的最近记录）。
 # 超过 36 小时没有任何运行、或某个来源超过 scope/sources.toml 里 watchdog_hours 没有成功，就开/评论健康 issue，
 # 并让本工作流以失败结束（GitHub 会发邮件）。和 monitor 用同样的闸门：只在 main、MONITOR_ENABLED = true 时运行。
+# 批 3a 起另查线上看板：读 scope/sources.toml [dashboard] 的 build.json，看板数据比仓库最近一次运行落后超过 24 小时
+# 就开/评论单独的看板健康 issue（带 health 标签），追上后自己关；
+# [dashboard].expect_live = true 时网站返回 404 也告警（false 时只记警告）。
 # 局限：如果 GitHub 因 60 天无活动把仓库所有定时工作流都停用，看门狗也一起停用。仓库外的兜底见 docs/decisions.md。
 on:
   schedule:

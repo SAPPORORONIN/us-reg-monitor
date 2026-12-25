@@ -1,0 +1,57 @@
+name: pages
+# 静态看板（批 3a）：在 main 上用 data/、calendar/、scope/ 构建网站，用 GitHub Actions 方式发布到 GitHub Pages。
+# 网站不提交进仓库：发布的是本次构建的产物，data/ 仍是唯一事实来源。
+# 和 monitor 分开：监测失败不影响看板，看板失败也不影响监测。
+# 触发：monitor、watchdog 每次运行结束后（机器人用 GITHUB_TOKEN 做的数据提交不会触发 push 工作流，所以要靠 workflow_run）；
+#       有人往 main 推代码或配置；手动运行。
+# 开启 Pages 由仓库主人手动做一次：Settings → Pages → Build and deployment → Source 选 GitHub Actions
+# （不用选分支，不用填自定义域名）。没开之前本工作流的部署步骤会失败。
+on:
+  workflow_run:
+    workflows: [monitor, watchdog]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+# 最小权限（JAX 2026-12-25 定）：默认只读；写权限（pages、id-token）只给发布那一步（deploy），构建只能读。
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # main 最新提交（含 monitor 刚推的数据），不是触发那次的提交
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 看板测试
+        run: python -m unittest tests.test_site_model tests.test_site_render -v
+      - name: 构建看板并自检（链接白名单、无外部资源、内部链接、无 consumer_contact）
+        run: python -m monitor site --out site --commit "$(git rev-parse HEAD)" --check
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -70,6 +70,7 @@ class HttpClient:
     pause: float = 0.4  # be polite between calls
     deadline: float | None = None  # time.monotonic() value after which no request is started
     calls: list[CallLog] = field(default_factory=list)
+    retries_done: int = 0  # retries this run (429/5xx, cut-off body, HTML page); written to the health row
     opener: Callable = urllib.request.urlopen
     sleep: Callable[[float], None] = time.sleep
 
@@ -134,6 +135,7 @@ class HttpClient:
                 self.calls.append(CallLog(full, None, int((time.monotonic() - start) * 1000), error=f"{type(exc).__name__}: {exc}"[:300]))
                 last = FetchError(full, None, f"{type(exc).__name__}: {exc}")
             if attempt < self.retries - 1:
+                self.retries_done += 1
                 self._wait(wait, full)
         assert last is not None
         raise last
@@ -158,6 +160,7 @@ class HttpClient:
             last = FetchError(full, 200, "got an HTML page instead of XML (verification or error page?)")
             self.calls.append(CallLog(full, 200, 0, len(raw), error="HTML page instead of XML"))
             if attempt < self.retries - 1:
+                self.retries_done += 1
                 self._wait(self.backoff * (attempt + 1), full)
         assert last is not None
         raise last

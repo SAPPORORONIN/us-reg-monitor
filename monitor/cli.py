@@ -4,12 +4,14 @@
   calendar                          rebuild calendar/upcoming.json and .ics from stored data
   publish                           open/update GitHub issues (only with ISSUES_ENABLED=true), else write previews
   check-config [--online]           validate scope config; --online also checks every CFR part exists in eCFR
+  site [--out site] [--check]       build the static dashboard from data/ (no network); --check runs the self-check
 """
 from __future__ import annotations
 
 import argparse
 import datetime as dt
 import json
+import os
 import sys
 import time
 import traceback
@@ -123,6 +125,12 @@ def main(argv: list[str] | None = None) -> int:
                    help="本次运行的健康记录最长多久以前写的还算数；更早就当本次运行失败")
     w = sub.add_parser("watchdog")
     w.add_argument("--max-hours", type=float, default=36, help="最近一次运行（任何来源）超过这么多小时就告警")
+    w.add_argument("--skip-dashboard", action="store_true", help="不检查线上看板的 build.json")
+    st = sub.add_parser("site")
+    st.add_argument("--out", default=str(ROOT / "site"))
+    st.add_argument("--commit", default=None, help="构建所用的提交号（写进 data/build.json）")
+    st.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY") or "SAPPORORONIN/us-reg-monitor")
+    st.add_argument("--check", action="store_true", help="构建后跑自检（链接白名单、无外部资源、内部链接、无 consumer_contact）")
     c = sub.add_parser("check-config")
     c.add_argument("--online", action="store_true")
     args = ap.parse_args(argv)
@@ -156,13 +164,34 @@ def main(argv: list[str] | None = None) -> int:
             print("健康检查未通过：" + json.dumps(health["problems"], ensure_ascii=False))
         return 0
     if args.cmd == "watchdog":
-        from .watchdog import publish_watchdog, watchdog_state
-        state = watchdog_state(Store(data_dir), load_scope(), max_hours=args.max_hours)
+        from .watchdog import dashboard_state, publish_dashboard, publish_watchdog, watchdog_state
+        scope, store = load_scope(), Store(data_dir)
+        state = watchdog_state(store, scope, max_hours=args.max_hours)
+        dash = dashboard_state(store, scope, HttpClient()) if not args.skip_dashboard else {"ok": True, "problems": [], "warnings": ["跳过看板检查"]}
         client = client_from_env()
         if client is not None:
             print(json.dumps(publish_watchdog(client, state), ensure_ascii=False))
+            if not args.skip_dashboard:
+                print(json.dumps(publish_dashboard(client, dash), ensure_ascii=False))
         print(json.dumps(state["problems"], ensure_ascii=False) if state["problems"] else "看门狗：所有来源都在按时运行")
-        return 0 if state["all_ok"] else 1
+        for w in dash["warnings"]:
+            print("看板检查警告：" + w)
+        print("看板检查问题：" + json.dumps(dash["problems"], ensure_ascii=False) if dash["problems"] else "看板检查：没有问题")
+        return 0 if state["all_ok"] and dash["ok"] else 1
+    if args.cmd == "site":
+        from .site.model import build_model
+        from .site.render import build_site, check_site
+        model = build_model(data_dir, cal_dir, repo=args.repo, commit=args.commit)
+        files = build_site(model, Path(args.out), cal_dir)
+        print(f"看板：{len(files)} 个文件写入 {args.out}（数据截至 {model['meta']['generated_at']}）")
+        if args.check:
+            problems = check_site(Path(args.out), args.repo)
+            for pr in problems:
+                print("看板自检问题：" + pr)
+            if problems:
+                return 1
+            print("看板自检通过")
+        return 0
     if args.cmd == "check-config":
         problems = check_config(args.online)
         for pr in problems:
