@@ -26,6 +26,52 @@ class RepoData(unittest.TestCase):
             self.assertEqual(parse_monitor_keys(r["monitor_key_text"]), r["monitor_keys"], r["id"])
 
 
+
+class MatrixDataBatch(unittest.TestCase):
+    """101 数据小批（handbook-101-v3，JAX 2026-12-25 定案）：复核方 9 处矩阵意见和 HT-03 拆分。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.hb = load_handbook()
+        cls.cell = {(c["reg_id"], c["subcat_id"]): c for c in cls.hb.matrix}
+
+    def test_mattress_split(self):
+        subs = {s["id"]: s for s in self.hb.subcategories}
+        self.assertEqual(len(subs), 29)
+        self.assertEqual(subs["HT-03"]["name"], "床垫本体（成人）")
+        self.assertEqual((subs["HT-10"]["category"], subs["HT-10"]["name"]), ("HT", "床垫护垫、褥垫（成人）"))
+        self.assertEqual(len(self.hb.matrix), 79 * 29)
+        expect = {("T-303", "HT-10"): "explicit", ("T-303", "HT-03"): "material_trigger",
+                  ("C-1632", "HT-03"): "explicit", ("C-1632", "HT-10"): "explicit",
+                  ("C-1633", "HT-03"): "explicit", ("C-1633", "HT-10"): "not_applicable",
+                  ("L-TFPIA", "HT-10"): "presumed", ("L-TFPIA", "HT-03"): "material_trigger"}
+        for k, v in expect.items():
+            self.assertEqual(self.cell[k]["strength"], v, k)
+        self.assertIn("303.32", self.cell[("T-303", "HT-03")]["note"])  # 含再用填充物的床垫须挂标签
+
+    def test_review_items(self):
+        c = self.cell
+        self.assertNotIn("帽", c[("T-303", "AC-04")]["note"].split("帽类按")[0])  # 1：帽按 70j(a)(11) 豁免，不写成明文
+        self.assertIn("70j(a)(11)", c[("T-303", "AC-05")]["note"])
+        for k in (("C-1109", "TY-05"), ("C-1109", "AC-04"), ("C-1110", "AC-04")):  # 2、1
+            self.assertEqual((c[k]["strength"], "boundary" in c[k]["markers"]), ("presumed", True), k)
+        self.assertEqual(c[("C-1109", "HT-06")]["strength"], "not_applicable")
+        self.assertEqual([c[("L-TFPIA", s)]["strength"] for s in ("HT-04", "AC-06", "TY-06")],
+                         ["presumed", "unverified", "presumed"])  # 3
+        self.assertEqual([c[("B-102", s)]["strength"] for s in ("HT-03", "HT-04", "HT-10", "AC-06", "TY-06")],
+                         ["presumed"] * 5)  # 6
+        self.assertEqual(c[("L-CPSIA", "AP-01")]["strength"], "not_applicable")  # 7：只改卡上说明
+        self.assertEqual({c[("C-1200", s)]["strength"] for s in ("TY-01", "TY-02", "TY-03", "TY-04")}, {"explicit"})  # 8
+        for s in ("AP-03", "HT-08", "AC-02"):  # 9
+            self.assertIn("15 U.S.C. 1278a", c[("C-1500", s)]["note"])
+            self.assertNotIn("（1500.91(d)(7) 染色纺织品认定）", c[("C-1500", s)]["note"])
+
+    def test_source_version(self):
+        import tomllib
+        src = tomllib.loads((ROOT / "handbook" / "sources.toml").read_text(encoding="utf-8"))
+        self.assertEqual(src["meta"]["source_version"], "handbook-101-v3")
+        self.assertIn("cbp.gov", [h["host"] for h in src["official_hosts"]])
+
 class Keys(unittest.TestCase):
     def test_parse(self):
         self.assertEqual(parse_monitor_keys("15 U.S.C. 1191；16 CFR 1602/1605"), [

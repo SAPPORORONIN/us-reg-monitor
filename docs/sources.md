@@ -34,3 +34,31 @@ FR 2026-23435（R1）：
 ## 没能读到的页面
 
 - eCFR 开发者文档 https://www.ecfr.gov/developers/documentation/api/v1 和 FR 开发者页 https://www.federalregister.gov/reader-aids/developer-resources/rest-api：网页跳转到 unblock.federalregister.gov（人机验证页），本环境不放行。需要确认的是两个接口有没有写明速率限制和使用条款。接口本身实测无需 key、可正常调用。
+
+## 101 原文下载件登记（2026-12-25，仓库主人下载，101 数据小批核对）
+
+下载件不入库，只在这里登记官方网址、取得方式和核对结果。FR 文件是 GPO 发布的文本版（govinfo 同款），网址登记 federalregister.gov 的文件页。
+
+| ID | 原文 | 官方网址 | 取得方式 | 核对了哪些卡 | 结果 |
+|---|---|---|---|---|---|
+| D1 | FR 2024-30826 Certificates of Compliance 终版规则（90 FR 1800，2025-01-08） | https://www.federalregister.gov/d/2024-30826 | 仓库主人下载件 | C-1110 | DATES：一般产品 2026-07-08，FTZ 入境产品 2027-01-08（整份规则）。卡上原写只有电子申报 2027-01-08 起适用，已改 |
+| D2 | FR 2025-18521 技术更正（90 FR 45917，2025-09-24） | https://www.federalregister.gov/d/2025-18521 | 仓库主人下载件 | C-1110 | 一个生效日 2026-07-08，两个适用日，与卡一致 |
+| D3 | FR 2021-26082 民事罚款调整（86 FR 68244，2021-12-01） | https://www.federalregister.gov/d/2021-26082 | 仓库主人下载件 | C-1119 | 120,000 / 17,150,000 美元，2022-01-01 之后，与卡一致 |
+| D4 | FR 2026-24153 民事罚款调整（91 FR 76758，2026-11-27） | https://www.federalregister.gov/d/2026-24153 | 仓库主人下载件 | C-1119、L-CPSA、L-FFA、L-FHSA | 140,000 / 20,350,000 美元，2027-01-01 之后，与卡一致 |
+| D5 | FR 2026-14822 婴儿弹跳椅等旧规则直接终版规则（91 FR 45992，2026-07-22） | https://www.federalregister.gov/d/2026-14822 | 仓库主人下载件 | C-1500 | 原定修改 1500.18(a)(6)、1500.86(a)(4)，不是删除；卡上措辞已改 |
+| D6 | FR 2026-19065 撤回通知（91 FR 58817，2026-09-17） | https://www.federalregister.gov/d/2026-19065 | 仓库主人下载件 | C-1500 | 因重大反对意见撤回，与卡一致 |
+| D7 | FR 2025-19882 PFAS 申报拟议修订（90 FR 50923，2025-11-13） | https://www.federalregister.gov/d/2025-19882 | 仓库主人下载件 | E-705 | 拟议豁免：0.1% 低浓度、进口物品、副产物、杂质、研发、非分离中间体；申报期改为终版生效后第 60 天起三个月。已写进待生效 |
+| D8 | FR 2026-22094 UFLPA 实体清单通知（91 FR 68159，2026-10-29） | https://www.federalregister.gov/d/2026-22094 | 仓库主人下载件 | L-UFLPA | 新增三家基因测序企业到 (ii)，两家同时列入 (v)；与卡一致 |
+| D9 | Pub. L. 110-314 CPSIA 公法原文 | https://www.govinfo.gov/app/details/PLAW-110publ314 | 仓库主人下载件 | L-CPSIA | §239、§103、§106、§108 生效时点与卡上法典条文一致 |
+| D10 | CBP Forced Labor Enforcement Operational Guidance for Importers（Publication No. 5560-0526） | https://www.cbp.gov/document/guides/cbp-forced-labor-enforcement-operational-guidance-importers | 仓库主人下载件；网址经网页检索定位，cbp.gov 本环境被拦 | L-UFLPA、L-1307 | 扣货后期限、可申请的审查和服装追溯资料已写进卡 |
+| D11 | CBP 暂扣令和认定清单 CSV（FY26 October 1） | https://www.cbp.gov/sites/default/files/2025-12/withhold-release-orders-findings-fy26-oct%201.csv | 仓库主人下载件 | L-1307 | 63 条，最新生效日 2025-11-18；纺织相关条目已写进卡 |
+| D12 | CPSC Children's Products 页面 | https://www.cpsc.gov/Business--Manufacturing/Business-Education/Childrens-Products | 仓库主人下载件；网址在线核对标题一致 | C-1200、L-CPSIA | 现行年龄判定指南为工作人员 2020 年 1 月版。cpsc.gov 不在手册白名单，卡上暂不引用 |
+| D13 | CPSC Duty to Report 页面 | https://www.cpsc.gov/Business--Manufacturing/Recall-Guidance/Duty-to-Report-to-the-CPSC-Your-Rights-and-Responsibilities | 同上 | C-1115 | 按法律口径列须报告情形，含其他法律下规则不合规；24 小时、10 个工作日；没有写网上报告方式 |
+| D14 | CPSC eFiling 页面 | https://www.cpsc.gov/eFiling | 同上 | C-1110 | 入口页，没有数据要素 |
+| D15 | CPSC 实验室认可页面 | https://www.cpsc.gov/Business--Manufacturing/Testing-Certification/Lab-Accreditation | 同上 | C-1112 | 入口页，提供已接受检测机构检索；名单本身未核对 |
+| D16 | FTC Clothes Captioning（护理标签业务指南） | https://www.ftc.gov/business-guidance/resources/clothes-captioning-complying-care-labeling-rule | 仓库主人下载件；网址经网页检索定位，ftc.gov 本环境被拦 | T-423 | 适用对象和豁免与卡一致。ftc.gov 不在手册白名单，卡上暂不引用 |
+| D17 | FTC Green Guides 专题页 | https://www.ftc.gov/news-events/topics/truth-advertising/green-guides | 同上 | T-260 | 页面列出的 FR 文件最新为 2012-10-11，看不出审查结论 |
+| D18 | FTC Complying with the Made in USA Standard | https://www.ftc.gov/business-guidance/resources/complying-made-usa-standard | 同上 | T-323、L-FTC5 | 「all or virtually all」的解释；纺织、羊毛、毛皮产品另有法律要求披露美国成分 |
+
+仍缺：FTC 纺织品和羊毛标签业务指南《Threading Your Way》及问答（L-TFPIA、T-303 的床垫护垫 pads 范围、背带是否属服装）；CPSC eFiling 文件库（PGA Message Set）；CPSC 年龄判定指南原文；FTC 美国原产宣称执法政策声明；DHS 四份 UFLPA 执法战略 PDF 正文。
+
