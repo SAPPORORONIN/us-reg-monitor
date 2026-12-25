@@ -3,7 +3,9 @@
   run [--sources fr,ecfr]          fetch, write records/events/health, rebuild calendar; exit 2 if any source is unhealthy
   calendar                          rebuild calendar/upcoming.json and .ics from stored data
   publish                           open/update GitHub issues (only with ISSUES_ENABLED=true), else write previews
-  check-config [--online]           validate scope config; --online also checks every CFR part exists in eCFR
+  check-config [--online]           validate scope config and the 101 handbook data (handbook/); --online also checks
+                                    every CFR part exists in eCFR
+  check-handbook                    validate the 101 handbook data only (also part of check-config) and print its size
   site [--out site] [--check]       build the static dashboard from data/ (no network); --check runs the self-check
 """
 from __future__ import annotations
@@ -83,6 +85,9 @@ def check_config(online: bool) -> list[str]:
         scope = load_scope()
     except ConfigError as exc:
         return [str(exc)]
+    # 101 handbook data (handbook/): schema, references, counts, link whitelist, monitor status vs this scope
+    from .handbook.validate import validate as validate_handbook
+    problems += [f"101 手册：{p}" for p in validate_handbook(scope=scope)]
     if online:
         http = HttpClient()
         titles = http.get_json(f"{scope.sources['ecfr']['base_url']}/titles.json")
@@ -133,6 +138,7 @@ def main(argv: list[str] | None = None) -> int:
     st.add_argument("--commit", default=None, help="构建所用的提交号（写进 data/build.json）")
     st.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY") or "SAPPORORONIN/us-reg-monitor")
     st.add_argument("--check", action="store_true", help="构建后跑自检（链接白名单、无外部资源、内部链接、无 consumer_contact）")
+    sub.add_parser("check-handbook", help="只校验 101 手册数据（handbook/），并打印规模")
     c = sub.add_parser("check-config")
     c.add_argument("--online", action="store_true")
     args = ap.parse_args(argv)
@@ -197,6 +203,16 @@ def main(argv: list[str] | None = None) -> int:
                 return 1
             print("看板自检通过")
         return 0
+    if args.cmd == "check-handbook":
+        from .handbook.data import load_handbook
+        from .handbook.validate import stats, validate
+        hb = load_handbook()
+        problems = validate(hb)
+        print("101 手册规模：" + json.dumps(stats(hb), ensure_ascii=False, sort_keys=True))
+        for pr in problems:
+            print("101 手册问题：" + pr)
+        print("101 手册数据校验通过" if not problems else f"{len(problems)} 个问题")
+        return 0 if not problems else 1
     if args.cmd == "check-config":
         problems = check_config(args.online)
         for pr in problems:

@@ -70,6 +70,15 @@ class Workflows(unittest.TestCase):
         s = (WF / "ci.yml").read_text(encoding="utf-8")
         self.assertIn("python -m monitor site --out site --check", s)
 
+    def test_handbook_validated_in_ci_and_before_publishing(self):
+        """101 手册（2026-12-25）：CI 每次推送都校验 handbook/；发布前也校验并跑手册测试，坏数据不上线。"""
+        ci = (WF / "ci.yml").read_text(encoding="utf-8")
+        self.assertIn("python -m monitor check-handbook", ci)
+        pages = (WF / "pages.yml").read_text(encoding="utf-8")
+        self.assertIn("python -m monitor check-handbook", pages)
+        self.assertIn("tests.test_handbook_data tests.test_handbook_validate", pages)
+        self.assertLess(pages.index("check-handbook"), pages.index("upload-pages-artifact"))
+
 
 if __name__ == "__main__":
     unittest.main()
