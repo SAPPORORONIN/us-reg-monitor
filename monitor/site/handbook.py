@@ -79,7 +79,7 @@ def handbook_view(hb: Handbook, flags: dict, records: dict) -> dict:
         "meta": dict(hb.sources.get("meta", {})), "categories": hb.categories, "subcategories": hb.subcategories,
         "materials": hb.materials, "regs": regs, "reg_by_id": {r["id"]: r for r in regs}, "cat_of": cat_of,
         "material_links": hb.material_links, "california": hb.california.get("laws", []),
-        "deep": hb.deep_handbooks(), "flag_summary": flag_summary(flags), "by_record": by_record,
+        "flag_summary": flag_summary(flags), "by_record": by_record,
         "cfr_cards": cfr_cards,
         "filled": [r["id"] for r in regs if r["card"]],
         "counts": {"cells": Counter(c["strength"] for c in hb.matrix), "status": Counter(r["monitor_status"] for r in hb.regs),
@@ -125,14 +125,6 @@ def reg_link(reg: dict, up: str, *, name=True) -> str:
     e = _r().e
     text = f'{reg["id"]} {reg["name"]}' if name else reg["id"]
     return f'<a href="{up}{e(reg["page"])}">{e(text)}</a>'
-
-
-def deep_link(ref: str, view: dict, model: dict) -> str:
-    r = _r()
-    d = view["deep"].get(ref)
-    if not d:
-        return r.e(ref)
-    return r.link(d["url"], d["name"], model["meta"]["repo"]) or r.e(d["name"])
 
 
 def legend() -> str:
@@ -327,15 +319,12 @@ def page_reg(model: dict, reg: dict) -> str:
     r, view = _r(), model["handbook"]
     e, repo = r.e, model["meta"]["repo"]
     up = "../../"
-    deep = deep_link(reg["deep_handbook"], view, model) if reg["deep_handbook"] else ""
     facts = [("引用", e(reg["citation"])), ("主管机构", e(reg["agency"])), ("层级", e(reg["level"])),
              ("层", e(LAYERS[reg["layer"]])), ("核心义务（一句话）", e(reg["core_obligation"])),
              ("官方原文", "<br>".join(r.link(u, u, repo) or e(u) for u in [reg["official_url"]] + reg["other_official_urls"])),
              ("证据", e(reg["evidence"]))]
     if reg["state_members"]:
         facts.append(("成员州（州层不完整）", e(reg["state_members"])))
-    if deep:
-        facts.append(("深度手册", deep + ' <span class="muted">（仓库首页；101 自成完整，暂不逐章对链）</span>'))
     facts_html = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in facts)
     keys = "".join(f"<li>{e(x)}</li>" for x in reg["key_labels"])
     gap = f'<p>扩监测需要什么：{e(reg["monitor_gap_need"])}（扩不扩等批准，见<a href="../gaps.html">缺口表</a>）</p>' if reg["monitor_gap_need"] else ""

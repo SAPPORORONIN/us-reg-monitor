@@ -90,6 +90,12 @@ class HandbookPages(unittest.TestCase):
         self.assertEqual(body.count('class="st st-not_applicable"'), 1)
         self.assertNotIn("github.com", body)
 
+    def test_no_deep_handbook_link_anywhere(self):
+        text = "\n".join(p.read_text(encoding="utf-8") for p in (self.out / "handbook").rglob("*.html"))
+        for d in self.hb.deep_handbooks().values():
+            self.assertNotIn(d["url"], text)
+        self.assertNotIn("<th>深度手册</th>", text)
+
     def test_unfilled_card_says_so(self):
         card = self.page("handbook/reg/S-P65.html")
         self.assertIn("本卡正文还没有填，排在后续批次", card)
@@ -139,8 +145,8 @@ class HandbookPages(unittest.TestCase):
         self.assertEqual(safe_url("https://www.revisor.mn.gov/statutes/cite/325F.071"), "https://www.revisor.mn.gov/statutes/cite/325F.071")
         self.assertIsNone(safe_url("https://www.example-lawfirm.com/pfas"))
         self.assertIsNone(safe_url("https://github.com/SAPPORORONIN/some-other-repo"))
-        for d in self.hb.deep_handbooks().values():
-            self.assertEqual(safe_url(d["url"]), d["url"])
+        for d in self.hb.deep_handbooks().values():  # 101 自成完整，暂不对链: never linked, not on the whitelist
+            self.assertIsNone(safe_url(d["url"]))
         text = "\n".join(p.read_text(encoding="utf-8") for p in (self.out / "handbook").rglob("*.html"))
         for href in re.findall(r'href="(https?://[^"]+)"', text):
             self.assertIsNotNone(safe_url(href.replace("&amp;", "&")), href)

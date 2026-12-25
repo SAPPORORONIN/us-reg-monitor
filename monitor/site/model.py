@@ -65,21 +65,18 @@ def current_wording(text):
 
 
 @functools.lru_cache(maxsize=None)
-def _handbook_links() -> tuple[tuple[str, ...], frozenset[str]]:
-    """101 handbook: official hosts and deep handbook URLs listed in handbook/sources.toml (validated: .gov hosts only,
-    deep handbooks only the owner's GitHub repositories)."""
+def _handbook_links() -> tuple[str, ...]:
+    """101 handbook: official hosts listed in handbook/sources.toml (validated: .gov hosts only). Deep handbooks are
+    not linked from any page (JAX 2026-12-25: 101 自成完整，暂不对链), so their URLs are not on the whitelist."""
     try:
         src = tomllib.loads((ROOT / "handbook" / "sources.toml").read_text(encoding="utf-8"))
     except FileNotFoundError:
-        return (), frozenset()
-    hosts = tuple(str(h["host"]).lower() for h in src.get("official_hosts", []) if str(h.get("host", "")).endswith(".gov"))
-    deep = frozenset(str(d["url"]) for d in src.get("deep_handbooks", [])
-                     if re.fullmatch(r"https://github\.com/SAPPORORONIN/[A-Za-z0-9._-]+", str(d.get("url", ""))))
-    return hosts, deep
+        return ()
+    return tuple(str(h["host"]).lower() for h in src.get("official_hosts", []) if str(h.get("host", "")).endswith(".gov"))
 
 
 def safe_url(url: str | None, repo: str = DEFAULT_REPO) -> str | None:
-    """https and an official host (or this repository's issues, or a 101 handbook host / deep handbook), else None."""
+    """https and an official host (or this repository's issues, or a 101 handbook host), else None."""
     if not url or not isinstance(url, str):
         return None
     try:
@@ -89,10 +86,8 @@ def safe_url(url: str | None, repo: str = DEFAULT_REPO) -> str | None:
     host = (p.hostname or "").lower()
     if p.scheme != "https" or p.username or p.password or p.port:
         return None
-    hb_hosts, hb_deep = _handbook_links()
+    hb_hosts = _handbook_links()
     if any(host == h or host.endswith("." + h) for h in ALLOWED_HOSTS + hb_hosts):
-        return url
-    if url in hb_deep:
         return url
     if host == "github.com" and not p.fragment:
         if re.fullmatch(rf"/{re.escape(repo)}/issues/\d+", p.path, re.I) and not p.query:
