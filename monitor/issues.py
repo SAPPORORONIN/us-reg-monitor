@@ -12,7 +12,7 @@ import re
 import urllib.request
 from pathlib import Path
 
-from .fr_rules import SHORT_TAG
+from .fr_rules import SHORT_TAG, WITHDRAWAL_TYPES
 from .status import STATUS_ZH, fr_status, link_dfr_actions
 from .store import Store
 from .util import append_jsonl, iso, parse_date, read_json, read_jsonl, safe_name, utcnow
@@ -35,6 +35,14 @@ TYPE_LABEL = {"fr.direct_final_rule": "type:dfr", "fr.dfr_withdrawal": "type:dfr
 LABEL_COLORS = {"src": "1d76db", "type": "5319e7", "cat": "0e8a16", "sev": "b60205", "jur": "fbca04", "monitor": "ededed",
                 "health": "d93f0b"}
 PUBLISH_WINDOW_DAYS = 14
+AUTOCLOSE_MARKER = "<!-- autoclose: {} {} -->"
+AUTOCLOSE_PREFIX = "<!-- autoclose: "
+# Rule types whose effective_on is the date the rule itself takes effect (a delay notice's effective_on is not).
+CLOSE_ON_EFFECTIVE_TYPES = {"fr.final_rule", "fr.interim_final_rule", "fr.direct_final_rule", "fr.dfr_confirmation"}
+# A later document on the same docket that makes the stored effective date or the rule's fate uncertain.
+CLOSE_BLOCKING_TYPES = {"fr.effective_date_delay", "fr.rule_withdrawal", "fr.dfr_withdrawal", "fr.comment_period_change"}
+# eCFR alerts about a rule that a person should look at before its issue goes away.
+CLOSE_BLOCKING_ECFR = {"ecfr.expected_change_missing", "ecfr.pending_amendment_removed"}
 
 
 # ---------------- rendering ----------------
@@ -191,6 +199,85 @@ def live_records(store: Store, today: dt.date) -> set[str]:
     return live
 
 
+def close_candidates(store: Store, today: dt.date) -> dict[str, dict]:
+    """FR rule records whose monitoring issue can be closed, with the reason and the official basis.
+
+    withdrawn: a withdrawal document on the same docket has been published (the DFR link of status.py).
+    in_effect: the effective date has passed (today is after it) and nothing is pending:
+      - no other key date (comment deadline, DFR deadline, IBR approval) is today or later;
+      - no later delay / withdrawal / comment-period document on the same docket;
+      - no eCFR "expected change missing" or "pending amendment removed" alert for the rule;
+      - for every CFR part of the rule that eCFR is tracked for, a section has a version dated on the effective date
+        (eCFR has caught up and the text really changed that day).
+    Anything else (proposed rules, notices, recalls, eCFR-only issues) is never closed automatically."""
+    fr = list(store.iter_latest("federal_register"))
+    links = link_dfr_actions(fr)
+    ecfr_dates: dict[tuple[int, str], set[str]] = {}
+    for rec in store.iter_latest("ecfr"):
+        f = rec["fields"]
+        ecfr_dates.setdefault((int(f["title"]), str(f["part"])), set()).update(f.get("version_dates") or [])
+    blocked_by_ecfr = set()
+    for ev in store.iter_events():
+        if ev["event_type"] in CLOSE_BLOCKING_ECFR:
+            blocked_by_ecfr.add(ev["record_id"])
+            blocked_by_ecfr.update(ev.get("related") or [])
+    by_docket: dict[str, list[dict]] = {}
+    for rec in fr:
+        for d in rec["fields"].get("docket_ids") or []:
+            by_docket.setdefault(d, []).append(rec)
+    out: dict[str, dict] = {}
+    for rec in fr:
+        rid, f = rec["record_id"], rec["fields"]
+        status = fr_status(f, today, links.get(rid))
+        if status == "dfr_withdrawn":
+            basis = [o["fields"] for o in links.get(rid, []) if o["fields"].get("event_type") in WITHDRAWAL_TYPES]
+            out[rid] = {"reason": "withdrawn", "status": status, "withdrawals": [
+                {k: b.get(k) for k in ("document_number", "action", "publication_date", "citation", "html_url")} for b in basis]}
+            continue
+        eff = parse_date(f.get("effective_on"))
+        if f.get("event_type") not in CLOSE_ON_EFFECTIVE_TYPES or not eff or today <= eff:
+            continue
+        if status not in ("in_effect", "dfr_confirmed"):
+            continue
+        others = [f.get("comments_close_on"), (f.get("dfr_withdrawal_deadline") or {}).get("value"), f.get("ibr_approval")]
+        if any((parse_date(d) or dt.date.min) >= today for d in others):
+            continue
+        pub = f.get("publication_date") or ""
+        later = [o for d in f.get("docket_ids") or [] for o in by_docket.get(d, [])
+                 if o["record_id"] != rid and o["fields"].get("event_type") in CLOSE_BLOCKING_TYPES
+                 and (o["fields"].get("publication_date") or "") >= pub]
+        if later or rid in blocked_by_ecfr:
+            continue
+        tracked = [(t, p) for t, p in f.get("cfr_refs") or [] if (int(t), str(p)) in ecfr_dates]
+        if any(eff.isoformat() not in ecfr_dates[(int(t), str(p))] for t, p in tracked):
+            continue
+        out[rid] = {"reason": "in_effect", "status": status, "effective": eff.isoformat(),
+                    "document_number": f.get("document_number"), "citation": f.get("citation"),
+                    "html_url": f.get("html_url"), "ecfr_confirmed": [f"{t} CFR {p}" for t, p in tracked],
+                    "cfr": [f"{t} CFR {p}" for t, p in f.get("cfr_refs") or []]}
+    return out
+
+
+def close_comment(record_id: str, c: dict) -> str:
+    if c["reason"] == "withdrawn":
+        lines = ["🔒 **自动关闭：规则已撤回。**", "", "依据（FR 已发布的撤回文件）："]
+        for w in c["withdrawals"]:
+            lines.append(f"- FR {w['document_number']}（{w.get('action') or '—'}，{w.get('publication_date')} 发布"
+                         + (f"，{w['citation']}" if w.get("citation") else "") + "）" + (f" {w['html_url']}" if w.get("html_url") else ""))
+    else:
+        lines = [f"🔒 **自动关闭：规则已于 {c['effective']} 生效，没有待确认事项。**", "",
+                 f"- 生效日：{c['effective']}（出处：FR {c['document_number']} 的 `effective_on`"
+                 + (f"，{c['citation']}" if c.get("citation") else "") + "）" + (f" {c['html_url']}" if c.get("html_url") else "")]
+        if c["ecfr_confirmed"]:
+            lines.append(f"- eCFR 已有 {c['effective']} 的新版本：{'、'.join(c['ecfr_confirmed'])}")
+        else:
+            lines.append(f"- 本规则涉及的 CFR 部分（{'、'.join(c['cfr']) or '无'}）不在 eCFR 监测范围内，只按日期判断")
+        lines.append("- 其他关键日期都已过去；同案卷没有后续的推迟生效、撤回或意见期变更文件；没有 eCFR 意外提醒")
+    lines += ["", "以后这条记录如有 P1 跟进，会自动重开本 issue；重开后不会再自动关闭，请人工处理。", "",
+              AUTOCLOSE_MARKER.format(record_id, c["reason"])]
+    return "\n".join(lines)
+
+
 def _reminder_still_due(ev: dict, cal: dict, today: dt.date) -> dict | None:
     """A reminder is sent only if its date is still in the current calendar and not past; days are recomputed now."""
     r = ev.get("reminder") or {}
@@ -324,7 +411,16 @@ def publish(store: Store, cal: dict, today: dt.date, health: dict | None, *, cli
                 (preview_dir / f"{safe_name(ev['event_id'])}.md").write_text(text + "\n", encoding="utf-8")
             if health is not None:
                 (preview_dir / "health.md").write_text(health_body(health) + "\n", encoding="utf-8")
-        return [{"kind": a["kind"], "event_id": a["event"]["event_id"], "record_id": a["record_id"], "dry_run": True} for a in actions]
+        out = [{"kind": a["kind"], "event_id": a["event"]["event_id"], "record_id": a["record_id"], "dry_run": True} for a in actions]
+        # issues that would be auto-closed: candidates whose record has an issue according to the outbox
+        with_issue = _records_with_issue(store)
+        for rid, c in close_candidates(store, today).items():
+            if rid not in with_issue:
+                continue
+            if preview_dir:
+                (preview_dir / f"close-{safe_name(rid)}.md").write_text(f"# 自动关闭 → {rid}\n\n{close_comment(rid, c)}\n", encoding="utf-8")
+            out.append({"kind": "close", "record_id": rid, "reason": c["reason"], "issue": with_issue[rid], "dry_run": True})
+        return out
     issues = client.find_issues()
     if health is not None:
         try:
@@ -345,6 +441,48 @@ def publish(store: Store, cal: dict, today: dt.date, health: dict | None, *, cli
             continue
         if row:
             log.append(row)
+    # auto-close (L5) after the follow-ups went out, so the last comments explain what happened before the close
+    unsettled = {r.get("record_id") for r in log if "error" in r or r.get("action") == "waiting_for_issue"}
+    log += auto_close(client, store, issues, comments_cache, today, skip=unsettled)
+    return log
+
+
+def _records_with_issue(store: Store) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for r in read_jsonl(store.root / "outbox" / "published.jsonl"):
+        if r.get("action") == "create" and r.get("issue"):
+            out.setdefault(r.get("record_id") or r["event_id"].split("/")[0], r["issue"])
+    return out
+
+
+def auto_close(client, store: Store, issues: dict, comments_cache: dict, today: dt.date, *, skip=frozenset()) -> list[dict]:
+    """Close the open monitoring issue of every record in close_candidates(), with a comment giving the reason.
+
+    Only issues found by their record marker are touched (the health issue and issues people opened have none).
+    An issue that was auto-closed before and has been reopened (by a P1 follow-up or by a person) is left alone.
+    A record whose follow-up failed to post in this run waits for the next run."""
+    log = []
+    for rid, c in close_candidates(store, today).items():
+        it = issues.get(rid)
+        if not it or rid == "__health__" or it.get("state") != "open" or rid in skip:
+            continue
+        try:
+            number = it["number"]
+            if number not in comments_cache:
+                comments_cache[number] = "\n".join(cm.get("body") or "" for cm in client.list_comments(number))
+            if AUTOCLOSE_PREFIX in comments_cache[number] or AUTOCLOSE_PREFIX in (it.get("body") or ""):
+                continue
+            body = close_comment(rid, c)
+            client.comment(number, body)
+            comments_cache[number] += "\n" + body
+            client.set_state(number, "closed")
+            it["state"] = "closed"
+        except Exception as exc:  # noqa: BLE001 - one failing close must not stop the others
+            log.append({"record_id": rid, "action": "auto_close", "error": f"{type(exc).__name__}: {exc}"[:500]})
+            continue
+        row = {"action": "auto_close", "record_id": rid, "issue": number, "reason": c["reason"], "at": iso(utcnow())}
+        append_jsonl(store.root / "outbox" / "closed.jsonl", [row])
+        log.append(row)
     return log
 
 
@@ -357,7 +495,8 @@ def _apply(client, store: Store, issues: dict, comments_cache: dict, a: dict) ->
         if number not in comments_cache:
             comments_cache[number] = "\n".join(c.get("body") or "" for c in client.list_comments(number))
         if marker in (existing.get("body") or "") or marker in comments_cache[number]:
-            row = {"event_id": ev["event_id"], "action": "already_published", "issue": number, "at": iso(utcnow())}
+            row = {"event_id": ev["event_id"], "action": "already_published", "issue": number, "record_id": a["record_id"],
+                   "at": iso(utcnow())}
         else:
             body = comment_body(ev)
             client.comment(number, body)
@@ -365,7 +504,7 @@ def _apply(client, store: Store, issues: dict, comments_cache: dict, a: dict) ->
             if existing.get("state") == "closed" and ev["severity"] == "P1":
                 client.set_state(number, "open")
                 existing["state"] = "open"
-            row = {"event_id": ev["event_id"], "action": "comment", "issue": number, "at": iso(utcnow())}
+            row = {"event_id": ev["event_id"], "action": "comment", "issue": number, "record_id": a["record_id"], "at": iso(utcnow())}
     else:
         if a["kind"] == "comment" and ev["severity"] != "P1":
             # A P2 follow-up (e.g. eCFR confirming a rule) waits for its record's issue instead of opening one.
@@ -375,7 +514,8 @@ def _apply(client, store: Store, issues: dict, comments_cache: dict, a: dict) ->
         created = client.create_issue(issue_title(ev), issue_body(ev, a["calendar"], a["record_id"]), labels(ev))
         issues[a["record_id"]] = created
         comments_cache[created["number"]] = ""
-        row = {"event_id": ev["event_id"], "action": "create", "issue": created["number"], "at": iso(utcnow())}
+        row = {"event_id": ev["event_id"], "action": "create", "issue": created["number"], "record_id": a["record_id"],
+               "at": iso(utcnow())}
     append_jsonl(store.root / "outbox" / "published.jsonl", [row])
     return row
 
