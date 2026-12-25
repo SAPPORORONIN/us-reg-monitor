@@ -104,7 +104,7 @@ class HandbookPages(unittest.TestCase):
         ap = self.page("handbook/AP.html")
         self.assertIn('id="quickref"', ap)
         self.assertIn('id="misclass"', ap)
-        self.assertIn("本页来源登记（8 条）", ap)
+        self.assertIn("本页来源登记（9 条）", ap)
         self.assertIn("儿童浴袍当家居服或普通服装", ap)
         self.assertNotIn("第二步填（如成人/儿童边界", ap)
         # the strength column comes from the matrix: AP-05 lists C-SLEEP under 明, never as text from the page file

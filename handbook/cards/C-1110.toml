@@ -77,6 +77,11 @@ kind = "记录"
 text = "出证人须保存成品证书及支撑记录至少 5 年（自证书创建日起）：GCC 依据的检测结果；CPC 依据的 16 CFR 1107.26 记录；依赖零部件或他人检测时 16 CFR 1109.5(g)、(j) 规定的文件。证书可附网址，提供支撑记录的电子访问。"
 sources = ["S1"]
 
+[[points]]
+kind = "认证"
+text = "成人服装的执法裁量：全部用 16 CFR 1610.1(d) 免检织物制成的成人服装，CPSC 自 2016-03-25 起不因未出具一般合规证书追究（FR 2016-04533，只管证书，产品仍须符合易燃性要求，不符合免检条件的仍要出证书）。本部分 2025 年最终规则序言写明这类受执法裁量的产品不需要证书，也不须提交 Disclaimer Message Set，列检测豁免的要求不适用于它（90 FR 1826）。"
+sources = ["S3", "S8"]
+
 [[pending]]
 stage = "published"
 text = "已发布，2027-01-08 起适用：从对外贸易区（FTZ）进入消费或仓储的成品，整份最终规则（含电子申报证书数据）自 2027-01-08 起适用；其余受管产品 2026-07-08 起适用（FR 文件 2024-30826 的 DATES 段及 2025-18521 技术更正原文）。现行条文 1110.13(a)(1) 已含 FTZ 字样。"
@@ -116,7 +121,7 @@ url = "https://www.federalregister.gov/d/2024-30826"
 accessed = "2026-12-25"
 kind = "FR 原文"
 channel = "仓库主人下载件"
-note = "仓库主人 2026-12-25 下载的 FR 文本版（GPO 发布）全文已读：DATES 段原文为一般产品 2026-07-08 生效，从对外贸易区（FTZ）进入消费或仓储的产品 2027-01-08 生效；docket CPSC-2013-0017。"
+note = "仓库主人 2026-12-25 下载的 FR 文本版（GPO 发布）全文已读：DATES 段原文为一般产品 2026-07-08 生效，从对外贸易区（FTZ）进入消费或仓储的产品 2027-01-08 生效；docket CPSC-2013-0017；90 FR 1826 写明受执法裁量的产品（如依据 1610.1(d) 的成人服装）不需要证书，列检测豁免的要求不适用于成人服装的执法裁量；第 V.F 节和对意见 29 的答复：不需要证书的产品不要求提交 Disclaimer Message Set。"
 
 [[sources]]
 id = "S4"
@@ -153,3 +158,12 @@ accessed = "2026-12-25"
 kind = "机构官网"
 channel = "仓库主人下载件"
 note = "仓库主人 2026-12-25 下载的页面打印件已读；网址在线打开核对，页面标题与下载件一致。页面是 CPSC 工作人员说明，证据强度为中。"
+
+[[sources]]
+id = "S8"
+title = "CPSC：Statement of Policy on Enforcement Discretion Regarding General Conformity Certificates for Adult Wearing Apparel Exempt From Testing（FR 2016-04533，81 FR 12587，2016-03-10）"
+url = "https://www.federalregister.gov/d/2016-04533"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 下载的 FR 文本版（GPO 发布）全文已读：D 节政策声明（2016-03-25 起不追究 1610.1(d) 免检成人服装未出一般合规证书），E 节适用限制。"
