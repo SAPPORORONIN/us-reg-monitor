@@ -230,7 +230,8 @@ def close_candidates(store: Store, today: dt.date) -> dict[str, dict]:
         rid, f = rec["record_id"], rec["fields"]
         status = fr_status(f, today, links.get(rid))
         if status == "dfr_withdrawn":
-            basis = [o["fields"] for o in links.get(rid, []) if o["fields"].get("event_type") in WITHDRAWAL_TYPES]
+            basis = [o["fields"] for o in links.get(rid, []) if o["fields"].get("event_type") in WITHDRAWAL_TYPES
+                     and o.get("link") == "cited"]
             out[rid] = {"reason": "withdrawn", "status": status, "withdrawals": [
                 {k: b.get(k) for k in ("document_number", "action", "publication_date", "citation", "html_url")} for b in basis]}
             continue

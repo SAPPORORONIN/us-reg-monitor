@@ -353,7 +353,8 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
     # 7) a withdrawal / confirmation updates the DFR it refers to
     for dfr_id, acts in links.items():
         for act in acts:
-            ev_id = f"{dfr_id}/status:{act['fields']['event_type'].split('.')[-1]}:{act['fields']['document_number']}"
+            suffix = "" if act.get("link", "cited") == "cited" else "-unconfirmed"
+            ev_id = f"{dfr_id}/status:{act['fields']['event_type'].split('.')[-1]}{suffix}:{act['fields']['document_number']}"
             if store.has_event(ev_id) or any(e["event_id"] == ev_id for e in events):
                 continue
             try:
@@ -367,6 +368,9 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
                             "status": fr_status(dfr_fields, today, acts)})
             base_ev["notes"] = base_ev.get("notes", []) + [
                 f"相关文件 {act['fields']['document_number']}（{act['fields'].get('action')}，{act['fields'].get('publication_date')}）"]
+            if suffix:
+                base_ev["notes"].append(f"同案卷的撤回文件 {act['fields']['document_number']} 的 dates 和 abstract 都没有引用本 DFR"
+                                        "（FR 卷页或文件号），不算撤回、不自动关闭，请人工核对它撤回的是哪份规则")
             events.append(base_ev)
     result.events = store.add_events(events)
     for res in to_commit:
