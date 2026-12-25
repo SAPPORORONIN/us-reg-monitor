@@ -86,7 +86,7 @@ class AcceptanceA(unittest.TestCase):
             # comments_close_on equals the DFR deadline: merged into one entry with a note
             self.assertTrue(any(e["note"] for e in cal["upcoming"] if e["kind"] == "dfr_withdrawal_deadline"))
             rem = cal_mod.reminder_events(store, cal)
-            self.assertEqual([r["event_id"] for r in rem], ["fr:2026-23435/reminder:dfr_withdrawal_deadline:T-30"])
+            self.assertEqual([r["event_id"] for r in rem], ["fr:2026-23435/reminder:dfr_withdrawal_deadline:2026-12-18:T-30"])  # ID carries the date (第 3 步 3.4)
 
     def test_a_withdrawal_is_linked(self):
         # Real CPSC pair: DFR 2026-14822 (2026-07-22) withdrawn by 2026-19065 (2026-09-17), docket CPSC-2026-0298.

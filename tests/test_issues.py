@@ -4,43 +4,14 @@ import unittest
 from monitor import calendar as cal_mod
 from monitor.adapters import federal_register
 from monitor.config import load_scope
-from monitor.issues import HEALTH_MARKER, _MARKER_RE, health_state, publish
+from monitor.issues import health_state, publish
 from monitor.util import utcnow
 from monitor.store import Store
 from monitor.util import today
 
-from .helpers import FakeHttp, TempEnv, fr_routes, fr_search_row
+from .helpers import FakeGitHub, FakeHttp, TempEnv, fr_routes, fr_search_row
 
 SCOPE = load_scope()
-
-
-class FakeGitHub:
-    def __init__(self):
-        self.issues, self.comments, self.labels = {}, [], set()
-
-    def find_issues(self):
-        out = {}
-        for it in self.issues.values():
-            m = _MARKER_RE.search(it["body"])
-            if m:
-                out[m.group(1)] = it
-            if HEALTH_MARKER in it["body"]:
-                out["__health__"] = it
-        return out
-
-    def ensure_labels(self, names):
-        self.labels |= set(names)
-
-    def create_issue(self, title, body, labels):
-        n = len(self.issues) + 1
-        self.issues[n] = {"number": n, "title": title, "body": body, "labels": labels, "state": "open"}
-        return self.issues[n]
-
-    def comment(self, number, body):
-        self.comments.append((number, body))
-
-    def set_state(self, number, state):
-        self.issues[number]["state"] = state
 
 
 def health_row(ok, source="federal_register", run_id="2026-12-25T01:00:00Z-fr"):

@@ -10,6 +10,7 @@ from pathlib import Path
 
 from monitor.adapters.federal_register import API_FIELDS
 from monitor.http import CallLog, FetchError
+from monitor.issues import HEALTH_MARKER, _MARKER_RE
 
 FIX = Path(__file__).parent / "fixtures"
 
@@ -172,5 +173,42 @@ def scope_with_canary(date: str):
     s = load_scope()
     s.sources["ecfr"]["canary"]["expect_version_date"] = date
     return s
+
+
+
+
+# ---------- GitHub ----------
+class FakeGitHub:
+    """In-memory stand-in for monitor.issues.GitHub (no network)."""
+
+    def __init__(self):
+        self.issues, self.comments, self.labels = {}, [], set()
+
+    def find_issues(self):
+        out = {}
+        for it in self.issues.values():
+            m = _MARKER_RE.search(it["body"])
+            if m:
+                out[m.group(1)] = it
+            if HEALTH_MARKER in it["body"]:
+                out["__health__"] = it
+        return out
+
+    def ensure_labels(self, names):
+        self.labels |= set(names)
+
+    def create_issue(self, title, body, labels):
+        n = len(self.issues) + 1
+        self.issues[n] = {"number": n, "title": title, "body": body, "labels": labels, "state": "open"}
+        return self.issues[n]
+
+    def comment(self, number, body):
+        self.comments.append((number, body))
+
+    def list_comments(self, number):
+        return [{"body": b} for n, b in self.comments if n == number]
+
+    def set_state(self, number, state):
+        self.issues[number]["state"] = state
 
 

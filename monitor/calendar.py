@@ -132,7 +132,8 @@ def reminder_events(store: Store, cal: dict) -> list[dict]:
         if not reached:
             continue
         n = min(reached)
-        eid = f"{e['record_id']}/reminder:{e['kind']}:T-{n}"
+        # the date is part of the ID: when a date moves, the new date gets its own T-30/T-7/T-1 reminders
+        eid = f"{e['record_id']}/reminder:{e['kind']}:{e['date']}:T-{n}"
         if store.has_event(eid):
             continue
         out.append(make_event(

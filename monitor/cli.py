@@ -21,7 +21,7 @@ from .config import ROOT, ConfigError, load_scope
 from .http import HttpClient
 from .issues import client_from_env, health_state, publish
 from .store import Store
-from .util import iso, read_json, today as today_fn, utcnow
+from .util import iso, today as today_fn, utcnow
 
 ADAPTERS = {"fr": federal_register, "ecfr": ecfr, "recall": cpsc_recall}
 
@@ -50,6 +50,14 @@ def run_sources(names: list[str], *, data_dir: Path, calendar_dir: Path, scope=N
     store.add_events(cal_mod.reminder_events(store, cal))
     cal_mod.write(cal, calendar_dir)
     return rows, results
+
+
+def refresh_calendar(store: Store, cal_dir: Path) -> dict:
+    """Rebuild the calendar from stored records, add any due reminder events, and write the files."""
+    cal = cal_mod.build(store, today_fn())
+    store.add_events(cal_mod.reminder_events(store, cal))
+    cal_mod.write(cal, cal_dir)
+    return cal
 
 
 def check_config(online: bool) -> list[str]:
@@ -115,13 +123,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if all(r["ok"] for r in rows) else 2
     if args.cmd == "calendar":
         store = Store(data_dir)
-        cal = cal_mod.build(store, today_fn())
-        cal_mod.write(cal, cal_dir)
+        cal = refresh_calendar(store, cal_dir)
         print(f"upcoming {len(cal['upcoming'])}, past-deadline {len(cal['past_deadline_unconfirmed'])}")
         return 0
     if args.cmd == "publish":
         store = Store(data_dir)
-        cal = read_json(cal_dir / "upcoming.json") or cal_mod.build(store, today_fn())
+        # never trust calendar/upcoming.json here: a run that crashed half-way may have left an old one
+        cal = refresh_calendar(store, cal_dir)
         health = health_state(store, utcnow(), args.max_age_minutes)
         client = client_from_env()
         log = publish(store, cal, today_fn(), health, client=client,
