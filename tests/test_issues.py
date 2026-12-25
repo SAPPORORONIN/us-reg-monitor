@@ -73,7 +73,7 @@ class Publishing(unittest.TestCase):
             publish(store, cal, today(), record_run(store, [health_row(True)]), client=gh)
             self.assertEqual(gh.issues[1]["state"], "closed")
 
-    def test_ecfr_failure_keeps_issue_open_when_fr_and_recall_recover(self):
+    def test_ecfr_failure_keeps_issue_open_when_fr_recovers(self):
         with TempEnv("2026-12-25T01:40:00Z") as tmp:
             store = Store(tmp / "data")
             gh = FakeGitHub()
@@ -81,12 +81,11 @@ class Publishing(unittest.TestCase):
             # 01:37 eCFR run fails (eCFR runs once a day)
             publish(store, cal, today(), record_run(store, [health_row(False, "ecfr", "2026-12-25T01:37:00Z-ecfr")]), client=gh)
             self.assertEqual(gh.issues[1]["state"], "open")
-            # 12:17 FR + recall run passes: the issue must stay open and say eCFR has not recovered
+            # 12:17 FR run passes: the issue must stay open and say eCFR has not recovered
             env_now = "2026-12-25T12:20:00Z"
             import os
             os.environ["MONITOR_NOW"] = env_now
-            health = record_run(store, [health_row(True, "federal_register", "2026-12-25T12:17:00Z-fr"),
-                                        health_row(True, "cpsc_recall", "2026-12-25T12:17:00Z-recall")])
+            health = record_run(store, [health_row(True, "federal_register", "2026-12-25T12:17:00Z-fr")])
             self.assertFalse(health["all_ok"])
             self.assertEqual(list(health["problems"]), ["ecfr"])
             publish(store, cal, today(), health, client=gh)

@@ -1,15 +1,14 @@
 """故障注入：来源返回空、字段改名、金丝雀不符、接口报错、数据过期时，系统必须判失败、隔离数据、不并入正式记录。"""
-import copy
 import unittest
 
-from monitor.adapters import cpsc_recall, ecfr, federal_register
+from monitor.adapters import ecfr, federal_register
 from monitor.cli import run_sources
 from monitor.config import load_scope
 from monitor.http import FetchError
 from monitor.store import Store
 from monitor.util import today
 
-from .helpers import ECFR_FULL, FakeHttp, TempEnv, ecfr_routes, fr_doc, fr_routes, fr_search_row, recall_routes, recalls, scope_with_canary
+from .helpers import ECFR_FULL, FakeHttp, TempEnv, ecfr_routes, fr_doc, fr_routes, fr_search_row, scope_with_canary
 
 SCOPE = load_scope()
 
@@ -76,48 +75,6 @@ class FrHealth(unittest.TestCase):
             latest = Store(tmp / "data").health_latest()
             self.assertFalse(latest["federal_register"]["ok"])
             self.assertNotIn("last_success_at", latest["federal_register"])
-
-
-class RecallHealth(unittest.TestCase):
-    def test_backfill_and_relevance(self):
-        with TempEnv("2026-12-25T01:00:00Z") as tmp:
-            store = Store(tmp)
-            res = cpsc_recall.run(SCOPE, store, FakeHttp(recall_routes()), today(), "r")
-            self.assertTrue(res.ok, res.problems)
-            self.assertEqual(res.records_seen, len(recalls()))
-            ev = {e["record_id"]: e for e in res.events}
-            pj = ev["cpsc-recall:27147"]
-            self.assertEqual((pj["event_type"], pj["severity"]), ("recall.published", "P1"))
-            self.assertEqual(pj["categories"], ["apparel"])
-            self.assertTrue(pj["backfill"])
-            self.assertEqual(ev["cpsc-recall:27088"]["categories"], ["home_textiles"])  # rugs
-            self.assertEqual(ev["cpsc-recall:27137"]["severity"], "P3")  # swing seat: not in scope
-
-    def test_update_is_detected(self):
-        with TempEnv("2026-12-25T01:00:00Z") as tmp:
-            store = Store(tmp)
-            cpsc_recall.run(SCOPE, store, FakeHttp(recall_routes()), today(), "r1")
-            rows = copy.deepcopy(recalls())
-            target = next(r for r in rows if r["RecallNumber"] == "27147")
-            target["Products"][0]["NumberOfUnits"] = "About 9,999"
-            res = cpsc_recall.run(SCOPE, store, FakeHttp(recall_routes(rows=rows)), today(), "r2")
-            self.assertEqual([e["event_type"] for e in res.events], ["recall.updated"])
-            self.assertEqual(res.events[0]["severity"], "P1")  # a change in units widens the recall: stays P1 (第 1 步 1.5)
-            self.assertFalse(res.events[0]["backfill"])
-            self.assertEqual(res.events[0]["diff"][0]["field"], "products")
-
-    def test_empty_results_are_not_trusted(self):
-        with TempEnv("2026-12-25T01:00:00Z") as tmp:
-            store = Store(tmp)
-            res = cpsc_recall.run(SCOPE, store, FakeHttp(recall_routes(rows=[], sanity=[])), today(), "r")
-            self.assertFalse(res.ok)
-            self.assertTrue(any("合理性查询为 0" in p for p in res.problems))
-
-    def test_canary(self):
-        with TempEnv("2026-12-25T01:00:00Z") as tmp:
-            res = cpsc_recall.run(SCOPE, Store(tmp), FakeHttp(recall_routes(canary=[])), today(), "r")
-            self.assertFalse(res.ok)
-            self.assertFalse(res.canary["ok"])
 
 
 class EcfrHealth(unittest.TestCase):

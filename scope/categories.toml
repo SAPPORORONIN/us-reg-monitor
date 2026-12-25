@@ -1,15 +1,12 @@
-# 关注范围配置：品类 -> 机构、CFR 部分、州主题、关键词、召回产品类型。
+# 关注范围配置：品类 -> 机构、CFR 部分、州主题、关键词。
 # 改范围只改这个文件，不改代码。`python -m monitor check-config --online` 会核对每个 CFR 部分在 eCFR 当前目录中真实存在。
 #
 # cfr 条目：title、part 必填；match = "strong"（默认，命中即 A 级）或 "weak"（命中只到 B 级，用于条文范围很宽、
 # 经常有无关修订的部分，例如 19 CFR 12 也管文物进口限制）；why 写纳入理由。
-# keywords 按整词、不分大小写匹配；短语可以带空格。
-# recall_type_tier：召回类型命中时的相关度（默认 A）；strong_keywords：召回标题或产品名命中这些词时升到 A。
-# fr_keywords：只对 FR 文件生效的关键词（召回里太泛，例如纽扣电池）；recall_title_keywords：只在召回标题和产品名里找的词
-# （出现在描述里多是噪音，例如 bag）。召回描述（Description）里命中 keywords 最多只到 B 级。
+# keywords 按整词、不分大小写匹配；短语可以带空格。fr_keywords 和 keywords 一样用在 FR 标题和摘要上，单列只是保留当初的分组理由。
 # 关键词里的空格同时匹配空格和连字符（button cell 也命中 button-cell）。
-# recall_product_types 是召回 API Products.Type 的原值（2024-12 至 2026-12 的召回数据里实际出现过的值）。
-# 注意：较早的召回记录 Products.Type 大多为空，所以召回还要靠关键词。
+# CPSC 召回已于 2026-12-25 从本仓库移除（JAX 定案，召回交给 CPSC 召回看板项目），召回专用的键
+# （recall_product_types、recall_type_tier、strong_keywords、recall_title_keywords）一起删掉了；再写回来会被当成未知键报错。
 
 [meta]
 version = "1.0"
@@ -59,11 +56,6 @@ keywords = ["apparel", "garment", "garments", "clothing", "sleepwear", "pajama",
             "jacket", "jackets", "outerwear", "drawstring", "drawstrings",
             "care label", "care labeling", "wool products", "fur products", "flammability of clothing",
             "sock", "socks", "underwear", "swimwear", "swimsuit", "swimsuits", "shirt", "shirts", "dress", "dresses"]
-recall_product_types = ["Nightwear", "Clothing"]
-# 召回里很多童睡衣、浴袍、抽绳童装没有填产品类型，只靠关键词只到 B；标题或产品名出现下面的词就升到 A
-# （第二轮复核：2024-01 至 2026-12 的 1301 条召回里这组词让 49 条升到 A，没有误升）。
-strong_keywords = ["sleepwear", "pajama", "pajamas", "nightgown", "nightgowns", "robe", "robes", "bathrobe", "bathrobes",
-                   "loungewear", "drawstring", "drawstrings"]
 
 [categories.home_textiles]
 label = "家纺"
@@ -79,15 +71,6 @@ keywords = ["mattress", "mattresses", "mattress pad", "bedding", "blanket", "bla
             "duvets", "quilt", "quilts", "crib bumper", "crib bumpers", "pillow",
             "pillows", "bed sheets", "upholstered", "upholstery", "rug", "rugs", "carpet", "carpets", "curtain", "curtains",
             "towel", "towels", "weighted blanket", "electric blanket", "heated blanket"]
-recall_product_types = ["Nonbaby Mattresses", "Mattresses, Not Otherwise Specified", "Mattresses & Covers",
-                        "Electric Blankets/Warmers", "Carpets/Rugs", "Towels or Cloths",
-                        "Infant Bedding- Blankets, Pads, Pillows, Sheets, Etc", "Electric Heating Pads"]
-# 电热毯/暖手宝类型很宽（锂电池暖手宝也归 Electric Blankets/Warmers、Electric Heating Pads），只靠类型命中只到 B；
-# 标题或产品名里出现下面的家纺词才升到 A。
-recall_type_tier = "B"
-strong_keywords = ["mattress", "mattresses", "mattress pad", "mattress pads", "rug", "rugs", "carpet", "carpets", "blanket",
-                   "blankets", "pillow", "pillows", "bedding", "sheet", "sheets", "towel", "towels", "comforter", "comforters",
-                   "duvet", "duvets", "quilt", "quilts", "mattress cover", "mattress covers"]
 
 [categories.accessories]
 label = "配饰"
@@ -100,14 +83,8 @@ cfr = [
 keywords = ["jewelry", "necklace", "necklaces", "bracelet", "bracelets", "earring", "earrings", "handbag", "handbags",
             "purse", "purses", "backpack", "backpacks", "scarf", "scarves", "hat", "hats",
             "gloves", "mittens", "hair accessories", "sunglasses"]
-# 纽扣电池词放这里：FR 文件里有用；召回里几乎所有带纽扣电池的产品（卡尺、派对彩带）都会命中，噪音太大。
+# 纽扣电池词（当初单列是因为召回里噪音太大；召回移除后它和 keywords 一样只用在 FR 上）。
 fr_keywords = ["button cell", "coin battery", "coin batteries"]
-# bag 只看召回标题和产品名：2024-01 至 2026-12 的 1301 条召回里，描述命中 bag 的多是洗衣液袋、包装袋等无关产品。
-recall_title_keywords = ["bag", "bags"]
-# 只有 jewelry 一个强关键词（JAX 2026-12-25 定案）：产品类型为空的儿童首饰召回（铅、镉）升到 A；
-# 配饰其他词（hat、gloves、backpack 等）在召回里噪音大，命中仍只到 B。
-strong_keywords = ["jewelry"]
-recall_product_types = ["Jewelry", "Costume/Children`s Jewelry", "Purses"]
 
 [categories.textile_toys]
 label = "纺织玩具"
@@ -127,18 +104,13 @@ cfr = [
 ]
 keywords = ["plush", "stuffed toy", "stuffed toys", "stuffed animal", "stuffed animals", "soft toy", "soft toys",
             "rattle", "rattles", "toy", "toys", "doll", "dolls", "teether", "lovey", "security blanket"]
-recall_product_types = ["Toys", "Other Toys", "Toy Miscellaneous", "Toy Figures", "Squeeze or Squeaker Toys",
-                        "Teething Items", "Toys & Children"]
-# 玩具类型很宽（木制、塑料玩具也算），所以只靠类型命中只到 B；标题或产品名里出现下面的纺织词才升到 A。
-recall_type_tier = "B"
-strong_keywords = ["plush", "stuffed", "soft toy", "soft toys", "fabric", "textile", "lovey", "rag doll", "cloth doll"]
 
 # 排除词：只降一级，不删除，仍入库可查。
 [exclusions]
 keywords = ["motor vehicle", "motor vehicles", "medical device", "medical devices", "aircraft", "pipeline",
             "air plan approval", "hazardous waste", "drinking water",
             "archaeological", "ethnological", "cultural property",          # 19 CFR 12 的文物进口限制
-            "clothing storage", "dresser", "dressers"]                       # 衣柜类家具召回常带 clothing 一词
+            "clothing storage", "dresser", "dressers"]                       # 衣柜类家具常带 clothing 一词（当初为召回加的）；召回移除后保留不动，FR 判级不变
 
 [watch]
 # 重点案卷：命中即 A 级（规则类文件为 P1）。案卷号用规范写法（机构-年份-编号）。

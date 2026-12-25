@@ -24,10 +24,6 @@ def fr_search_row(number: str) -> dict:
     return {k: d.get(k) for k in API_FIELDS}
 
 
-def recalls() -> list[dict]:
-    return json.loads((FIX / "recall" / "recalls-2026-11-01_2026-12-24.json").read_text(encoding="utf-8"))
-
-
 class FakeHttp:
     """Route = function(path, params) -> object | str | Exception | None (None = not handled)."""
 
@@ -90,20 +86,6 @@ def fr_routes(search_results=None, *, sanity_count=948, sanity_date="2026-12-24"
         if (FIX / "fr" / f"{num}.json").exists():
             return fr_doc(num)
         return None
-    return route
-
-
-def recall_routes(rows=None, *, sanity=None, canary=None):
-    data = recalls()
-
-    def route(path, p):
-        if not path.startswith("www.saferproducts.gov/RestWebServices/Recall"):
-            return None
-        if "RecallNumber" in p:
-            return canary if canary is not None else [r for r in data if r["RecallNumber"] == p["RecallNumber"]]
-        if "RecallDateStart" in p:
-            return sanity if sanity is not None else data
-        return rows if rows is not None else data
     return route
 
 

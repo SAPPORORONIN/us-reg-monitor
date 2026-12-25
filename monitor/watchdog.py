@@ -18,7 +18,7 @@ from .issues import DASHBOARD_MARKER, health_body, publish_health
 from .store import Store
 from .util import iso, read_json, utcnow
 
-SOURCE_KEYS = {"federal_register": "federal_register", "ecfr": "ecfr", "cpsc_recall": "cpsc_recall"}
+SOURCE_KEYS = {"federal_register": "federal_register", "ecfr": "ecfr"}  # CPSC recalls removed 2026-12-25
 
 
 def _ts(value: str | None) -> dt.datetime | None:

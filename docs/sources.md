@@ -4,7 +4,7 @@
 
 | ID | 来源 | URL | 用途 | 实测结果 |
 |---|---|---|---|---|
-| S1 | CPSC 召回 API | https://www.saferproducts.gov/RestWebServices/Recall?format=json | 召回提醒 | 200，JSON 数组；无 key；`LastPublishDateStart`、`RecallDateStart/End`、`RecallNumber` 参数可用；无结果时返回 `[]`；2026-11-01 至 12-24 共 74 条 |
+| S1 | CPSC 召回 API（**2026-12-25 移除**） | https://www.saferproducts.gov/RestWebServices/Recall?format=json | 已不使用：JAX 定案召回交给 CPSC 召回看板项目 | 移除前实测：200，JSON 数组；无 key；`LastPublishDateStart`、`RecallDateStart/End`、`RecallNumber` 参数可用；无结果时返回 `[]`；2026-11-01 至 12-24 共 74 条 |
 | S2 | Federal Register API | https://www.federalregister.gov/api/v1/documents.json | FR 规则、通知（CPSC、FTC、DHS、CBP、EPA） | 200；无 key；`conditions[docket_id]`、`conditions[cfr][title/part]`、`conditions[agencies][]`、`conditions[term]`、`fields[]` 可用；`documents/{n1},{n2}.json` 可一次取多份 |
 | S2a | FR 机构清单 | https://www.federalregister.gov/api/v1/agencies.json | 核对机构 slug | CPSC = consumer-product-safety-commission；FTC = federal-trade-commission；EPA = environmental-protection-agency；DHS = homeland-security-department；CBP = u-s-customs-and-border-protection |
 | S2b | FR 公众预览 | https://www.federalregister.gov/api/v1/public-inspection-documents/current.json | 核对有无撤回通知待发布 | 200；当天 138 份，其中 CPSC 2 份（15(c)(1) 命令、Sunshine Act 会议），没有撤回通知 |

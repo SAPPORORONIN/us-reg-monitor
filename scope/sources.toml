@@ -64,22 +64,7 @@ part = 1263
 section = "1263.3"
 expect_version_date = "2026-11-18"
 
-[cpsc_recall]
-base_url = "https://www.saferproducts.gov/RestWebServices/Recall"
-backfill_days = 60
-overlap_days = 7
-sanity_days = 30            # 合理性查询：最近 30 天召回数必须 > 0（2026-11-01 至 12-24 实测 74 条）
-sanity_min_count = 5        # 合理性查询少于 5 条也算异常（批 2，JAX 定；2026-12-25 实测 30 天 46 条）
-# 三个召回请求（业务查询、合理性查询、金丝雀）遇到接口返回的错误行（HTTP 200，RecallID 0 或标题以「Error retrieving Recalls」开头），
-# 以及合理性查询不通过（0 条、少于 5 条、最新发布日超阈值）时，最多重试 3 次，依次等 2、5、10 秒；4 次都不行才判失败（JAX 2026-12-25 定）
-retry_delays_seconds = [2, 5, 10]
-freshness_days = 30
-watchdog_hours = 36
-schedule_note = "每天两次，和 FR 同一时间"
-
-[cpsc_recall.canary]
-recall_number = "27147"
-expect_title_contains = "Pajama"
+# CPSC 召回来源已于 2026-12-25 移除（JAX 定案：召回提醒和统计交给 CPSC 召回看板项目，本仓库只管法规变化）。
 
 [dashboard]
 # 静态看板（批 3a）：看门狗每天读一次线上的 build.json，看板的数据比仓库里最近一次运行落后超过 max_lag_hours 就开看板健康 issue；

@@ -52,7 +52,7 @@
     return { groups: groups, rel: rel ? rel.value : "all" };
   }
 
-  var TOGGLES = { "only-issue": ["issue", "1"], "hide-backfill": ["backfill", "0"], "only-future": ["future", "1"], "hide-old": ["old", "0"] };
+  var TOGGLES = { "only-issue": ["issue", "1"], "hide-backfill": ["backfill", "0"], "only-future": ["future", "1"] };
 
   function apply(form, table) {
     var s = selected(form), shown = 0, rows = rowsOf(table);

@@ -8,20 +8,31 @@ import shutil
 import unittest
 
 from monitor import calendar as cal_mod
-from monitor.adapters import cpsc_recall, ecfr, federal_register
+from monitor.adapters import ecfr, federal_register
 from monitor.config import load_scope
 from monitor.events import make_event
 from monitor.issues import health_state, issue_body, issue_title, publish
 from monitor.store import Store
 from monitor.util import today, utcnow
 
-from .helpers import ECFR_FULL, FakeGitHub, FakeHttp, TempEnv, ecfr_routes, fr_routes, fr_search_row, recall_routes, scope_with_canary
+from .helpers import ECFR_FULL, FakeGitHub, FakeHttp, TempEnv, ecfr_routes, fr_routes, fr_search_row, scope_with_canary
 
 SCOPE = load_scope()
 
 
 def docket_rows(*rows):
     return lambda p: list(rows) if p.get("conditions[docket_id]") == "CPSC-2023-0004" else []
+
+
+def docket_and_uflpa(dfr_row):
+    """The DFR on the watched docket plus the UFLPA entity list notice 2026-15628 (P1 list update, no key dates)."""
+    def rows(p):
+        if p.get("conditions[docket_id]") == "CPSC-2023-0004":
+            return [dfr_row]
+        if p.get("conditions[agencies][]") == "homeland-security-department":
+            return [fr_search_row("2026-15628")]
+        return []
+    return rows
 
 
 def final_rule_far_future():
@@ -103,15 +114,14 @@ class PoisonEvent(unittest.TestCase):
     def test_one_failing_create_does_not_block_the_rest_or_health(self):
         class Flaky(FakeGitHub):
             def create_issue(self, title, body, labels):
-                if " 27147 " in title:
+                if "Uyghur" in title:
                     raise RuntimeError("422 Validation Failed")  # 合成故障
                 return super().create_issue(title, body, labels)
         with TempEnv("2026-12-25T01:00:00Z") as tmp:
             store = Store(tmp)
-            federal_register.run(SCOPE, store, FakeHttp(fr_routes(docket_rows(fr_search_row("2026-23435")))), today(), "fr")
-            # non-backfill recall events: run once on an empty slice so the source has a successful history first
-            cpsc_recall.run(SCOPE, store, FakeHttp(recall_routes(rows=[])), today(), "r0")
-            cpsc_recall.run(SCOPE, store, FakeHttp(recall_routes()), today(), "r1")
+            # non-backfill FR events: run once on an empty slice so the source has a successful history first
+            federal_register.run(SCOPE, store, FakeHttp(fr_routes()), today(), "fr0")
+            federal_register.run(SCOPE, store, FakeHttp(fr_routes(docket_and_uflpa(fr_search_row("2026-23435")))), today(), "fr1")
             store.write_health([{"run_at": "2026-12-25T01:00:00Z", "run_id": "2026-12-25T01:00:00Z-fr", "source": "ecfr",
                                  "ok": False, "records_seen": 0, "problems": ["合成故障"]}])
             gh = Flaky()
@@ -119,13 +129,12 @@ class PoisonEvent(unittest.TestCase):
             log = publish(store, cal, today(), health_state(store, utcnow()), client=gh)
             errors = [r for r in log if r.get("error")]
             self.assertEqual(len(errors), 1)
-            self.assertIn("27147", errors[0]["event_id"])
+            self.assertEqual(errors[0]["event_id"], "fr:2026-15628/published")
             titles = [i["title"] for i in gh.issues.values()]
             self.assertTrue(any(t.startswith("[health]") for t in titles))
-            self.assertTrue(any("1263" in t for t in titles))
-            self.assertGreater(len(titles), 3)  # other P1 recalls still published
+            self.assertTrue(any("1263" in t for t in titles))  # the next P1 is still published
             published = {r["event_id"] for r in log if r.get("action") in ("create", "comment")}
-            self.assertNotIn("cpsc-recall:27147/published", published)
+            self.assertNotIn("fr:2026-15628/published", published)
 
     def test_body_and_title_fit_github_limits(self):
         with TempEnv("2026-12-25T01:00:00Z") as tmp:
@@ -186,12 +195,12 @@ class BackfillWindow(unittest.TestCase):
             self.assertEqual(len(gh.issues), 1)
             self.assertIn("2027-09-01", gh.issues[1]["title"])
 
-    def test_live_backfill_p1_survives_the_14_day_window_but_old_recalls_do_not(self):
+    def test_live_p1_survives_the_14_day_window_but_old_p1_without_dates_does_not(self):
         with TempEnv("2026-12-01T01:00:00Z") as tmp:
             env = TempEnv.current
             store = Store(tmp)
-            federal_register.run(SCOPE, store, FakeHttp(fr_routes(docket_rows(final_rule_far_future()))), today(), "r")
-            cpsc_recall.run(SCOPE, store, FakeHttp(recall_routes()), today(), "c")
+            federal_register.run(SCOPE, store, FakeHttp(fr_routes()), today(), "r0")
+            federal_register.run(SCOPE, store, FakeHttp(fr_routes(docket_and_uflpa(final_rule_far_future()))), today(), "r1")
             env.set_now("2026-12-25T01:00:00Z")  # ISSUES_ENABLED switched on 24 days after MONITOR_ENABLED
             gh = FakeGitHub()
             publish_now(store, gh)

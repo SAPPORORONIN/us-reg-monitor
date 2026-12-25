@@ -19,13 +19,13 @@ from ..config import CATEGORY_IDS, ROOT, Scope, load_scope
 from ..fr_rules import EVENT_LABEL_ZH
 from ..status import STATUS_ZH, fr_status, link_dfr_actions
 from ..store import Store
-from ..util import parse_date, read_json, read_jsonl, safe_name
+from ..util import read_json, read_jsonl, safe_name
 
 DEFAULT_REPO = "SAPPORORONIN/us-reg-monitor"
 DISPLAY_TZ = dt.timezone(dt.timedelta(hours=8))  # shown as 新加坡时间 (UTC+8)
-SOURCES = {"federal_register": "Federal Register", "ecfr": "eCFR", "cpsc_recall": "CPSC 召回"}
+SOURCES = {"federal_register": "Federal Register", "ecfr": "eCFR"}  # CPSC recalls removed 2026-12-25 (JAX)
 # Only official sources (and this repository's own issues) are ever linked. Anything else is dropped.
-ALLOWED_HOSTS = ("federalregister.gov", "govinfo.gov", "ecfr.gov", "cpsc.gov", "saferproducts.gov", "regulations.gov")
+ALLOWED_HOSTS = ("federalregister.gov", "govinfo.gov", "ecfr.gov", "cpsc.gov", "regulations.gov")
 CATEGORY_EXTRA = {"uncategorized": "未归类（C 级）", "out_of_scope": "范围外（只入库）"}
 # Event type -> group shown in the type filter. Unknown types go to "other" and are never filtered away.
 TYPE_GROUPS = {
@@ -36,33 +36,30 @@ TYPE_GROUPS = {
     "text_change": ("条文变更", ("ecfr.",)),
     "date_reminder": ("日期提醒", ("date.",)),
     "list_update": ("清单更新", ("fr.list_update",)),
-    "recall": ("召回", ("recall.",)),
     "notice": ("通知与会议", ("fr.notice", "fr.notice_of_availability", "fr.meeting", "fr.rfi", "fr.presidential")),
 }
 OTHER_GROUP = ("other", "其他")
-TYPE_LABEL_EXTRA = {"recall.published": "召回", "recall.updated": "召回记录更新"}
 # Statuses that end a record's open questions (used by the "P1 待跟进" count)
 CLOSED_STATUSES = {"dfr_withdrawn", "in_effect"}
 KEY_DATES = ("effective", "comment_close", "dfr_withdrawal_deadline", "ibr_approval")
-DATE_LABEL = {"published": "发布", "recall": "召回日", "effective": "生效", "comment_close": "意见截止",
+DATE_LABEL = {"published": "发布", "effective": "生效", "comment_close": "意见截止",
               "dfr_withdrawal_deadline": "DFR 撤回截止", "ibr_approval": "引用标准批准", "compliance": "合规日",
               "amended": "修订日"}
-OLD_RECALL_DAYS = 365
 LONG_TEXT = 160  # longer string fields get a word-by-word comparison in the history view
 
 
-_EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
-_PHONE = re.compile(r"(?<!\d)(?:\+?1[-. ]?)?\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}(?!\d)")
-CONTACT_NOTE = "（联系方式见 CPSC 原文）"
+# Relevance explanations are this program's own words, stored with each event. FR events written before the CPSC
+# recall source was removed (2026-12-25) still name the recall product type in the exclusion rule's wording; the
+# dashboard shows the current wording. Display only: data/ is not rewritten, tier and rules are unchanged.
+OLD_WORDING = {"（案卷、强 CFR、清单、召回产品类型不降）": "（案卷、强 CFR、清单不降）"}
 
 
-def redact_contacts(text):
-    """Recall text shown on the dashboard: e-mail addresses and phone numbers become a pointer to the CPSC page.
-    The consumer_contact field is never shown at all; this covers contact details repeated in remedies or the
-    description (seen 2026-12-25, e.g. "Consumers will be asked to email ...")."""
+def current_wording(text):
     if not isinstance(text, str):
         return text
-    return _PHONE.sub(CONTACT_NOTE, _EMAIL.sub(CONTACT_NOTE, text))
+    for old, new in OLD_WORDING.items():
+        text = text.replace(old, new)
+    return text
 
 
 def safe_url(url: str | None, repo: str = DEFAULT_REPO) -> str | None:
@@ -121,7 +118,7 @@ def _cfr_strings(refs) -> list[str]:
 
 def _key_dates(dates: dict) -> list[dict]:
     out = []
-    for kind in ("published", "recall", "effective", "comment_close", "dfr_withdrawal_deadline", "ibr_approval",
+    for kind in ("published", "effective", "comment_close", "dfr_withdrawal_deadline", "ibr_approval",
                  "compliance", "amended"):
         d = (dates or {}).get(kind)
         if isinstance(d, dict) and d.get("value"):
@@ -186,9 +183,11 @@ def _outbox(data_dir: Path) -> tuple[dict[str, int], list[dict]]:
 
 
 def _health_rows(data_dir: Path) -> list[dict]:
+    """Run rows of the sources shown on the dashboard (rows of a removed source, e.g. CPSC recalls before 2026-12-25,
+    stay in data/health/ but are not shown)."""
     rows = []
     for path in sorted((data_dir / "health").glob("runs-*.jsonl")):
-        rows.extend(read_jsonl(path))
+        rows.extend(r for r in read_jsonl(path) if r.get("source") in SOURCES)
     return sorted(rows, key=lambda r: (r.get("run_at") or "", r.get("source") or ""))
 
 
@@ -236,32 +235,21 @@ def build_model(data_dir: Path | None = None, calendar_dir: Path | None = None, 
         rid = ev["record_id"]
         status = current_status(rid, ev.get("status") or "published")
         rel = ev.get("relevance") or {}
-        recall = None
         dates = ev.get("dates") or {}
-        if et.startswith("recall."):
-            r = ev.get("recall") or {}
-            rdate = parse_date((dates.get("recall") or {}).get("value"))
-            pdate = parse_date((dates.get("published") or {}).get("value")) or today
-            recall = {"number": r.get("number"), "products": r.get("products") or [], "product_types": r.get("product_types") or [],
-                      "hazards": [redact_contacts(x) for x in r.get("hazards") or []],
-                      "remedies": [redact_contacts(x) for x in r.get("remedies") or []],
-                      "units": [u for u in r.get("units") or [] if u],
-                      "recall_date": rdate.isoformat() if rdate else None, "published": pdate.isoformat() if pdate else None,
-                      "old_republished": bool(rdate and (pdate - rdate).days > OLD_RECALL_DAYS)}
         urls = {k: safe_url(v, repo) for k, v in sorted((ev.get("official_urls") or {}).items())}
         cats = _category_keys(ev)
         key_dates = _key_dates(dates)
         future = [d for d in key_dates if d["kind"] in KEY_DATES and d["value"] >= today.isoformat()]
         events.append({
             "event_id": ev["event_id"], "record_id": rid, "page": record_page(rid), "event_type": et,
-            "type_label": ev.get("type_label_zh") or EVENT_LABEL_ZH.get(et) or TYPE_LABEL_EXTRA.get(et) or et,
+            "type_label": ev.get("type_label_zh") or EVENT_LABEL_ZH.get(et) or et,
             "type_group": gid, "type_group_label": glabel, "severity": ev.get("severity") or "P3",
             "title": ev.get("title") or "",
-            "summary": redact_contacts(ev.get("summary_official")) if et.startswith("recall.") else ev.get("summary_official"),
+            "summary": ev.get("summary_official"),
             "agency": list(ev.get("agency") or []), "source": (ev.get("source") or {}).get("adapter") or "",
             "jurisdiction": ev.get("jurisdiction") or "", "categories": cats,
             "category_labels": [labels.get(c, c) for c in cats], "tier": rel.get("tier"),
-            "explanation": rel.get("explanation") or "", "rules_fired": rel.get("rules_fired") or [],
+            "explanation": current_wording(rel.get("explanation") or ""), "rules_fired": rel.get("rules_fired") or [],
             "excluded_by": rel.get("excluded_by"), "status": status, "status_label": STATUS_ZH.get(status, status),
             "cfr": _cfr_strings(ev.get("cfr_refs")), "dockets": list(ev.get("docket_ids") or []),
             "fr_citation": ev.get("fr_citation"), "fr_pages": ev.get("fr_pages"), "dates": key_dates,
@@ -269,7 +257,7 @@ def build_model(data_dir: Path | None = None, calendar_dir: Path | None = None, 
             "issue": issues.get(rid), "first_seen_at": ev.get("first_seen_at"),
             "first_seen": (to_display(ev.get("first_seen_at")) or "")[:10], "backfill": bool(ev.get("backfill")),
             "relevant": ev.get("severity") in ("P1", "P2") or (ev.get("categories") or []) != [],
-            "published": (dates.get("published") or {}).get("value"), "recall": recall, "diff": ev.get("diff"),
+            "published": (dates.get("published") or {}).get("value"), "diff": ev.get("diff"),
         })
     # severity, then newest first, then event id (stable sorts, last key first)
     events.sort(key=lambda e: e["event_id"])
@@ -294,7 +282,7 @@ def build_model(data_dir: Path | None = None, calendar_dir: Path | None = None, 
                     "cfr": main["cfr"], "dockets": main["dockets"], "fr_citation": main["fr_citation"],
                     "fr_pages": main["fr_pages"], "urls": main["urls"], "dates": main["dates"], "summary": main["summary"],
                     "explanation": main["explanation"], "rules_fired": main["rules_fired"], "tier": main["tier"],
-                    "issue": issues.get(rid), "auto_closed": closed_issue.get(rid), "recall": main["recall"],
+                    "issue": issues.get(rid), "auto_closed": closed_issue.get(rid),
                     "history": snapshot_history(hist), "source": src_rec["source"] if src_rec else main["source"]})
         rec["category_labels"] = [labels.get(c, c) for c in rec["categories"]]
 
@@ -445,8 +433,6 @@ def _freshness_text(key: str, f: dict) -> str:
         return "未记录"
     if key == "federal_register":
         return f"全库最新发布 {f.get('newest_publication_date')}（落后 {f.get('business_days_behind')} 个工作日，阈值 {f.get('threshold')}）"
-    if key == "cpsc_recall":
-        return f"最新召回发布日 {f.get('newest_last_publish_date')}（落后 {f.get('days_behind')} 天，阈值 {f.get('threshold')}）"
     parts = [f"{t} 编 {v.get('up_to_date_as_of')}（落后 {v.get('days_behind')} 天）" for t, v in sorted(f.items()) if isinstance(v, dict)]
     return "；".join(parts) or "未记录"
 
@@ -455,9 +441,7 @@ def _scope_view(scope: Scope) -> dict:
     cats = []
     for c in [scope.common] + list(scope.categories.values()):
         cats.append({"id": c.id, "label": c.label, "cfr": [{"name": f"{e.title} CFR {e.part}", "why": e.why, "match": e.match} for e in c.cfr],
-                     "keywords": list(c.keywords), "strong_keywords": list(c.strong_keywords), "fr_keywords": list(c.fr_keywords),
-                     "recall_title_keywords": list(c.recall_title_keywords), "recall_product_types": list(c.recall_product_types),
-                     "recall_type_tier": c.recall_type_tier})
+                     "keywords": list(c.keywords), "fr_keywords": list(c.fr_keywords)})
     src = scope.sources
     return {"categories": cats, "common_agencies": list(scope.common_agencies), "exclusions": list(scope.exclusions),
             "watch_dockets": list(scope.watch_dockets), "watch_states": list(scope.watch_states),

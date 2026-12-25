@@ -1,6 +1,8 @@
-# 设计决定与和方案 v1 的偏离（批 1、批 2、批 3a）
+# 设计决定与和方案 v1 的偏离（批 1、批 2、批 3a、召回移除）
 
 方案见 `/mnt/project-files/us-reg-monitor/plan.md`（项目共享文件夹，不在仓库里）。JAX 2026-12-25 选了「全按推荐」，接受方案里的 9 条推荐；其中 MVP 第一批接 FR、eCFR、召回三个来源。
+
+> **2026-12-25 召回已移出本仓库**（见文末「召回移出本仓库」）。下面各批里关于召回的决定、回测和延后项都是当时的记录，保留作历史，不再适用。
 
 ## 与方案的偏离
 
@@ -202,6 +204,20 @@
 
 - `monitor/watchdog.py`：`dashboard_state` 读线上 `build.json`、算落后小时数；`publish_dashboard` 管看板健康 issue（见 G11）。`python -m monitor watchdog` 两项检查都做，任一有问题就以失败结束；`--skip-dashboard` 可跳过看板检查。
 
+## 召回移出本仓库（2026-12-25，JAX 定案）
+
+- **定案**：JAX 2026-12-25 08:27Z 指出「召回 和 CPSC召回看板 也有点重叠严重了」，08:28Z 定「召回全部去掉」。召回的提醒和统计都交给另一个项目「CPSC 召回看板」，本仓库只管法规变化。
+- **去掉的**：召回适配器 `monitor/adapters/cpsc_recall.py`；`run` 的 recall 来源（默认改为 `fr,ecfr`，写 recall 直接报错并说明原因）；`monitor.yml` 里的召回（定时 `17 0,12` 只跑 FR，手动默认 `fr,ecfr`）；召回相关度规则 R5（`score_recall`）；`scope/categories.toml` 的召回专用键（`recall_product_types`、`recall_type_tier`、`strong_keywords`、`recall_title_keywords`，写回来按未知键报错）；`scope/sources.toml` 的 `[cpsc_recall]`（含合理性查询、`sanity_min_count`、重试间隔 `retry_delays_seconds`、金丝雀 27147）；召回 issue 标题、正文和 `src:cpsc-recall`、`type:recall` 标签；运行记录的 `query_attempts`；看门狗对召回新鲜度的检查；看板的召回页、导航里的「召回」、召回事件类型分组、「旧召回重新发布」、召回联系方式脱敏、健康页的召回来源、关注范围页的召回配置；链接白名单里的 saferproducts.gov（cpsc.gov 留着，是 CPSC 官网）。对应测试和 `tests/fixtures/recall/` 一起删。
+- **留下没动的，以及原因**：
+  - 排除词 clothing storage、dresser(s) 当初为衣柜类家具召回加，也作用在 FR 上（例如 CPSC 衣柜规则标题命中 clothing 时降一级）。删掉会改 FR 判级，所以留着。
+  - 事件的 `dates` 里每个键都有（不用的是 null），`recall` 键留在 `events.DATE_FIELDS` 里，否则 FR、eCFR 事件少一个键。
+  - `schema/event.schema.json` 的 `record_id` 原先为历史数据留着 `cpsc-recall:` 前缀；召回数据删除后 JAX 2026-12-25 08:53Z 定案一起去掉，现在只允许 `fr:`、`ecfr:`，误写的召回事件会被 schema 拦下（`tests/test_schema.py` 有用例）。
+  - 看板自检照旧查 `consumer_contact`，另加一条：出现召回页（`recalls.html`、`r/cpsc-recall*`）就报错。
+- **FR、eCFR 不变**：用 `tests/fixtures` 的官方原始响应在 main 3a50f32 和本分支各跑一遍 FR + eCFR + 日历提醒，事件、issue 标题、标签、正文、日历逐字相同。唯一可见的差别：命中排除词的事件，相关度说明里 X1 那句从「（案卷、强 CFR、清单、召回产品类型不降）」改成「（案卷、强 CFR、清单不降）」；级别、命中规则、指纹、事件 ID 都不变。现有 `data/` 里 7 条 FR 事件存的是旧说法，数据不改写，看板显示时换成新说法（`site/model.py` 的 `OLD_WORDING`），所以看板上一个「召回」字都没有。
+- **`data/` 里的召回历史**：程序不再读取。`monitor/store.py` 的 `RETIRED_SOURCES = {"cpsc_recall"}`：读事件时跳过这个来源的行（进不了 issue、日历、看板，也不算进事件去重），健康汇总不算它（一条旧的召回失败记录不会开健康 issue，也不会让已开的健康 issue 关不掉），下一次运行写 `latest.json` 时把它的条目去掉。看板读运行记录时也只读 FR、eCFR。JAX 2026-12-25 08:46Z 定「直接删除，保留 101 的纯粹性」：`data/records/cpsc_recall/`（96 个文件）、`data/state/cpsc_recall.json` 删掉，`data/events/2026-12.jsonl` 删 96 行召回事件（151 → 55）、`data/health/runs-2026-12.jsonl` 删 2 行（6 → 4），其余行逐字节不变；`latest.json` 去掉召回条目；`last_run.json` 不改（记的是那次运行实际跑过的来源，下次运行整份重写）。git 历史里还在。`RETIRED_SOURCES` 留作防线，删后看板构建结果和删前逐字节相同。
+- **作废的延后项**：L3 里「召回金丝雀加核 Products[].Type 与 LastPublishDate 格式」一半、L7（召回产品类型在线核对）随召回一起作废；G2、G3、G5 里关于召回的部分、G13 里「召回页藏旧召回」作废。
+- **测试**（加 schema 拦召回事件 1 个后共 182 个）：删 38 个只测召回的用例（`tests/test_recall_sanity_retry.py` 9 个，`test_relevance_scope.py` 11 个，`test_data_safety.py` 5 个，`test_health.py` 4 个，`test_retry_counts.py` 3 个，`test_site_model.py` 3 个，`test_site_render.py` 2 个，`test_units.py` 1 个）；召回当载体的通用用例（一条坏事件不堵队列、14 天发布窗口、schema、看板 fixture、排除词降级）改用 FR、eCFR 数据；加 18 个：`tests/test_recall_removed.py` 11 个（来源已移除、recall 报错、召回历史进不了 issue 和日历、旧召回健康记录不误开不卡住、看门狗不查召回、配置写回召回键报错），看板和重试计数测试里补的 7 个（召回历史不上看板、没有召回页、自检认出召回页、只看相关默认值、旧说法换新说法、重试只算 HTTP）。
+
 ## 测试数
 
-基线 dfa1e91：唯一测试 45 个，`test_health.py` 重复导入 `AcceptanceB` 导致跑 50 次。第一批修复去掉了重复导入，之后都按唯一测试数报告。批 1 上线时 114 个；批 2 加 28 个（`tests/test_fr_horizon.py` 8 个、`tests/test_autoclose.py` 12 个、`tests/test_dfr_link.py` 4 个、`tests/test_recall_sanity_retry.py` 9 个），共 147 个。批 3a 加 51 个（`tests/test_retry_counts.py` 7 个、`tests/test_site_model.py` 18 个、`tests/test_site_render.py` 18 个、`tests/test_dashboard_watchdog.py` 9 个、`tests/test_workflows.py` 2 个），共 201 个。
+基线 dfa1e91：唯一测试 45 个，`test_health.py` 重复导入 `AcceptanceB` 导致跑 50 次。第一批修复去掉了重复导入，之后都按唯一测试数报告。批 1 上线时 114 个；批 2 加 28 个（`tests/test_fr_horizon.py` 8 个、`tests/test_autoclose.py` 12 个、`tests/test_dfr_link.py` 4 个、`tests/test_recall_sanity_retry.py` 9 个），共 147 个。批 3a 加 51 个（`tests/test_retry_counts.py` 7 个、`tests/test_site_model.py` 18 个、`tests/test_site_render.py` 18 个、`tests/test_dashboard_watchdog.py` 9 个、`tests/test_workflows.py` 2 个），共 201 个。召回移除（2026-12-25）删 38 个、加 19 个，共 182 个。

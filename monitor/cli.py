@@ -1,6 +1,6 @@
 """Command line: python -m monitor <command>.
 
-  run [--sources fr,ecfr,recall]   fetch, write records/events/health, rebuild calendar; exit 2 if any source is unhealthy
+  run [--sources fr,ecfr]          fetch, write records/events/health, rebuild calendar; exit 2 if any source is unhealthy
   calendar                          rebuild calendar/upcoming.json and .ics from stored data
   publish                           open/update GitHub issues (only with ISSUES_ENABLED=true), else write previews
   check-config [--online]           validate scope config; --online also checks every CFR part exists in eCFR
@@ -18,7 +18,7 @@ import traceback
 from pathlib import Path
 
 from . import calendar as cal_mod
-from .adapters import cpsc_recall, ecfr, federal_register
+from .adapters import ecfr, federal_register
 from .adapters.base import RunResult
 from .config import ROOT, ConfigError, load_scope
 from .http import BudgetExceeded, HttpClient
@@ -26,7 +26,9 @@ from .issues import client_from_env, health_state, publish
 from .store import Store
 from .util import iso, today as today_fn, utcnow
 
-ADAPTERS = {"fr": federal_register, "ecfr": ecfr, "recall": cpsc_recall}
+ADAPTERS = {"fr": federal_register, "ecfr": ecfr}
+# Source names that used to exist. Asking for one is an error that says why (CPSC recalls: removed 2026-12-25 by JAX).
+RETIRED_NAMES = {"recall": "CPSC 召回已于 2026-12-25 从本仓库移除（JAX 定案：召回提醒和统计交给 CPSC 召回看板项目）"}
 
 
 DEFAULT_BUDGET_SECONDS = 20 * 60  # the workflow job is killed at 30 min; leave time for publish and the data commit
@@ -44,7 +46,7 @@ def run_sources(names: list[str], *, data_dir: Path, calendar_dir: Path, scope=N
     run_id = iso(utcnow())
     rows, results = [], []
     # FR first: eCFR links its changes to stored FR documents.
-    for name in sorted(names, key=["fr", "ecfr", "recall"].index):
+    for name in sorted(names, key=["fr", "ecfr"].index):
         mod = ADAPTERS[name]
         http = http_factory()
         if hasattr(http, "deadline"):
@@ -115,7 +117,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--calendar-dir", default=str(ROOT / "calendar"))
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
-    r.add_argument("--sources", default="fr,ecfr,recall")
+    r.add_argument("--sources", default="fr,ecfr")
     r.add_argument("--budget-seconds", type=float, default=DEFAULT_BUDGET_SECONDS,
                    help="整轮时限（秒）；到时不再发请求，照常写健康记录")
     sub.add_parser("calendar")
@@ -138,6 +140,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "run":
         names = [s.strip() for s in args.sources.split(",") if s.strip()]
+        retired = [n for n in names if n in RETIRED_NAMES]
+        if retired:
+            ap.error("；".join(f"{n}：{RETIRED_NAMES[n]}" for n in retired) + "。可用来源：fr,ecfr")
         bad = [n for n in names if n not in ADAPTERS]
         if bad:
             ap.error(f"unknown sources {bad}")

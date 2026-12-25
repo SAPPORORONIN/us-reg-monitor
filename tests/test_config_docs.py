@@ -61,7 +61,7 @@ class ConfigValidation(unittest.TestCase):
         with self.assertRaises(ConfigError):  # duplicate query id
             load_with(src_edit=lambda s: s.replace('id = "ftc_all"', 'id = "cpsc_all"'))
         with self.assertRaises(ConfigError):
-            load_with(src_edit=lambda s: s.replace("backfill_days = 60", "backfill_days = -1"))
+            load_with(src_edit=lambda s: s.replace("backfill_days = 90", "backfill_days = -1"))
         with self.assertRaises(ConfigError):
             load_with(src_edit=lambda s: s.replace('FTC = "federal-trade-commission"', 'FTC = "Federal Trade Commission"'))
 
