@@ -12,6 +12,7 @@ SCOPE = load_scope()
 BATCH_B = {"C-1610", "C-1611", "C-SLEEP", "C-1120"}
 BATCH_C = {"C-1632", "C-1633", "C-1640", "L-UPH", "C-RUG", "C-1241", "C-1236", "C-1242", "C-1243", "C-1309", "C-1310",
            "L-SSBA", "C-1130", "C-INF", "C-1501"}
+BATCH_D = {"C-1226", "C-1228", "T-23"}
 
 
 def with_card(mutate, reg_id="C-1107"):
@@ -31,7 +32,7 @@ class RepoCards(unittest.TestCase):
         hb = load_handbook()
         crosscut = {r["id"] for r in hb.regs if r["layer"] == "crosscut"}
         state = {r for r in crosscut if r.startswith("S-")}
-        self.assertEqual(set(hb.cards), (crosscut - state) | {"L-FFA", "C-1500"} | BATCH_B | BATCH_C)
+        self.assertEqual(set(hb.cards), (crosscut - state) | {"L-FFA", "C-1500"} | BATCH_B | BATCH_C | BATCH_D)
 
     def test_batch_b_apparel_cards(self):
         """Batch B = the federal regulations specific to apparel: some 明/推/兜 cell in AP, outside the crosscut layer,
@@ -63,6 +64,39 @@ class RepoCards(unittest.TestCase):
         self.assertNotIn("C-1303", hb.cards)
         for rid in BATCH_C:
             self.assertEqual(hb.cards[rid]["batch"], "101 第二步 C 批")
+
+    def test_batch_d_accessory_cards(self):
+        """Batch D = the federal regulations specific to accessories, by the batch-C rule: specific layer, some 明/推/兜
+        cell in AC, not a state group, not already filled (L-FFA, C-1500 batch A; C-1610 batch B; C-1130, C-INF, C-1501
+        batch C). C-1262 (magnets) and T-24 (leather guides) are 明† in AC but sit in the material layer, which JAX keeps
+        for a later batch; they are listed in decisions.md as a question, not filled."""
+        hb = load_handbook()
+        cells = {(c["reg_id"], c["subcat_id"]): c["strength"] for c in hb.matrix}
+        ac = [s["id"] for s in hb.subcategories if s["category"] == "AC"]
+
+        def applying(layer):
+            return {r["id"] for r in hb.regs if r["layer"] == layer and not r["id"].startswith("S-")
+                    and any(cells[(r["id"], s)] in ("explicit", "presumed", "catch_all") for s in ac)}
+
+        self.assertEqual(applying("specific") - {"L-FFA", "C-1500", "C-1610", "C-1130", "C-INF", "C-1501"}, BATCH_D)
+        self.assertEqual(applying("material") - {"C-1611"}, {"C-1262", "T-24"})
+        self.assertNotIn("C-1262", hb.cards)
+        self.assertNotIn("T-24", hb.cards)
+        for rid in BATCH_D:
+            self.assertEqual(hb.cards[rid]["batch"], "101 第二步 D 批")
+
+    def test_batch_d_carrier_versions_from_official_text(self):
+        """The carrier cards follow eCFR (F2236-24, F2907-22) and FR effective dates; where the CPSC guidance page gives
+        a different start date for the oldest sling version (2018-01-20), the card says FR wins (2018-01-30)."""
+        hb = load_handbook()
+        soft = " ".join(o["text"] for o in hb.cards["C-1226"]["obligations"])
+        self.assertIn("F2236-24", soft)
+        self.assertIn("2025-02-22", soft)
+        sling = " ".join(o["text"] for o in hb.cards["C-1228"]["obligations"])
+        self.assertIn("F2907-22", sling)
+        self.assertIn("1228.2(b)(1)(ii)", sling)
+        self.assertIn("以 FR 为准", sling)
+        self.assertEqual(len(hb.cards["T-23"].get("not_found", [])), 1)
 
     def test_batch_c_faq_printouts(self):
         """JAX's expanded-FAQ printouts (2026-12-25): the drawstring answers used by C-1120 (upper outerwear; belts, data

@@ -1,0 +1,264 @@
+# 配饰类目页正文（101 第二步 D 批）：子品类速查要点和常见误分类。只写 101 要点，事实只取官方原文，每条引用本页来源登记。
+# 各子品类适用哪些法规、什么强度，页面从 matrix.csv 自动生成，这里不重复写强度。
+category = "AC"
+batch = "101 第二步 D 批"
+updated_on = "2026-12-25"
+
+[[quickref]]
+subcat = "AC-01"
+text = "联邦专属层只有 FTC 首饰指南（16 CFR 23）：金、银、铂的成色和镀层、宝石和珍珠的描述不得误导。金银成色标记另受 1906 年国家金银印记法约束，标了成色的商品要在标记旁加注册商标或名称（15 U.S.C. 297(b)）。成人首饰不是儿童产品，联邦儿童产品铅限值只管儿童产品（15 U.S.C. 1278a(a)）。含可分离小磁铁的首饰另受 16 CFR 1262 管，卡片随材料层批次；州层重金属规定随州层批次。"
+sources = ["S1", "S2", "S4", "S7"]
+
+[[quickref]]
+subcat = "AC-02"
+text = "是否属儿童首饰按 16 CFR 1200.2(d)(3) 的特征判断：尺寸、价格很低、游戏价值、儿童主题、和儿童服装、玩具、零食一起卖、在主要卖儿童产品的商店或自动售货机卖等。属儿童产品的，每个部件总铅不超过 100 ppm（15 U.S.C. 1278a），电镀层不算阻隔（16 CFR 1500.91(a)）；须第三方检测、出儿童产品证书，儿童金属首饰的铅检测有专门的检测机构接受范围（1112.15(b)(28)）。首饰指南同样适用；含可分离小磁铁另受 1262。"
+sources = ["S1", "S3", "S4", "S5", "S6", "S7"]
+
+[[quickref]]
+subcat = "AC-03"
+text = "皮革、仿皮的手袋、钱包、旅行包、皮带（不作服装一部分出售时）另有 FTC 皮革指南（16 CFR 24.0(a)），卡片随材料层批次。纤维成分标签不适用：法律豁免装在手袋、箱包里的纺织纤维产品（15 U.S.C. 70j(a)(11)），皮带列在 303.45(b)(1) 排除项。"
+sources = ["S8", "S9", "S10"]
+
+[[quickref]]
+subcat = "AC-04"
+text = "围巾等可穿戴纺织配饰受 16 CFR 1610 管，出一般合规证书（1110.5）；不遮颈、面、肩的帽子和不超过 14 英寸、不连在其他服装上的手套不受 1610 管（1610.1(c)）。纤维成分标签：围巾、手帕、伞明文列入（303.45(a)），手套按服装管，帽类由法律豁免（70j(a)(11)），发饰未列入。护理标签：帽子、手套由定义排除（423.1(g)），伞不是衣物。"
+sources = ["S9", "S10", "S11", "S12", "S20"]
+
+[[quickref]]
+subcat = "AC-05"
+text = "先按 16 CFR 1200 判是否儿童产品，属儿童产品的总铅 100 ppm、第三方检测、出儿童产品证书。围巾按 1610，帽和短手套例外同 AC-04。小部件规定豁免儿童服装配饰（如鞋带扣、纽扣）和发夹（1501.3(d)、(e)）。邻苯规定只管儿童玩具和儿童护理用品（1307.2）。皮革、仿皮的儿童包袋、钱包、皮带另有 FTC 皮革指南，随材料层批次。"
+sources = ["S3", "S4", "S8", "S11", "S13", "S14"]
+
+[[quickref]]
+subcat = "AC-06"
+text = "按款式分标准：软体背带 16 CFR 1226（ASTM F2236-24），背巾 1228（F2907-22 加警示标签缝合要求），框架背架 1230，手提婴儿篮 1225。软体背带和背巾的区别是背巾能让婴儿躺卧（CPSC 业务指南）。四类都列在耐用婴幼儿产品注册清单里，附注册卡、永久标识（1130.2(a)(8)、1130.4），作为儿童产品须第三方检测、出证书。纤维成分标签是否适用待核实：背带不在 303.45(a) 清单里，算不算服装要看 FTC 解释（T-303、L-TFPIA 卡）。"
+sources = ["S6", "S10", "S15", "S16", "S17", "S18", "S19"]
+
+[[misclass]]
+title = "时尚首饰标「非儿童用」就按成人首饰处理"
+text = "制造商声明产品不供儿童使用，不能排除它被认定为儿童产品：主要吸引 12 岁及以下儿童的，例如有吸引儿童的装饰、按儿童尺寸做、主要面向儿童营销，仍可能属儿童产品（16 CFR 1200.2(c)(1)）。首饰另看 1200.2(d)(3) 列的特征，如价格很低、儿童主题、和儿童服装或派对小礼品一起卖、在自动售货机卖。判为儿童产品就要按儿童产品的铅限值、第三方检测和证书办。"
+subcats = ["AC-01", "AC-02"]
+regs = ["C-1200", "L-CPSIA"]
+sources = ["S3"]
+
+[[misclass]]
+title = "镀金、镀银的儿童首饰按表层材料判铅"
+text = "电镀、涂层不算让含铅部分接触不到的阻隔（16 CFR 1500.91(a)）。CPSC 认定至少 10K 金、925 银、铂、钯和 UNS S13800–S66286 不锈钢（303Pb 除外）、钻石等宝石、天然和养殖珍珠不超铅限，但前提是没有添加含铅材料，而且认定不包括电镀、包金件里的底层金属和焊料（1500.91(d)、(e)）。镀金首饰要看底层金属和焊料的铅含量。"
+subcats = ["AC-02"]
+regs = ["C-1500"]
+sources = ["S5"]
+
+[[misclass]]
+title = "所有带磁铁的配饰都按磁铁标准"
+text = "16 CFR 1262 只管设计、宣传或用于娱乐、首饰（含儿童首饰）、益智、减压的含可分离磁铁的产品（1262.2(b)），受玩具规则 1250 管的玩具豁免（1262.1(c)）。包袋、服装不属这几类用途，其上的磁扣不在这个范围。首饰里能放进小部件圆筒的可分离磁铁，磁通指数要低于 50 kG²mm²（1262.3）。卡片随材料层批次。"
+subcats = ["AC-01", "AC-02", "AC-03"]
+regs = ["C-1262"]
+sources = ["S7"]
+
+[[misclass]]
+title = "把再生皮、贴面材料直接叫皮革"
+text = "FTC 皮革指南：不加限定的 leather 只能用于主要部分都由皮革制成的产品；看起来像皮革的非皮革材料要标明不是皮革，如 Imitation leather、Vinyl；含磨碎、再生、粘合皮革（bonded leather）的材料不应称作皮革；看不出来的背衬要写明（16 CFR 24.2(a)、(c)、(f)）。卡片随材料层批次。"
+subcats = ["AC-03", "AC-05"]
+regs = ["T-24"]
+sources = ["S8"]
+
+[[misclass]]
+title = "包袋、帽子、皮带也缝纤维成分标签"
+text = "纺织纤维标签法豁免装在帽类、手袋、箱包里的纺织纤维产品（15 U.S.C. 70j(a)(11)）；皮带、背带裤吊带等列在 16 CFR 303.45(b)(1) 排除项，303.45(a) 清单以外的纺织品也排除。围巾、手帕、伞在清单里要标。按 303.45(b) 排除的产品（如皮带）一旦作纤维成分宣称而没有完整披露，或宣称不实，排除就不再适用（303.45(c)）。"
+subcats = ["AC-03", "AC-04", "AC-05"]
+regs = ["L-TFPIA", "T-303"]
+sources = ["S9", "S10"]
+
+[[misclass]]
+title = "婴幼儿发夹、服饰配件按玩具小部件规定"
+text = "16 CFR 1501 小部件禁令管供 3 岁以下使用的玩具和物品，但明文豁免儿童服装及其配件（如鞋带扣、纽扣）和梳理、喂养、卫生用品（如尿布别针、发夹）（1501.3(d)、(e)）。婴儿背带不在豁免里，供 3 岁以下使用的按 1501。豁免只管小部件这一项，不免儿童产品的铅限值、第三方检测和证书。"
+subcats = ["AC-05", "AC-06"]
+regs = ["C-1501"]
+sources = ["S13"]
+
+[[misclass]]
+title = "软体背带、背巾、框架背架用同一个标准"
+text = "三类各有强制标准：软体背带 16 CFR 1226、背巾 1228、框架背架 1230，手提婴儿篮另按 1225。CPSC 业务指南说明软体背带一般让孩子直立贴身，背巾的主要特征是能让婴儿躺卧（只在背在身前时），从吊床状无结构款到长布条缠绕款都算背巾。检测机构的接受范围也按各部分分开（1112.15(b)）。"
+subcats = ["AC-06"]
+regs = ["C-1226", "C-1228", "C-INF"]
+sources = ["S6", "S15", "S16", "S17", "S19"]
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 23 Guides for the Jewelry, Precious Metals, and Pewter Industries（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-23"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：23.0 范围、23.3–23.10 贵金属、23.12–23.28 宝石和珍珠。"
+
+[[sources]]
+id = "S2"
+title = "15 U.S.C. 297 Stamping plated articles（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s297/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "(b) 标金银成色标记的商品要在标记旁加注册商标或名称。"
+
+[[sources]]
+id = "S3"
+title = "16 CFR 1200.2 Definition of children's product（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1200.2"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：(c)(1) 制造商声明不排除认定，(d)(3) 首饰示例。"
+
+[[sources]]
+id = "S4"
+title = "15 U.S.C. 1278a Children's products containing lead; lead paint rule（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s1278a/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "(a) 儿童产品任何部件总铅超过限值的按被禁危险物质处理，2011-08-14 起为 100 ppm。"
+
+[[sources]]
+id = "S5"
+title = "16 CFR 1500.91 Determinations regarding lead content for certain materials or products（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1500.91"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：(a) 电镀不算阻隔；(d) 宝石、珍珠、纺织品等材料，(e) 不锈钢和贵金属的认定及排除项。"
+
+[[sources]]
+id = "S6"
+title = "16 CFR 1112.15 第三方检测机构可申请接受的规则和检测方法（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1112.15"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "(b)(28) 儿童金属首饰铅含量；(b)(34) 1225、(b)(37) 1226、(b)(38) 1230、(b)(39) 1228。"
+
+[[sources]]
+id = "S7"
+title = "16 CFR part 1262 Safety Standard for Magnets（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1262"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1262.1 范围和豁免、1262.2(b) 受管产品定义、1262.3 要求。"
+
+[[sources]]
+id = "S8"
+title = "16 CFR part 24 Guides for Select Leather and Imitation Leather Products（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-24"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：24.0(a) 所列产品、24.2 成分宣称。"
+
+[[sources]]
+id = "S9"
+title = "15 U.S.C. 70j Exclusions from the Act（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s70j/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "(a)(11) 豁免装在帽类、手袋、箱包、刷子、灯罩、玩具等里的纺织纤维产品。"
+
+[[sources]]
+id = "S10"
+title = "16 CFR 303.45 Coverage and exclusions from the Act（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-303.45"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：(a) 受管清单含服装、手帕、围巾、伞；(b)(1) 排除皮带、吊带等；(c) 作纤维宣称后不再排除。"
+
+[[sources]]
+id = "S11"
+title = "16 CFR 1610.1 Purpose, scope and applicability（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1610.1"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：(c) 帽、14 英寸以下手套、鞋类、衬料的例外。"
+
+[[sources]]
+id = "S12"
+title = "16 CFR 423.1 Definitions（护理标签规则，eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-423.1"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "(g) 纺织服装定义排除鞋类、手套、帽和其他只用于遮护头部或手的物品。"
+
+[[sources]]
+id = "S13"
+title = "16 CFR part 1501 Method for identifying toys and other articles intended for use by children under 3 years of age which present choking, aspiration, or ingestion hazards because of small parts（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1501"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1501.2 范围、1501.3 豁免（(d) 儿童服装和配件，(e) 梳理、喂养、卫生用品含发夹）。"
+
+[[sources]]
+id = "S14"
+title = "16 CFR 1307.2 Definitions（邻苯规则，eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1307.2"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "(a) 儿童玩具：供 12 岁及以下儿童玩耍时使用；(b) 儿童护理用品：帮助 3 岁及以下儿童睡眠、喂食、吸吮或出牙。"
+
+[[sources]]
+id = "S15"
+title = "16 CFR part 1226 Safety Standard for Soft Infant and Toddler Carriers（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1226"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "1226.2 引用 ASTM F2236-24。"
+
+[[sources]]
+id = "S16"
+title = "16 CFR part 1228 Safety Standard for Sling Carriers（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1228"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "1228.2 引用 ASTM F2907-22，另加警示标签缝合要求。"
+
+[[sources]]
+id = "S17"
+title = "CPSC：Sling Carriers Business Guidance"
+url = "https://www.cpsc.gov/business--manufacturing/business-education/business-guidance/sling-carriers"
+accessed = "2026-12-25"
+kind = "机构官网"
+channel = "在线读取"
+note = "工作人员说明：背巾定义和款式范围，躺卧是与软体背带的主要区别，躺卧只在背在身前时使用。"
+
+[[sources]]
+id = "S18"
+title = "16 CFR part 1130 Requirements for Consumer Registration of Durable Infant or Toddler Products（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1130"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "1130.2(a)(8) 婴儿背带含软体背带、手提婴儿篮、背巾、框架背架；1130.4 永久标识。"
+
+[[sources]]
+id = "S19"
+title = "16 CFR 1230.1、1225.1 框架背架和手提婴儿篮的范围条款（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1230"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1230.1 frame child carriers；1225.1 hand-held infant carriers（https://www.ecfr.gov/current/title-16/part-1225）。"
+
+[[sources]]
+id = "S20"
+title = "16 CFR 1110.5 Finished products required to be certified（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1110.5"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "受 CPSC 执行的规则、禁令、标准约束的成品，进口或分销时须附成品证书。"

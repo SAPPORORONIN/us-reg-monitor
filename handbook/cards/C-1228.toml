@@ -1,0 +1,135 @@
+# 16 CFR 1228 背巾式婴儿背带安全标准：卡片正文（101 第二步 D 批，配饰类目）。只写 101 要点，不抄 ASTM F2907 正文、不写测试方法。
+reg_id = "C-1228"
+batch = "101 第二步 D 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：本部分由 FR 2017-01285（82 FR 8671，2017-01-30）设立，2018-01-30 生效；2020 年改引 ASTM F2907-19（FR 2020-07522，2020-07-06 生效，同年有技术更正），FR 2022-17707 直接终版规则（87 FR 50929，2022-08-19）再改引 F2907-22，2022-11-19 生效，三次都保留 CPSC 自加的警示标签缝合要求。eCFR 截至 2026-12-22 的现行条文 1228.2 引用 F2907-22，版本记录最近日期为 2022-11-21。"
+sources = ["S1", "S2", "S3", "S4", "S5", "S9"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AC-06"]
+text = "边界：条文按名称管背巾式背带（1228.1）。CPSC 业务指南的说法：织物或缝制织物结构，靠照护人的躯干支撑，可容纳最多两名从足月出生到 35 磅（15.9 kg）的孩子，直立或躺卧（制造商可标更高体重上限）；从吊床状的无结构款到缠绕在身上的长布条（背巾、背布）都在内。能让婴儿躺卧是它与软体背带（16 CFR 1226，C-1226 卡）的主要区别。"
+sources = ["S1", "S6", "S7"]
+
+[[obligations]]
+text = "符合 ASTM F2907-22（2022-04-01 批准）的全部适用条款，并加一项 CPSC 自己的要求：用缝线固定在布料上的警示标签，在制造商建议的所有使用姿势下，整圈边缘都要贴合布料（1228.2(b)(1)(ii)）。标准可在 ASTM 电子阅览室免费只读查看，本手册不抄标准正文。"
+sources = ["S1"]
+
+[[obligations]]
+text = "按制造日期选版本（CPSC 业务指南）：2022-11-19 以后制造的按 F2907-22 加上述修改，2020-07-06 以后按 F2907-19 加修改，再早按 F2907-15 加修改。最早一档的起始日 FR 写 2018-01-30 生效，业务指南写 2018-01-20，以 FR 为准。"
+sources = ["S3", "S4", "S5", "S6"]
+
+[[obligations]]
+text = "标准管哪些方面（CPSC 业务指南列的项目名，细节以标准为准）：一般要求含洗涤、尖点和利边、小部件、涂层含铅、木制部件、锁扣、标识（含上面的警示标签缝合）、开口、剪切挤夹、单丝线、易燃性；性能要求含结构完整性、约束系统、乘坐者保持。"
+sources = ["S6"]
+
+[[obligations]]
+text = "作为儿童产品和耐用婴幼儿产品：须由 CPSC 已接受、接受范围包含 16 CFR 1228 的第三方检测机构检测（1112.15(b)(39)），出具儿童产品证书；满足总铅 100 ppm、涂层铅 90 ppm 和 3 岁以下小部件要求；背巾列在注册清单里（1130.2(a)(8)），附注册卡并在产品上永久标注 1130.4 规定的信息（C-1130 卡）。"
+sources = ["S6", "S7", "S8", "S10"]
+
+[[points]]
+kind = "检测"
+text = "第三方检测：检测机构的 CPSC 接受范围要写到 16 CFR part 1228（1112.15(b)(39)）。"
+sources = ["S8"]
+
+[[points]]
+kind = "认证"
+text = "儿童产品证书第 2 项（section 2）按 CPSC 业务指南写「16 CFR part 1228 — Sling carriers」。"
+sources = ["S6"]
+
+[[points]]
+kind = "标签"
+text = "警示标签：缝在布料上的警示标签整圈贴合布料是联邦条文直接写出的要求（1228.2(b)(1)(ii)），在 F2907-22 的标签附着要求之外另加；另有 1130.4 永久标识和儿童产品追踪标签。"
+sources = ["S1", "S6"]
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1228 Safety Standard for Sling Carriers（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1228"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1228.1 范围、1228.2(a) 引用 ASTM F2907-22（2022-04-01 批准）、(b)(1) 在其 5.7.2 之外加 5.7.3 警示标签缝合要求；末注 87 FR 50934。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1228"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1228"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "1228.2 版本日期 2018-01-30、2019-08-01、2020-07-06、2020-07-08、2022-08-19、2022-11-21。"
+
+[[sources]]
+id = "S3"
+title = "CPSC：Safety Standard for Sling Carriers（终版规则，FR 2017-01285，82 FR 8671，2017-01-30）"
+url = "https://www.federalregister.gov/d/2017-01285"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据、摘要和 DATES：依 CPSIA 第 104(b) 条设立，2018-01-30 生效；同时把本标准加进第三方检测机构接受范围清单。"
+
+[[sources]]
+id = "S4"
+title = "CPSC：Revisions to Safety Standard for Sling Carriers（直接终版规则，FR 2020-07522，85 FR 21766，2020-04-20；技术更正 FR 2020-13350，85 FR 40876，2020-07-08）"
+url = "https://www.federalregister.gov/d/2020-07522"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据：改引 F2907-19，2020-07-06 生效；更正文件 2020-07-08。"
+
+[[sources]]
+id = "S5"
+title = "CPSC：Safety Standard for Sling Carriers（直接终版规则，FR 2022-17707，87 FR 50929，2022-08-19）"
+url = "https://www.federalregister.gov/d/2022-17707"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据、摘要和 DATES：改引 F2907-22 并保留警示标签附着要求，2022-11-19 生效，重大反对意见截止 2022-09-19；案卷 CPSC-2014-0018。FR 全文页跳人机验证页，没有读全文。"
+
+[[sources]]
+id = "S6"
+title = "CPSC：Sling Carriers Business Guidance"
+url = "https://www.cpsc.gov/business--manufacturing/business-education/business-guidance/sling-carriers"
+accessed = "2026-12-25"
+kind = "机构官网"
+channel = "在线读取"
+note = "工作人员说明：产品定义、款式范围、与软体背带的区别、标准所含要求项目名（页面在此处写成 frame child carriers，疑为笔误，项目列表按本页所列）、按制造日期适用的版本（页面把最早一档写成 2018-01-20，FR 为 2018-01-30）、证书第 2 项写法。"
+
+[[sources]]
+id = "S7"
+title = "CPSC：Sling Carriers FAQ"
+url = "https://www.cpsc.gov/FAQ/Sling-Carriers"
+accessed = "2026-12-25"
+kind = "机构官网"
+channel = "在线读取"
+note = "工作人员说明：定义与业务指南页相同；躺卧姿势只在背在照护人身前时使用；列出 CPSIA 一般要求（小部件、涂层铅、总铅、第三方检测、儿童产品证书、追踪标签、注册卡）。"
+
+[[sources]]
+id = "S8"
+title = "16 CFR 1112.15 第三方检测机构可申请接受的规则和检测方法（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1112.15"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：(b)(39) 16 CFR part 1228 Safety Standard for Sling Carriers。"
+
+[[sources]]
+id = "S9"
+title = "FR API：影响 16 CFR part 1228 的文件列表"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=16&conditions%5Bcfr%5D%5Bpart%5D=1228&order=newest"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "共 5 件，最新为 2022-17707；之后没有新的修订或撤回文件。另按 CPSC 和关键词 sling carriers、F2907 检索 2022-09 以后的文件，没有新的标准修订通知。"
+
+[[sources]]
+id = "S10"
+title = "16 CFR part 1130 Requirements for Consumer Registration of Durable Infant or Toddler Products（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1130"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1130.2(a)(8) infant carrier 含 sling carriers；1130.4 永久标识。"
