@@ -1395,7 +1395,7 @@ C-1610,AP-01,explicit,,服装用纺织品
 C-1610,AP-02,explicit,,服装用纺织品
 C-1610,AP-03,explicit,,服装用纺织品
 C-1610,AP-04,explicit,,服装用纺织品
-C-1610,AP-05,unverified,,与 1615/1616 的适用关系（→睡衣手册）
+C-1610,AP-05,explicit,boundary,†只限紧身款和 9 个月及以下婴儿服装：1615.1(c)(3)、(o)(8)，1616.2(m)(8) 明文要求符合 1610；其余儿童睡衣由睡衣标准取代 1610（1615.2(c)、1616.1(e)）
 C-1610,AP-06,explicit,,服装用纺织品
 C-1610,AP-07,explicit,,服装用纺织品
 C-1610,HT-01,not_applicable,,
@@ -1419,14 +1419,14 @@ C-1610,TY-02,not_applicable,,
 C-1610,TY-03,not_applicable,,
 C-1610,TY-04,not_applicable,,
 C-1610,TY-05,not_applicable,,
-C-1610,TY-06,presumed,boundary,†角色服装属服装
-C-1611,AP-01,explicit,boundary,†服装用乙烯塑料薄膜（含乙烯薄膜时）
-C-1611,AP-02,explicit,boundary,†服装用乙烯塑料薄膜（含乙烯薄膜时）
-C-1611,AP-03,explicit,boundary,†服装用乙烯塑料薄膜（含乙烯薄膜时）
-C-1611,AP-04,explicit,boundary,†服装用乙烯塑料薄膜（含乙烯薄膜时）；9 个月以下婴儿服装豁免于睡衣标准，但须符合 1610/1611
-C-1611,AP-05,explicit,boundary,†服装用乙烯塑料薄膜（含乙烯薄膜时）
-C-1611,AP-06,explicit,boundary,†服装用乙烯塑料薄膜（含乙烯薄膜时）
-C-1611,AP-07,explicit,boundary,†服装用乙烯塑料薄膜（含乙烯薄膜时）
+C-1610,TY-06,explicit,boundary,†角色服装明文：1610.1(e) 点名 garments and costumes；玩偶服装、安抚巾不在内
+C-1611,AP-01,material_trigger,boundary,†服装明文，含乙烯塑料薄膜时适用（1611.2、1611.31(i)）
+C-1611,AP-02,material_trigger,boundary,†服装明文，含乙烯塑料薄膜时适用（1611.2、1611.31(i)）
+C-1611,AP-03,material_trigger,boundary,†服装明文，含乙烯塑料薄膜时适用（1611.2、1611.31(i)）
+C-1611,AP-04,material_trigger,boundary,†服装明文，含乙烯塑料薄膜时适用（1611.2、1611.31(i)）；9 个月及以下婴儿服装豁免于睡衣标准，但须符合 1610、1611（1615.1(c)(3)）
+C-1611,AP-05,material_trigger,boundary,†服装明文，含乙烯塑料薄膜时适用（1611.2、1611.31(i)）；儿童睡衣只限紧身款和 9 个月及以下婴儿服装：1615.1(c)(3)、(o)(8)，1616.2(m)(8) 明文要求符合 1611；其余儿童睡衣由睡衣标准取代 1611（1615.2(c)、1616.1(e)）
+C-1611,AP-06,material_trigger,boundary,†服装明文，含乙烯塑料薄膜时适用（1611.2、1611.31(i)）
+C-1611,AP-07,material_trigger,boundary,†服装明文，含乙烯塑料薄膜时适用（1611.2、1611.31(i)）
 C-1611,HT-01,not_applicable,,1611 只管服装用乙烯塑料薄膜
 C-1611,HT-02,not_applicable,,1611 只管服装用乙烯塑料薄膜
 C-1611,HT-03,not_applicable,,1611 只管服装用乙烯塑料薄膜
@@ -1440,15 +1440,15 @@ C-1611,HT-10,not_applicable,,1611 只管服装用乙烯塑料薄膜
 C-1611,AC-01,not_applicable,,1611 只管服装用乙烯塑料薄膜
 C-1611,AC-02,not_applicable,,1611 只管服装用乙烯塑料薄膜
 C-1611,AC-03,not_applicable,,1611 只管服装用乙烯塑料薄膜
-C-1611,AC-04,material_trigger,boundary,†可穿戴配饰、角色服装含乙烯薄膜时（按服装）
-C-1611,AC-05,material_trigger,boundary,†可穿戴配饰、角色服装含乙烯薄膜时（按服装）
+C-1611,AC-04,material_trigger,boundary,†按服装（可穿戴配饰），含乙烯塑料薄膜时适用（1611.2、1611.31(i)）
+C-1611,AC-05,material_trigger,boundary,†按服装（可穿戴配饰），含乙烯塑料薄膜时适用（1611.2、1611.31(i)）
 C-1611,AC-06,not_applicable,,1611 只管服装用乙烯塑料薄膜
 C-1611,TY-01,not_applicable,,1611 只管服装用乙烯塑料薄膜
 C-1611,TY-02,not_applicable,,1611 只管服装用乙烯塑料薄膜
 C-1611,TY-03,not_applicable,,1611 只管服装用乙烯塑料薄膜
 C-1611,TY-04,not_applicable,,1611 只管服装用乙烯塑料薄膜
 C-1611,TY-05,not_applicable,,1611 只管服装用乙烯塑料薄膜
-C-1611,TY-06,material_trigger,boundary,†可穿戴配饰、角色服装含乙烯薄膜时（按服装）
+C-1611,TY-06,material_trigger,boundary,†按服装（角色服装，1610.1(e) 点名戏服），含乙烯塑料薄膜时适用（1611.2、1611.31(i)）；玩偶服装、安抚巾不在内
 C-SLEEP,AP-01,not_applicable,,
 C-SLEEP,AP-02,not_applicable,,成人睡衣不在范围
 C-SLEEP,AP-03,not_applicable,,

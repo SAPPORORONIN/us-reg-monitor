@@ -1782,9 +1782,9 @@
   "deep_handbook": "睡衣手册",
   "state_members": "",
   "subcat_counts": {
-   "applies": 9,
+   "applies": 10,
    "material_trigger": 0,
-   "unverified": 1
+   "unverified": 0
   },
   "category_tags": [
    "apparel",
@@ -1816,8 +1816,8 @@
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
-   "applies": 7,
-   "material_trigger": 3,
+   "applies": 0,
+   "material_trigger": 10,
    "unverified": 0
   },
   "category_tags": [

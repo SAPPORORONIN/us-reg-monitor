@@ -112,7 +112,7 @@ class HandbookPages(unittest.TestCase):
         row = row[:row.index("</tr>")]
         self.assertIn('st-explicit', row)
         self.assertIn("C-SLEEP 儿童睡衣易燃性标准", row)
-        self.assertIn("st-unverified", row)  # C-1610 and C-1120 are 待 for AP-05
+        self.assertIn("st-unverified", row)  # C-1120 is 待 for AP-05 (C-1610 is 明† since handbook-101-v5)
 
     def test_category_page_without_file_says_so(self):
         ht = self.page("handbook/HT.html")
