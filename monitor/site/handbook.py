@@ -329,7 +329,7 @@ def page_reg(model: dict, reg: dict) -> str:
     if reg["state_members"]:
         facts.append(("成员州（州层不完整）", e(reg["state_members"])))
     if deep:
-        facts.append(("深度手册", deep + ' <span class="muted">（本批只链到仓库首页，逐章对链在第二步）</span>'))
+        facts.append(("深度手册", deep + ' <span class="muted">（仓库首页；101 自成完整，暂不逐章对链）</span>'))
     facts_html = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in facts)
     keys = "".join(f"<li>{e(x)}</li>" for x in reg["key_labels"])
     gap = f'<p>扩监测需要什么：{e(reg["monitor_gap_need"])}（扩不扩等批准，见<a href="../gaps.html">缺口表</a>）</p>' if reg["monitor_gap_need"] else ""
