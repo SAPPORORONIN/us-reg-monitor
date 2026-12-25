@@ -1,23 +1,23 @@
 {
   "cpsc_recall": {
-    "last_run_at": "2026-12-25T04:39:41Z",
-    "last_success_at": "2026-12-25T04:39:41Z",
+    "last_run_at": "2026-12-25T05:35:18Z",
+    "last_success_at": "2026-12-25T05:35:18Z",
     "ok": true,
     "problems": [],
-    "records_seen": 96
+    "records_seen": 9
   },
   "ecfr": {
-    "last_run_at": "2026-12-25T04:39:39Z",
-    "last_success_at": "2026-12-25T04:39:39Z",
+    "last_run_at": "2026-12-25T05:35:16Z",
+    "last_success_at": "2026-12-25T05:35:16Z",
     "ok": true,
     "problems": [],
     "records_seen": 706
   },
   "federal_register": {
-    "last_run_at": "2026-12-25T04:39:21Z",
-    "last_success_at": "2026-12-25T04:39:21Z",
+    "last_run_at": "2026-12-25T05:34:16Z",
+    "last_success_at": "2026-12-25T05:34:16Z",
     "ok": true,
     "problems": [],
-    "records_seen": 55
+    "records_seen": 21
   }
 }
