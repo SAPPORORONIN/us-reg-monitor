@@ -4,7 +4,7 @@ batch = "101 第二步 A 批"
 updated_on = "2026-12-25"
 
 [status]
-text = "现行有效：eCFR 2026-12-22 版本收录本部分；版本记录最近修订日期为 2026-09-17，即 CPSC 撤回 2026-07-22 发布的直接终版规则（该规则原定 2026-09-21 起删除 1500.18、1500.86 中婴儿弹跳椅、固定活动中心的旧条款）。撤回后条文照旧，现行 1500.18(a)(6) 仍在。"
+text = "现行有效：eCFR 2026-12-22 版本收录本部分；版本记录最近修订日期为 2026-09-17，即 CPSC 撤回 2026-07-22 发布的直接终版规则：该规则原定 2026-09-21 起修改 1500.18(a)(6) 和 1500.86(a)(4)，把受 16 CFR 1229、1238 管的婴儿弹跳椅、固定活动中心排除出这两段的范围；CPSC 收到重大反对意见，2026-09-17 撤回。撤回后条文照旧。"
 sources = ["S1", "S2", "S3", "S4"]
 
 [[scope]]
@@ -77,10 +77,6 @@ kind = "进口"
 text = "进口（1500.265–1500.272）：CPSC 地区办公室要求抽样时，海关通知货主或收货人，货物须暂扣、在接到检验结果通知前不得分销；合规样品由 CPSC 付款；可能被拒入境的有陈述机会；整改（如重贴标签）须由货主或收货人申请授权、提供担保，在 CPSC 或海关监督下完成，监督和化验费用由申请人承担。"
 sources = ["S1"]
 
-[[not_found]]
-what = "FR 2026-14822（2026-07-22 直接终版规则）和 FR 2026-19065（2026-09-17 撤回通知）的全文本批未读：federalregister.gov 全文页面被拦截，只读了 FR API 的元数据和摘要；eCFR 前后版本比对显示 1500.18、1500.86 条文未被删改。"
-need = "两份文件全文：https://www.federalregister.gov/d/2026-14822 、https://www.federalregister.gov/d/2026-19065 （或 govinfo 上 91 FR 45992、91 FR 58817 的 PDF），由仓库主人下载核对原定删除的具体段落。"
-
 [[sources]]
 id = "S1"
 title = "16 CFR part 1500 Hazardous Substances and Articles; Administration and Enforcement Regulations（eCFR 现行条文）"
@@ -105,8 +101,8 @@ title = "CPSC：Revocation of Obsolete Rules Regarding Infant Bouncer Seats and 
 url = "https://www.federalregister.gov/d/2026-14822"
 accessed = "2026-12-25"
 kind = "FR 原文"
-channel = "在线读取"
-note = "经 FR API 读取元数据和摘要：原定 2026-09-21 生效，2026-08-21 前收到重大反对意见即撤回；案卷 CPSC-2026-0298。全文页面被拦截未读。"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 下载的 FR 文本版（GPO 发布）全文已读：直接终版规则，原定 2026-09-21 生效（2026-08-21 前收到重大反对意见即撤回），修改 1500.18(a)(6)、1500.86(a)(4) 的引言文字，把受 part 1229、1238 管的产品排除出去；案卷 CPSC-2026-0298。"
 
 [[sources]]
 id = "S4"
@@ -114,8 +110,8 @@ title = "CPSC：Revocation of Obsolete Rules Regarding Infant Bouncer Seats and 
 url = "https://www.federalregister.gov/d/2026-19065"
 accessed = "2026-12-25"
 kind = "FR 原文"
-channel = "在线读取"
-note = "经 FR API 读取元数据和摘要：因收到重大反对意见，2026-07-22 的直接终版规则自 2026-09-17 撤回。全文页面被拦截未读。"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 下载的 FR 文本版（GPO 发布）全文已读：因收到重大反对意见，2026-07-22 的直接终版规则（91 FR 45992）自 2026-09-17 起撤回。"
 
 [[sources]]
 id = "S5"

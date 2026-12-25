@@ -78,8 +78,8 @@ boundary = "枕头、被子、羽绒被、靠垫、睡袋（含隐藏填充物�
 [[subcategories]]
 id = "HT-03"
 category = "HT"
-name = "床垫、床垫护垫/褥垫（成人）"
-boundary = "16 CFR 1632/1633；床垫回收法"
+name = "床垫本体（成人）"
+boundary = "16 CFR 1632/1633；州床垫回收法；床垫护垫、褥垫另列 HT-10"
 
 [[subcategories]]
 id = "HT-04"
@@ -116,6 +116,12 @@ id = "HT-09"
 category = "HT"
 name = "儿童床品（3–12 岁，非婴儿）"
 boundary = "按 1200 判定为儿童产品的床品"
+
+[[subcategories]]
+id = "HT-10"
+category = "HT"
+name = "床垫护垫、褥垫（成人）"
+boundary = "铺在床垫上的薄垫、护垫、褥垫：16 CFR 1632.1(b) 定义床垫护垫，1633.2(a)(2) 排除床垫护垫和顶垫，FTC 303.1(k) 床品含 pads"
 
 [[subcategories]]
 id = "AC-01"

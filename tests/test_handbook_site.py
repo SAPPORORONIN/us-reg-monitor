@@ -151,6 +151,14 @@ class HandbookPages(unittest.TestCase):
         for href in re.findall(r'href="(https?://[^"]+)"', text):
             self.assertIsNotNone(safe_url(href.replace("&amp;", "&")), href)
 
+    def test_mattress_split_and_cbp_pages(self):
+        self.assertIn("床垫护垫、褥垫（成人）", self.page("handbook/sub/HT-10.html"))
+        self.assertIn("床垫本体（成人）", self.page("handbook/sub/HT-03.html"))
+        self.assertIn("HT-10", self.page("handbook/matrix.html"))
+        url = "https://www.cbp.gov/sites/default/files/2025-12/withhold-release-orders-findings-fy26-oct%201.csv"
+        self.assertEqual(safe_url(url), url)
+        self.assertIn('href="%s"' % url, self.page("handbook/reg/L-1307.html"))
+
     def test_same_bytes_twice(self):
         out2 = self.tmp / "site2"
         build_site(build_model(self.data, self.cal), out2, self.cal)

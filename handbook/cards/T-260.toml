@@ -9,7 +9,7 @@ sources = ["S1", "S2", "S3"]
 
 [[scope]]
 strength = "presumed"
-subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "HT-10", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
 text = "不分品类，作环保声明时才适用：管对产品、包装或服务的环境属性所作的声明，面向个人消费者的销售和企业间交易都算；标签、广告、宣传材料及任何媒介里的营销，不论明示还是暗示，用文字、符号、标志、图案还是品牌名称表达，都在范围内。不作环保声明的产品不涉及本指南。"
 sources = ["S1"]
 
@@ -54,9 +54,14 @@ stage = "proposed"
 text = "定期审查：FTC 2022-12-20 按十年一次的审查安排就本指南征求意见，询问应保留、修改还是撤销（87 FR 77766），评论期延长至 2023-04-24（88 FR 7656）；2023-05-23 举办 recyclable 声明研讨会（FR 2023-04589）。截至 2026-12-25，在 FR 查不到修订文本或审查结论；现行文本不变。"
 sources = ["S5", "S6", "S7"]
 
+[[points]]
+kind = "声明"
+text = "FTC Green Guides 法规库页面把现行指南列为 16 CFR 260，所列 FR 文件最新为 2012-10-11 的修订版；页面没有列 2022 年以后的审查文件，也看不出审查结论。"
+sources = ["S8"]
+
 [[not_found]]
-what = "Green Guides 审查的最新进展（FTC 是否已发布修订稿或结论）只查了 Federal Register，FTC 官网的审查页面未读：www.ftc.gov 代理返回 403。"
-need = "仓库主人在 www.ftc.gov 查看 Green Guides 审查页面（规则审查、征求意见和研讨会资料）；如 FTC 发布修订稿，按监测流程走拟议标记。"
+what = "Green Guides 审查的结论查不到：FR 上见到的是 2022–2023 年的征求意见、延长评论期和研讨会文件，FTC 法规库页面也没有列出修订稿或结论。"
+need = "FTC 发布审查结论或修订稿后再核（FR 和 FTC 法规库页面）。"
 
 [[sources]]
 id = "S1"
@@ -120,3 +125,12 @@ accessed = "2026-12-25"
 kind = "FR 原文"
 channel = "在线读取"
 note = "经 FR 接口读取元数据和摘要：2023-03-07 发布，2023-05-23 举办 recyclable 声明公开研讨会；FR 按 16 CFR 260 检索，2023-03-07 之后无新文件（检索日 2026-12-25）。"
+
+[[sources]]
+id = "S8"
+title = "FTC：Green Guides（法规库页面）"
+url = "https://www.ftc.gov/legal-library/browse/rules/green-guides"
+accessed = "2026-12-25"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 下载的页面打印件已读。页面版式（16 CFR Part 260、Rule Summary、Text of Rule、Federal Register Notices、Press Releases）对应 FTC 法规库页面；网址经网页检索定位，ftc.gov 本环境被拦，未能在线打开核对；仓库主人 2026-12-25 确认下载件即此页。证据强度为中。"

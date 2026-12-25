@@ -9,7 +9,7 @@ sources = ["S1", "S2", "S3"]
 
 [[scope]]
 strength = "catch_all"
-subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "HT-10", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
 text = "兜底：本部分适用于 CPSA 管辖的全部消费品（含进口），并依 CPSA 第 30(d) 条延伸到燃烧性纺织品法（FFA）、联邦危险物质法（FHSA）、防毒包装法管辖的消费品。与品类、年龄无关，四个类目的所有子品类只要在美国流通都在内。"
 sources = ["S1"]
 
@@ -64,13 +64,18 @@ kind = "进口"
 text = "进口品不符合适用的消费品安全规则或有构成重大产品危害的缺陷时，CPSC 可请财政部（海关）拒绝其入境；确认重大产品危害后，CPSC 还可通过纠正行动计划、同意令或裁决令要求通知公众、维修、更换或退款。"
 sources = ["S1", "S3"]
 
+[[points]]
+kind = "申报"
+text = "CPSC 第 15(b) 条报告说明页（工作人员说明）：须报告情形按法律口径列出，包括不符合适用的消费品安全规则，或 CPSA 及 CPSC 执行的任何其他法律下的规则、规章、标准或禁令；取得可报告信息后 24 小时内报告；为判断是否须报告所做的调查一般不超过 10 个工作日；确知已有其他责任方充分告知 CPSC 的，可以不重复报告。"
+sources = ["S4"]
+
 [[not_found]]
-what = "1115.10(b)（条文末注最近一次修订出处为 62 FR 46667，1997-09-04）与 15 U.S.C. 2064(b)(2)（2008 年增加）对 FFA、FHSA 规则不合规是否须报告的措辞不一致；CPSC 现行如何解释两者的衔接，本卡待核实。"
-need = "CPSC 关于第 15(b) 条报告的现行官方说明（www.cpsc.gov，主机不在手册链接白名单内）或相关 FR 文件原文。"
+what = "1115.10(b) 与 15 U.S.C. 2064(b)(2) 对 FFA、FHSA 规则不合规是否须报告的措辞不一致；CPSC 官网工作人员说明按法律口径列出（见上），委员会层面的正式解释本卡查不到。"
+need = "CPSC 委员会对两者衔接的正式解释或 1115 的修订文件（查 FR 和 cpsc.gov）。"
 
 [[not_found]]
 what = "现行报告渠道：1115.10、1115.13 条文里的 CPSC 地址和电话是条文原文，CPSC 现行的网上报告方式本卡没有核对。"
-need = "CPSC 官网企业报告页面（www.cpsc.gov，主机不在手册链接白名单内）。"
+need = "CPSC 现行网上报告方式的页面（仓库主人下载的第 15(b) 条说明页没有写）。"
 
 [[not_found]]
 what = "CPSC 2013 年就自愿纠正行动及其公众通知发布的规则提案（FR 文件 2013-27656，78 FR 69793）后续状态查不到：FR 接口按 part 1115 未检索到终版或撤回文件。"
@@ -102,3 +107,12 @@ accessed = "2026-12-25"
 kind = "条文原文"
 channel = "在线读取"
 note = "读 (a)–(d)、修正注释（2008 年 Pub. L. 110-314 第 214 条）和 Pub. L. 103-267 第 102 条注释；现行至 Pub. L. 119-162。"
+
+[[sources]]
+id = "S4"
+title = "CPSC：Duty to Report to CPSC: Rights and Responsibilities of Businesses"
+url = "https://www.cpsc.gov/Business--Manufacturing/Recall-Guidance/Duty-to-Report-to-the-CPSC-Your-Rights-and-Responsibilities"
+accessed = "2026-12-25"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 下载的页面打印件已读；网址在线打开核对，页面标题与下载件一致。页面是 CPSC 工作人员说明，证据强度为中。"

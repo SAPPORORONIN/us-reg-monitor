@@ -9,7 +9,7 @@ sources = ["S1", "S2"]
 
 [[scope]]
 strength = "presumed"
-subcats = ["AP-01", "AP-02", "AP-06", "AP-07", "HT-03", "HT-04", "HT-05"]
+subcats = ["AP-01", "AP-02", "AP-06", "AP-07", "HT-03", "HT-04", "HT-05", "HT-10"]
 text = "条文不按品类列名，管的是须按 CPSA 第 14(a) 条和 16 CFR 1110 出具成品证书的制造商、进口商（1109.3）。这些非儿童子品类在矩阵里被判为受须认证的 CPSC 规则约束，出具一般合规证书（GCC）时可按本部分依赖零部件检测或他人的检测、证书；不受此类规则约束的具体款式不涉及本部分。"
 sources = ["S1"]
 
@@ -17,6 +17,18 @@ sources = ["S1"]
 strength = "presumed"
 subcats = ["AP-03", "AP-04", "AP-05", "HT-08", "HT-09", "AC-02", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-06"]
 text = "儿童产品一侧：出具儿童产品证书（CPC）和做 CPSA 第 14(i) 条的持续检测时，也可按本部分依赖零部件检测；但儿童产品的零部件检测要由认可范围包含所需项目的 CPSC 认可第三方检测机构做。是否属儿童产品按 16 CFR 1200 判定。"
+sources = ["S1"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["AC-04"]
+text = "边界：围巾等可穿戴纺织配饰受 16 CFR 1610 管，属须认证的产品，出具一般合规证书（GCC）时可按本部分依赖零部件检测或他人的检测、证书。1610 明文不管不遮颈、面、肩的帽子和不超过 14 英寸的手套（1610.1(c)），这类款式不涉及本部分。"
+sources = ["S1", "S3"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["TY-05"]
+text = "边界：14 岁以上定位的收藏型毛绒、潮玩，按 16 CFR 1200 判为儿童产品要出儿童产品证书（CPC），或受其他须认证的 CPSC 规则约束要出 GCC 时，才可按本部分依赖零部件检测；两种都不是的款式不须认证，也就不涉及本部分。与 16 CFR 1110 卡同一条件。"
 sources = ["S1"]
 
 [[obligations]]
@@ -72,3 +84,12 @@ accessed = "2026-12-25"
 kind = "条文原文"
 channel = "在线读取"
 note = "latest_amendment_date 2016-10-02，latest_issue_date 2016-12-22。"
+
+[[sources]]
+id = "S3"
+title = "16 CFR 1610.1 Purpose, scope and applicability（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1610.1"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1610.1(c) 例外含不遮颈、面、肩的帽子，不超过 14 英寸且不与其他服装连成一体的手套，鞋类等。"

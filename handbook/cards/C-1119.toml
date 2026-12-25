@@ -10,7 +10,7 @@ sources = ["S1", "S2", "S3"]
 
 [[scope]]
 strength = "catch_all"
-subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "HT-10", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
 text = "兜底：适用于 CPSC 依 CPSA、联邦危险物质法（FHSA）、燃烧性纺织品法（FFA）寻求或和解的全部民事罚款决定，与品类、年龄无关；四个类目的产品只要违反这三部法律中的任何一项要求，都在罚款考量范围内。"
 sources = ["S1"]
 
@@ -40,8 +40,8 @@ text = "已发布，2027-01-01 起适用：CPSC 2026-11-27 公告（FR 文件 20
 sources = ["S3", "S5"]
 
 [[not_found]]
-what = "FR 文件 2021-26082 和 2026-24153 的全文未读：FR 全文页面要求人机验证；本卡的数额和生效时点取自 FR 官方接口返回的 abstract、dates 字段。FHSA 和 FFA 的罚款上限法条（15 U.S.C. 1264(c)、1194(e)）本卡也没有读原文。"
-need = "两份公告的全文或官方 PDF：https://www.federalregister.gov/d/2021-26082 、https://www.federalregister.gov/d/2026-24153 （或 govinfo 的 PDF），由仓库主人下载；15 U.S.C. 1264、1194 可经 uscode.house.gov 补读。"
+what = "FHSA 和 FFA 的罚款上限法条（15 U.S.C. 1264(c)、1194(e)）本卡没有读法典原文；两份罚款公告的全文已读（仓库主人下载件），公告正文写明三部法律的上限相同。"
+need = "15 U.S.C. 1264(c)、1194(e) 可经 uscode.house.gov 补读。"
 
 [[sources]]
 id = "S1"
@@ -76,8 +76,8 @@ title = "Civil Penalties; Notice of Adjusted Maximum Amounts（86 FR 68244，202
 url = "https://www.federalregister.gov/d/2021-26082"
 accessed = "2026-12-25"
 kind = "FR 原文"
-channel = "在线读取"
-note = "经 FR 接口读取元数据：abstract（120,000 / 17,150,000 美元）、dates（2022-01-01 之后生效）；全文页面被人机验证拦住，未读。"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 下载的 FR 文本版（GPO 发布）全文已读：每项违法 120,000 美元、相关系列违法合计 17,150,000 美元，适用于 2022-01-01 之后发生的违法；正文列出依据 15 U.S.C. 2069(a)(1)、1264(c)(1)、1194(e)(1) 及按通胀调整的条款。"
 
 [[sources]]
 id = "S5"
@@ -85,5 +85,5 @@ title = "Civil Penalties; Notice of Adjusted Maximum Amounts（91 FR 76758，202
 url = "https://www.federalregister.gov/d/2026-24153"
 accessed = "2026-12-25"
 kind = "FR 原文"
-channel = "在线读取"
-note = "经 FR 接口读取元数据：abstract（140,000 / 20,350,000 美元）、dates（2027-01-01 之后生效）；全文页面被人机验证拦住，未读。"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 下载的 FR 文本版（GPO 发布）全文已读：每项违法 140,000 美元、相关系列违法合计 20,350,000 美元，适用于 2027-01-01 之后发生的违法；委员会 3:0 表决通过发布。"

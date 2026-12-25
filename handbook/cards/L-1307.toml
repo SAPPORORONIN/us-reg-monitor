@@ -9,7 +9,7 @@ sources = ["S1", "S2", "S3"]
 
 [[scope]]
 strength = "presumed"
-subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "HT-10", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
 text = "条文不按品类列名：任何全部或部分在外国由囚犯劳动、强迫劳动或受刑事制裁的契约劳动（包括强迫或契约童工）开采、生产或制造的货物都禁止进口。四个类目都适用，是否触发看生产条件，包括原料和部件的生产环节，而不看品类。"
 sources = ["S1"]
 
@@ -51,16 +51,18 @@ sources = ["S2"]
 
 [[points]]
 kind = "进口"
-text = "现行认定：19 CFR 12.42(h) 只列出一项现行认定（墨西哥某地生产的家具、衣篮和棕榈叶袋）；CBP 的暂扣令和认定完整清单不收在 CFR 里，见查不到。新疆相关货物现按 UFLPA 推定执行（见 L-UFLPA 卡）。"
+text = "现行认定：19 CFR 12.42(h) 只列出一项现行认定（墨西哥某地生产的家具、衣篮和棕榈叶袋）；CBP 的暂扣令和认定完整清单不收在 CFR 里，见下一条。新疆相关货物现按 UFLPA 推定执行（见 L-UFLPA 卡）。"
 sources = ["S2"]
 
-[[not_found]]
-what = "CBP 现行暂扣令 / 认定完整清单（含与纺织服装相关的条目，如土库曼斯坦棉、尼泊尔手工地毯等）本卡未引用：清单只在 CBP 官网发布，www.cbp.gov 不在 official_hosts 白名单里且在线被拦。"
-need = "仓库主人已于 2026-12-25 下载 CBP WRO/Finding 清单 CSV（原网址 https://www.cbp.gov/sites/default/files/2025-12/withhold-release-orders-findings-fy26-oct%201.csv，63 条，最新生效日 2025-11-18）；把 cbp.gov 加入 official_hosts 后即可作为「仓库主人下载件」登记并写入要点。"
+[[points]]
+kind = "进口"
+text = "CBP 暂扣令和认定清单（仓库主人 2026-12-25 下载的 CSV）：共 63 条（暂扣令 54、认定 9），最新生效日 2025-11-18。与四类目相关的有：土库曼斯坦棉及含该棉产品（2018-05-18）；服装、鞋类和纺织品行业的几家中国企业和 2025-11-18 的毛里求斯一家服装企业；尼泊尔手工地毯暂扣令已部分修改，手工打结羊毛地毯已移出。新疆地区和新疆生产建设兵团等暂扣令，清单备注写明已由 UFLPA 推定执行取代。"
+sources = ["S5"]
 
-[[not_found]]
-what = "CBP 关于暂扣令申诉、可采纳性审查所需文件的操作指引本卡未读到。"
-need = "CBP 官网 Forced Labor 栏目相关页面（www.cbp.gov 被拦，请仓库主人确认网址并下载）。"
+[[points]]
+kind = "进口"
+text = "CBP 进口商指南（2026 年版）：货物按暂扣令被扣后，进口商有三个月选择出口、销毁，或申请可采纳性审查（证明货物不在暂扣令范围内或并非强迫劳动生产），审查期间仓储费由进口商负担；属认定的货物，CBP 可以没收。被拒绝入境的可在 180 天内提出异议。"
+sources = ["S4"]
 
 [[sources]]
 id = "S1"
@@ -88,3 +90,21 @@ accessed = "2026-12-25"
 kind = "条文原文"
 channel = "在线读取"
 note = "12.42 最近 2017-06-08，12.43 最近 2022-05-19，12.44 最近 2017-06-08，12.45 最近 2016-12-27（part 12 整体 latest_amendment_date 2026-12-04，涉及其他节）。"
+
+[[sources]]
+id = "S4"
+title = "CBP Forced Labor Enforcement Operational Guidance for Importers（CBP Publication No. 5560-0526）"
+url = "https://www.cbp.gov/document/guides/cbp-forced-labor-enforcement-operational-guidance-importers"
+accessed = "2026-12-25"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 下载的 PDF（79 页，2026 年版）已读。网址由网页检索定位（cbp.gov 本环境被拦，未能在线打开），标题与下载件一致；指南写明取代 2022-06-13 的 UFLPA 进口商指南。"
+
+[[sources]]
+id = "S5"
+title = "CBP Withhold Release Orders and Findings List（CSV，FY26 October 1 版）"
+url = "https://www.cbp.gov/sites/default/files/2025-12/withhold-release-orders-findings-fy26-oct%201.csv"
+accessed = "2026-12-25"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 下载的 CSV 已逐行统计：63 条，状态 Active 58、Partially Modified 4、Inactive-Pending Litigation 1；最新生效日 2025-11-18。下载件不入库。"

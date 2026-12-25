@@ -9,7 +9,7 @@ sources = ["S1", "S2", "S3", "S4"]
 
 [[scope]]
 strength = "presumed"
-subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-06", "TY-05"]
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "HT-10", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-06", "TY-05"]
 text = "不分品类，作声明时才适用：产品标签上作无限定的美国原产宣称时适用。323.1(a)「Made in the United States」指任何明示或暗示产品（或其某个部件）为美国原产的无限定表述，包括在美国或 America「制造、生产、建造、创作、手工制作」等说法。不作这类宣称的产品不受本规则约束。"
 sources = ["S1"]
 
@@ -39,9 +39,14 @@ kind = "声明"
 text = "限定宣称：本规则只管无限定宣称。法律（15 U.S.C. 45a）允许含进口部件的产品在标签上清楚显著地披露进口成分后使用美国制造类标签；限定宣称仍受 FTC 法第 5 条约束，不能误导。"
 sources = ["S1", "S5"]
 
+[[points]]
+kind = "声明"
+text = "FTC Made in USA 业务指南：无限定的美国原产宣称要「全部或几乎全部」在美国制造，即最终组装或加工在美国、所有重要加工在美国、全部或几乎全部成分和部件在美国制造和取得，外国成分应没有或可忽略；宣称前要有可靠依据，供应链变了要及时改宣称。纺织、羊毛、毛皮产品另有法律要求披露美国成分。"
+sources = ["S9"]
+
 [[not_found]]
-what = "FTC 关于「几乎全部」（all or virtually all）的解释和限定宣称写法：终版规则前言（86 FR 37022）和 FTC 美国原产宣称执法政策声明、Made in USA 业务指南都未读。FR 全文页面被机器人验证拦，www.ftc.gov 代理返回 403。"
-need = "仓库主人下载 FR 2021-14610 正文（federalregister.gov 或 govinfo.gov）和 www.ftc.gov 上的 Enforcement Policy Statement on U.S. Origin Claims、Complying with the Made in USA Standard。"
+what = "FTC 美国原产宣称执法政策声明（1997）原文和终版规则前言（86 FR 37022）本卡未读；「几乎全部」的解释已按 FTC 业务指南写入。"
+need = "FTC 执法政策声明原文（ftc.gov）；86 FR 37022 全文（federalregister.gov 全文页被人机验证拦，可由仓库主人下载）。"
 
 [[sources]]
 id = "S1"
@@ -114,3 +119,12 @@ accessed = "2026-12-25"
 kind = "条文原文"
 channel = "在线读取"
 note = "uscode.house.gov 现行文本（收录至 Public Law 119-162）：(m)(1)(A) 明知违反规则的民事罚款。"
+
+[[sources]]
+id = "S9"
+title = "FTC：Complying with the Made in USA Standard（业务指南）"
+url = "https://www.ftc.gov/business-guidance/resources/complying-made-usa-standard"
+accessed = "2026-12-25"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 下载的页面打印件已读；网址经网页检索定位，ftc.gov 本环境被拦，未能在线打开核对。FTC 工作人员说明，不约束委员会，证据强度为中。"
