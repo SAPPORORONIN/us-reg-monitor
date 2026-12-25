@@ -45,7 +45,8 @@ term = "PFAS | perfluoroalkyl | polyfluoroalkyl"
 
 [federal_register.canary]
 document_number = "2026-23435"
-expect = { type = "Rule", action = "Direct final rule.", start_page = 74086, end_page = 74090, effective_on = "2027-02-13", cfr_part = "1263" }
+# 2026-12-25 从官方 API 核实。docket_ids 是 API 原样返回的写法；comments_close_on 是 1263 DFR 撤回截止逻辑依赖的字段。
+expect = { type = "Rule", action = "Direct final rule.", start_page = 74086, end_page = 74090, effective_on = "2027-02-13", cfr_part = "1263", comments_close_on = "2026-12-18", docket_ids = ["Docket No. CPSC-2023-0004"], agency_slug = "consumer-product-safety-commission" }
 
 [ecfr]
 base_url = "https://www.ecfr.gov/api/versioner/v1"

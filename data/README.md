@@ -4,7 +4,7 @@
 
 - `records/<来源>/<记录>.jsonl`：每条官方记录的历史快照，只在实质字段变化时追加一行（抓取时间、指纹、字段）。相邻两行就能回答「哪天、从什么变成了什么」。
 - `events/<年-月>.jsonl`：变更事件，`event_id` 唯一。
-- `state/<来源>.json`：上次成功运行的日期（增量游标）。
+- `state/<来源>.json`：上次成功运行的日期（增量游标，来源不健康时不前进）；eCFR 另记已建基线的 CFR 部分（`baselined_parts`）。
 - `health/runs-<年-月>.jsonl`、`health/latest.json`：每次运行每个来源的健康记录（条数、合理性查询、金丝雀、新鲜度、HTTP 错误）。
 - `quarantine/`：检查没通过的原始响应。这里的数据不会并入正式记录。
-- `outbox/published.jsonl`：已经发到 GitHub issue 的事件。
+- `outbox/published.jsonl`：已经发到 GitHub issue 的事件。只作缓存：发之前还会回查 issue 正文和评论里的事件标记，这个文件丢了也不会重复发。

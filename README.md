@@ -2,7 +2,7 @@
 
 定时检查美国联邦层面与服装、家纺、配饰、纺织玩具相关的法规变化，只在真正有变化时提醒，来源出故障时一定会报出来。
 
-**当前是批 1**：接入 Federal Register API、eCFR API、CPSC 召回 API 三个来源（都不需要 key）。州来源、周报、静态看板、对外导出文件、看门狗按方案放在后续批次。
+**当前是批 1（含第一批修复）**：接入 Federal Register API、eCFR API、CPSC 召回 API 三个来源（都不需要 key），外加看门狗。州来源、周报、静态看板、对外导出文件按方案放在后续批次。设计决定、和方案的偏离、延后项及其触发条件见 `docs/decisions.md`。
 
 ## 它做什么
 
@@ -11,7 +11,10 @@
 3. 相关度用确定性规则判断（`monitor/relevance.py`），每条事件都写明命中了哪条规则、哪个字段、哪个值、对应配置里哪个品类。
 4. 分三级：P1 开 GitHub issue；P2 进周报（周报在批 3）；P3 只入库。
 5. 生成未来 90 天关键日期日历（`calendar/upcoming.json`、`calendar/upcoming.ics`），含生效日、意见截止、DFR 撤回截止，以及「撤回截止已过、FR 上未见撤回通知」的待确认条目。P1 记录在 T-30、T-7、T-1 各提醒一次（作为 issue 评论）。
-6. 每次运行都留下健康记录：返回条数、不带过滤的合理性查询、金丝雀记录、字段契约、新鲜度。任何一项不通过：这次数据进隔离区不并入正式记录、工作流以失败结束（GitHub 发邮件）、健康 issue 打开。健康 issue 看的是每个来源最近一次运行的状态（eCFR 一天一次，FR 和召回一天两次），所有来源都恢复才关闭；本次运行没留下健康记录也算故障。
+6. 每次运行都留下健康记录：返回条数、不带过滤的合理性查询、金丝雀记录、字段契约、新鲜度。任何一项不通过：工作流以失败结束（GitHub 发邮件）、健康 issue 打开、增量游标不前进（下次从旧游标往回看）；字段契约、合理性查询、金丝雀失败或翻页超上限时，这次数据进隔离区不并入正式记录。健康 issue 看的是每个来源最近一次运行的状态（eCFR 一天一次，FR 和召回一天两次），所有来源都恢复才关闭；本次运行没留下健康记录也算故障。
+7. 事件先写、快照后写：建事件失败或取不到条文全文时不写新快照，下次运行补报。
+8. 整轮时限 20 分钟，到时不再发请求，照常写健康记录和发布，不会被工作流 30 分钟上限直接杀掉。
+9. 看门狗（`.github/workflows/watchdog.yml`）每天检查一次：超过 36 小时没有任何运行，或某个来源太久没成功，就开或评论健康 issue。
 
 ## 改关注范围
 
@@ -25,15 +28,28 @@ python -m monitor check-config --online
 
 ## 上线开关（三道闸门）
 
-定时工作流 `.github/workflows/monitor.yml` 只有同时满足下面条件才会做事：
+定时工作流 `.github/workflows/monitor.yml` 和看门狗 `.github/workflows/watchdog.yml` 只有同时满足下面条件才会做事：
 
 | 闸门 | 作用 |
 |---|---|
 | 运行在 `main` 分支 | 其他分支上的工作流不会抓取、不会提交数据 |
 | 仓库变量 `MONITOR_ENABLED` = `true` | 打开定时抓取和数据提交 |
-| 仓库变量 `ISSUES_ENABLED` = `true` | 打开自动开 issue；没打开时只生成预览 |
+| 仓库变量 `ISSUES_ENABLED` = `true` | 打开自动开 issue；没打开时只生成预览（每次运行都上传为 Actions 产物，保留 30 天） |
 
 仓库变量在 Settings › Secrets and variables › Actions › Variables。工作流要由仓库主人合并或修改 cron，GitHub 的定时任务失败邮件才会发给你。
+
+## 上线顺序（必须按这个顺序）
+
+1. 建 `main` 分支，并在 Settings › General 把**默认分支改成 `main`**。定时任务只在默认分支上触发；默认分支不是 main 时，工作流会一声不响地什么都不做。
+2. `main` 如果设了分支保护，要给 `github-actions[bot]` 留直推通道，否则每次数据提交都会失败。
+3. **两个变量同时设**：`MONITOR_ENABLED` 和 `ISSUES_ENABLED` 都设为小写 `true`（写成 `True` 或 `TRUE` 都不生效）。不要先开 `MONITOR_ENABLED` 跑一段时间再开 `ISSUES_ENABLED`：只有「还有未来日期」的 FR 记录不受 14 天发布窗口限制，其他积压的 P1（例如召回）超过 14 天就不再开 issue。
+4. 首跑只会开 1 个 issue（16 CFR 1263 纽扣电池 DFR，2026-12-25 实跑）。
+
+## 需要人工做的事
+
+- **关 issue**：规则撤回或生效后自动关闭 issue 还没做（延后项 L5，2027-02-13 前补上），现在需要手动关闭。关掉的 issue 以后收到 P1 跟进会自动重开。
+- **每月看一次是否还在跑**：GitHub 对公开仓库「60 天没有仓库活动」会停用所有定时工作流，机器人提交算不算活动官方没有写明（未验证）。被停用时看门狗也一起停用，所以每月第一天看一眼 `data/health/last_run.json` 的提交时间或 Actions 页；超过两天没有新提交，就到 Actions 页把 monitor 和 watchdog 点 Enable。详见 `docs/decisions.md` F-5。
+- **P2 暂时没有出口**：周报在批 3，现在 P2 只在 `data/events/` 里。
 
 ## 本地运行
 
@@ -44,6 +60,8 @@ python -m unittest discover -s tests -t .      # 单元测试、故障注入、�
 python -I tools/live_backtest.py               # 在线回测：直接调官方接口核对 A/B/C
 python -m monitor run --sources fr,ecfr,recall # 抓取（默认写入 data/、calendar/）
 python -m monitor publish                       # 没有 ISSUES_ENABLED 时只写预览到 out/issues-preview/
+python -m monitor watchdog                      # 看门狗：最近运行是否按时
+python -m monitor check-config --online         # 配置检查（未知键、品类、州代码、FR 清单、查询 id 等）+ 在线核对
 ```
 
 ## 目录

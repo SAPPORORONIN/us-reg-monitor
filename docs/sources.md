@@ -15,6 +15,8 @@
 | R4 | FR 2026-15628 | https://www.federalregister.gov/api/v1/documents/2026-15628.json | 验收 C | type = Notice；cfr_references = []；docket_ids = []；91 FR 48913–48920；2026-08-03 |
 | R5 | FR 2026-22094 | https://www.federalregister.gov/api/v1/documents/2026-22094.json | 测试 | 更新的一次 UFLPA 实体清单通知，2026-10-29 |
 | R6 | FR 2026-14822 / 2026-19065 | https://www.federalregister.gov/api/v1/documents/2026-14822.json ；https://www.federalregister.gov/api/v1/documents/2026-19065.json | 撤回关联测试 | CPSC DFR（2026-07-22）及其撤回通知「Withdrawal of direct final rule.」（2026-09-17），同一案卷 CPSC-2026-0298 |
+| R7 | eCFR 目录（structure） | https://www.ecfr.gov/api/versioner/v1/structure/2026-12-22/title-16.json ；https://www.ecfr.gov/api/versioner/v1/structure/2026-12-22/title-40.json?part=751 | 第一批修复新增 CFR 部分、1602–1640 收窄理由 | 2026-12-25 核对：16 CFR 24 Guides for Select Leather and Imitation Leather Products；260 Guides for the Use of Environmental Marketing Claims；323 Made in USA Labeling；1241 Safety Standard for Crib Mattresses；40 CFR 751 Regulation of Certain Chemical Substances and Mixtures Under Section 6 of the Toxic Substances Control Act；1602–1640 段共 13 个部分 |
+| R8 | GitHub Actions 文档页（停用和启用工作流） | https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows | 60 天无活动停用 | 本环境代理拦截（403）；JAX 2026-12-25 下载核对，原文只有一句「In a public repository, scheduled workflows are automatically disabled when no repository activity has occurred in 60 days.」，没有定义 repository activity |
 
 ## 验收用例的官方原文核实（2026-12-25）
 

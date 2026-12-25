@@ -12,18 +12,18 @@
 | D4 | DFR 撤回截止没有专门字段，要从 `dates` 原文解析 | 仍从 `dates` 原文解析（保存原文片段），同时发现 FR API 把这一天放在 `comments_close_on`；两者不一致时在事件里提示人工核对 | 实测 2026-23435 和 2026-14822 都是这样 |
 | D5 | eCFR 存范围内每个小节的文本和哈希 | 首次运行只存每个小节的版本列表（619 个小节，不产生事件）；之后某小节出现新版本时才取新旧两版全文比较 | 首次全量取全文要 600 多次请求；按需取够用，也减轻对 eCFR 的压力 |
 | D6 | 原始响应压缩存档 180 天（`data/raw/`） | 没做；只在检查不通过时把原始响应放进 `data/quarantine/` | 正常数据已经有快照历史和 Git 历史；全量存原始响应会让仓库很快变大。需要的话后续批次加 |
-| D7 | 看门狗工作流（36 小时没成功运行就告警） | 没做，留在批 3 | 方案原本就放在批 3；批 1 靠「运行失败 → 工作流失败 → GitHub 邮件 + 健康 issue」 |
+| D7 | 看门狗工作流（36 小时没成功运行就告警） | 第一批修复时已做（`.github/workflows/watchdog.yml`，见下文 F-4） | 复核和 MUSE 审计都认为上线前要有 |
 | D8 | 方案 7.1 里 UFLPA 通知 2026-15628 的案卷号 DHS-2026-0661 | FR API 的 `docket_ids` 字段是空的 | 实测；规则不依赖案卷号，按机构 + 标题识别 |
 | D9 | 分支名 `claude/batch-1` | `claude/project-thread-1dqysa` | 本会话指定的开发分支 |
 
 ## 批 1 里的判断（复核时请重点看）
 
-1. **首次运行不刷屏**：每个来源第一次运行看作「补历史」（FR 回看 90 天、召回回看 60 天）。补历史产生的 P1 只有「还有未来日期或撤回截止待确认」的才开 issue。按 2026-12-25 的实测，首次运行只会开 1 个 issue（16 CFR 1263 纽扣电池 DFR）。过去 60 天 14 条 P1 召回不会补开 issue，事件照样入库。
-2. **只发 14 天内的事件**：issue 只处理 14 天内首次出现的事件，避免以后打开 `ISSUES_ENABLED` 时把积压一次性发出去。
+1. **首次运行不刷屏**：每个来源第一次运行看作「补历史」（FR 回看 90 天、召回回看 60 天）。补历史产生的 P1 只有「还有未来日期或撤回截止待确认」的才开 issue（第一批修复后不限 90 天日历窗口，见 F-3）。按 2026-12-25 第一批修复后的实跑，首次运行只会开 1 个 issue（16 CFR 1263 纽扣电池 DFR）。过去 60 天的 P1 召回（基线 dfa1e91 实跑 10 条，原文误写成 14 条，14 是 P2 召回数；修复后实跑 9 条）不会补开 issue，事件照样入库。
+2. **只发 14 天内的事件**：issue 只处理 14 天内首次出现的事件，避免以后打开 `ISSUES_ENABLED` 时把积压一次性发出去。例外：FR 记录还有未来日期（或撤回截止已过待确认）的事件不受 14 天限制（F-3）。
 3. **宽口径 CFR 部分只算 B 级**：16 CFR 1112（CPSC 每出一个新标准都会顺带修订）、19 CFR 12（也管文物进口限制）、19 CFR 102、19 CFR 134。
 4. **16 CFR 1263 归到配饰和纺织玩具**，不归服装。方案草案里写过「发光服饰」，但没有官方依据，先不放。
-5. **召回产品类型**取自 2024-12 至 2026-12 召回数据里实际出现的值；较早记录的类型多为空，所以同时用关键词。玩具类型很宽，只靠类型命中只到 B 级，标题或产品名出现 plush、stuffed、fabric 等纺织词才到 A 级。头盔（Headgear or Helmets）和 Bags, Not Specified 不算在内。
-6. **排除词只降级不删除**：机动车、医疗器械、文物进口限制、衣柜类家具（召回标题常带 clothing storage）等。
+5. **召回产品类型**取自 2024-12 至 2026-12 召回数据里实际出现的值；较早记录的类型多为空，所以同时用关键词。玩具类型很宽，只靠类型命中只到 B 级，标题或产品名出现 plush、stuffed、fabric 等纺织词才到 A 级；第一批修复后家纺也这样处理（F-2）。头盔（Headgear or Helmets）和 Bags, Not Specified 不算在内。
+6. **排除词只降级不删除**：机动车、医疗器械、文物进口限制、衣柜类家具（召回标题常带 clothing storage）等。第一批修复后只降关键词类命中（F-2）。
 7. **issue 用中文写结构和说明，标题和摘要保留官方英文原文**，附官方链接；所有日期都写出处字段，从原文解析的附原文片段。
 8. **对 FR 的请求不带任何个人或项目信息**（User-Agent 是通用名称）。
 
@@ -32,6 +32,82 @@
 - **必须改 1**：健康 issue 原来只看本次运行就关闭；eCFR 一天跑一次，FR 和召回一天两次，eCFR 坏了后 FR 和召回成功会误关 issue。现在按 `data/health/latest.json` 里每个来源最近一次的状态判断，评论列出仍未恢复的来源；`run` 结束时写 `data/health/last_run.json`，`publish` 找不到 90 分钟内的本次运行记录就当故障。
 - **必须改 2**：「生效日已到但条文没变」原来按今天算，没看 eCFR 该编更新到哪天（现在 16、19、40 编都只到 2026-12-22）。现在只在生效日早于该编 `up_to_date_as_of` 至少一天、且在它之前 10 天内时才判断（留一天给 eCFR 当天入库）。
 
-## 要 JAX 决定的事
+## 第一批修复（2026-12-25）
 
-见批 1 报告。
+依据：MUSE 对批 1 的审计（JAX 2026-12-25 03:15Z 贴入）、逐条核实结果、JAX 03:27Z 定案。定案是准绳，和 MUSE 原写法不一致的地方以定案为准。五步分别提交在分支 `claude/project-thread-1dqysa` 上。
+
+### JAX 的三项决定（2026-12-25 03:27Z，原话摘录）
+
+1. **上线方式**：「建 main、默认分支改 main、MONITOR_ENABLED 与 ISSUES_ENABLED 同时开——但在修复完成、JAX 复审通过、用户明确说上线之后。本批不动。」本批没有建 main、没有改默认分支、没有设变量、没有开任何 issue。
+2. **补历史**：「首跑不补开历史 issue，但只要有未来日期就开，不限 90 天。」已按此实现（F-3）。
+3. **16 CFR 1263**：「归配饰和纺织玩具，不归服装。」维持。
+
+### F-1 数据不丢（第 1 步）
+
+- **先写事件，再写快照**（`Store.compare` / `Store.commit`）。建事件抛异常、或 eCFR 取不到条文全文时，不写新快照，下次运行会再次看到这条变化并补报。事件 ID 是确定的，重跑不会重复。
+- **出故障不推进游标**：FR、召回任一检查不通过时，`cursor_date` 和 `last_success_at` 都不动，下次健康运行从旧游标往回看。新鲜度失败时仍保留已取到的有效官方数据（只是数据旧，不是数据错）；字段契约、合理性查询、金丝雀失败或 FR 翻页超上限时整批隔离、不并入。
+- **eCFR 按 CFR 部分建基线**（`state.baselined_parts`）：首跑某部分失败、或以后往配置里新加的部分，第一次取到时静默建基线，不会把每个小节都报成「新增」；有任何部分失败，这次不记成功。
+- **召回指纹**加入 API 实际返回的扩围字段：Products[].Model / Description、ProductUPCs、Injuries、Distributors、RemedyOptions、ConsumerContact、SoldAtLabel。数量、型号、UPC 有变化的 P1 召回更新仍为 P1，其他更新降 P2。2024-01 至 2026-12 的 1301 条召回里 Products[].Model / Description 全部为空，ProductUPCs 有 42 条非空。
+- **变更事件 ID 带快照序号和前后指纹**（`changed:content:v3:h旧~h新`）。只带前后指纹时，A→B→A→B 第二次 A→B 和第一次撞 ID，会被去重吞掉，所以加了序号。
+
+### F-2 相关度和范围（第 2 步）
+
+- **排除词只降关键词类命中**：R2、R4、召回关键词、召回描述、弱 CFR。重点案卷（R0）、强 CFR（R1）、清单（R6）不降。召回产品类型命中（R5_recall_type）也不降：它来自结构化字段，和 CFR 引用同类（MUSE 原文只列了 R0/R1/R6，这一条是本批的判断）。这样 drinking water、hazardous waste 可以继续当排除词（复核建议改第 4 条不再需要）。
+- **召回读 Description**：标题、产品名、产品类型都没命中时才看描述，描述命中最多 B 级，也不会把玩具类型升到 A。原因：描述里常有无关词（睡衣描述里的印花名 "Santa Hats"、婴儿弹跳椅的 fabric cover、洗衣液的 bag）。
+- **召回关键词**按 JAX 定案：sock/socks、underwear、swimwear/swimsuit、shirt、dress 及常用复数加入服装；bag/bags 只看召回标题和产品名（`recall_title_keywords`）；belt、tote、wallet 不加。纽扣电池词（button cell、coin battery）改为只对 FR 生效（`fr_keywords`），否则卡尺、LED 灯、派对彩带等含纽扣电池的召回都会进配饰。通用关键词对召回生效（B 级）。关键词里的空格同时匹配连字符。
+- **家纺召回类型只到 B**，标题或产品名含家纺词才升 A（复核建议改第 2 条）。副作用：只靠关键词命中的床垫、地毯、哺乳枕、桑拿毯召回也升到 A。同类产品在召回里填了产品类型时原本就是 P1，所以这是把口径拉齐。
+- **召回回测**（2024-01-01 至 2026-12-25 全部 1301 条召回，第 1 步代码对比第 2 步代码）：P1 28 → 59，P2 272 → 270，P3 1001 → 972。其中 P2→P1 34 条（床垫、地毯等，见上条），P3→P1 1 条（被子），P1→P2 4 条（3 条充电暖手宝、1 条被标成电热垫的纹身麻醉湿巾），P2→P3 42 条（纽扣电池类），P3→P2 70 条（只在描述里命中，有真相关的睡裙、浴袍、婴儿床围，也有椅子描述里的 upholstered 等噪音；P2 暂无出口，批 3 做周报时再评估）。
+- **FR 分类**：「Final rule; withdrawal.」「Interim final rule; withdrawal.」「Withdrawal of interim final rule.」→ 规则撤回（`fr.rule_withdrawal`，与同案卷的 DFR 关联时记为已撤回）；含 postpone 且含 effective → 推迟生效；「confirmation of effective date」→ DFR 确认。
+- **eCFR 判定**看条文和待生效链接本身：条文不变、链接被删 → `ecfr.pending_amendment_removed`（P1，提示可能撤回或推迟）；条文变且链接有增删 → 两件事都写进同一事件；条文和链接都没变 → `ecfr.version_no_text_change`（P3）。eCFR 版本记录的 `substantive` 只写进事件作参考，不作判定依据（JAX 已核：1263.3 在 2026-11-18 只加了链接，substantive 仍是 true）。版本记录校验 `removed`、日期格式和字段类型，不对就判失败隔离，不会整轮崩。
+- **UFLPA 清单**：机构 DHS、标题同时含 Entity List 和 UFLPA / Uyghur 任一即命中（JAX 定案从延后拉回本批）。
+- **新增 CFR 部分**（JAX 已对 eCFR 官方目录核过名称；本批 2026-12-25 再用 eCFR structure 接口核对，目录日期 2026-12-22）：16 CFR 24（Guides for Select Leather and Imitation Leather Products，挂配饰）、16 CFR 260（Guides for the Use of Environmental Marketing Claims，通用）、16 CFR 323（Made in USA Labeling，通用）、16 CFR 1241（Safety Standard for Crib Mattresses，挂家纺）、40 CFR 751（Regulation of Certain Chemical Substances and Mixtures Under Section 6 of the Toxic Substances Control Act，通用，weak：该部分管很多与纺织无关的化学品）。通用关键词加 Made in USA、Green Guides、environmental marketing claims。加进配置后 FR 会自动对这些部分各发一次查询。
+- **范围收窄的理由补记**：方案写 16 CFR 1602–1640 全部。eCFR structure 接口（2026-12-22 目录）这一段有 13 个部分，配置收了其中 9 个产品标准（1610、1611、1615、1616、1630、1631、1632、1633、1640），没收 1602（Statements of Policy or Interpretation）、1605（Investigations, Inspections and Inquiries Pursuant to the Flammable Fabrics Act）、1608（General Rules and Regulations Under the Flammable Fabrics Act）、1609（Text of the Flammable Fabrics Act of 1953 … Prior to 1967 Amendment）这类程序性和历史文本部分。判断是它们的修订很少改变产品要求；以后如有需要可以按 weak 补进来。方案写 16 CFR 1500 适用全部品类；配置只挂配饰和纺织玩具。判断是 1500（Hazardous Substances and Articles: Administration and Enforcement Regulations）里与本范围相关的主要是尖点、利边、小部件等儿童用品条款，服装和家纺的核心要求在易燃性标准里；婴童服装的小部件已由 16 CFR 1501 挂到服装。
+- **案卷号写法**：「CPSC Docket No. 27-1」这类旧写法没有统一的规范形式，原样保留（复核建议改第 8 条的后半部分）。
+
+### F-3 issue 发布（第 3 步）
+
+- **eCFR 事件转投 FR issue 时用目标 marker**。目标记录还没有 issue 时的二选一，本批选择按级别分：P1 跟进事件用目标记录的 marker 新建 issue；P2 跟进事件（例如 eCFR 确认已报过的规则）不建 issue，等目标记录的主事件建好后再评论。
+- **评论去重**：issue 正文和每条评论都带 `<!-- event: ... -->` 标记，发之前回查 issue 本身；`data/outbox/published.jsonl` 只作缓存，丢了也不会重复发。
+- **单条失败不堵队列**：健康 issue 先处理、独立于事件；事件逐条 try/except，失败的记日志、不记为已发，下次重试。正文截断到 GitHub 上限（65536 字符）内，marker 保留；标题 256 字以内并优先保留日期。
+- **提醒事件 ID 带日期值**（`reminder:effective:2027-03-15:T-30`）；publish 时重算剩余天数，日期已过或已不在当前日历里的提醒跳过。
+- **补历史和 14 天窗口**：FR 记录有任意未来关键日期（不限 90 天）或撤回截止已过待确认，就算「还有日期」，这类记录的 P1 补历史事件照样开 issue，也不受 14 天发布窗口限制。已关闭的 issue 收到 P1 评论会重开。
+- publish 和 calendar 命令都现场重建日历并补提醒事件，不读可能过期的 `calendar/upcoming.json`。
+
+### F-4 运维（第 4 步）
+
+- **整轮时限**：`run` 默认 20 分钟（`--budget-seconds`），到时不再发请求，每个来源照样写健康记录，工作流 30 分钟上限之前就能收尾。
+- **HTTP**：429 按 Retry-After 等待（上限 120 秒）加抖动；断流、解压错误纳入重试并记入调用日志；收到 HTML 页（验证页或错误页）判失败，不当条文比对。
+- **看门狗**：`python -m monitor watchdog` + `.github/workflows/watchdog.yml`，每天一次。超过 36 小时没有任何运行，或某来源超过 `watchdog_hours`（FR、召回 36 小时，eCFR 48 小时）没成功，就开或评论健康 issue，工作流以失败结束。看门狗不关 issue。复核建议过让看门狗调接口重新启用 monitor 工作流来保活，本批没做：那会推翻人为的停用，而且全仓库定时任务被停用时看门狗自己也停了。
+- issue 预览上传为 Actions 产物（保留 30 天），ISSUES_ENABLED 没开时也能看到「本来会开的 issue」（复核建议改第 6 条）。
+- 数据推送重试：冲突时以本次运行生成的文件为准（`git pull --rebase -X theirs`），仍失败就放弃这次 rebase，最后一次 pull 之后再推一次，最终失败则工作流失败。
+
+### F-5 60 天无活动停用（未验证）
+
+- 官方原文只有一句（JAX 2026-12-25 下载核对 https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows ）：「In a public repository, scheduled workflows are automatically disabled when no repository activity has occurred in 60 days.」全页没有定义 repository activity，也没说 GITHUB_TOKEN 的机器人提交算不算。**查不到官方口径，不假设每天的数据提交能保活。**
+- 仓库内的看门狗管不了这种情况：全仓库定时工作流被停用时，看门狗也一起停用。
+- **仓库外的兜底，二选一，本批选择：靠 JAX 每月看一次。** 每月第一天打开仓库首页看 `data/health/last_run.json` 的提交时间（或 Actions 页），超过两天没有新提交就去 Actions 页把 monitor 和 watchdog 工作流点 Enable。GitHub 停用时会不会发邮件，上面那页没有写，不作依据。没选「外部定时触发 workflow_dispatch」，因为那要在仓库外再放一个带写权限的 token 和定时器，多一处要维护的东西。
+- 验证办法：上线后满 60 天时看 Actions 页 monitor 工作流是否仍为启用状态；如果被停用，说明机器人提交不算活动，届时再评估外部触发方案。
+
+### 延后项（登记：理由、今天的实测影响、必须补上的触发条件）
+
+| # | 延后的内容 | 理由 | 今天的实测影响 | 出现什么情况必须补上 |
+|---|---|---|---|---|
+| L1 | FR 首跑补抓发布早于 90 天、生效日或意见截止在未来的长合规期规则（MUSE 2.5） | 已知缺口：这类规则首跑抓不到。FR API 能用的条件是 `conditions[effective_date][gte]` 和 `conditions[comment_date][gte]`（JAX 实测；`comments_close_date` 返回 400） | 五个机构「发布早于 2026-09-26、生效晚于 2026-12-26」实测范围内 0 条 | 批 2 用这两个条件补上；在此之前往配置里新加 CFR 部分或机构时必须先补（新查询只往回看 overlap_days = 3 天，比首跑更窄） |
+| L2 | 撤回、确认与原规则的第二关联键（原文引用的 FR 页码或文件号，MUSE 2.6 后半） | FR API 没有结构化字段，要解析正文 | CPSC 2019 年以来 100 份规则类文件里唯一一份 DFR 撤回（2026-19065）按案卷关联正确 | 出现没有案卷号、或案卷号与原规则不同的撤回或确认文件；或范围内出现没有 docket_ids 的 DFR |
+| L3 | 字段契约补盲：空列表、空字典、纯空白算缺字段；召回金丝雀加核 Products[].Type 与 LastPublishDate 格式（MUSE 2.4 其余部分） | 本批只给 FR 金丝雀加核意见截止日、案卷号、机构 slug，eCFR 版本记录加类型校验 | 实测没有出现这类字段为空的记录 | 任何来源第一次出现字段契约失败、改版，或召回 API 返回格式变化 |
+| L4 | FR 翻页 count/total_pages 与实际条数一致性校验（MUSE 2.2 d） | 翻页超上限已判失败隔离；条数不一致目前没有风险证据 | 0 | 任一查询结果数超过 per_page × max_pages 的一半，或 FR API 翻页方式变化 |
+| L5 | 规则撤回或生效后自动关闭 issue（方案 5.1，MUSE 3.5） | 本批不实现，issue 需手动关闭（README 已注明）；P1 状态变化评论会重开已关闭的 issue | 首跑只开 1 个 issue | 2027-02-13 前（1263 DFR 生效日）必须补上，或开着的监测 issue 超过 10 个时 |
+| L6 | schema 收紧：event_type 枚举、additionalProperties、嵌套 required、日期值真实校验（MUSE 5.2） | 放到批 3 对外导出时做；本批先让 eCFR 和提醒事件也过 schema 测试 | 现有事件都通过现行 schema | 批 3 开始对外导出 `export/` 文件之前 |
+| L7 | 召回产品类型在线真值核对（MUSE 5.1 的在线部分） | 要拉一段召回数据比对，check-config 会变慢 | 配置里的类型取自 2024-12 至 2026-12 召回数据实际出现的值 | 修改 `recall_product_types` 时，或批 3 |
+
+### 没有照做的地方（逐条）
+
+- MUSE 1.2 召回描述里加 bags、belt、tote、wallet，以及描述命中可到 A 级：按 JAX 定案收窄，理由见 F-2。
+- MUSE 2.3「substantive 纳入判定」：按 JAX 定案只作参考。
+- MUSE 2.5 的 `comments_close_date` 参数：不存在，见 L1。
+- 复核建议改第 1 条里的「看门狗调接口重新启用工作流」：没做，理由见 F-4。
+- 复核建议改第 4 条（删掉 drinking water、hazardous waste 排除词）：F-2 修好排除词口径后不再需要。
+
+## 测试数
+
+基线 dfa1e91：唯一测试 45 个，`test_health.py` 重复导入 `AcceptanceB` 导致跑 50 次。第一批修复去掉了重复导入，之后都按唯一测试数报告。

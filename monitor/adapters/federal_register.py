@@ -251,8 +251,10 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
     try:
         cdoc = http.get_json(f"{base}/documents/{can['document_number']}.json")
         exp = can["expect"]
-        got = {k: cdoc.get(k) for k in ("type", "action", "start_page", "end_page", "effective_on")}
+        got = {k: cdoc.get(k) for k in ("type", "action", "start_page", "end_page", "effective_on", "comments_close_on",
+                                         "docket_ids")}
         got["cfr_part"] = next((str(c.get("part")) for c in cdoc.get("cfr_references") or []), None)
+        got["agency_slug"] = next((a.get("slug") for a in cdoc.get("agencies") or [] if isinstance(a, dict)), None)
         bad = {k: (exp[k], got.get(k)) for k in exp if got.get(k) != exp[k]}
         miss = missing_fields(cdoc, REQUIRED)
         result.canary = {"document_number": can["document_number"], "ok": not bad and not miss, "mismatch": bad, "missing": miss}
