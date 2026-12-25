@@ -1,0 +1,31 @@
+material_id,reg_id,strength,markers,note
+M-01,T-300,explicit,,羊毛产品
+M-01,L-WPLA,explicit,,上位法
+M-02,T-301,explicit,,毛皮产品
+M-02,L-FPLA,explicit,,上位法
+M-02,L-1308,explicit,,狗猫毛皮一律禁止
+M-03,T-24,explicit,,皮革、仿皮描述（指南；对象限 24.0(a) 所列箱包、钱包、手袋、鞋、皮带等）
+M-04,C-1611,explicit,,仅服装用乙烯薄膜
+M-05,S-STUFF,explicit,,隐藏填充物是州填充物法规的触发点
+M-05,T-303,explicit,,303.45(a)(13) 絮料（batts）
+M-06,C-1263,explicit,,含电池的消费品；符合 1250 的玩具豁免（玩具改看 C-1250）
+M-06,L-REESE,explicit,,上位法
+M-06,C-1250,explicit,,玩具电池仓
+M-07,C-1262,explicit,,娱乐、首饰、减压产品；受 1250 管的玩具豁免
+M-07,C-1250,explicit,,玩具磁铁
+M-08,C-1303,explicit,,玩具、儿童用品、家具上的涂层
+M-08,C-1500,presumed,,儿童产品基材与涂层铅
+M-09,C-PHTH,explicit,,儿童玩具和 3 岁以下护理用品的可塑化部件
+M-09,E-751,presumed,,含 PIP(3:1) 的物品 2026-10-31 后禁止流通
+M-10,E-705,presumed,,物品中的 PFAS 申报
+M-10,E-721,explicit,,进口地毯 LCPFAC；物品表面涂层所列物质
+M-10,S-PFAS,explicit,,州 PFAS 法
+M-10,S-P65,presumed,,PFOA、PFOS 等已列入 65 号提案清单
+M-11,E-152,explicit,,处理过物品豁免的边界：宣称保护人体可能须登记
+M-12,S-HM,explicit,,首饰金属铅镉
+M-12,C-1500,presumed,,儿童产品金属部件铅 100 ppm
+M-12,T-23,explicit,,贵金属成色声明（指南）
+M-13,L-UFLPA,explicit,,法律明文以新疆和清单实体为推定条件
+M-13,L-1307,explicit,,CBP 暂扣令明文点名土库曼斯坦棉及含该棉产品；另有点名企业（服装、发制品、地毯）
+M-15,X-FCC15,presumed,,含数字电路/无线模块的产品；毛绒玩具具体适用待核实
+M-15,T-312,presumed,,联网收集儿童个人信息时

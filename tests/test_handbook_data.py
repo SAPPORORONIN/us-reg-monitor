@@ -1,0 +1,139 @@
+"""101 handbook (step 1): the data in handbook/, its loader, monitor-key parsing and the import tool."""
+from __future__ import annotations
+
+import csv
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from monitor.handbook.data import CELL_VALUES, load_handbook, parse_monitor_keys
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+class RepoData(unittest.TestCase):
+    def test_shape(self):
+        hb = load_handbook()
+        self.assertEqual(len(hb.matrix), len(hb.regs) * len(hb.subcategories))
+        self.assertEqual({c["code"] for c in hb.categories}, {"AP", "HT", "AC", "TY"})
+        self.assertTrue(set(c["strength"] for c in hb.matrix) <= set(CELL_VALUES))
+
+    def test_keys_stored_equal_parse(self):
+        for r in load_handbook().regs:
+            self.assertEqual(parse_monitor_keys(r["monitor_key_text"]), r["monitor_keys"], r["id"])
+
+
+class Keys(unittest.TestCase):
+    def test_parse(self):
+        self.assertEqual(parse_monitor_keys("15 U.S.C. 1191；16 CFR 1602/1605"), [
+            {"kind": "usc", "title": 15, "section": "1191"},
+            {"kind": "cfr", "title": 16, "part": "1602"}, {"kind": "cfr", "title": 16, "part": "1605"}])
+        self.assertEqual(parse_monitor_keys("16 CFR 1218；1221"),
+                         [{"kind": "cfr", "title": 16, "part": "1218"}, {"kind": "cfr", "title": 16, "part": "1221"}])
+        self.assertEqual(parse_monitor_keys("19 CFR 102（弱匹配）；19 CFR 141.89"), [
+            {"kind": "cfr", "title": 19, "part": "102", "weak": True},
+            {"kind": "cfr", "title": 19, "part": "141", "section": "141.89"}])
+        self.assertEqual(parse_monitor_keys("16 CFR 1263；案卷 CPSC-2023-0004")[1], {"kind": "docket", "id": "CPSC-2023-0004"})
+        self.assertEqual(parse_monitor_keys("FR：DHS UFLPA 实体清单通知（fr_lists: uflpa_entity_list）"),
+                         [{"kind": "fr_list", "id": "uflpa_entity_list", "label": "FR：DHS UFLPA 实体清单通知"}])
+        self.assertEqual(parse_monitor_keys("Pub. L. 116-260 §2101（规则见 C-1640）"),
+                         [{"kind": "public_law", "id": "116-260", "section": "2101", "note": "规则见 C-1640"}])
+        self.assertEqual(parse_monitor_keys("FR 2017-20733；州法规标识见成员表"),
+                         [{"kind": "fr_doc", "id": "2017-20733"}, {"kind": "text", "text": "州法规标识见成员表"}])
+
+
+class ImportTool(unittest.TestCase):
+    SKELETON = """# 骨架
+## 1. 品类树
+### 1.1 四类目
+- **服装（AP）**
+  - AP-01 成人日常服装：12 岁以上
+- **家纺（HT）**
+  - HT-01 非填充床品：床单
+- **配饰（AC）**
+  - AC-01 成人首饰：时尚首饰
+- **纺织玩具（TY）**
+  - TY-01 毛绒玩具：3 岁及以上
+### 1.2 材料
+- M-01 羊毛或含羊毛
+- M-14 野生动植物材料（可选）
+## 7. 缺口表
+| ID | 名称 | 监测编号 | 状态 | 扩监测需要什么 |
+|---|---|---|---|---|
+| L-A | 某法 | 15 U.S.C. 1 | ✗ | 新增法典来源 |
+| C-B | 撤销的规则 | 16 CFR 1 | ✗ | 不需扩范围 |
+## 8. 自检
+"""
+
+    def _src(self, tmp: Path, strength="明†"):
+        (tmp / "skeleton.md").write_text(self.SKELETON, encoding="utf-8")
+        reg = ("id,名称,引用,机构,层级,层,监测编号,监测状态,核心义务,官方链接,其他官方链接,证据,深度手册,州成员,"
+               "明推兜子品类数,材子品类数,待核实子品类数,品类标签\n"
+               "L-A,某法,15 U.S.C. 1,CPSC,法律,横切,15 U.S.C. 1,✗,一句话。,https://uscode.house.gov/x,"
+               "https://uscode.house.gov/y https://uscode.house.gov/z,已读原文,,,1,1,1,服装/家纺/纺织玩具\n"
+               "C-B,撤销的规则,16 CFR 1,CPSC,法规,专属,16 CFR 1,✗,已撤销。,https://www.ecfr.gov/x,,已读原文,,,0,0,0,无现行适用\n")
+        (tmp / "registry.csv").write_text(reg, encoding="utf-8")
+        rows = ["reg_id,subcat_id,strength,note", f"L-A,AP-01,{strength},依据", "L-A,HT-01,材,见 M-01",
+                "L-A,AC-01,—,", "L-A,TY-01,待,缺原文"] + [f"C-B,{s},—,已撤销" for s in ("AP-01", "HT-01", "AC-01", "TY-01")]
+        (tmp / "matrix.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
+        (tmp / "material-matrix.csv").write_text("material_id,reg_id,strength,note\nM-01,L-A,明,羊毛\n", encoding="utf-8")
+        (tmp / "california-list.csv").write_text("id,名称,引用,涉及子品类（参考）,状态与关键日期,核实,在骨架中的位置\n"
+                                                 "CA-01,某法,HSC 1,全部,现行,已读原文,进群 S-P65\n", encoding="utf-8")
+
+    def run_tool(self, src: Path, out: Path):
+        return subprocess.run([sys.executable, "-I", str(ROOT / "tools" / "import_handbook.py"), str(src), "--out", str(out)],
+                              capture_output=True, text=True)
+
+    def test_converts_and_is_repeatable(self):
+        with tempfile.TemporaryDirectory() as t:
+            src, out = Path(t) / "src", Path(t) / "out"
+            src.mkdir()
+            self._src(src)
+            res = self.run_tool(src, out)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            regs = json.loads((out / "registry.json").read_text(encoding="utf-8"))
+            self.assertEqual(regs[0]["monitor_keys"], [{"kind": "usc", "title": 15, "section": "1"}])
+            self.assertEqual(regs[0]["monitor_status"], "no_source")
+            self.assertEqual(regs[0]["monitor_gap_need"], "新增法典来源")
+            self.assertEqual(regs[0]["category_tags"], ["apparel", "home_textiles", "textile_toys"])
+            self.assertEqual(regs[0]["other_official_urls"], ["https://uscode.house.gov/y", "https://uscode.house.gov/z"])
+            self.assertEqual(regs[0]["subcat_counts"], {"applies": 1, "material_trigger": 1, "unverified": 1})
+            self.assertEqual(regs[1]["category_tags"], [])
+            with open(out / "matrix.csv", encoding="utf-8") as fh:
+                cells = list(csv.DictReader(fh))
+            self.assertEqual([(c["strength"], c["markers"]) for c in cells][:4],
+                             [("explicit", "boundary"), ("material_trigger", ""), ("not_applicable", ""), ("unverified", "")])
+            cal = json.loads((out / "california.json").read_text(encoding="utf-8"))
+            self.assertEqual(cal["laws"][0]["placement"], "进群 S-P65")
+            first = {p.name: p.read_bytes() for p in out.iterdir()}
+            self.assertEqual(self.run_tool(src, out).returncode, 0)
+            self.assertEqual(first, {p.name: p.read_bytes() for p in out.iterdir()})
+            self.assertIn('optional = true', (out / "taxonomy.toml").read_text(encoding="utf-8"))
+
+    def test_unknown_registry_column_stops(self):
+        with tempfile.TemporaryDirectory() as t:
+            src, out = Path(t) / "src", Path(t) / "out"
+            src.mkdir()
+            self._src(src)
+            p = src / "registry.csv"
+            p.write_text(p.read_text(encoding="utf-8").replace("品类标签\n", "品类标签,新列\n", 1), encoding="utf-8")
+            res = self.run_tool(src, out)
+            self.assertEqual(res.returncode, 1)
+            self.assertIn("registry.csv 的列和预期不同", res.stderr)
+
+    def test_unknown_marker_stops(self):
+        with tempfile.TemporaryDirectory() as t:
+            src, out = Path(t) / "src", Path(t) / "out"
+            src.mkdir()
+            self._src(src, strength="明※")
+            res = self.run_tool(src, out)
+            self.assertEqual(res.returncode, 1)
+            self.assertIn("记号「※」不认识", res.stderr)
+            self.assertFalse((out / "registry.json").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
