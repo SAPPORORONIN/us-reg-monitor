@@ -1,0 +1,23 @@
+name: ci
+# 每次推送和合并请求都跑：单元测试、故障注入、验收回测 A/B/C、配置检查（含 eCFR 在线核对）。只读，不写数据、不开 issue。
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 测试（含验收回测）
+        run: python -m unittest discover -s tests -t . -v
+      - name: 配置检查（离线）
+        run: python -m monitor check-config
+      - name: 配置检查（在线：每个 CFR 部分在 eCFR 当前目录中存在，FR 机构 slug 有效）
+        run: python -m monitor check-config --online

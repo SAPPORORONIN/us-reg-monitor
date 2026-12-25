@@ -1,0 +1,309 @@
+"""GitHub issues: Chinese rendering, labels, de-duplication by a hidden record marker, and a gated publisher.
+
+Nothing is sent to GitHub unless ISSUES_ENABLED=true (a repository variable passed in by the workflow).
+Without it, `publish` only writes previews to out/issues-preview/.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import re
+import urllib.request
+from pathlib import Path
+
+from .fr_rules import SHORT_TAG
+from .status import STATUS_ZH
+from .store import Store
+from .util import append_jsonl, iso, parse_date, read_jsonl, safe_name, utcnow
+
+MARKER = "<!-- record: {} -->"
+HEALTH_MARKER = "<!-- health -->"
+_MARKER_RE = re.compile(r"<!-- record: (\S+) -->")
+CAT_LABEL = {"apparel": "cat:apparel", "home_textiles": "cat:home-textiles", "accessories": "cat:accessories",
+             "textile_toys": "cat:textile-toys"}
+CAT_ZH = {"apparel": "服装", "home_textiles": "家纺", "accessories": "配饰", "textile_toys": "纺织玩具"}
+SRC_LABEL = {"federal_register": "src:fr", "ecfr": "src:ecfr", "cpsc_recall": "src:cpsc-recall", "calendar": "src:calendar"}
+TYPE_LABEL = {"fr.direct_final_rule": "type:dfr", "fr.dfr_withdrawal": "type:dfr", "fr.dfr_confirmation": "type:dfr",
+              "fr.dfr_status_changed": "type:dfr", "fr.final_rule": "type:final", "fr.interim_final_rule": "type:final",
+              "fr.proposed_rule": "type:proposed", "fr.anprm": "type:proposed", "fr.notice_of_availability": "type:proposed",
+              "fr.list_update": "type:list", "recall.published": "type:recall", "recall.updated": "type:recall"}
+LABEL_COLORS = {"src": "1d76db", "type": "5319e7", "cat": "0e8a16", "sev": "b60205", "jur": "fbca04", "monitor": "ededed",
+                "health": "d93f0b"}
+PUBLISH_WINDOW_DAYS = 14
+
+
+# ---------------- rendering ----------------
+def _d(ev: dict, key: str) -> str | None:
+    v = (ev.get("dates") or {}).get(key)
+    return v.get("value") if v else None
+
+
+def issue_title(ev: dict) -> str:
+    sev = ev["severity"]
+    agency = "/".join(ev.get("agency") or []) or "eCFR"
+    if ev["source"]["adapter"] == "cpsc_recall":
+        return f"[{sev}][CPSC][召回] {ev['recall']['number']} | {ev['title']}"[:250]
+    if ev["source"]["adapter"] == "ecfr":
+        ref = ev["cfr_refs"][0]
+        return f"[{sev}][eCFR] {ref['title']} CFR {ref.get('section') or ref['part']} | {ev.get('type_label_zh')} | {_d(ev, 'amended')}"[:250]
+    tag = SHORT_TAG.get(ev.get("document_type") or ev["event_type"], "FR")
+    cfr = " ".join(f"{c['title']} CFR {c['part']}" for c in ev.get("cfr_refs") or [])
+    head = f"[{sev}][{agency}][{tag}]" + (f" {cfr}" if cfr else "")
+    bits = [head, ev["title"]]
+    if _d(ev, "dfr_withdrawal_deadline"):
+        bits.append(f"撤回截止 {_d(ev, 'dfr_withdrawal_deadline')}")
+    elif _d(ev, "comment_close"):
+        bits.append(f"意见截止 {_d(ev, 'comment_close')}")
+    if _d(ev, "effective"):
+        bits.append(f"生效 {_d(ev, 'effective')}")
+    return " | ".join(b for b in bits if b)[:250]
+
+
+def labels(ev: dict) -> list[str]:
+    out = ["monitor", SRC_LABEL.get(ev["source"]["adapter"], "src:other"), f"sev:{ev['severity'].lower()}", "jur:federal"]
+    t = TYPE_LABEL.get(ev.get("document_type") or ev["event_type"]) or TYPE_LABEL.get(ev["event_type"])
+    if t:
+        out.append(t)
+    out += [CAT_LABEL[c] for c in ev.get("categories") or [] if c in CAT_LABEL]
+    return sorted(set(out))
+
+
+def _date_lines(ev: dict) -> list[str]:
+    names = {"published": "发布", "effective": "生效", "comment_close": "意见截止（comments_close_on）",
+             "dfr_withdrawal_deadline": "DFR 撤回截止", "ibr_approval": "引用标准批准", "amended": "条文版本日期",
+             "recall": "召回日期"}
+    out = []
+    for k, label in names.items():
+        v = (ev.get("dates") or {}).get(k)
+        if not v:
+            continue
+        line = f"- **{label}**：{v['value']}（出处：`{v['from']}`）"
+        if v.get("excerpt"):
+            line += f"\n  > {v['excerpt']}"
+        out.append(line)
+    return out
+
+
+def issue_body(ev: dict, calendar_entries: list[dict] | None = None) -> str:
+    urls = ev.get("official_urls") or {}
+    lines = [f"**{ev.get('type_label_zh', ev['event_type'])}** · {ev['severity']} · 状态：{STATUS_ZH.get(ev.get('status'), ev.get('status') or '—')}", ""]
+    lines.append(f"**官方英文标题**：{ev['title']}")
+    if ev.get("official_action"):
+        lines.append(f"**官方 action 原文**：{ev['official_action']}")
+    lines.append(f"**机构**：{'、'.join(ev.get('agency') or []) or '—'}")
+    if ev.get("cfr_refs"):
+        lines.append("**CFR**：" + "、".join(f"{c['title']} CFR {c.get('section') or c['part']}" for c in ev["cfr_refs"]))
+    if ev.get("docket_ids"):
+        lines.append("**案卷号**：" + "、".join(ev["docket_ids"]))
+    if ev.get("fr_citation"):
+        pages = ev.get("fr_pages") or []
+        lines.append(f"**FR 引用**：{ev['fr_citation']}（页 {pages[0]}–{pages[1]}）" if len(pages) == 2 and pages[0] else f"**FR 引用**：{ev['fr_citation']}")
+    if ev.get("categories"):
+        lines.append("**相关品类**：" + "、".join(CAT_ZH.get(c, c) for c in ev["categories"]))
+    if ev.get("recall"):
+        r = ev["recall"]
+        lines.append("**产品**：" + "；".join(p or "—" for p in r["products"]))
+        if r["hazards"]:
+            lines.append("**危害（官方原文）**：" + "；".join(r["hazards"]))
+        if r["remedies"]:
+            lines.append("**补救措施**：" + "、".join(r["remedies"]))
+    dl = _date_lines(ev)
+    if dl:
+        lines += ["", "### 关键日期", *dl]
+    if calendar_entries:
+        lines += ["", "### 未来 90 天日历"]
+        lines += [f"- {e['date']} {e['kind_zh']}（还有 {e['days_until']} 天）" for e in calendar_entries]
+    lines += ["", "### 为什么判为相关", ev["relevance"].get("explanation") or "—"]
+    if ev.get("notes"):
+        lines += ["", "### 需要注意", *[f"- {n}" for n in ev["notes"]]]
+    if ev.get("summary_official"):
+        lines += ["", "### 官方摘要（原文）", "> " + ev["summary_official"].replace("\n", "\n> ")]
+    links = [f"- [{k}]({v})" for k, v in urls.items() if v]
+    if links:
+        lines += ["", "### 官方链接", *links]
+    lines += ["", f"<sub>事件 ID：`{ev['event_id']}` · 指纹：`{(ev.get('content_fingerprint') or '')[:23]}` · 抓取：{ev['source'].get('fetched_at')}</sub>",
+              MARKER.format(ev["record_id"])]
+    return "\n".join(lines)
+
+
+def comment_body(ev: dict) -> str:
+    et = ev["event_type"]
+    if et.startswith("date."):
+        r = ev["reminder"]
+        return f"⏰ **{r['threshold']} 提醒**：{r['kind_zh']} {r['date']}，还有 {r['days_until']} 天。当前状态：{STATUS_ZH.get(ev.get('status'), ev.get('status'))}。\n\n<sub>`{ev['event_id']}`</sub>"
+    lines = [f"**{ev.get('type_label_zh', et)}**（{ev['severity']}）"]
+    if ev.get("notes"):
+        lines += [f"- {n}" for n in ev["notes"]]
+    for d in ev.get("diff") or []:
+        if d["field"] == "text_diff":
+            lines += ["", "```diff", str(d["after"])[:3000], "```"]
+        else:
+            lines.append(f"- `{d['field']}`：{json.dumps(d['before'], ensure_ascii=False)[:300]} → {json.dumps(d['after'], ensure_ascii=False)[:300]}")
+    if ev.get("status"):
+        lines.append(f"- 状态：{STATUS_ZH.get(ev['status'], ev['status'])}")
+    url = (ev.get("official_urls") or {}).get("html")
+    if url:
+        lines.append(f"- 官方链接：{url}")
+    lines.append(f"\n<sub>`{ev['event_id']}`</sub>")
+    return "\n".join(lines)
+
+
+# ---------------- deciding what to publish ----------------
+def plan_actions(store: Store, cal: dict, today: dt.date) -> list[dict]:
+    """Return create/comment actions for events not yet published. P2/P3 go to the weekly summary (later batch)."""
+    done = {r["event_id"] for r in read_jsonl(store.root / "outbox" / "published.jsonl")}
+    live_records = {e["record_id"] for e in cal["upcoming"]} | {e["record_id"] for e in cal["past_deadline_unconfirmed"]}
+    cal_by_record: dict[str, list[dict]] = {}
+    for e in cal["upcoming"]:
+        cal_by_record.setdefault(e["record_id"], []).append(e)
+    events = list(store.iter_events())
+    p1_records = {e["record_id"] for e in events if e["severity"] == "P1"}
+    actions = []
+    for ev in events:
+        if ev["event_id"] in done:
+            continue
+        seen = parse_date(ev["first_seen_at"])
+        if seen and (today - seen).days > PUBLISH_WINDOW_DAYS:
+            continue
+        adapter = ev["source"]["adapter"]
+        target = ev["record_id"]
+        if adapter == "ecfr" and ev.get("related"):
+            target = next((r for r in ev["related"] if r in p1_records), target)
+        if ev["severity"] != "P1":
+            # A P2 eCFR change that confirms a P1 FR rule is still worth a comment on that rule's issue.
+            if not (adapter == "ecfr" and target != ev["record_id"]):
+                continue
+        if ev.get("backfill") and adapter != "calendar" and ev["record_id"] not in live_records:
+            continue  # history from the first run: only records that still have dates ahead get an issue
+        is_primary = ev["event_id"].endswith("/published") or (adapter == "ecfr" and target == ev["record_id"])
+        actions.append({"event": ev, "record_id": target, "kind": "issue" if is_primary else "comment",
+                        "calendar": cal_by_record.get(target, [])})
+    return actions
+
+
+# ---------------- GitHub client ----------------
+class GitHub:
+    def __init__(self, repo: str, token: str, api: str = "https://api.github.com"):
+        self.repo, self.token, self.api = repo, token, api
+
+    def _req(self, method: str, path: str, body: dict | None = None):
+        req = urllib.request.Request(f"{self.api}/repos/{self.repo}{path}", method=method,
+                                     data=json.dumps(body).encode() if body is not None else None,
+                                     headers={"Authorization": f"Bearer {self.token}", "Accept": "application/vnd.github+json",
+                                              "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "reg-change-monitor"})
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            raw = resp.read()
+            return json.loads(raw) if raw else None
+
+    def find_issues(self) -> dict[str, dict]:
+        found, page = {}, 1
+        while True:
+            rows = self._req("GET", f"/issues?state=all&labels=monitor&per_page=100&page={page}") or []
+            for it in rows:
+                m = _MARKER_RE.search(it.get("body") or "")
+                if m:
+                    found.setdefault(m.group(1), it)
+                if HEALTH_MARKER in (it.get("body") or ""):
+                    found.setdefault("__health__", it)
+            if len(rows) < 100:
+                return found
+            page += 1
+
+    def ensure_labels(self, names: set[str]) -> None:
+        existing, page = set(), 1
+        while True:
+            rows = self._req("GET", f"/labels?per_page=100&page={page}") or []
+            existing |= {r["name"] for r in rows}
+            if len(rows) < 100:
+                break
+            page += 1
+        for n in sorted(names - existing):
+            self._req("POST", "/labels", {"name": n, "color": LABEL_COLORS.get(n.split(":")[0], "c5def5")})
+
+    def create_issue(self, title: str, body: str, labels: list[str]) -> dict:
+        return self._req("POST", "/issues", {"title": title, "body": body, "labels": labels})
+
+    def comment(self, number: int, body: str) -> dict:
+        return self._req("POST", f"/issues/{number}/comments", {"body": body})
+
+    def set_state(self, number: int, state: str) -> dict:
+        return self._req("PATCH", f"/issues/{number}", {"state": state})
+
+
+def publish(store: Store, cal: dict, today: dt.date, health_rows: list[dict] | None, *, client=None,
+            preview_dir: Path | None = None) -> list[dict]:
+    """Apply planned actions. With no client, write previews only and record nothing as published."""
+    actions = plan_actions(store, cal, today)
+    log = []
+    if client is None:
+        if preview_dir:
+            preview_dir.mkdir(parents=True, exist_ok=True)
+            for a in actions:
+                ev = a["event"]
+                text = (f"# {issue_title(ev)}\n\n标签：{', '.join(labels(ev))}\n\n{issue_body(ev, a['calendar'])}"
+                        if a["kind"] == "issue" else f"# 评论 → {a['record_id']}\n\n{comment_body(ev)}")
+                (preview_dir / f"{safe_name(ev['event_id'])}.md").write_text(text + "\n", encoding="utf-8")
+            if health_rows is not None:
+                (preview_dir / "health.md").write_text(health_body(health_rows) + "\n", encoding="utf-8")
+        return [{"kind": a["kind"], "event_id": a["event"]["event_id"], "record_id": a["record_id"], "dry_run": True} for a in actions]
+    issues = client.find_issues()
+    client.ensure_labels({lab for a in actions for lab in labels(a["event"])} | {"monitor", "health"})
+    for a in actions:
+        ev = a["event"]
+        existing = issues.get(a["record_id"])
+        if existing:
+            client.comment(existing["number"], comment_body(ev))
+            number, action = existing["number"], "comment"
+            if a["kind"] == "issue" and existing.get("state") == "closed":
+                client.set_state(number, "open")
+        else:
+            created = client.create_issue(issue_title(ev), issue_body(ev, a["calendar"]), labels(ev))
+            number, action = created["number"], "create"
+            issues[a["record_id"]] = created
+        row = {"event_id": ev["event_id"], "action": action, "issue": number, "at": iso(utcnow())}
+        append_jsonl(store.root / "outbox" / "published.jsonl", [row])
+        log.append(row)
+    if health_rows is not None:
+        log += publish_health(client, issues.get("__health__"), health_rows)
+    return log
+
+
+def health_body(rows: list[dict]) -> str:
+    bad = [r for r in rows if not r["ok"]]
+    lines = ["## 系统健康", "", f"运行时间：{rows[0]['run_at'] if rows else '—'}", ""]
+    for r in rows:
+        mark = "正常" if r["ok"] else "**异常**"
+        lines.append(f"- `{r['source']}`：{mark}；本次条数 {r['records_seen']}；合理性查询 {r['sanity'].get('count')}；"
+                     f"金丝雀 {'通过' if r['canary'].get('ok') else '未通过'}")
+        lines += [f"  - {p}" for p in r["problems"]]
+    if bad:
+        lines += ["", "出故障的来源这次没有把数据并入正式记录（原始响应在 data/quarantine/）。"]
+    lines += ["", HEALTH_MARKER]
+    return "\n".join(lines)
+
+
+def publish_health(client, existing: dict | None, rows: list[dict]) -> list[dict]:
+    bad = [r for r in rows if not r["ok"]]
+    if bad:
+        if existing:
+            if existing.get("state") == "closed":
+                client.set_state(existing["number"], "open")
+            client.comment(existing["number"], health_body(rows))
+            return [{"health": "commented", "issue": existing["number"]}]
+        created = client.create_issue("[health] 监测系统运行异常", health_body(rows), ["monitor", "health"])
+        return [{"health": "created", "issue": created["number"]}]
+    if existing and existing.get("state") == "open":
+        client.comment(existing["number"], "已恢复：本次所有来源检查通过。\n\n" + health_body(rows))
+        client.set_state(existing["number"], "closed")
+        return [{"health": "closed", "issue": existing["number"]}]
+    return []
+
+
+def client_from_env() -> GitHub | None:
+    if os.environ.get("ISSUES_ENABLED", "").lower() != "true":
+        return None
+    repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
+    if not repo or not token:
+        raise RuntimeError("ISSUES_ENABLED=true but GITHUB_REPOSITORY / GITHUB_TOKEN missing")
+    return GitHub(repo, token)

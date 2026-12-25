@@ -1,0 +1,79 @@
+name: monitor
+# 定时抓取。两道闸门都打开才会运行：
+#   1) 只在 main 分支运行；
+#   2) 仓库变量 MONITOR_ENABLED = true（Settings > Secrets and variables > Actions > Variables）。
+# 开 issue 还要第三道闸门：仓库变量 ISSUES_ENABLED = true；否则只生成预览，不碰 issue。
+# 本批三个来源都不需要 key；以后要 key 的来源只从 GitHub Secrets 读取。
+on:
+  schedule:
+    - cron: "17 0,12 * * *"   # FR + 召回：UTC 00:17 / 12:17（新加坡 08:17 / 20:17）
+    - cron: "37 1 * * *"      # eCFR：UTC 01:37（新加坡 09:37）
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: "来源，逗号分隔：fr,ecfr,recall"
+        default: "fr,ecfr,recall"
+        required: true
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+jobs:
+  run:
+    if: github.ref == 'refs/heads/main' && vars.MONITOR_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 选择来源
+        id: src
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_SOURCES: ${{ inputs.sources }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then list="$INPUT_SOURCES"
+          elif [ "$SCHEDULE" = "37 1 * * *" ]; then list="ecfr"
+          else list="fr,recall"; fi
+          case "$list" in *[!a-z,]*) echo "非法来源列表"; exit 1;; esac
+          echo "list=$list" >> "$GITHUB_OUTPUT"
+      - name: 抓取并写入数据
+        id: run
+        env:
+          SOURCES: ${{ steps.src.outputs.list }}
+        run: |
+          set +e
+          python -m monitor run --sources "$SOURCES"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: 开 issue / 写预览（失败时也会处理健康 issue）
+        if: always()
+        env:
+          ISSUES_ENABLED: ${{ vars.ISSUES_ENABLED }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m monitor publish
+      - name: 提交数据（每天都有提交，也让公开仓库保持活跃，避免 60 天无活动停用定时任务）
+        if: always()
+        env:
+          SOURCES: ${{ steps.src.outputs.list }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data calendar
+          if git diff --cached --quiet; then echo "无数据变化"; exit 0; fi
+          git commit -m "data: $SOURCES (run $RUN_ID)"
+          for i in 1 2 3 4; do
+            git push && exit 0
+            sleep $((i * 5)); git pull --rebase
+          done
+          exit 1
+      - name: 有来源不健康时让本次运行失败（GitHub 会发邮件）
+        if: steps.run.outputs.code != '0'
+        run: |
+          echo "来源检查未通过，详情见 data/health/latest.json 和健康 issue"
+          exit 1
