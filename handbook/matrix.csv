@@ -318,6 +318,35 @@ L-FPLA,TY-03,not_applicable,,15 U.S.C. 69(d)：毛皮产品只指穿着物品
 L-FPLA,TY-04,not_applicable,,15 U.S.C. 69(d)：毛皮产品只指穿着物品
 L-FPLA,TY-05,not_applicable,,15 U.S.C. 69(d)：毛皮产品只指穿着物品
 L-FPLA,TY-06,material_trigger,boundary,†角色服装属穿着物品，含毛皮时
+L-NGSSA,AP-01,not_applicable,,
+L-NGSSA,AP-02,not_applicable,,
+L-NGSSA,AP-03,not_applicable,,
+L-NGSSA,AP-04,not_applicable,,
+L-NGSSA,AP-05,not_applicable,,
+L-NGSSA,AP-06,not_applicable,,
+L-NGSSA,AP-07,not_applicable,,
+L-NGSSA,HT-01,not_applicable,,
+L-NGSSA,HT-02,not_applicable,,
+L-NGSSA,HT-03,not_applicable,,
+L-NGSSA,HT-04,not_applicable,,
+L-NGSSA,HT-05,not_applicable,,
+L-NGSSA,HT-06,not_applicable,,
+L-NGSSA,HT-07,not_applicable,,
+L-NGSSA,HT-08,not_applicable,,
+L-NGSSA,HT-09,not_applicable,,
+L-NGSSA,HT-10,not_applicable,,
+L-NGSSA,AC-01,presumed,boundary,†标金银成色时适用：金银（含部分为金银、镀金银）首饰标示成色的，实际成色不得低于标示（295、296），镀件不得印 sterling、coin、标金成色须注明镀金或包金（297(a)），并须加注册商标或名称（297(b)）；首饰指南 23.3(d)、23.5(c) 引本法公差
+L-NGSSA,AC-02,presumed,boundary,†标金银成色时适用：金银（含部分为金银、镀金银）首饰标示成色的，实际成色不得低于标示（295、296），镀件不得印 sterling、coin、标金成色须注明镀金或包金（297(a)），并须加注册商标或名称（297(b)）；首饰指南 23.3(d)、23.5(c) 引本法公差
+L-NGSSA,AC-03,material_trigger,boundary,†含金银或镀金银部件（如皮带扣、包袋五金、发饰）并标成色时（294、297）；经营者限金银首饰或金银制品的制造商、经销商（294）
+L-NGSSA,AC-04,material_trigger,boundary,†含金银或镀金银部件（如皮带扣、包袋五金、发饰）并标成色时（294、297）；经营者限金银首饰或金银制品的制造商、经销商（294）
+L-NGSSA,AC-05,material_trigger,boundary,†含金银或镀金银部件（如皮带扣、包袋五金、发饰）并标成色时（294、297）；经营者限金银首饰或金银制品的制造商、经销商（294）
+L-NGSSA,AC-06,not_applicable,,本法只管全部或部分由金银及其合金制成、或镀金银的物品的成色标记（294、297）；背带不在内
+L-NGSSA,TY-01,not_applicable,,
+L-NGSSA,TY-02,not_applicable,,
+L-NGSSA,TY-03,not_applicable,,
+L-NGSSA,TY-04,not_applicable,,
+L-NGSSA,TY-05,not_applicable,,
+L-NGSSA,TY-06,not_applicable,,
 L-FTC5,AP-01,catch_all,,不公平或欺骗性做法
 L-FTC5,AP-02,catch_all,,不公平或欺骗性做法
 L-FTC5,AP-03,catch_all,,不公平或欺骗性做法
@@ -1325,7 +1354,7 @@ C-1501,AC-01,not_applicable,,
 C-1501,AC-02,not_applicable,,
 C-1501,AC-03,not_applicable,,
 C-1501,AC-04,not_applicable,,
-C-1501,AC-05,not_applicable,,
+C-1501,AC-05,presumed,boundary,†只限供 3 岁以下、不属 1501.3 豁免的物品，例如幼儿背包：1501.2(a) 末句涵盖「意图、宣传或标示交给 3 岁以下儿童或供其使用的其他玩具或物品」；儿童帽、围巾等服装配件（1501.3(d)）和发夹（1501.3(e)）豁免
 C-1501,AC-06,presumed,,供 3 岁以下使用的物品（1501.2(a) 涵盖到「其他供 3 岁以下使用的物品」）
 C-1501,TY-01,not_applicable,,
 C-1501,TY-02,explicit,,1501.2 明文列名毛绒动物、布娃娃
