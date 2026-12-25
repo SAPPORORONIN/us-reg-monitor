@@ -22,6 +22,7 @@ class Store:
          state/<source>.json               cursor: last successful run, newest date seen
          health/runs-<YYYY-MM>.jsonl       one line per adapter per run
          health/latest.json                last result per adapter
+         health/last_run.json              when the last run finished and which sources it covered
          quarantine/<source>/<run>.json    responses that failed checks (never merged into records)
     """
 
@@ -112,6 +113,9 @@ class Store:
                 entry["last_success_at"] = row["run_at"]
             latest[row["source"]] = entry
         write_json(self.root / "health" / "latest.json", latest)
+        write_json(self.root / "health" / "last_run.json", {"run_at": iso(now), "run_id": rows[0]["run_id"].rsplit("-", 1)[0],
+                                                           "sources": [r["source"] for r in rows],
+                                                           "ok": all(r["ok"] for r in rows)})
 
     def health_latest(self) -> dict:
         return read_json(self.root / "health" / "latest.json", {}) or {}

@@ -19,7 +19,7 @@ from .adapters import cpsc_recall, ecfr, federal_register
 from .adapters.base import RunResult
 from .config import ROOT, ConfigError, load_scope
 from .http import HttpClient
-from .issues import client_from_env, publish
+from .issues import client_from_env, health_state, publish
 from .store import Store
 from .util import iso, read_json, today as today_fn, utcnow
 
@@ -96,6 +96,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("calendar")
     p = sub.add_parser("publish")
     p.add_argument("--preview-dir", default=str(ROOT / "out" / "issues-preview"))
+    p.add_argument("--max-age-minutes", type=int, default=90,
+                   help="本次运行的健康记录最长多久以前写的还算数；更早就当本次运行失败")
     c = sub.add_parser("check-config")
     c.add_argument("--online", action="store_true")
     args = ap.parse_args(argv)
@@ -120,11 +122,13 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "publish":
         store = Store(data_dir)
         cal = read_json(cal_dir / "upcoming.json") or cal_mod.build(store, today_fn())
-        last_runs = _last_run_rows(store)
+        health = health_state(store, utcnow(), args.max_age_minutes)
         client = client_from_env()
-        log = publish(store, cal, today_fn(), last_runs, client=client,
+        log = publish(store, cal, today_fn(), health, client=client,
                       preview_dir=None if client else Path(args.preview_dir))
         print(json.dumps(log, ensure_ascii=False, indent=1))
+        if not health["all_ok"]:
+            print("健康检查未通过：" + json.dumps(health["problems"], ensure_ascii=False))
         return 0
     if args.cmd == "check-config":
         problems = check_config(args.online)
@@ -133,19 +137,6 @@ def main(argv: list[str] | None = None) -> int:
         print("配置检查通过" if not problems else f"{len(problems)} 个问题")
         return 0 if not problems else 1
     return 1
-
-
-def _last_run_rows(store: Store) -> list[dict]:
-    """Health rows of the most recent run (same run_id prefix)."""
-    files = sorted((store.root / "health").glob("runs-*.jsonl"))
-    if not files:
-        return []
-    from .util import read_jsonl
-    rows = list(read_jsonl(files[-1]))
-    if not rows:
-        return []
-    prefix = rows[-1]["run_id"].rsplit("-", 1)[0]
-    return [r for r in rows if r["run_id"].rsplit("-", 1)[0] == prefix]
 
 
 if __name__ == "__main__":

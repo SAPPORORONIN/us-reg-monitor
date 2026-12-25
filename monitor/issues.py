@@ -15,7 +15,7 @@ from pathlib import Path
 from .fr_rules import SHORT_TAG
 from .status import STATUS_ZH
 from .store import Store
-from .util import append_jsonl, iso, parse_date, read_jsonl, safe_name, utcnow
+from .util import append_jsonl, iso, parse_date, read_json, read_jsonl, safe_name, utcnow
 
 MARKER = "<!-- record: {} -->"
 HEALTH_MARKER = "<!-- health -->"
@@ -231,7 +231,7 @@ class GitHub:
         return self._req("PATCH", f"/issues/{number}", {"state": state})
 
 
-def publish(store: Store, cal: dict, today: dt.date, health_rows: list[dict] | None, *, client=None,
+def publish(store: Store, cal: dict, today: dt.date, health: dict | None, *, client=None,
             preview_dir: Path | None = None) -> list[dict]:
     """Apply planned actions. With no client, write previews only and record nothing as published."""
     actions = plan_actions(store, cal, today)
@@ -244,8 +244,8 @@ def publish(store: Store, cal: dict, today: dt.date, health_rows: list[dict] | N
                 text = (f"# {issue_title(ev)}\n\n标签：{', '.join(labels(ev))}\n\n{issue_body(ev, a['calendar'])}"
                         if a["kind"] == "issue" else f"# 评论 → {a['record_id']}\n\n{comment_body(ev)}")
                 (preview_dir / f"{safe_name(ev['event_id'])}.md").write_text(text + "\n", encoding="utf-8")
-            if health_rows is not None:
-                (preview_dir / "health.md").write_text(health_body(health_rows) + "\n", encoding="utf-8")
+            if health is not None:
+                (preview_dir / "health.md").write_text(health_body(health) + "\n", encoding="utf-8")
         return [{"kind": a["kind"], "event_id": a["event"]["event_id"], "record_id": a["record_id"], "dry_run": True} for a in actions]
     issues = client.find_issues()
     client.ensure_labels({lab for a in actions for lab in labels(a["event"])} | {"monitor", "health"})
@@ -264,37 +264,58 @@ def publish(store: Store, cal: dict, today: dt.date, health_rows: list[dict] | N
         row = {"event_id": ev["event_id"], "action": action, "issue": number, "at": iso(utcnow())}
         append_jsonl(store.root / "outbox" / "published.jsonl", [row])
         log.append(row)
-    if health_rows is not None:
-        log += publish_health(client, issues.get("__health__"), health_rows)
+    if health is not None:
+        log += publish_health(client, issues.get("__health__"), health)
     return log
 
 
-def health_body(rows: list[dict]) -> str:
-    bad = [r for r in rows if not r["ok"]]
-    lines = ["## 系统健康", "", f"运行时间：{rows[0]['run_at'] if rows else '—'}", ""]
-    for r in rows:
-        mark = "正常" if r["ok"] else "**异常**"
-        lines.append(f"- `{r['source']}`：{mark}；本次条数 {r['records_seen']}；合理性查询 {r['sanity'].get('count')}；"
-                     f"金丝雀 {'通过' if r['canary'].get('ok') else '未通过'}")
-        lines += [f"  - {p}" for p in r["problems"]]
-    if bad:
-        lines += ["", "出故障的来源这次没有把数据并入正式记录（原始响应在 data/quarantine/）。"]
+def health_state(store: Store, now: dt.datetime, max_age_minutes: int = 90) -> dict:
+    """Overall health = the latest status of EVERY source (data/health/latest.json), not just the sources of this run.
+
+    eCFR runs once a day and FR/recalls twice, so a run that only covers FR and recalls must not close an issue that
+    eCFR opened. The run that just finished must also have written data/health/last_run.json; if it is missing or
+    older than `max_age_minutes`, that counts as a failure (the run crashed before recording anything)."""
+    latest = store.health_latest()
+    last_run = read_json(store.root / "health" / "last_run.json")
+    problems: dict[str, list[str]] = {src: list(e.get("problems") or ["上次运行未通过"]) for src, e in latest.items() if not e.get("ok")}
+    run_at = None
+    if last_run and last_run.get("run_at"):
+        run_at = dt.datetime.fromisoformat(last_run["run_at"].replace("Z", "+00:00"))
+    if run_at is None or (now - run_at).total_seconds() > max_age_minutes * 60:
+        problems["(本次运行)"] = [f"没有找到本次运行写下的健康记录（上次记录：{last_run.get('run_at') if last_run else '无'}），运行可能中途崩溃"]
+    return {"checked_at": iso(now), "last_run": last_run, "sources": latest, "problems": problems, "all_ok": not problems}
+
+
+def health_body(health: dict) -> str:
+    lr = health.get("last_run") or {}
+    lines = ["## 系统健康", "", f"本次运行：{lr.get('run_at', '—')}（来源：{', '.join(lr.get('sources') or []) or '—'}）", "",
+             "各来源最近一次运行："]
+    for src, e in sorted(health["sources"].items()):
+        mark = "正常" if e.get("ok") else "**异常**"
+        lines.append(f"- `{src}`：{mark}；最近运行 {e.get('last_run_at', '—')}；最近成功 {e.get('last_success_at', '从未成功')}；"
+                     f"条数 {e.get('records_seen', '—')}")
+        if not e.get("ok"):
+            lines += [f"  - {p}" for p in e.get("problems") or []]
+    if "(本次运行)" in health["problems"]:
+        lines += [f"- **本次运行**：{health['problems']['(本次运行)'][0]}"]
+    if health["problems"]:
+        lines += ["", "仍未恢复：" + "、".join(f"`{k}`" for k in health["problems"]),
+                  "出故障的来源没有把数据并入正式记录（原始响应在 data/quarantine/）。"]
     lines += ["", HEALTH_MARKER]
     return "\n".join(lines)
 
 
-def publish_health(client, existing: dict | None, rows: list[dict]) -> list[dict]:
-    bad = [r for r in rows if not r["ok"]]
-    if bad:
+def publish_health(client, existing: dict | None, health: dict) -> list[dict]:
+    if not health["all_ok"]:
         if existing:
             if existing.get("state") == "closed":
                 client.set_state(existing["number"], "open")
-            client.comment(existing["number"], health_body(rows))
-            return [{"health": "commented", "issue": existing["number"]}]
-        created = client.create_issue("[health] 监测系统运行异常", health_body(rows), ["monitor", "health"])
-        return [{"health": "created", "issue": created["number"]}]
+            client.comment(existing["number"], health_body(health))
+            return [{"health": "commented", "issue": existing["number"], "unhealthy": sorted(health["problems"])}]
+        created = client.create_issue("[health] 监测系统运行异常", health_body(health), ["monitor", "health"])
+        return [{"health": "created", "issue": created["number"], "unhealthy": sorted(health["problems"])}]
     if existing and existing.get("state") == "open":
-        client.comment(existing["number"], "已恢复：本次所有来源检查通过。\n\n" + health_body(rows))
+        client.comment(existing["number"], "已恢复：所有来源最近一次运行都通过检查。\n\n" + health_body(health))
         client.set_state(existing["number"], "closed")
         return [{"health": "closed", "issue": existing["number"]}]
     return []

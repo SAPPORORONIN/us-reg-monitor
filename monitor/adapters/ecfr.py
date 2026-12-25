@@ -217,12 +217,17 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
                                                                               "fr.anprm", "fr.notice_of_availability",
                                                                               "fr.comment_period_change", "fr.proposed_rule_withdrawal"):
             continue
-        if not eff or not (today - dt.timedelta(days=10) <= eff <= today - dt.timedelta(days=2)):
+        if not eff:
             continue
         if fr_status(f, today, links.get(rec["record_id"])) in ("dfr_withdrawn",):
             continue
         for t, p in f.get("cfr_refs", []):
             if (t, p) not in by_part_dates:
+                continue
+            # Judge only dates eCFR has already caught up to: the effective date must be at least one day before the
+            # title's up_to_date_as_of (one day of grace for same-day loading), and within the 10 days before it.
+            asof = parse_date((tmap.get(t) or {}).get("up_to_date_as_of"))
+            if not asof or not (asof - dt.timedelta(days=10) <= eff <= asof - dt.timedelta(days=1)):
                 continue
             if eff.isoformat() in by_part_dates[(t, p)]:
                 continue
@@ -231,7 +236,8 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
                                  event_type="ecfr.expected_change_missing", severity="P1", title_num=t, part=p,
                                  section=p, name=f"{t} CFR Part {p}", date=eff.isoformat(), rel=rel,
                                  related=[rec["record_id"]], diff=None, fp=sha256([t, p, str(eff)]),
-                                 notes=[f"FR {f.get('document_number')} 写明 {eff} 生效，但 eCFR 第 {t} 编第 {p} 部分没有该日的新版本"]))
+                                 notes=[f"FR {f.get('document_number')} 写明 {eff} 生效，但 eCFR 第 {t} 编第 {p} 部分没有该日的新版本"
+                                        f"（eCFR 该编已更新到 {asof}）"]))
     result.events = store.add_events(events)
     state["last_success_at"] = iso(utcnow())
     state["cursor_date"] = today.isoformat()

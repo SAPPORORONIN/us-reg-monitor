@@ -221,6 +221,16 @@ class AcceptanceB(unittest.TestCase):
         ev = next(e for e in res.events if e["event_type"] == "ecfr.expected_change_missing")
         self.assertEqual(ev["severity"], "P1")
 
+    def test_b_no_missing_alarm_before_ecfr_catches_up(self):
+        # SYNTHETIC: clock 2027-02-16 but eCFR title 16 only up to date as of 2027-02-12 -> too early to judge.
+        store, _, env = self._baseline_then_change(with_fr=True)
+        env.set_now("2027-02-16T12:00:00Z")
+        res = ecfr.run(SCOPE, store, FakeHttp(ecfr_routes("2026-11-18", self.full, up_to_date_as_of="2027-02-12")), today(), "b4")
+        self.assertNotIn("ecfr.expected_change_missing", [e["event_type"] for e in res.events])
+        # eCFR caught up to the effective date itself (same-day loading grace) -> still no alarm
+        res2 = ecfr.run(SCOPE, store, FakeHttp(ecfr_routes("2026-11-18", self.full, up_to_date_as_of="2027-02-13")), today(), "b5")
+        self.assertNotIn("ecfr.expected_change_missing", [e["event_type"] for e in res2.events])
+
 
 class AcceptanceC(unittest.TestCase):
     def test_c_uflpa_entity_list(self):
