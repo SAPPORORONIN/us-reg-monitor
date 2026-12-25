@@ -125,6 +125,7 @@ def main(argv: list[str] | None = None) -> int:
                    help="本次运行的健康记录最长多久以前写的还算数；更早就当本次运行失败")
     w = sub.add_parser("watchdog")
     w.add_argument("--max-hours", type=float, default=36, help="最近一次运行（任何来源）超过这么多小时就告警")
+    w.add_argument("--skip-dashboard", action="store_true", help="不检查线上看板的 build.json")
     st = sub.add_parser("site")
     st.add_argument("--out", default=str(ROOT / "site"))
     st.add_argument("--commit", default=None, help="构建所用的提交号（写进 data/build.json）")
@@ -163,13 +164,20 @@ def main(argv: list[str] | None = None) -> int:
             print("健康检查未通过：" + json.dumps(health["problems"], ensure_ascii=False))
         return 0
     if args.cmd == "watchdog":
-        from .watchdog import publish_watchdog, watchdog_state
-        state = watchdog_state(Store(data_dir), load_scope(), max_hours=args.max_hours)
+        from .watchdog import dashboard_state, publish_dashboard, publish_watchdog, watchdog_state
+        scope, store = load_scope(), Store(data_dir)
+        state = watchdog_state(store, scope, max_hours=args.max_hours)
+        dash = dashboard_state(store, scope, HttpClient()) if not args.skip_dashboard else {"ok": True, "problems": [], "warnings": ["跳过看板检查"]}
         client = client_from_env()
         if client is not None:
             print(json.dumps(publish_watchdog(client, state), ensure_ascii=False))
+            if not args.skip_dashboard:
+                print(json.dumps(publish_dashboard(client, dash), ensure_ascii=False))
         print(json.dumps(state["problems"], ensure_ascii=False) if state["problems"] else "看门狗：所有来源都在按时运行")
-        return 0 if state["all_ok"] else 1
+        for w in dash["warnings"]:
+            print("看板检查警告：" + w)
+        print("看板检查问题：" + json.dumps(dash["problems"], ensure_ascii=False) if dash["problems"] else "看板检查：没有问题")
+        return 0 if state["all_ok"] and dash["ok"] else 1
     if args.cmd == "site":
         from .site.model import build_model
         from .site.render import build_site, check_site

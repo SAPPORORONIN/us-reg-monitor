@@ -80,3 +80,9 @@ schedule_note = "每天两次，和 FR 同一时间"
 [cpsc_recall.canary]
 recall_number = "27147"
 expect_title_contains = "Pajama"
+
+[dashboard]
+# 静态看板（批 3a）：看门狗每天读一次线上的 build.json，看板的数据比仓库里最近一次运行落后超过 max_lag_hours 就开看板健康 issue；
+# 网站还没开（返回 404）时只记警告。网址是仓库名小写化后的 GitHub Pages 默认地址，开启后以 GitHub 显示的为准，不一样就改这里。
+build_json_url = "https://sappororonin.github.io/us-reg-monitor/data/build.json"
+max_lag_hours = 24

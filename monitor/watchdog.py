@@ -13,7 +13,8 @@ from __future__ import annotations
 import datetime as dt
 
 from .config import Scope
-from .issues import health_body, publish_health
+from .http import BudgetExceeded, FetchError
+from .issues import DASHBOARD_MARKER, health_body, publish_health
 from .store import Store
 from .util import iso, read_json, utcnow
 
@@ -60,3 +61,79 @@ def publish_watchdog(client, state: dict) -> list[dict]:
         return [{"watchdog": "commented", "issue": existing["number"]}]
     created = client.create_issue("[health] 监测系统运行异常（看门狗）", body, ["monitor", "health"])
     return [{"watchdog": "created", "issue": created["number"]}]
+
+
+def dashboard_state(store: Store, scope: Scope, http) -> dict:
+    """Is the live dashboard keeping up with the data? (batch 3a, step 5)
+
+    Reads the published data/build.json once and compares its data_as_of with the last run recorded in this
+    repository (data/health/last_run.json). Behind by more than [dashboard].max_lag_hours (24) -> a problem.
+    The site answering 404 means Pages is not switched on yet: a warning only. Any other failure to read it
+    (network, 5xx, not JSON, no data_as_of) is a problem."""
+    cfg = scope.sources.get("dashboard") or {}
+    url, max_lag = cfg.get("build_json_url"), float(cfg.get("max_lag_hours", 24))
+    last_run = read_json(store.root / "health" / "last_run.json") or {}
+    data_at = _ts(last_run.get("run_at"))
+    st = {"checked_at": iso(utcnow()), "url": url, "max_lag_hours": max_lag, "repo_data_as_of": last_run.get("run_at"),
+          "live_data_as_of": None, "lag_hours": None, "problems": [], "warnings": []}
+    if not url:
+        st["warnings"].append("sources.toml 没有配置 [dashboard] build_json_url，跳过看板检查")
+    else:
+        try:
+            live = http.get_json(url)
+        except BudgetExceeded:
+            raise
+        except FetchError as exc:
+            live = None
+            if exc.status == 404:
+                st["warnings"].append(f"看板还没开（{url} 返回 404）：只记警告，不告警。开启办法见 README「静态看板」")
+            else:
+                st["problems"].append(f"取不到线上看板的 build.json（{url}）：{exc}")
+        if live is not None:
+            live_at = _ts(live.get("data_as_of")) if isinstance(live, dict) and isinstance(live.get("data_as_of"), str) else None
+            if live_at is None:
+                st["problems"].append(f"线上看板的 build.json 不是预期格式，找不到 data_as_of（{url}）")
+            else:
+                st["live_data_as_of"] = iso(live_at)
+                if data_at is not None:
+                    lag = (data_at - live_at).total_seconds() / 3600
+                    st["lag_hours"] = round(lag, 1)
+                    if lag > max_lag:
+                        st["problems"].append(
+                            f"看板落后数据 {lag:.0f} 小时：线上看板的数据截至 {iso(live_at)}，仓库里最近一次运行是 "
+                            f"{last_run.get('run_at')}（阈值 {max_lag:.0f} 小时）。看 Actions › pages 最近的运行是否失败，"
+                            "或 Settings › Pages 是否还是 GitHub Actions 方式")
+    st["ok"] = not st["problems"]
+    return st
+
+
+def dashboard_body(st: dict) -> str:
+    lines = ["**看门狗：看板检查**", "", f"检查时间：{st['checked_at']}", f"线上 build.json：{st['url']}",
+             f"线上看板数据截至：{st['live_data_as_of'] or '—'}；仓库最近一次运行：{st['repo_data_as_of'] or '—'}"
+             f"；阈值 {st['max_lag_hours']:.0f} 小时"]
+    if st["problems"]:
+        lines += ["", "问题："] + [f"- {p}" for p in st["problems"]]
+    else:
+        lines += ["", "已恢复：线上看板跟上了数据。"]
+    lines += ["", DASHBOARD_MARKER]
+    return "\n".join(lines)
+
+
+def publish_dashboard(client, st: dict) -> list[dict]:
+    """The dashboard has its own health issue: the monitor closes the source health issue when every source is
+    healthy, which says nothing about the dashboard. The watchdog opens, comments, reopens and closes this one."""
+    issues = client.find_issues()
+    existing = issues.get("__dashboard__")
+    if st["problems"]:
+        if existing:
+            if existing.get("state") == "closed":
+                client.set_state(existing["number"], "open")
+            client.comment(existing["number"], dashboard_body(st))
+            return [{"dashboard": "commented", "issue": existing["number"]}]
+        created = client.create_issue("[health] 看板停更或取不到（看门狗）", dashboard_body(st), ["monitor", "health"])
+        return [{"dashboard": "created", "issue": created["number"]}]
+    if existing and existing.get("state") == "open":
+        client.comment(existing["number"], dashboard_body(st))
+        client.set_state(existing["number"], "closed")
+        return [{"dashboard": "closed", "issue": existing["number"]}]
+    return []

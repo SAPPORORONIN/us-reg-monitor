@@ -20,6 +20,7 @@ from .util import append_jsonl, iso, parse_date, read_json, read_jsonl, safe_nam
 MARKER = "<!-- record: {} -->"
 EVENT_MARKER = "<!-- event: {} -->"
 HEALTH_MARKER = "<!-- health -->"
+DASHBOARD_MARKER = "<!-- dashboard -->"  # the watchdog's own issue for a stale dashboard (batch 3a)
 BODY_LIMIT = 65536   # GitHub's limit for an issue or comment body (characters)
 TITLE_LIMIT = 256
 _MARKER_RE = re.compile(r"<!-- record: (\S+) -->")
@@ -396,6 +397,8 @@ class GitHub:
                     found.setdefault(m.group(1), it)
                 if HEALTH_MARKER in (it.get("body") or ""):
                     found.setdefault("__health__", it)
+                if DASHBOARD_MARKER in (it.get("body") or ""):
+                    found.setdefault("__dashboard__", it)
             if len(rows) < 100:
                 return found
             page += 1

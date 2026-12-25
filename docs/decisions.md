@@ -187,6 +187,7 @@
 | G7 | 事件的「当前状态」 | FR 记录按参考时间（最近一次运行）用 `status.fr_status` 重新算，不用事件写入时的旧状态；召回、eCFR 用事件自带状态 | 事件里的状态是写入那一刻的，DFR 撤回截止过后会过时 |
 | G8 | 输出转义 | HTML 全部转义；JSON 里的 `<` `>` `&` 也写成 `\u` 转义；每页带 Content-Security-Policy（只允许本站资源，禁止任何网络请求） | 多一道保险，确保页面不发外部请求 |
 | G9 | 健康页「健康 issue 链接」 | 链接到本仓库带 health 标签的 issue 列表（白名单里只放这一个带查询的 GitHub 地址） | 健康 issue 编号不在数据里 |
+| G11 | 「看板落后数据超过 24 小时开健康 issue」 | 开一个单独的看板健康 issue（标记 `<!-- dashboard -->`，标签 monitor + health），看门狗自己开、评论、重开，看板追上后自己评论并关闭。落后 = 仓库 `data/health/last_run.json` 的 `run_at` 减线上 `build.json` 的 `data_as_of`。404 只记警告；其他取不到（网络错误、5xx、不是 JSON、没有 data_as_of）算问题。网址和阈值放在 `scope/sources.toml` 的 `[dashboard]` | monitor 会在所有来源都健康时关掉它自己的健康 issue，并评论「所有来源都恢复」，看板问题如果共用那个 issue，会被它误关 |
 | G10 | pages 工作流步骤 | 构建前先跑一遍看板测试，构建时 `--check` 自检；CI 也加了一步构建自检（不发布） | 方案第 2.2 节「构建自检」 |
 
 ### 第 1 步：重试次数字段
@@ -195,6 +196,10 @@
 - `monitor/adapters/cpsc_recall.py`：业务查询、合理性查询、金丝雀各记尝试次数，运行记录写 `query_attempts`（`sanity.attempts` 照旧保留）。
 - `monitor/adapters/base.py`：`retries_of(row)` 旧记录返回 None（看板显示「未记录」）。
 
+### 第 5 步：看门狗读线上 build.json
+
+- `monitor/watchdog.py`：`dashboard_state` 读线上 `build.json`、算落后小时数；`publish_dashboard` 管看板健康 issue（见 G11）。`python -m monitor watchdog` 两项检查都做，任一有问题就以失败结束；`--skip-dashboard` 可跳过看板检查。
+
 ## 测试数
 
-基线 dfa1e91：唯一测试 45 个，`test_health.py` 重复导入 `AcceptanceB` 导致跑 50 次。第一批修复去掉了重复导入，之后都按唯一测试数报告。批 1 上线时 114 个；批 2 加 28 个（`tests/test_fr_horizon.py` 8 个、`tests/test_autoclose.py` 12 个、`tests/test_dfr_link.py` 4 个、`tests/test_recall_sanity_retry.py` 9 个），共 147 个。
+基线 dfa1e91：唯一测试 45 个，`test_health.py` 重复导入 `AcceptanceB` 导致跑 50 次。第一批修复去掉了重复导入，之后都按唯一测试数报告。批 1 上线时 114 个；批 2 加 28 个（`tests/test_fr_horizon.py` 8 个、`tests/test_autoclose.py` 12 个、`tests/test_dfr_link.py` 4 个、`tests/test_recall_sanity_retry.py` 9 个），共 147 个。批 3a 加 51 个（`tests/test_retry_counts.py` 7 个、`tests/test_site_model.py` 18 个、`tests/test_site_render.py` 17 个、`tests/test_dashboard_watchdog.py` 7 个、`tests/test_workflows.py` 2 个），共 198 个。
