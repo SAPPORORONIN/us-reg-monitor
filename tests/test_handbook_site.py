@@ -62,6 +62,15 @@ class HandbookPages(unittest.TestCase):
         if unverified:
             self.assertIn("<h2>待核实（强度未定）（", sub)
 
+    def test_legend_definitions_match_the_decision(self):
+        """JAX 2026-12-25 09:24Z：「推」只管落入通用定义或作声明时；含材料、部件或化学物质才适用的记「材」。"""
+        page = self.page("handbook/index.html")
+        legend = page[page.index('<details class="legend">'):page.index("</details>", page.index('<details class="legend">'))]
+        self.assertIn("通用范围推定适用（条文没点名，落入通用定义，或只在作某种声明时适用）", legend)
+        presumed = re.search(r"通用范围推定适用（[^）]*）", legend).group(0)
+        self.assertNotIn("材料", presumed)
+        self.assertIn("产品含某种材料、部件或化学物质时才适用", legend)
+
     def test_card_skeleton_fields(self):
         reg = next(r for r in self.hb.regs if r["id"] == "C-1263")
         card = self.page("handbook/reg/C-1263.html")

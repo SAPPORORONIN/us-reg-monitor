@@ -36,7 +36,8 @@ STRENGTHS = {
 #  material_trigger 「材」: applies only when the product contains a certain material, component or chemical substance
 #    (wool, fur, batteries, magnets, PFAS, flame retardants, listed chemicals ...) and no text names the subcategory.
 #    Added by the reviewer's must-fix 2026-12-25 (「—」 there read as 不适用); JAX 2026-12-25 widened it from materials to
-#    materials, components and chemical substances. 「推」 is kept for subcategories that fall in a general definition.
+#    materials, components and chemical substances. 「推」 is kept for subcategories that fall in a general definition,
+#    or where it applies only when a claim is made (JAX 2026-12-25 09:24Z).
 #  unverified 「待」: the deciding official text was not read yet. Never shown or counted as 不适用.
 MATERIAL_TRIGGER = "material_trigger"
 UNVERIFIED = "unverified"

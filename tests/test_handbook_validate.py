@@ -71,6 +71,11 @@ class Validator(unittest.TestCase):
             c["note"] = ""
         self.assertProblem(m, "待核实的格必须写缺什么原文")
 
+    def test_material_trigger_cell_needs_reason(self):
+        def m(hb):
+            next(c for c in hb.matrix if c["strength"] == "material_trigger")["note"] = ""
+        self.assertProblem(m, "适用的格和「材」格必须写依据")
+
     def test_material_layer_needs_material_link(self):
         def m(hb):
             rid = next(r["id"] for r in hb.regs if r["layer"] == "material")

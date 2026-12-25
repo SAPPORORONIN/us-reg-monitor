@@ -7,7 +7,7 @@ Checks (each problem is one line, in Chinese, naming the file and the entry):
      which are not strengths); no duplicate cell; complete (regulations x subcategories, each row and column full)
   4. registry <-> matrix both ways: subcat_counts (明推兜 / 材 / 待核实) equal the matrix cells of each kind,
      category_tags equals the categories of the cells that are not 不适用
-  5. a 待核实 cell, a boundary (†) cell and an applying cell must say why (note); a material-layer regulation must be
+  5. a 待核实 cell, a boundary (†) cell, an applying cell and a 材 cell must say why (note); a material-layer regulation must be
      triggered by some material in materials.csv
   6. monitor keys: format per kind; stored keys equal the parse of the stored key text
   7. monitor status against scope/categories.toml: 已在监测 needs at least one key the monitor watches (CFR part,
@@ -189,8 +189,8 @@ def validate(hb: Handbook | None = None, scope: Scope | None = None) -> list[str
             P.append(f"{where}：待核实的格必须写缺什么原文")
         if "boundary" in c["markers"] and not c["note"].strip():
             P.append(f"{where}：边界格（†）必须写条件")
-        if c["strength"] in APPLIES and not c["note"].strip():
-            P.append(f"{where}：适用的格必须写依据")
+        if c["strength"] in APPLIES + (MATERIAL_TRIGGER,) and not c["note"].strip():
+            P.append(f"{where}：适用的格和「材」格必须写依据")
     for r in hb.regs:
         if r["layer"] == "material" and r["id"] not in linked_regs:
             P.append(f"{r['id']}：材料层法规，但 materials.csv 没有任何材料触发它")

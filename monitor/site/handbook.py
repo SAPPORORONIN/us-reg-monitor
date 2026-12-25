@@ -146,7 +146,7 @@ def legend() -> str:
 
 
 def _legend_note(k: str) -> str:
-    return {"presumed": "（条文没点名，落入通用定义，或只在作某种声明、含某种材料时适用）",
+    return {"presumed": "（条文没点名，落入通用定义，或只在作某种声明时适用）",
             "catch_all": "（报告义务、一般禁止等对一切受管产品适用的条款）",
             "not_applicable": "（含条文明文排除的，依据里写出排除条款）",
             MATERIAL_TRIGGER: "（条文没点名这个子品类，产品含某种材料、部件或化学物质时才适用；材料轴见材料触发表）",

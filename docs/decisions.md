@@ -235,8 +235,9 @@
 - **深度手册**：只链到两个仓库首页（github.com/SAPPORORONIN/…，2026-12-25 用 git ls-remote 确认存在）；GitHub Pages 网址这台机器打不开，没有核对；逐章对链在第二步。
 - **页面**：118 页并入看板，导航加「101 手册」，记录页写落到哪张卡，CFR 页加「101 法规卡」列。默认视图都是「全部」，没有需要预先藏起的行。
 - **已知数据小问题（不改事实，留给下一版）**：品类树里 HT-08、AC-06 的边界说明仍写「边界子品类，请定是否保留」，JAX 已定保留。
-- **测试**：加 49 个（`test_handbook_data.py` 6、`test_handbook_validate.py` 19、`test_handbook_flags.py` 12、`test_handbook_site.py` 11、`test_workflows.py` 1）。
+- **复核后修改（2026-12-25）**：必须改 1 条：图例「推」的定义去掉「含某种材料时」，改为「条文没点名，落入通用定义，或只在作某种声明时适用」（与 JAX 09:24Z 定案和骨架第 3 节一致），handbook/README.md 同步，加测试防回退；建议改 1 条：「材」格也必须写依据（校验规则）。CLAUDE.md 措辞、HT-08/AC-06 说明两项等 JAX 定，未动。
+- **测试**：首交加 49 个（`test_handbook_data.py` 6、`test_handbook_validate.py` 19、`test_handbook_flags.py` 12、`test_handbook_site.py` 11、`test_workflows.py` 1）；复核后修改加 2 个（「推」图例定义防回退、「材」格必须写依据），共 51 个。
 
 ## 测试数
 
-基线 dfa1e91：唯一测试 45 个，`test_health.py` 重复导入 `AcceptanceB` 导致跑 50 次。第一批修复去掉了重复导入，之后都按唯一测试数报告。批 1 上线时 114 个；批 2 加 28 个（`tests/test_fr_horizon.py` 8 个、`tests/test_autoclose.py` 12 个、`tests/test_dfr_link.py` 4 个、`tests/test_recall_sanity_retry.py` 9 个），共 147 个。批 3a 加 51 个（`tests/test_retry_counts.py` 7 个、`tests/test_site_model.py` 18 个、`tests/test_site_render.py` 18 个、`tests/test_dashboard_watchdog.py` 9 个、`tests/test_workflows.py` 2 个），共 201 个。召回移除（2026-12-25）删 38 个、加 19 个，共 182 个。101 手册地基（2026-12-25）加 49 个，共 231 个。
+基线 dfa1e91：唯一测试 45 个，`test_health.py` 重复导入 `AcceptanceB` 导致跑 50 次。第一批修复去掉了重复导入，之后都按唯一测试数报告。批 1 上线时 114 个；批 2 加 28 个（`tests/test_fr_horizon.py` 8 个、`tests/test_autoclose.py` 12 个、`tests/test_dfr_link.py` 4 个、`tests/test_recall_sanity_retry.py` 9 个），共 147 个。批 3a 加 51 个（`tests/test_retry_counts.py` 7 个、`tests/test_site_model.py` 18 个、`tests/test_site_render.py` 18 个、`tests/test_dashboard_watchdog.py` 9 个、`tests/test_workflows.py` 2 个），共 201 个。召回移除（2026-12-25）删 38 个、加 19 个，共 182 个。101 手册地基（2026-12-25）加 51 个（含复核后修改 2 个），共 233 个。
