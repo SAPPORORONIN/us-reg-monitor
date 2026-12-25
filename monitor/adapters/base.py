@@ -22,6 +22,7 @@ class RunResult:
     freshness: dict = field(default_factory=dict)
     quarantined: str | None = None
     backfill: bool = False
+    truncated: list[str] = field(default_factory=list)
 
     def fail(self, msg: str) -> None:
         self.ok = False

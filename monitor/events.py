@@ -19,10 +19,24 @@ def date_entry(value: Any, source_field: str, excerpt: str | None = None) -> dic
     return out
 
 
-def change_event_id(record_id: str, field: str, new_value: Any) -> str:
-    """fr:2026-23435/changed:effective_on:2027-03-15 ; long values use a short hash."""
-    s = "" if new_value is None else str(new_value)
-    token = s if (len(s) <= 20 and s and all(ch.isalnum() or ch in "-._" for ch in s)) else "h" + short_hash(new_value)
+def _token(value: Any) -> str:
+    s = "" if value is None else str(value)
+    if s.startswith("sha256:"):
+        return "h" + s.split(":", 1)[1][:10]
+    return s if (len(s) <= 20 and s and all(ch.isalnum() or ch in "-._" for ch in s)) else "h" + short_hash(value)
+
+
+def change_event_id(record_id: str, field: str, new_value: Any, old_value: Any = None, seq: int | None = None) -> str:
+    """fr:2026-23435/changed:effective_on:2027-03-15 ; long values use a short hash.
+
+    With old_value the ID names both ends (old~new); with seq (the snapshot's position in the record history) an
+    exact repeat such as A->B->A->B also yields distinct events instead of the second A->B being dropped as a
+    duplicate. Both are deterministic, so a retried run rebuilds the same ID and the store still de-duplicates."""
+    token = _token(new_value)
+    if old_value is not None:
+        token = f"{_token(old_value)}~{token}"
+    if seq is not None:
+        token = f"v{seq}:{token}"
     return f"{record_id}/changed:{field}:{token}"
 
 

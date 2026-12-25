@@ -1,6 +1,7 @@
 """Test helpers: a fake HTTP client that serves recorded official API responses from tests/fixtures/."""
 from __future__ import annotations
 
+import copy
 import json
 import os
 import tempfile
@@ -107,7 +108,10 @@ class TempEnv:
     def __init__(self, now: str):
         self.now = now
 
+    current: "TempEnv | None" = None
+
     def __enter__(self):
+        TempEnv.current = self
         self.tmp = tempfile.TemporaryDirectory()
         self.old = os.environ.get("MONITOR_NOW")
         os.environ["MONITOR_NOW"] = self.now
@@ -122,3 +126,51 @@ class TempEnv:
         else:
             os.environ["MONITOR_NOW"] = self.old
         self.tmp.cleanup()
+
+
+# ---------- eCFR ----------
+# The 2026-11-17 text is the version in force since 2024-01-01, so it also serves the 2024-01-01 request.
+ECFR_FULL = {"2024-01-01": (FIX / "ecfr" / "full-16-1263.3-2026-11-17.xml").read_text(),
+             "2026-11-17": (FIX / "ecfr" / "full-16-1263.3-2026-11-17.xml").read_text(),
+             "2026-11-18": (FIX / "ecfr" / "full-16-1263.3-2026-11-18.xml").read_text()}
+
+
+def ecfr_routes(versions_upto: str, full_by_date: dict[str, str], *, extra_versions=None, up_to_date_as_of="2026-12-22"):
+    titles = json.loads((FIX / "ecfr" / "titles.json").read_text())
+    for t in titles["titles"]:
+        t["up_to_date_as_of"] = up_to_date_as_of
+    v1263 = json.loads((FIX / "ecfr" / "versions-16-1263.json").read_text())
+
+    def route(path, p):
+        if not path.startswith("www.ecfr.gov/api/versioner/v1/"):
+            return None
+        if path.endswith("/titles.json"):
+            return titles
+        if "/versions/title-" in path:
+            title = int(path.rsplit("title-", 1)[1].removesuffix(".json"))
+            if title == 16 and p.get("part") == "1263":
+                data = copy.deepcopy(v1263)
+                data["content_versions"] = [v for v in data["content_versions"] if v["date"] <= versions_upto]
+                if p.get("part") == "1263" and extra_versions:
+                    data["content_versions"] += extra_versions
+                return data
+            # every other in-scope part: one stable synthetic section so the part is not empty
+            return {"content_versions": [{"date": "2020-01-01", "amendment_date": "2020-01-01", "issue_date": "2020-01-01",
+                                          "identifier": f"{p['part']}.1", "name": f"§ {p['part']}.1 Scope.",
+                                          "part": p["part"], "substantive": True, "removed": False, "subpart": None,
+                                          "title": str(title), "type": "section"}]}
+        if "/full/" in path:
+            date = path.split("/full/")[1].split("/")[0]
+            return full_by_date.get(date)
+        return None
+    return route
+
+
+def scope_with_canary(date: str):
+    """The eCFR canary expects the real 2026-11-18 version; a baseline 'as of 2026-11-17' cannot see it yet."""
+    from monitor.config import load_scope
+    s = load_scope()
+    s.sources["ecfr"]["canary"]["expect_version_date"] = date
+    return s
+
+

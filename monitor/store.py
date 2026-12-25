@@ -13,6 +13,7 @@ class UpsertResult:
     status: str            # "new" | "changed" | "same"
     previous: dict | None  # previous snapshot line, if any
     current: dict          # current snapshot line
+    seq: int = 0           # 1-based position the current line has (or would get) in the record's history
 
 
 class Store:
@@ -41,14 +42,25 @@ class Store:
         hist = self.history(source, record_id)
         return hist[-1] if hist else None
 
-    def upsert(self, source: str, record_id: str, fields: dict, meta: dict | None = None) -> UpsertResult:
+    def compare(self, source: str, record_id: str, fields: dict, meta: dict | None = None) -> UpsertResult:
+        """What upsert would do, without writing. Adapters build and store events first, then `commit` the snapshot,
+        so a crash or a failed fetch in between leaves the old snapshot and the change is seen again next run."""
         fp = sha256(fields)
-        prev = self.latest(source, record_id)
+        hist = self.history(source, record_id)
+        prev = hist[-1] if hist else None
         line = {"record_id": record_id, "fetched_at": iso(utcnow()), "fingerprint": fp, "fields": fields, "meta": meta or {}}
         if prev and prev.get("fingerprint") == fp:
-            return UpsertResult("same", prev, prev)
-        append_jsonl(self.record_path(source, record_id), [line])
-        return UpsertResult("changed" if prev else "new", prev, line)
+            return UpsertResult("same", prev, prev, len(hist))
+        return UpsertResult("changed" if prev else "new", prev, line, len(hist) + 1)
+
+    def commit(self, source: str, result: UpsertResult) -> None:
+        if result.status != "same":
+            append_jsonl(self.record_path(source, result.current["record_id"]), [result.current])
+
+    def upsert(self, source: str, record_id: str, fields: dict, meta: dict | None = None) -> UpsertResult:
+        res = self.compare(source, record_id, fields, meta)
+        self.commit(source, res)
+        return res
 
     def iter_latest(self, source: str) -> Iterable[dict]:
         folder = self.root / "records" / source

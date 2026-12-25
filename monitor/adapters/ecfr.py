@@ -132,7 +132,7 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
 
     # 3) version lists per in-scope part
     sections: dict[str, dict] = {}
-    empty_parts, broken = [], []
+    empty_parts, broken, fetched_parts = [], [], set()
     for title, part in parts:
         try:
             data = http.get_json(f"{base}/versions/title-{title}.json", {"part": part})
@@ -143,6 +143,7 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
         if not versions:
             empty_parts.append(f"{title}/{part}")
             continue
+        fetched_parts.add(f"{title}/{part}")
         for v in versions:
             miss = missing_fields(v, VERSION_REQUIRED)
             if miss:
@@ -162,8 +163,12 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
         result.quarantined = str(store.quarantine(SOURCE, run_id, {"problems": result.problems, "sections": list(sections)}))
         return result
 
+    # Baseline is per CFR part: a part seen for the first time (first run, a part that failed on the first run, or a
+    # part added to the scope later) is stored silently. Without this a recovered or newly added part would report
+    # every one of its sections as "added".
+    baselined = set(state.get("baselined_parts") or [])
     fr_latest = list(store.iter_latest("federal_register"))
-    events = []
+    events, to_commit = [], []
     for key, sec in sorted(sections.items()):
         vs = sorted(sec["versions"], key=lambda v: v["date"])
         last = vs[-1]
@@ -171,39 +176,20 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
                   "latest_date": last["date"], "removed": bool(last.get("removed")),
                   "version_dates": sorted({v["date"] for v in vs})}
         rid = f"ecfr:{key}"
-        prev = store.latest(SOURCE, rid)
-        res = store.upsert(SOURCE, rid, fields, {"api": f"{base}/versions/title-{sec['title']}.json?part={sec['part']}"})
+        res = store.compare(SOURCE, rid, fields, {"api": f"{base}/versions/title-{sec['title']}.json?part={sec['part']}"})
         if res.status == "same":
             continue
-        rel = relevance_for_part(scope, sec["title"], sec["part"])
-        fp = res.current["fingerprint"]
-        if res.status == "new":
-            result.new_records += 1
-            if result.backfill:
-                continue  # baseline: store silently
-            events.append(_event(scope, record_id=rid, event_id=f"{rid}/added:{fields['latest_date']}",
-                                 event_type="ecfr.section_added", severity="P2", title_num=sec["title"], part=sec["part"],
-                                 section=sec["section"], name=fields["name"], date=fields["latest_date"], rel=rel,
-                                 related=[], diff=None, notes=[], fp=fp))
-            continue
-        result.changed_records += 1
-        pf = prev["fields"]
-        if pf.get("latest_date") == fields["latest_date"] and pf.get("removed") == fields["removed"]:
-            continue  # only the heading text or an older version changed; snapshot kept
-        old_date, new_date = pf.get("latest_date"), fields["latest_date"]
-        if fields["removed"]:
-            events.append(_event(scope, record_id=rid, event_id=f"{rid}/removed:{new_date}", event_type="ecfr.section_removed",
-                                 severity="P1", title_num=sec["title"], part=sec["part"], section=sec["section"],
-                                 name=fields["name"], date=new_date, rel=rel, related=[],
-                                 diff=[{"field": "removed", "before": False, "after": True}], notes=[], fp=fp))
-            continue
+        part_key = f"{sec['title']}/{sec['part']}"
         try:
-            old_xml = http.get_text(f"{base}/full/{old_date}/title-{sec['title']}.xml", {"part": sec["part"], "section": sec["section"]})
-            new_xml = http.get_text(f"{base}/full/{new_date}/title-{sec['title']}.xml", {"part": sec["part"], "section": sec["section"]})
-        except FetchError as exc:
-            result.fail(f"{key} 条文取不到：{exc}")
+            ev = _section_event(scope, http, base, rid, key, sec, fields, res, part_key in baselined, fr_latest, result)
+        except _NotYet:
+            continue  # full text not available this run: keep the old snapshot so the change is seen again
+        except Exception as exc:  # noqa: BLE001
+            result.fail(f"{key} 事件生成失败（快照未写入，下次重试）：{type(exc).__name__}: {exc}")
             continue
-        events.append(classify_change(scope, rid, sec, fields, old_date, new_date, old_xml, new_xml, rel, fr_latest, fp))
+        if ev is not None:
+            events.append(ev)
+        to_commit.append(res)
 
     # 4) expected change missing: FR rule effective on D (recently passed) but no section of the part has a version on D
     links = link_dfr_actions(fr_latest)
@@ -239,10 +225,49 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
                                  notes=[f"FR {f.get('document_number')} 写明 {eff} 生效，但 eCFR 第 {t} 编第 {p} 部分没有该日的新版本"
                                         f"（eCFR 该编已更新到 {asof}）"]))
     result.events = store.add_events(events)
-    state["last_success_at"] = iso(utcnow())
-    state["cursor_date"] = today.isoformat()
+    for res in to_commit:
+        store.commit(SOURCE, res)
+    state["baselined_parts"] = sorted(baselined | fetched_parts)
+    if result.ok:  # partial failures (a part's version list, a section's text) do not count as a successful run
+        state["last_success_at"] = iso(utcnow())
+        state["cursor_date"] = today.isoformat()
     store.save_state(SOURCE, state)
     return result
+
+
+class _NotYet(Exception):
+    """The section's full text could not be fetched this run; the change is retried next run."""
+
+
+def _section_event(scope, http, base, rid, key, sec, fields, res, part_baselined, fr_latest, result):
+    rel = relevance_for_part(scope, sec["title"], sec["part"])
+    fp = res.current["fingerprint"]
+    if res.status == "new":
+        result.new_records += 1
+        if not part_baselined:
+            return None  # baseline: store silently
+        return _event(scope, record_id=rid, event_id=f"{rid}/added:{fields['latest_date']}",
+                      event_type="ecfr.section_added", severity="P2", title_num=sec["title"], part=sec["part"],
+                      section=sec["section"], name=fields["name"], date=fields["latest_date"], rel=rel,
+                      related=[], diff=None, notes=[], fp=fp)
+    result.changed_records += 1
+    pf = res.previous["fields"]
+    if pf.get("latest_date") == fields["latest_date"] and pf.get("removed") == fields["removed"]:
+        return None  # only the heading text or an older version changed; snapshot kept
+    old_date, new_date = pf.get("latest_date"), fields["latest_date"]
+    if fields["removed"]:
+        return _event(scope, record_id=rid, event_id=f"{rid}/removed:{new_date}", event_type="ecfr.section_removed",
+                      severity="P1", title_num=sec["title"], part=sec["part"], section=sec["section"],
+                      name=fields["name"], date=new_date, rel=rel, related=[],
+                      diff=[{"field": "removed", "before": False, "after": True}], notes=[], fp=fp)
+    try:
+        old_xml = http.get_text(f"{base}/full/{old_date}/title-{sec['title']}.xml", {"part": sec["part"], "section": sec["section"]})
+        new_xml = http.get_text(f"{base}/full/{new_date}/title-{sec['title']}.xml", {"part": sec["part"], "section": sec["section"]})
+    except FetchError as exc:
+        result.changed_records -= 1
+        result.fail(f"{key} 条文取不到（新版本未写入快照，下次重试）：{exc}")
+        raise _NotYet from exc
+    return classify_change(scope, rid, sec, fields, old_date, new_date, old_xml, new_xml, rel, fr_latest, fp)
 
 
 def classify_change(scope, rid, sec, fields, old_date, new_date, old_xml, new_xml, rel, fr_latest, fp) -> dict:

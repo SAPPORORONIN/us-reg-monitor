@@ -9,8 +9,7 @@ from monitor.http import FetchError
 from monitor.store import Store
 from monitor.util import today
 
-from .helpers import FakeHttp, TempEnv, fr_doc, fr_routes, fr_search_row, recall_routes, recalls
-from .test_acceptance import AcceptanceB, ecfr_routes, scope_with_canary
+from .helpers import ECFR_FULL, FakeHttp, TempEnv, ecfr_routes, fr_doc, fr_routes, fr_search_row, recall_routes, recalls, scope_with_canary
 
 SCOPE = load_scope()
 
@@ -103,7 +102,7 @@ class RecallHealth(unittest.TestCase):
             target["Products"][0]["NumberOfUnits"] = "About 9,999"
             res = cpsc_recall.run(SCOPE, store, FakeHttp(recall_routes(rows=rows)), today(), "r2")
             self.assertEqual([e["event_type"] for e in res.events], ["recall.updated"])
-            self.assertEqual(res.events[0]["severity"], "P2")
+            self.assertEqual(res.events[0]["severity"], "P1")  # a change in units widens the recall: stays P1 (第 1 步 1.5)
             self.assertFalse(res.events[0]["backfill"])
             self.assertEqual(res.events[0]["diff"][0]["field"], "products")
 
@@ -124,7 +123,7 @@ class RecallHealth(unittest.TestCase):
 class EcfrHealth(unittest.TestCase):
     def test_stale_title_and_empty_part(self):
         with TempEnv("2026-12-25T01:00:00Z") as tmp:
-            res = ecfr.run(SCOPE, Store(tmp), FakeHttp(ecfr_routes("2026-11-18", AcceptanceB.full, up_to_date_as_of="2026-12-01")), today(), "r")
+            res = ecfr.run(SCOPE, Store(tmp), FakeHttp(ecfr_routes("2026-11-18", ECFR_FULL, up_to_date_as_of="2026-12-01")), today(), "r")
             self.assertFalse(res.ok)
             self.assertTrue(any("新鲜度告警" in p for p in res.problems))
 
@@ -132,7 +131,7 @@ class EcfrHealth(unittest.TestCase):
                 if "/versions/" in path and p.get("part") == "1610":
                     return {"content_versions": []}
                 return None
-            routes = FakeHttp(empty_part, ecfr_routes("2026-11-18", AcceptanceB.full))
+            routes = FakeHttp(empty_part, ecfr_routes("2026-11-18", ECFR_FULL))
             res2 = ecfr.run(SCOPE, Store(tmp / "b"), routes, today(), "r")
             self.assertFalse(res2.ok)
             self.assertTrue(any("16/1610" in p for p in res2.problems))
@@ -140,7 +139,7 @@ class EcfrHealth(unittest.TestCase):
     def test_canary_mismatch_quarantines(self):
         with TempEnv("2026-12-25T01:00:00Z") as tmp:
             store = Store(tmp)
-            res = ecfr.run(scope_with_canary("2099-01-01"), store, FakeHttp(ecfr_routes("2026-11-18", AcceptanceB.full)), today(), "r")
+            res = ecfr.run(scope_with_canary("2099-01-01"), store, FakeHttp(ecfr_routes("2026-11-18", ECFR_FULL)), today(), "r")
             self.assertFalse(res.ok)
             self.assertIsNotNone(res.quarantined)
             self.assertEqual(list(store.iter_latest("ecfr")), [])

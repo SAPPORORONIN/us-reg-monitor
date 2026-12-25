@@ -17,8 +17,13 @@ from .base import RunResult, missing_fields
 
 SOURCE = "cpsc_recall"
 REQUIRED = ["RecallID", "RecallNumber", "RecallDate", "LastPublishDate", "Title", "URL", "Products"]
-FINGERPRINT_FIELDS = ["recall_number", "recall_date", "title", "description", "url", "products", "hazards", "remedies",
-                      "manufacturers", "retailers", "importers", "manufacturer_countries"]
+# Every field that can carry an expansion or correction of a recall (2026-12-25: Products[].Model/Description,
+# ProductUPCs, Injuries, Distributors, RemedyOptions, ConsumerContact and SoldAtLabel are returned by the API too).
+FINGERPRINT_FIELDS = ["recall_number", "recall_date", "title", "description", "url", "products", "upcs", "hazards",
+                      "remedies", "remedy_options", "injuries", "manufacturers", "retailers", "importers", "distributors",
+                      "manufacturer_countries", "consumer_contact", "sold_at_label"]
+# A change in any of these widens the set of affected units, so an update to a P1 recall stays P1.
+EXPANSION_FIELDS = ("products", "upcs")
 
 
 def _names(items) -> list[str]:
@@ -35,9 +40,16 @@ def normalize(r: dict) -> dict:
         "description": r.get("Description"),
         "url": r.get("URL"),
         "products": [{"name": p.get("Name"), "type": p.get("Type") or "", "category_id": p.get("CategoryID") or "",
-                      "units": p.get("NumberOfUnits")} for p in r.get("Products") or []],
+                      "units": p.get("NumberOfUnits"), "model": p.get("Model") or "", "description": p.get("Description") or ""}
+                     for p in r.get("Products") or [] if isinstance(p, dict)],
+        "upcs": sorted(str(u.get("UPC")) for u in r.get("ProductUPCs") or [] if isinstance(u, dict) and u.get("UPC")),
         "hazards": _names(r.get("Hazards")),
         "remedies": _names(r.get("Remedies")),
+        "remedy_options": [o.get("Option") or "" for o in r.get("RemedyOptions") or [] if isinstance(o, dict)],
+        "injuries": _names(r.get("Injuries")),
+        "distributors": _names(r.get("Distributors")),
+        "consumer_contact": r.get("ConsumerContact") or "",
+        "sold_at_label": r.get("SoldAtLabel") or "",
         "manufacturers": _names(r.get("Manufacturers")),
         "retailers": _names(r.get("Retailers")),
         "importers": _names(r.get("Importers")),
@@ -54,16 +66,28 @@ def relevance_for(scope: Scope, f: dict):
     return score_recall(scope, product_types=[p["type"] for p in f["products"]], text=text)
 
 
-def build_event(scope: Scope, f: dict, fp: str, *, kind: str, diff, backfill: bool) -> dict:
+def _expanded(diff: list[dict]) -> bool:
+    """Did units, models, product rows or UPCs change? (names / types alone are edits, not expansions)"""
+    for d in diff or []:
+        if d["field"] == "upcs":
+            return True
+        if d["field"] == "products":
+            key = lambda rows: [(p.get("units"), p.get("model")) for p in rows or []]  # noqa: E731
+            if len(d["before"] or []) != len(d["after"] or []) or key(d["before"]) != key(d["after"]):
+                return True
+    return False
+
+
+def build_event(scope: Scope, f: dict, fp: str, *, kind: str, diff, backfill: bool, previous_fp: str | None = None, seq: int | None = None) -> dict:
     rid = f"cpsc-recall:{f['recall_number']}"
     rel = relevance_for(scope, f)
     sev = {"A": "P1", "B": "P2"}.get(rel.tier, "P3")
     if kind == "published":
         eid, et = f"{rid}/published", "recall.published"
     else:
-        eid, et = change_event_id(rid, "content", fp), "recall.updated"
-        if sev == "P1":
-            sev = "P2"  # an edit to a recall already announced goes to the weekly summary
+        eid, et = change_event_id(rid, "content", fp, previous_fp, seq), "recall.updated"
+        if sev == "P1" and not _expanded(diff):
+            sev = "P2"  # an edit to a recall already announced goes to the weekly summary; an expansion stays P1
     return make_event(
         event_id=eid, record_id=rid, event_type=et, severity=sev,
         source={"adapter": SOURCE, "native_id": f["recall_number"], "fetched_at": iso(utcnow()),
@@ -126,25 +150,39 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
         result.quarantined = str(store.quarantine(SOURCE, run_id, {"since": since.isoformat(), "problems": result.problems, "rows": rows}))
         return result
 
-    events = []
+    # Events first, snapshot after: a record whose event could not be built keeps its old snapshot.
+    events, to_commit = [], []
     for r in rows:
         f = normalize(r)
         rid = f"cpsc-recall:{f['recall_number']}"
-        res = store.upsert(SOURCE, rid, f, {"api": base})
+        res = store.compare(SOURCE, rid, f, {"api": base})
         if res.status == "same":
             continue
-        fp = sha256(fingerprint_view(f))
-        if res.status == "new":
-            result.new_records += 1
-            events.append(build_event(scope, f, fp, kind="published", diff=None, backfill=result.backfill))
-        else:
-            diff = diff_fields(fingerprint_view(res.previous["fields"]), fingerprint_view(f))
-            if not diff:
-                continue
-            result.changed_records += 1
-            events.append(build_event(scope, f, fp, kind="changed", diff=diff, backfill=result.backfill))
+        try:
+            fp = sha256(fingerprint_view(f))
+            ev = None
+            if res.status == "new":
+                ev = build_event(scope, f, fp, kind="published", diff=None, backfill=result.backfill)
+            else:
+                before = fingerprint_view(res.previous["fields"])
+                diff = diff_fields(before, fingerprint_view(f))
+                if diff:
+                    ev = build_event(scope, f, fp, kind="changed", diff=diff, backfill=result.backfill, previous_fp=sha256(before), seq=res.seq)
+        except Exception as exc:  # noqa: BLE001
+            result.fail(f"{rid} 事件生成失败（快照未写入，下次重试）：{type(exc).__name__}: {exc}")
+            continue
+        if ev is not None:
+            events.append(ev)
+            if res.status == "new":
+                result.new_records += 1
+            else:
+                result.changed_records += 1
+        to_commit.append(res)
     result.events = store.add_events(events)
-    state["cursor_date"] = today.isoformat()
-    state["last_success_at"] = iso(utcnow())
-    store.save_state(SOURCE, state)
+    for res in to_commit:
+        store.commit(SOURCE, res)
+    if result.ok:  # a stale or failing source keeps the old cursor
+        state["cursor_date"] = today.isoformat()
+        state["last_success_at"] = iso(utcnow())
+        store.save_state(SOURCE, state)
     return result

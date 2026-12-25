@@ -135,14 +135,14 @@ def event_dates(fields: dict) -> dict:
 
 
 def build_event(scope: Scope, fields: dict, fp: str, *, kind: str, today: dt.date, linked: list[dict] | None,
-                diff: list[dict] | None, backfill: bool, record_id: str) -> dict:
+                diff: list[dict] | None, backfill: bool, record_id: str, previous_fp: str | None = None, seq: int | None = None) -> dict:
     rel = relevance_for(scope, fields)
     rules = [h.rule for h in rel.hits]
     sev = severity_for(scope, fields, rel.tier, rules)
     if kind == "published":
         event_id, event_type = f"{record_id}/published", fields["event_type"]
     else:
-        event_id, event_type = change_event_id(record_id, "content", fp), "fr.document_changed"
+        event_id, event_type = change_event_id(record_id, "content", fp, previous_fp, seq), "fr.document_changed"
         changed = {d["field"] for d in diff or []}
         if sev == "P1" and not changed & {"effective_on", "comments_close_on", "dates_text", "type", "action", "cfr_refs"}:
             sev = "P2"  # only date / type / CFR changes on a key document are urgent
@@ -182,7 +182,9 @@ def _paginate(http: HttpClient, base: str, params: list[tuple[str, str]], max_pa
         if not url:
             break
     else:
-        result.warnings.append(f"{qid}: 超过 {max_pages} 页上限，剩余结果没有取（FR API 只能翻前 2000 条）")
+        # Truncated results are incomplete data: fail and quarantine, never advance the cursor past documents not read.
+        result.truncated.append(qid)
+        result.fail(f"{qid}: 超过 {max_pages} 页上限，剩余结果没有取到（FR API 只能翻前 2000 条）；本次不并入、不推进游标")
     return docs
 
 
@@ -265,58 +267,76 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
     if broken:
         result.fail(f"字段契约失败：{len(broken)} 条记录缺必填字段，例如 {next(iter(broken.items()))}")
 
-    if not result.ok and (broken or not result.sanity.get("ok") or not result.canary.get("ok")):
+    if not result.ok and (broken or result.truncated or not result.sanity.get("ok") or not result.canary.get("ok")):
         result.quarantined = str(store.quarantine(SOURCE, run_id, {"since": since.isoformat(), "problems": result.problems,
                                                                     "documents": list(docs.values())}))
         return result  # nothing is merged into records when the source looks broken
 
-    # 6) upsert records and build events
+    # 6) compare with stored snapshots and build events. Events are written FIRST and a record's new snapshot is
+    #    committed only after its event exists: if building fails, the old snapshot stays and the change is seen again.
     normalized = {num: normalize(d, scope) for num, d in docs.items()}
-    changes = []
+    pending = []
     for num, fields in normalized.items():
         rid = f"fr:{num}"
-        meta = {"matched_queries": sorted(matched_by.get(num, []))}
-        res = store.upsert(SOURCE, rid, fields, meta)
-        if res.status == "same":
-            continue
-        changes.append((rid, fields, res))
-    latest_all = list(store.iter_latest(SOURCE))
+        res = store.compare(SOURCE, rid, fields, {"matched_queries": sorted(matched_by.get(num, []))})
+        if res.status != "same":
+            pending.append((rid, fields, res))
+    view = {r["record_id"]: r for r in store.iter_latest(SOURCE)}
+    view.update({rid: res.current for rid, _, res in pending})
+    latest_all = list(view.values())
     links = link_dfr_actions(latest_all)
-    events = []
-    for rid, fields, res in changes:
-        fp = sha256(fingerprint_view(fields))
-        if res.status == "new":
-            result.new_records += 1
-            ev = build_event(scope, fields, fp, kind="published", today=today, linked=links.get(rid), diff=None,
-                             backfill=result.backfill, record_id=rid)
-        else:
-            before = fingerprint_view(res.previous["fields"]) if res.previous else None
-            diff = diff_fields(before, fingerprint_view(fields))
-            if not diff:
-                continue  # non-substantive field (e.g. URL) changed; snapshot kept, no event
-            result.changed_records += 1
-            ev = build_event(scope, fields, fp, kind="changed", today=today, linked=links.get(rid), diff=diff,
-                             backfill=result.backfill, record_id=rid)
-        events.append(ev)
+    events, to_commit = [], []
+    for rid, fields, res in pending:
+        try:
+            fp = sha256(fingerprint_view(fields))
+            if res.status == "new":
+                ev = build_event(scope, fields, fp, kind="published", today=today, linked=links.get(rid), diff=None,
+                                 backfill=result.backfill, record_id=rid)
+            else:
+                before = fingerprint_view(res.previous["fields"]) if res.previous else None
+                diff = diff_fields(before, fingerprint_view(fields))
+                ev = None
+                if diff:  # an empty diff means only a non-substantive field (e.g. URL) changed: snapshot, no event
+                    prev_fp = sha256(before) if before else None
+                    ev = build_event(scope, fields, fp, kind="changed", today=today, linked=links.get(rid), diff=diff,
+                                     backfill=result.backfill, record_id=rid, previous_fp=prev_fp, seq=res.seq)
+        except Exception as exc:  # noqa: BLE001 - one bad record must not lose the others, and must be reported
+            result.fail(f"{rid} 事件生成失败（快照未写入，下次重试）：{type(exc).__name__}: {exc}")
+            continue
+        if ev is not None:
+            events.append(ev)
+            if res.status == "new":
+                result.new_records += 1
+            else:
+                result.changed_records += 1
+        to_commit.append(res)
     # 7) a withdrawal / confirmation updates the DFR it refers to
-    by_id = {r["record_id"]: r for r in latest_all}
     for dfr_id, acts in links.items():
         for act in acts:
             ev_id = f"{dfr_id}/status:{act['fields']['event_type'].split('.')[-1]}:{act['fields']['document_number']}"
             if store.has_event(ev_id) or any(e["event_id"] == ev_id for e in events):
                 continue
-            dfr_fields = by_id[dfr_id]["fields"]
-            base_ev = build_event(scope, dfr_fields, sha256(fingerprint_view(dfr_fields)), kind="published", today=today,
-                                  linked=acts, diff=None, backfill=result.backfill, record_id=dfr_id)
+            try:
+                dfr_fields = view[dfr_id]["fields"]
+                base_ev = build_event(scope, dfr_fields, sha256(fingerprint_view(dfr_fields)), kind="published", today=today,
+                                      linked=acts, diff=None, backfill=result.backfill, record_id=dfr_id)
+            except Exception as exc:  # noqa: BLE001
+                result.fail(f"{ev_id} 状态事件生成失败：{type(exc).__name__}: {exc}")
+                continue
             base_ev.update({"event_id": ev_id, "event_type": "fr.dfr_status_changed", "severity": "P1",
                             "status": fr_status(dfr_fields, today, acts)})
             base_ev["notes"] = base_ev.get("notes", []) + [
                 f"相关文件 {act['fields']['document_number']}（{act['fields'].get('action')}，{act['fields'].get('publication_date')}）"]
             events.append(base_ev)
     result.events = store.add_events(events)
+    for res in to_commit:
+        store.commit(SOURCE, res)
 
-    state["cursor_date"] = today.isoformat()
-    state["last_success_at"] = iso(utcnow())
-    state["last_since"] = since.isoformat()
-    store.save_state(SOURCE, state)
+    # 8) the cursor and last_success_at only move when every check passed (a stale or failing source keeps the
+    #    old cursor, so the next healthy run looks back far enough to pick up what was missed)
+    if result.ok:
+        state["cursor_date"] = today.isoformat()
+        state["last_success_at"] = iso(utcnow())
+        state["last_since"] = since.isoformat()
+        store.save_state(SOURCE, state)
     return result
