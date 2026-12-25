@@ -58,6 +58,8 @@
 - **家纺召回类型只到 B**，标题或产品名含家纺词才升 A（复核建议改第 2 条）。副作用：只靠关键词命中的床垫、地毯、哺乳枕、桑拿毯召回也升到 A。同类产品在召回里填了产品类型时原本就是 P1，所以这是把口径拉齐。
 - **召回回测**（2024-01-01 至 2026-12-25 全部 1301 条召回，第 1 步代码对比第 2 步代码）：P1 28 → 59，P2 272 → 270，P3 1001 → 972。其中 P2→P1 34 条（床垫、地毯等，见上条），P3→P1 1 条（被子），P1→P2 4 条（3 条充电暖手宝、1 条被标成电热垫的纹身麻醉湿巾），P2→P3 42 条（纽扣电池类），P3→P2 70 条（只在描述里命中，有真相关的睡裙、浴袍、婴儿床围，也有椅子描述里的 upholstered 等噪音；P2 暂无出口，批 3 做周报时再评估）。
 - **服装召回强词（第二轮复核必须改）**：服装加 strong_keywords（sleepwear、pajama(s)、nightgown(s)、robe(s)、bathrobe(s)、loungewear、drawstring(s)）。产品类型为空的童睡衣、浴袍、抽绳童装召回原来只靠关键词到 B，现在标题或产品名含这些词即为 A。1301 条召回回测：49 条 P2→P1，品类不变，其他不变（P1 59 → 108，P2 270 → 221）。其中 26554 标题被 CPSC 写成 "Arctic Zone Titan Pro Coolers…"，产品名和描述都是儿童睡衣，属官方标题写错，升 A 正确。
+- **配饰召回强词**（JAX 2026-12-25 定案）：配饰只把 jewelry 设为强关键词。产品类型为空的儿童首饰召回（铅、镉）原来只到 B，现在为 A；配饰其他词噪音大，不动。1301 条召回回测见「第二轮复核后」一节。
+- **召回描述只作兜底，与定案字面有出入（登记）**：JAX 定案写「描述字段本身仍要进相关度文本」。现在的做法是只有标题、产品名、产品类型都没命中时才读描述，描述命中最多 B 级。第二轮复核回测：和「描述总是参与」相比，1301 条召回里只有 17 条的结果不同，多数是噪音（例如睡衣描述里的印花名 "Santa Hats" 把它挂到配饰）。JAX 2026-12-25 同意保留现状，在此登记。
 - **FR 分类**：「Final rule; withdrawal.」「Interim final rule; withdrawal.」「Withdrawal of interim final rule.」→ 规则撤回（`fr.rule_withdrawal`，与同案卷的 DFR 关联时记为已撤回）；含 postpone 且含 effective → 推迟生效；「confirmation of effective date」→ DFR 确认。
 - **eCFR 判定**看条文和待生效链接本身：条文不变、链接被删 → `ecfr.pending_amendment_removed`（P1，提示可能撤回或推迟）；条文变且链接有增删 → 两件事都写进同一事件；条文和链接都没变 → `ecfr.version_no_text_change`（P3）。eCFR 版本记录的 `substantive` 只写进事件作参考，不作判定依据（JAX 已核：1263.3 在 2026-11-18 只加了链接，substantive 仍是 true）。版本记录校验 `removed`、日期格式和字段类型，不对就判失败隔离，不会整轮崩。
 - **UFLPA 清单**：机构 DHS、标题同时含 Entity List 和 UFLPA / Uyghur 任一即命中（JAX 定案从延后拉回本批）。
@@ -86,7 +88,7 @@
 
 - 官方原文只有一句（JAX 2026-12-25 下载核对 https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows ）：「In a public repository, scheduled workflows are automatically disabled when no repository activity has occurred in 60 days.」全页没有定义 repository activity，也没说 GITHUB_TOKEN 的机器人提交算不算。**查不到官方口径，不假设每天的数据提交能保活。**
 - 仓库内的看门狗管不了这种情况：全仓库定时工作流被停用时，看门狗也一起停用。
-- **仓库外的兜底，二选一，本批选择：靠 JAX 每月看一次。** 每月第一天打开仓库首页看 `data/health/last_run.json` 的提交时间（或 Actions 页），超过两天没有新提交就去 Actions 页把 monitor 和 watchdog 工作流点 Enable。GitHub 停用时会不会发邮件，上面那页没有写，不作依据。没选「外部定时触发 workflow_dispatch」，因为那要在仓库外再放一个带写权限的 token 和定时器，多一处要维护的东西。
+- **仓库外的兜底，二选一，本批选择：靠仓库主人每月看一次。** 每月第一天打开仓库首页看 `data/health/last_run.json` 的提交时间（或 Actions 页），超过两天没有新提交就去 Actions 页把 monitor 和 watchdog 工作流点 Enable。GitHub 停用时会不会发邮件，上面那页没有写，不作依据。没选「外部定时触发 workflow_dispatch」，因为那要在仓库外再放一个带写权限的 token 和定时器，多一处要维护的东西。
 - 验证办法：上线后满 60 天时看 Actions 页 monitor 工作流是否仍为启用状态；如果被停用，说明机器人提交不算活动，届时再评估外部触发方案。
 
 ### 延后项（登记：理由、今天的实测影响、必须补上的触发条件）
@@ -108,6 +110,12 @@
 - MUSE 2.5 的 `comments_close_date` 参数：不存在，见 L1。
 - 复核建议改第 1 条里的「看门狗调接口重新启用工作流」：没做，理由见 F-4。
 - 复核建议改第 4 条（删掉 drinking water、hazardous waste 排除词）：F-2 修好排除词口径后不再需要。
+
+## 第二轮复核后（2026-12-25）
+
+- 服装强关键词（复核必须改）和配饰 jewelry 强关键词（JAX 定案）合计：1301 条召回里 54 条 P2→P1（服装 49、配饰 5：25424、25197、25082、24366、24151），品类和其他分级都没变。第一批修复前后到现在：P1 28 → 113，P2 272 → 216，P3 1001 → 972。
+- 首跑结果不变：只开 1 个 issue（16 CFR 1263）。
+- README 上线顺序加了「设好变量后手动 Run workflow 一次」，大小写说明改为「统一写小写 true」。
 
 ## 测试数
 

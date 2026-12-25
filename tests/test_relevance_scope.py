@@ -239,3 +239,21 @@ class ApparelStrongWords(unittest.TestCase):
 
     def test_garment_steamer_stays_p2(self):
         self.assertEqual(self._events()["24109"]["severity"], "P2")
+
+
+class JewelryStrongWord(unittest.TestCase):
+    """JAX 2026-12-25 定案：配饰只把 jewelry 设为强关键词。数据是官方原始召回，未改动。"""
+
+    def test_untyped_childrens_jewelry_recalls_are_p1(self):
+        import json
+        from .helpers import FIX
+        rows = json.loads((FIX / "recall" / "recalls-review3-24366-25082.json").read_text(encoding="utf-8"))
+        self.assertEqual({r["RecallNumber"] for r in rows}, {"24366", "25082"})
+        for r in rows:
+            f = cpsc_recall.normalize(r)
+            ev = cpsc_recall.build_event(SCOPE, f, "x", kind="published", diff=None, backfill=False)
+            self.assertEqual(ev["severity"], "P1", (r["RecallNumber"], ev["relevance"]["explanation"]))
+            self.assertIn("accessories", ev["categories"])
+
+    def test_other_accessory_words_stay_b(self):
+        self.assertEqual(recall_event("Recalls Children's Backpacks")["severity"], "P2")

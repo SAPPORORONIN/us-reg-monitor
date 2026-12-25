@@ -104,6 +104,9 @@ keywords = ["jewelry", "necklace", "necklaces", "bracelet", "bracelets", "earrin
 fr_keywords = ["button cell", "coin battery", "coin batteries"]
 # bag 只看召回标题和产品名：2024-01 至 2026-12 的 1301 条召回里，描述命中 bag 的多是洗衣液袋、包装袋等无关产品。
 recall_title_keywords = ["bag", "bags"]
+# 只有 jewelry 一个强关键词（JAX 2026-12-25 定案）：产品类型为空的儿童首饰召回（铅、镉）升到 A；
+# 配饰其他词（hat、gloves、backpack 等）在召回里噪音大，命中仍只到 B。
+strong_keywords = ["jewelry"]
 recall_product_types = ["Jewelry", "Costume/Children`s Jewelry", "Purses"]
 
 [categories.textile_toys]

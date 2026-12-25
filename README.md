@@ -42,8 +42,9 @@ python -m monitor check-config --online
 
 1. 建 `main` 分支，并在 Settings › General 把**默认分支改成 `main`**。定时任务只在默认分支上触发；默认分支不是 main 时，工作流会一声不响地什么都不做。
 2. `main` 如果设了分支保护，要给 `github-actions[bot]` 留直推通道，否则每次数据提交都会失败。
-3. **两个变量同时设**：`MONITOR_ENABLED` 和 `ISSUES_ENABLED` 都设为小写 `true`（写成 `True` 或 `TRUE` 都不生效）。不要先开 `MONITOR_ENABLED` 跑一段时间再开 `ISSUES_ENABLED`：只有「还有未来日期」的 FR 记录不受 14 天发布窗口限制，其他积压的 P1（例如召回）超过 14 天就不再开 issue。
-4. 首跑只会开 1 个 issue（16 CFR 1263 纽扣电池 DFR，2026-12-25 实跑）。
+3. **两个变量同时设**：`MONITOR_ENABLED` 和 `ISSUES_ENABLED` 统一写小写 `true`。不要先开 `MONITOR_ENABLED` 跑一段时间再开 `ISSUES_ENABLED`：只有「还有未来日期」的 FR 记录不受 14 天发布窗口限制，其他积压的 P1（例如召回）超过 14 天就不再开 issue。
+4. 设好变量后，到 Actions › monitor 点 **Run workflow** 手动运行一次（来源保持默认 `fr,ecfr,recall`）。这样一上线就有运行记录，看门狗当天不会因为找不到运行记录而误报。
+5. 首跑只会开 1 个 issue（16 CFR 1263 纽扣电池 DFR，2026-12-25 实跑）。
 
 ## 需要人工做的事
 
