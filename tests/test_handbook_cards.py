@@ -65,20 +65,24 @@ class RepoCards(unittest.TestCase):
             self.assertEqual(hb.cards[rid]["batch"], "101 第二步 C 批")
 
     def test_batch_c_faq_printouts(self):
-        """JAX's expanded-FAQ printouts (2026-12-25): the drawstring answer used by C-1120 is printed, so its source is
-        the owner's download; the Clothing FAQ printout shows only the children's-apparel answer, so C-1610 keeps the
-        reviewer's online reading for the exempt-fabric certificate answer and notes what the printout covers."""
+        """JAX's expanded-FAQ printouts (2026-12-25): the drawstring answers used by C-1120 (upper outerwear; belts, data
+        batch 3) are printed, so its source is the owner's download; data batch 3 added the printed exempt-fabric answer,
+        so C-1610's Clothing FAQ source is the owner's download too."""
         hb = load_handbook()
         s7 = next(s for s in hb.cards["C-1120"]["sources"] if s["id"] == "S7")
         self.assertEqual(s7["channel"], "仓库主人下载件")
+        self.assertIn("Are belts considered drawstrings?", s7["note"])
         s14 = next(s for s in hb.cards["C-1610"]["sources"] if s["id"] == "S14")
-        self.assertEqual(s14["channel"], "在线读取")
-        self.assertIn("仍以复核方在线读取为据", s14["note"])
+        self.assertEqual(s14["channel"], "仓库主人下载件")
+        self.assertNotIn("仍以复核方在线读取为据", s14["note"])
 
     def test_batch_c_upholstery_law_located(self):
-        """The registry still says the codification of Pub. L. 116-260 §2101 is unverified; the card cites the
-        statutory note under 15 U.S.C. 1191 where the law's full text is printed (registry left unchanged)."""
+        """The card and (since data batch 3, handbook-101-v7) the registry cite the statutory note under 15 U.S.C. 1191
+        where the law's full text is printed."""
         hb = load_handbook()
+        reg = next(r for r in hb.regs if r["id"] == "L-UPH")
+        self.assertIn("15 U.S.C. 1191 note", reg["citation"])
+        self.assertNotIn("待核实", reg["citation"])
         urls = [s["url"] for s in hb.cards["L-UPH"]["sources"]]
         self.assertIn("https://uscode.house.gov/us/usc/t15/s1191/", urls)
 

@@ -276,7 +276,7 @@
  {
   "id": "L-UPH",
   "name": "软垫家具阻燃标准立法（COVID-19 救济法 §2101）",
-  "citation": "Pub. L. 116-260 §2101（编入位置待核实）",
+  "citation": "Pub. L. 116-260, div. FF, title XXI, §2101（15 U.S.C. 1191 note）",
   "agency": "CPSC",
   "level": "法律",
   "layer": "specific",
@@ -292,9 +292,11 @@
   "monitor_status": "no_source",
   "monitor_gap_need": "新增法典来源（uscode.house.gov 或 Congress.gov）；多数修法也会经 FR 规则体现",
   "core_obligation": "把加州 TB 117-2013 定为联邦软垫家具易燃性标准。",
-  "official_url": "https://www.ecfr.gov/current/title-16/part-1640",
-  "other_official_urls": [],
-  "evidence": "F-33 部分核实；法律原文待补，链接暂指实施规则 16 CFR 1640（其 Authority 行写 Sec. 2101, Pub. L. 116-260, 15 U.S.C. 1193）；15 U.S.C. 1193 注释里未找到 116-260",
+  "official_url": "https://uscode.house.gov/us/usc/t15/s1191/",
+  "other_official_urls": [
+   "https://www.ecfr.gov/current/title-16/part-1640"
+  ],
+  "evidence": "F-33 已核实：法律全文编在 15 U.S.C. 1191 注释（uscode.house.gov 2026-12-25 在线读取，复核方同日读到同一位置）；实施规则 16 CFR 1640 的 Authority 行写 15 U.S.C. 1193",
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
@@ -1104,7 +1106,7 @@
   "core_obligation": "摇篮、游戏围栏、床边睡篮、手提婴儿篮、弹跳椅、框架背架、换尿布产品须符合各自引用的 ASTM 标准，织物垫、侧网、织物座在测试范围内。",
   "official_url": "https://www.ecfr.gov/current/title-16/part-1218",
   "other_official_urls": [],
-  "evidence": "F-22 部分核实；1225、1230 只从 eCFR 目录确认存在",
+  "evidence": "F-22 部分核实；1225、1230、1235 已读 eCFR 2026-12-22 版原文（分别引用 ASTM F2050-19、F2549-22、F2388-21）",
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
@@ -1250,7 +1252,7 @@
   "name": "哺乳枕",
   "citation": "16 CFR 1242",
   "agency": "CPSC",
-  "level": "强制标准引用",
+  "level": "法规",
   "layer": "specific",
   "monitor_key_text": "16 CFR 1242",
   "monitor_keys": [
@@ -1265,7 +1267,7 @@
   "core_obligation": "2025-04-23 后制造的哺乳枕须满足本部分要求。",
   "official_url": "https://www.ecfr.gov/current/title-16/part-1242",
   "other_official_urls": [],
-  "evidence": "F-20 已读原文",
+  "evidence": "F-20 已读原文；要求由本部分条文直接写出，只引用 ASTM D3359 等辅助标准",
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
@@ -1282,7 +1284,7 @@
   "name": "婴儿支撑垫",
   "citation": "16 CFR 1243",
   "agency": "CPSC",
-  "level": "强制标准引用",
+  "level": "法规",
   "layer": "specific",
   "monitor_key_text": "16 CFR 1243",
   "monitor_keys": [
@@ -1297,7 +1299,7 @@
   "core_obligation": "2025-05-05 后制造的婴儿支撑垫须满足本部分要求。",
   "official_url": "https://www.ecfr.gov/current/title-16/part-1243",
   "other_official_urls": [],
-  "evidence": "F-21 已读原文",
+  "evidence": "F-21 已读原文；要求由本部分条文直接写出，只引用 ASTM D3359 等辅助标准",
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
@@ -1990,7 +1992,7 @@
   "subcat_counts": {
    "applies": 1,
    "material_trigger": 0,
-   "unverified": 1
+   "unverified": 0
   },
   "category_tags": [
    "home_textiles"

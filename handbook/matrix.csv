@@ -183,7 +183,7 @@ L-UPH,AP-07,not_applicable,,
 L-UPH,HT-01,not_applicable,,
 L-UPH,HT-02,not_applicable,,
 L-UPH,HT-03,not_applicable,,
-L-UPH,HT-04,explicit,,与 C-1640 对齐：法律把 TB 117-2013 定为联邦软垫家具标准（法律原文待补）
+L-UPH,HT-04,explicit,,与 C-1640 对齐：法律把 TB 117-2013 定为联邦软垫家具标准（法律全文在 15 U.S.C. 1191 注释）
 L-UPH,HT-05,not_applicable,,
 L-UPH,HT-06,not_applicable,,
 L-UPH,HT-07,not_applicable,,
@@ -699,7 +699,7 @@ C-1120,AP-01,not_applicable,,
 C-1120,AP-02,not_applicable,,
 C-1120,AP-03,explicit,,2T–16 上衣外套抽绳（仅上衣外套）
 C-1120,AP-04,explicit,,仅 2T 及以上上衣外套
-C-1120,AP-05,unverified,,带抽绳的儿童浴袍是否属上衣外套：CPSC 抽绳 FAQ 引标准定义，upper outerwear 指一般穿在其他衣服外面的服装（如夹克、运动衫），不含内衣和内层，裤、短裤、裙不在内；FAQ 未提浴袍；睡衣手册列为待律师确认（→睡衣手册）
+C-1120,AP-05,unverified,,带抽绳的儿童浴袍是否属上衣外套：CPSC 抽绳 FAQ 引标准定义，upper outerwear 指一般穿在其他衣服外面的服装（如夹克、运动衫），不含内衣和内层，裤、短裤、裙不在内；FAQ 另写腰带不算抽绳，不在自愿标准和 15(j) 抽绳规则内；FAQ 未提浴袍；睡衣手册列为待律师确认（→睡衣手册）
 C-1120,AP-06,not_applicable,,
 C-1120,AP-07,not_applicable,,
 C-1120,HT-01,not_applicable,,
@@ -825,7 +825,7 @@ C-INF,HT-04,not_applicable,,
 C-INF,HT-05,not_applicable,,
 C-INF,HT-06,not_applicable,,
 C-INF,HT-07,not_applicable,,
-C-INF,HT-08,presumed,boundary,†硬件为主的婴幼儿产品，纺织部件在标准测试范围内
+C-INF,HT-08,explicit,boundary,†1130.1(c) 把弧形换尿布垫列为 baby changing product 的一种，16 CFR 1235 管 baby changing products，弧形换尿布垫明文落入 1235；睡篮垫、游戏围栏侧网等其他纺织部件随所属整件产品（1218、1221、1222）判断
 C-INF,HT-09,not_applicable,,
 C-INF,HT-10,not_applicable,,
 C-INF,AC-01,not_applicable,,
@@ -833,7 +833,7 @@ C-INF,AC-02,not_applicable,,
 C-INF,AC-03,not_applicable,,
 C-INF,AC-04,not_applicable,,
 C-INF,AC-05,not_applicable,,
-C-INF,AC-06,presumed,boundary,†硬件为主的婴幼儿产品，纺织部件在标准测试范围内
+C-INF,AC-06,explicit,boundary,†16 CFR 1230（框架背带）、1225（手提婴儿提篮）的范围条款点名这两类背带；软体背带、背巾不在本群，按 C-1226、C-1228
 C-INF,TY-01,not_applicable,,
 C-INF,TY-02,not_applicable,,
 C-INF,TY-03,not_applicable,,
@@ -1573,9 +1573,9 @@ C-1640,AP-05,not_applicable,,
 C-1640,AP-06,not_applicable,,
 C-1640,AP-07,not_applicable,,
 C-1640,HT-01,not_applicable,,
-C-1640,HT-02,unverified,,1640.3 另定义「床品」，单独销售的靠垫是否在范围内本批未读全文
+C-1640,HT-02,not_applicable,,1640.3(e)(3)(iii) 排除床品，1640.3(a) 床品指用于睡眠或与睡眠相关用途的物品及其部件、附件；CPSC 软垫家具 FAQ：单卖、不供坐的小装饰靠垫不在 1640 范围内；单卖、供室内坐的坐垫见 HT-04
 C-1640,HT-03,not_applicable,,
-C-1640,HT-04,explicit,,室内软垫座椅家具
+C-1640,HT-04,explicit,,室内软垫座椅家具（1640.3(e)）；CPSC 软垫家具 FAQ：单卖、供室内坐的坐垫可能在范围内，除非不符合 1640.3(e) 定义或按加州 4 CCR 1374.2（1640.5(b)）豁免
 C-1640,HT-05,not_applicable,,
 C-1640,HT-06,not_applicable,,
 C-1640,HT-07,not_applicable,,
