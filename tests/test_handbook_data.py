@@ -69,8 +69,17 @@ class MatrixDataBatch(unittest.TestCase):
     def test_source_version(self):
         import tomllib
         src = tomllib.loads((ROOT / "handbook" / "sources.toml").read_text(encoding="utf-8"))
-        self.assertEqual(src["meta"]["source_version"], "handbook-101-v3")
-        self.assertIn("cbp.gov", [h["host"] for h in src["official_hosts"]])
+        self.assertEqual(src["meta"]["source_version"], "handbook-101-v4")
+        hosts = [h["host"] for h in src["official_hosts"]]
+        for h in ("cbp.gov", "cpsc.gov", "ftc.gov"):
+            self.assertIn(h, hosts)
+
+    def test_reused_stuffing_basis(self):  # JAX 2026-12-25 接受床垫本体记「材†」，依据写清
+        for r in ("T-303", "L-TFPIA"):
+            note = self.cell[(r, "HT-03")]["note"]
+            self.assertIn("303.32", note, r)
+            self.assertIn("70b(h)", note, r)
+            self.assertIn("专门的再用填充物标签", note, r)
 
 class Keys(unittest.TestCase):
     def test_parse(self):

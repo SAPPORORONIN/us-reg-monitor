@@ -240,7 +240,7 @@ L-TFPIA,AP-06,presumed,,上位法；具体范围见 T-303
 L-TFPIA,AP-07,presumed,,上位法；具体范围见 T-303
 L-TFPIA,HT-01,presumed,,上位法；具体范围见 T-303
 L-TFPIA,HT-02,presumed,,上位法；具体范围见 T-303
-L-TFPIA,HT-03,material_trigger,boundary,†同 T-303：床垫外罩和软垫填充物豁免（70j(a)(1)(2)），不须标纤维成分；含再用填充物时须标示（70b(h)）
+L-TFPIA,HT-03,material_trigger,boundary,†同 T-303：床垫外罩和软垫填充物豁免（70j(a)(1)(2)），不须标纤维成分；含再用填充物时须挂专门的再用填充物标签（15 U.S.C. 70b(h)、16 CFR 303.32）
 L-TFPIA,HT-04,presumed,boundary,†同 T-303：只限家具套、靠垫等；家具固定外罩按 70j(a)(2) 豁免
 L-TFPIA,HT-05,presumed,,上位法；具体范围见 T-303
 L-TFPIA,HT-06,presumed,,上位法；具体范围见 T-303
@@ -1632,7 +1632,7 @@ T-303,AP-06,explicit,,303.45(a)(1) 服装
 T-303,AP-07,explicit,,303.45(a)(1) 服装
 T-303,HT-01,explicit,,303.45(a)(4) 床品；(20) 睡袋；(16) 靠垫
 T-303,HT-02,explicit,,303.45(a)(4) 床品；(20) 睡袋；(16) 靠垫
-T-303,HT-03,material_trigger,boundary,†303.1(k) 床品不含床垫，床垫外罩和软垫填充物由法律豁免（15 U.S.C. 70j(a)(1)(2)），不须标纤维成分；含再用填充物时须挂再用填充物标签（70b(h)、303.32）
+T-303,HT-03,material_trigger,boundary,†303.1(k) 床品不含床垫，床垫外罩和软垫填充物由法律豁免（15 U.S.C. 70j(a)(1)(2)），不须标纤维成分；含再用填充物时须挂专门的再用填充物标签（16 CFR 303.32、15 U.S.C. 70b(h)）
 T-303,HT-04,explicit,boundary,†只限家具套、靠垫（303.45(a)(16)(18)）；家具本体未列入即排除
 T-303,HT-05,explicit,,303.45(a)(8) 地面覆盖物
 T-303,HT-06,explicit,,303.45(a)(5)(6) 窗帘

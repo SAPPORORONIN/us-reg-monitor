@@ -39,13 +39,18 @@ kind = "声明"
 text = "原产国宣称：含进口部件的产品可以在披露进口成分的前提下使用美国制造类标签；无限定的美国制造宣称须达到 16 CFR 323 的标准（见 T-323）。本条明文不排斥其他标签法，纺织品还要遵守纺织品标签法的原产国标注（见 L-TFPIA、T-303）。"
 sources = ["S2"]
 
+[[points]]
+kind = "声明"
+text = "FTC Made in USA 业务指南：FTC 依 FTC 法对虚假或误导性的美国原产宣称执法；2021 年标签规则（16 CFR 323，见 T-323）把「全部或几乎全部」标准写成规则，违反的可处民事罚款。"
+sources = ["S4"]
+
 [[not_found]]
 what = "FTC 关于「欺骗」和「广告宣称须有依据」的两份政策声明（1983 年 Policy Statement on Deception、1984 年 Policy Statement Regarding Advertising Substantiation）原文未读：www.ftc.gov 代理返回 403。16 CFR 260.2 只引用了它们的出处。"
 need = "仓库主人在 www.ftc.gov 下载这两份政策声明原文；用于补写「欺骗」的判定要素和宣称依据的要求。"
 
 [[not_found]]
-what = "FTC 关于美国原产宣称的执法政策声明未读；Made in USA 业务指南仓库主人已下载，卡上暂不引用（ftc.gov 不在白名单）。"
-need = "仓库主人已下载 FTC Made in USA 业务指南（内容见 T-323 卡的查不到项）；执法政策声明原文仍未读。（下载件内容和核对结果登记在 docs/sources.md；ftc.gov 还不在本手册链接白名单里，卡上暂不引用，加不加白名单等仓库主人定）"
+what = "FTC 关于美国原产宣称的执法政策声明（1997）原文本卡未读；业务指南已读并引用。"
+need = "执法政策声明原文（ftc.gov，由仓库主人下载）。"
 
 [[sources]]
 id = "S1"
@@ -73,3 +78,12 @@ accessed = "2026-12-25"
 kind = "条文原文"
 channel = "在线读取"
 note = "经 eCFR 接口读取 2026-12-22 版本：(c)、(d) 第 5(l)、5(m)(1)(A) 条上限 53,088 美元；出处 90 FR 5581（2025-01-17）；eCFR 版本记录 latest_amendment_date 2025-01-17。"
+
+[[sources]]
+id = "S4"
+title = "FTC：Complying with the Made in USA Standard（业务指南）"
+url = "https://www.ftc.gov/business-guidance/resources/complying-made-usa-standard"
+accessed = "2026-12-25"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 下载的页面打印件已读；网址经网页检索定位，ftc.gov 本环境被拦，未能在线打开核对。FTC 工作人员说明，不约束委员会，证据强度为中。"

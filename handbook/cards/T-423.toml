@@ -67,13 +67,14 @@ kind = "标签"
 text = "与其他规则的关系：本规则和阻燃织物法下的规则冲突时，以阻燃规则为准（423.9）。纺织品标签法要求的纤维成分、原产国等信息可以印在同一张护理标签上（16 CFR 303.16(a)，见 T-303）。"
 sources = ["S1", "S5"]
 
+[[points]]
+kind = "标签"
+text = "FTC 护理标签业务指南：适用对象是纺织服装和供家庭缝制服装的匹头布的制造商、进口商，以及指挥或控制其生产、进口的人；鞋、手套、帽豁免，手帕、皮带、背带、领带和一次性无纺服装排除；护理说明和警示都要有可靠依据，例如不能没有证据就写「只可干洗」。"
+sources = ["S6"]
+
 [[not_found]]
 what = "2025-03-19 FTC 公告收到一家服装鞋类行业协会的规则制定请愿（FR 2025-04295，90 FR 12693，档案号 R507003），请愿内容和 FTC 处理结果未读：FR 全文页面被机器人验证拦，FR 接口摘要只说收到请愿并征求意见。"
 need = "FR 2025-04295 正文或 regulations.gov 上的请愿原文（仓库主人下载）；并核实 FTC 此后有无据此启动规则修改。这是请愿，不是 FTC 的修改提案，不影响现行条文。"
-
-[[not_found]]
-what = "FTC 护理标签规则的业务指南：仓库主人已下载并核对，卡上暂不引用（ftc.gov 不在本手册链接白名单）。"
-need = "仓库主人已下载 FTC「Clothes Captioning」业务指南：适用对象和豁免（鞋、手套、帽豁免；手帕、皮带、背带、领带、一次性无纺服装排除）与本卡一致。（下载件内容和核对结果登记在 docs/sources.md；ftc.gov 还不在本手册链接白名单里，卡上暂不引用，加不加白名单等仓库主人定）"
 
 [[sources]]
 id = "S1"
@@ -119,3 +120,12 @@ accessed = "2026-12-25"
 kind = "条文原文"
 channel = "在线读取"
 note = "经 eCFR 接口读取 2026-12-22 版本：(a) 必填信息可印在 16 CFR 423 护理标签上。"
+
+[[sources]]
+id = "S6"
+title = "FTC：Clothes Captioning: Complying with the Care Labeling Rule（业务指南）"
+url = "https://www.ftc.gov/business-guidance/resources/clothes-captioning-complying-care-labeling-rule"
+accessed = "2026-12-25"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 下载的页面打印件已读；网址经网页检索定位，ftc.gov 本环境被拦，未能在线打开核对。FTC 工作人员说明，不约束委员会，证据强度为中。"

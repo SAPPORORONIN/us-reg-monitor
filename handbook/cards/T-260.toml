@@ -54,9 +54,14 @@ stage = "proposed"
 text = "定期审查：FTC 2022-12-20 按十年一次的审查安排就本指南征求意见，询问应保留、修改还是撤销（87 FR 77766），评论期延长至 2023-04-24（88 FR 7656）；2023-05-23 举办 recyclable 声明研讨会（FR 2023-04589）。截至 2026-12-25，在 FR 查不到修订文本或审查结论；现行文本不变。"
 sources = ["S5", "S6", "S7"]
 
+[[points]]
+kind = "声明"
+text = "FTC Green Guides 专题页把现行指南列为 16 CFR 260，所列 FR 文件最新为 2012-10-11 的修订版；页面没有列 2022 年以后的审查文件，也看不出审查结论。"
+sources = ["S8"]
+
 [[not_found]]
-what = "Green Guides 审查的最新进展（FTC 是否已发布修订稿或结论）只查了 Federal Register，FTC 官网的审查页面未读：www.ftc.gov 代理返回 403。"
-need = "仓库主人已下载 FTC Green Guides 专题页：页面列出的 FR 文件最新为 2012-10-11 修订版，没有列 2022 年以后的审查文件，看不出审查结论。（下载件内容和核对结果登记在 docs/sources.md；ftc.gov 还不在本手册链接白名单里，卡上暂不引用，加不加白名单等仓库主人定）"
+what = "Green Guides 审查的结论查不到：FR 上见到的是 2022–2023 年的征求意见、延长评论期和研讨会文件，FTC 专题页也没有列出修订稿或结论。"
+need = "FTC 发布审查结论或修订稿后再核（FR 和 FTC 专题页）。"
 
 [[sources]]
 id = "S1"
@@ -120,3 +125,12 @@ accessed = "2026-12-25"
 kind = "FR 原文"
 channel = "在线读取"
 note = "经 FR 接口读取元数据和摘要：2023-03-07 发布，2023-05-23 举办 recyclable 声明公开研讨会；FR 按 16 CFR 260 检索，2023-03-07 之后无新文件（检索日 2026-12-25）。"
+
+[[sources]]
+id = "S8"
+title = "FTC：Green Guides（专题页）"
+url = "https://www.ftc.gov/news-events/topics/truth-advertising/green-guides"
+accessed = "2026-12-25"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 下载的页面打印件已读；网址经网页检索定位，ftc.gov 本环境被拦，未能在线打开核对。FTC 工作人员说明，不约束委员会，证据强度为中。"

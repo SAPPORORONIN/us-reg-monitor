@@ -82,9 +82,14 @@ stage = "published"
 text = "已发布，2027-01-08 起适用：从对外贸易区（FTZ）进入消费或仓储的成品，整份最终规则（含电子申报证书数据）自 2027-01-08 起适用；其余受管产品 2026-07-08 起适用（FR 文件 2024-30826 的 DATES 段及 2025-18521 技术更正原文）。现行条文 1110.13(a)(1) 已含 FTZ 字样。"
 sources = ["S1", "S3", "S4"]
 
+[[points]]
+kind = "申报"
+text = "CPSC eFiling 页面提供 Product Registry 账户注册、按进口商、报关行、软件开发方分别说明适用要求的入口和 eFiling 文件库；页面本身不列数据要素。"
+sources = ["S7"]
+
 [[not_found]]
 what = "CPSC 的 PGA Message Set（CATAIR）实施指南和 Product Registry 的具体数据要素、操作方式：条文引用但未收录，本卡没有核对。"
-need = "CPSC 的 eFiling 文件库（PGA Message Set 实施指南、Product Registry 说明）。仓库主人已下载的 CPSC eFiling 页面只是入口页，没有数据要素；cpsc.gov 也还不在本手册链接白名单里。"
+need = "CPSC eFiling 文件库里的 PGA Message Set 实施指南和 Product Registry 说明（cpsc.gov）。"
 
 [[sources]]
 id = "S1"
@@ -139,3 +144,12 @@ accessed = "2026-12-25"
 kind = "条文原文"
 channel = "在线读取"
 note = "经 eCFR 接口读取 2026-12-22 版本：1610.1(c) 例外含不遮颈、面、肩的帽子，不超过 14 英寸且不与其他服装连成一体的手套，鞋类等。"
+
+[[sources]]
+id = "S7"
+title = "CPSC：eFiling – CPSC's Modern Approach for Filing Certificate Data"
+url = "https://www.cpsc.gov/eFiling"
+accessed = "2026-12-25"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 下载的页面打印件已读；网址在线打开核对，页面标题与下载件一致。页面是 CPSC 工作人员说明，证据强度为中。"

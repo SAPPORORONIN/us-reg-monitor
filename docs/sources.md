@@ -37,7 +37,7 @@ FR 2026-23435（R1）：
 
 ## 101 原文下载件登记（2026-12-25，仓库主人下载，101 数据小批核对）
 
-下载件不入库，只在这里登记官方网址、取得方式和核对结果。FR 文件是 GPO 发布的文本版（govinfo 同款），网址登记 federalregister.gov 的文件页。
+下载件不入库，只在这里登记官方网址、取得方式和核对结果。cpsc.gov、ftc.gov 由 JAX 2026-12-25 11:13Z 批准加进手册链接白名单，D12–D18 都已写进对应的卡。FR 文件是 GPO 发布的文本版（govinfo 同款），网址登记 federalregister.gov 的文件页。
 
 | ID | 原文 | 官方网址 | 取得方式 | 核对了哪些卡 | 结果 |
 |---|---|---|---|---|---|
@@ -52,11 +52,11 @@ FR 2026-23435（R1）：
 | D9 | Pub. L. 110-314 CPSIA 公法原文 | https://www.govinfo.gov/app/details/PLAW-110publ314 | 仓库主人下载件 | L-CPSIA | §239、§103、§106、§108 生效时点与卡上法典条文一致 |
 | D10 | CBP Forced Labor Enforcement Operational Guidance for Importers（Publication No. 5560-0526） | https://www.cbp.gov/document/guides/cbp-forced-labor-enforcement-operational-guidance-importers | 仓库主人下载件；网址经网页检索定位，cbp.gov 本环境被拦 | L-UFLPA、L-1307 | 扣货后期限、可申请的审查和服装追溯资料已写进卡 |
 | D11 | CBP 暂扣令和认定清单 CSV（FY26 October 1） | https://www.cbp.gov/sites/default/files/2025-12/withhold-release-orders-findings-fy26-oct%201.csv | 仓库主人下载件 | L-1307 | 63 条，最新生效日 2025-11-18；纺织相关条目已写进卡 |
-| D12 | CPSC Children's Products 页面 | https://www.cpsc.gov/Business--Manufacturing/Business-Education/Childrens-Products | 仓库主人下载件；网址在线核对标题一致 | C-1200、L-CPSIA | 现行年龄判定指南为工作人员 2020 年 1 月版。cpsc.gov 不在手册白名单，卡上暂不引用 |
+| D12 | CPSC Children's Products 页面 | https://www.cpsc.gov/Business--Manufacturing/Business-Education/Childrens-Products | 仓库主人下载件；网址在线核对标题一致 | C-1200、L-CPSIA | 现行年龄判定指南为工作人员 2020 年 1 月版；已写进卡 |
 | D13 | CPSC Duty to Report 页面 | https://www.cpsc.gov/Business--Manufacturing/Recall-Guidance/Duty-to-Report-to-the-CPSC-Your-Rights-and-Responsibilities | 同上 | C-1115 | 按法律口径列须报告情形，含其他法律下规则不合规；24 小时、10 个工作日；没有写网上报告方式 |
 | D14 | CPSC eFiling 页面 | https://www.cpsc.gov/eFiling | 同上 | C-1110 | 入口页，没有数据要素 |
 | D15 | CPSC 实验室认可页面 | https://www.cpsc.gov/Business--Manufacturing/Testing-Certification/Lab-Accreditation | 同上 | C-1112 | 入口页，提供已接受检测机构检索；名单本身未核对 |
-| D16 | FTC Clothes Captioning（护理标签业务指南） | https://www.ftc.gov/business-guidance/resources/clothes-captioning-complying-care-labeling-rule | 仓库主人下载件；网址经网页检索定位，ftc.gov 本环境被拦 | T-423 | 适用对象和豁免与卡一致。ftc.gov 不在手册白名单，卡上暂不引用 |
+| D16 | FTC Clothes Captioning（护理标签业务指南） | https://www.ftc.gov/business-guidance/resources/clothes-captioning-complying-care-labeling-rule | 仓库主人下载件；网址经网页检索定位，ftc.gov 本环境被拦 | T-423 | 适用对象和豁免与卡一致；已写进卡 |
 | D17 | FTC Green Guides 专题页 | https://www.ftc.gov/news-events/topics/truth-advertising/green-guides | 同上 | T-260 | 页面列出的 FR 文件最新为 2012-10-11，看不出审查结论 |
 | D18 | FTC Complying with the Made in USA Standard | https://www.ftc.gov/business-guidance/resources/complying-made-usa-standard | 同上 | T-323、L-FTC5 | 「all or virtually all」的解释；纺织、羊毛、毛皮产品另有法律要求披露美国成分 |
 

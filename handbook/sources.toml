@@ -5,18 +5,18 @@
 [meta]
 title = "品类 × 美国法规 101 手册"
 skeleton = "101 手册第一步体系骨架（研究线程 2026-12-25 编制，JAX 2026-12-25 批准方向、三处判断按研究方推荐定案）"
-imported_from = "共享文件夹 us-reg-monitor/handbook-101-v3/（骨架冻结版 v3：skeleton.md、registry.csv、matrix.csv、material-matrix.csv、california-list.csv）"
+imported_from = "共享文件夹 us-reg-monitor/handbook-101-v4/（骨架冻结版 v4：skeleton.md、registry.csv、matrix.csv、material-matrix.csv、california-list.csv）"
 imported_on = "2026-12-25"
-source_version = "handbook-101-v3"
+source_version = "handbook-101-v4"
 state_layer_note = "州层不完整：只收已有全国影响或多州成片的法规（65 号提案、州 PFAS、填充物注册等），以「群」登记；加州单州法规单列加州清单，不进矩阵。"
-step = "第二步分批填卡：A 批已填横切层（州层群除外）和四类目共用的 L-FFA、C-1500，共 24 张卡的正文；数据小批按复核方 9 处意见改矩阵，把 HT-03 拆成床垫本体和床垫护垫、褥垫（HT-10），cbp.gov 加入白名单；其余卡片和品类页的常见误分类排在后续批次。"
+step = "第二步分批填卡：A 批已填横切层（州层群除外）和四类目共用的 L-FFA、C-1500，共 24 张卡的正文；数据小批按复核方 9 处意见改矩阵，把 HT-03 拆成床垫本体和床垫护垫、褥垫（HT-10），cbp.gov、cpsc.gov、ftc.gov 加入白名单；其余卡片和品类页的常见误分类排在后续批次。"
 
-# 导入所用的骨架冻结版文件和 sha256（与共享文件夹 us-reg-monitor/handbook-101-v3.sha256 一致）。
+# 导入所用的骨架冻结版文件和 sha256（与共享文件夹 us-reg-monitor/handbook-101-v4.sha256 一致）。
 # 以后更新数据走同样流程：研究方出新的冻结版（v2 …）和 sha256 清单，sha256sum -c 校验通过后用
 # tools/import_handbook.py 重新导入，改这里的版本和 sha256，跑全部检查，复核后上线。
 [[source_files]]
 name = "skeleton.md"
-sha256 = "c020c73abfa50773e3d48843b595babfb4afa6a1742bc12287bf23d68663de97"
+sha256 = "586633532ca8bb69f0e7156bb49a14d3b137d9ef70d122fa7c855a5181114241"
 
 [[source_files]]
 name = "registry.csv"
@@ -24,7 +24,7 @@ sha256 = "10d7bab2840706e21ab550e803ea3a53b305ddc7125a01e1f99943114ffabde5"
 
 [[source_files]]
 name = "matrix.csv"
-sha256 = "02be4d6cb647cfcb72889bb6b1f46e3bc4ce74fa65fd99551debfd7457b70105"
+sha256 = "1d84afcd1459d61eaed5f7a0f0fe00eb92807d46c5c6b0ed7ee3c3d36add1dc3"
 
 [[source_files]]
 name = "material-matrix.csv"
@@ -58,6 +58,14 @@ why = "国土安全部（UFLPA 实体清单）"
 [[official_hosts]]
 host = "cbp.gov"
 why = "美国海关与边境保护局（暂扣令和认定清单、强迫劳动执法进口商指南；JAX 2026-12-25 批准加入）"
+
+[[official_hosts]]
+host = "cpsc.gov"
+why = "消费品安全委员会官网（儿童产品、第 15(b) 条报告、eFiling、实验室认可说明页；JAX 2026-12-25 批准加入）"
+
+[[official_hosts]]
+host = "ftc.gov"
+why = "联邦贸易委员会官网（护理标签、Made in USA 业务指南，Green Guides 专题页；JAX 2026-12-25 批准加入）"
 
 [[official_hosts]]
 host = "oehha.ca.gov"

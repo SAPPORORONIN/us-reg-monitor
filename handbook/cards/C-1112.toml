@@ -61,9 +61,14 @@ kind = "记录"
 text = "机构须保存 CPSA 第 14 条用途的检测报告和技术记录、交给客户的报告（与检测记录不同时）、所用的内部程序文件，自检测之日起至少 5 年；CPSC 要求时提供，非英文的须提供原件副本。"
 sources = ["S1"]
 
+[[points]]
+kind = "检测"
+text = "CPSC 实验室认可页面：儿童产品须由 CPSC 已接受、对相应规则有认可范围的第三方检测机构检测；页面提供已接受检测机构的检索入口，并列出须第三方检测出 CPC 的规则清单、须出 GCC 的规则清单，以及防火墙实验室、政府实验室名单入口。"
+sources = ["S4"]
+
 [[not_found]]
 what = "CPSC 已接受的第三方检测机构名单及各机构接受范围：本卡没有核对名单本身。"
-need = "仓库主人已下载 CPSC 实验室认可页面：页面提供按规则检索已接受检测机构的入口，名单本身仍未核对。（下载件内容和核对结果登记在 docs/sources.md；cpsc.gov 还不在本手册链接白名单里，卡上暂不引用，加不加白名单等仓库主人定）"
+need = "在 CPSC 页面的检索入口按具体规则查询已接受的检测机构及其范围（本卡不复制名单）。"
 
 [[sources]]
 id = "S1"
@@ -91,3 +96,12 @@ accessed = "2026-12-25"
 kind = "条文原文"
 channel = "在线读取"
 note = "读 (a)(1)、(a)(2)、(a)(3)(A) 和 (F)；现行至 Pub. L. 119-162。"
+
+[[sources]]
+id = "S4"
+title = "CPSC：Third-Party Testing Laboratory Accreditation & Small Entity Compliance Guide"
+url = "https://www.cpsc.gov/Business--Manufacturing/Testing-Certification/Lab-Accreditation"
+accessed = "2026-12-25"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 下载的页面打印件已读；网址在线打开核对，页面标题与下载件一致。页面是 CPSC 工作人员说明，证据强度为中。"
