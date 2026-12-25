@@ -63,7 +63,8 @@ def fingerprint_view(f: dict) -> dict:
 
 def relevance_for(scope: Scope, f: dict):
     text = " ".join([f.get("title") or ""] + [p.get("name") or "" for p in f["products"]])
-    return score_recall(scope, product_types=[p["type"] for p in f["products"]], text=text)
+    desc = " ".join([f.get("description") or ""] + [p.get("description") or "" for p in f["products"]])
+    return score_recall(scope, product_types=[p["type"] for p in f["products"]], text=text, description=desc)
 
 
 def _expanded(diff: list[dict]) -> bool:

@@ -26,6 +26,7 @@ CAT_ZH = {"apparel": "服装", "home_textiles": "家纺", "accessories": "配饰
 SRC_LABEL = {"federal_register": "src:fr", "ecfr": "src:ecfr", "cpsc_recall": "src:cpsc-recall", "calendar": "src:calendar"}
 TYPE_LABEL = {"fr.direct_final_rule": "type:dfr", "fr.dfr_withdrawal": "type:dfr", "fr.dfr_confirmation": "type:dfr",
               "fr.dfr_status_changed": "type:dfr", "fr.final_rule": "type:final", "fr.interim_final_rule": "type:final",
+              "fr.rule_withdrawal": "type:final", "fr.effective_date_delay": "type:final",
               "fr.proposed_rule": "type:proposed", "fr.anprm": "type:proposed", "fr.notice_of_availability": "type:proposed",
               "fr.list_update": "type:list", "recall.published": "type:recall", "recall.updated": "type:recall"}
 LABEL_COLORS = {"src": "1d76db", "type": "5319e7", "cat": "0e8a16", "sev": "b60205", "jur": "fbca04", "monitor": "ededed",

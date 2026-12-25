@@ -7,8 +7,10 @@ import re
 RULE_TYPES = {
     "fr.proposed_rule", "fr.anprm", "fr.comment_period_change", "fr.final_rule", "fr.interim_final_rule",
     "fr.direct_final_rule", "fr.dfr_withdrawal", "fr.dfr_confirmation", "fr.effective_date_delay",
-    "fr.proposed_rule_withdrawal", "fr.notice_of_availability", "fr.rule_other",
+    "fr.proposed_rule_withdrawal", "fr.notice_of_availability", "fr.rule_other", "fr.rule_withdrawal",
 }
+# Documents that withdraw a rule; linked to a DFR with the same docket number they mark it withdrawn.
+WITHDRAWAL_TYPES = {"fr.dfr_withdrawal", "fr.rule_withdrawal"}
 EVENT_LABEL_ZH = {
     "fr.proposed_rule": "拟议规则",
     "fr.anprm": "预先拟议规则通知",
@@ -20,6 +22,7 @@ EVENT_LABEL_ZH = {
     "fr.dfr_withdrawal": "DFR 撤回通知",
     "fr.dfr_confirmation": "DFR 确认生效通知",
     "fr.effective_date_delay": "生效日推迟",
+    "fr.rule_withdrawal": "规则撤回",
     "fr.correction": "更正",
     "fr.proposed_rule_withdrawal": "撤回拟议规则",
     "fr.notice_of_availability": "标准修订可用性通知（征求意见）",
@@ -33,7 +36,7 @@ EVENT_LABEL_ZH = {
 SHORT_TAG = {
     "fr.direct_final_rule": "DFR", "fr.dfr_withdrawal": "DFR撤回", "fr.dfr_confirmation": "DFR确认",
     "fr.final_rule": "终版", "fr.interim_final_rule": "临时终版", "fr.proposed_rule": "拟议", "fr.anprm": "ANPRM",
-    "fr.comment_period_change": "意见期", "fr.effective_date_delay": "推迟生效", "fr.correction": "更正",
+    "fr.comment_period_change": "意见期", "fr.effective_date_delay": "推迟生效", "fr.rule_withdrawal": "撤回", "fr.correction": "更正",
     "fr.proposed_rule_withdrawal": "撤回拟议", "fr.notice_of_availability": "标准修订", "fr.list_update": "清单",
     "fr.meeting": "会议", "fr.notice": "通知", "fr.rfi": "RFI", "fr.rule_other": "规则", "fr.presidential": "总统",
     "fr.unknown": "未知",
@@ -56,7 +59,12 @@ def classify(doc_type: str | None, action: str | None, title: str | None = "") -
             return "fr.direct_final_rule"
         if "correction" in a or "correcting amendment" in a:
             return "fr.correction"
-        if "delay" in a and "effective" in a:
+        # "Final rule; confirmation of effective date." is used for direct final rules whose action omits the words
+        if "confirmation of effective date" in a:
+            return "fr.dfr_confirmation"
+        if "withdraw" in a:  # "Final rule; withdrawal.", "Interim final rule; withdrawal.", "Withdrawal of interim final rule."
+            return "fr.rule_withdrawal"
+        if ("delay" in a or "postpone" in a) and "effective" in a:
             return "fr.effective_date_delay"
         if "interim final" in a or "interim rule" in a:
             return "fr.interim_final_rule"

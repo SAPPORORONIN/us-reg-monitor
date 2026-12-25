@@ -37,6 +37,8 @@ class Category:
     recall_product_types: list[str]
     recall_type_tier: str = "A"
     strong_keywords: list[str] = field(default_factory=list)
+    fr_keywords: list[str] = field(default_factory=list)            # FR documents only, not recalls
+    recall_title_keywords: list[str] = field(default_factory=list)  # recalls, title and product names only
 
 
 @dataclass
@@ -114,12 +116,14 @@ def load_scope(scope_dir: Path | None = None) -> Scope:
         if tier not in ("A", "B"):
             raise ConfigError(f"{cid}: recall_type_tier must be A or B")
         categories[cid] = Category(cid, c.get("label", cid), _cfr_list(c.get("cfr"), cid), list(c.get("keywords", [])),
-                                   list(c.get("recall_product_types", [])), tier, list(c.get("strong_keywords", [])))
+                                   list(c.get("recall_product_types", [])), tier, list(c.get("strong_keywords", [])),
+                                   list(c.get("fr_keywords", [])), list(c.get("recall_title_keywords", [])))
     missing = set(CATEGORY_IDS) - set(categories)
     if missing:
         raise ConfigError(f"missing categories: {sorted(missing)}")
     cr = raw_cats["common"]
-    common = Category("common", cr.get("label", "common"), _cfr_list(cr.get("cfr"), "common"), list(cr.get("keywords", [])), [])
+    common = Category("common", cr.get("label", "common"), _cfr_list(cr.get("cfr"), "common"), list(cr.get("keywords", [])), [],
+                      fr_keywords=list(cr.get("fr_keywords", [])), recall_title_keywords=list(cr.get("recall_title_keywords", [])))
     applies = list(cr.get("applies_to", CATEGORY_IDS))
     common_agencies = list(cr.get("agencies", []))
     for code in common_agencies:

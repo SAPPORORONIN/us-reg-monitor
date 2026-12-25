@@ -4,7 +4,10 @@
 # cfr 条目：title、part 必填；match = "strong"（默认，命中即 A 级）或 "weak"（命中只到 B 级，用于条文范围很宽、
 # 经常有无关修订的部分，例如 19 CFR 12 也管文物进口限制）；why 写纳入理由。
 # keywords 按整词、不分大小写匹配；短语可以带空格。
-# recall_type_tier：召回类型命中时的相关度（默认 A）；strong_keywords：召回文本命中这些词时升到 A。
+# recall_type_tier：召回类型命中时的相关度（默认 A）；strong_keywords：召回标题或产品名命中这些词时升到 A。
+# fr_keywords：只对 FR 文件生效的关键词（召回里太泛，例如纽扣电池）；recall_title_keywords：只在召回标题和产品名里找的词
+# （出现在描述里多是噪音，例如 bag）。召回描述（Description）里命中 keywords 最多只到 B 级。
+# 关键词里的空格同时匹配空格和连字符（button cell 也命中 button-cell）。
 # recall_product_types 是召回 API Products.Type 的原值（2024-12 至 2026-12 的召回数据里实际出现过的值）。
 # 注意：较早的召回记录 Products.Type 大多为空，所以召回还要靠关键词。
 
@@ -30,9 +33,13 @@ cfr = [
   { title = 19, part = 12, match = "weak", why = "CBP 强迫劳动扣留（12.42–12.45）；该部分也管文物等无关进口限制" },
   { title = 19, part = 102, match = "weak", why = "原产地规则（纺织品 102.21）" },
   { title = 19, part = 134, match = "weak", why = "原产地标记" },
+  { title = 16, part = 260, why = "FTC 环保声明指南（Green Guides；eCFR 目录名 Guides for the Use of Environmental Marketing Claims）" },
+  { title = 16, part = 323, why = "FTC Made in USA 标签规则（eCFR 目录名 Made in USA Labeling）" },
+  { title = 40, part = 751, match = "weak", why = "TSCA 第 6 节化学品限制（含 decaBDE、PIP(3:1) 等阻燃剂相关条款）；该部分管很多与纺织无关的化学品，只算 B 级" },
 ]
 keywords = ["textile", "textiles", "Textile Fiber Products Identification Act", "children's product", "children's products",
-            "PFAS", "perfluoroalkyl", "polyfluoroalkyl", "Uyghur Forced Labor", "UFLPA", "forced labor"]
+            "PFAS", "perfluoroalkyl", "polyfluoroalkyl", "Uyghur Forced Labor", "UFLPA", "forced labor",
+            "Made in USA", "Green Guides", "environmental marketing claims"]
 
 [categories.apparel]
 label = "服装"
@@ -47,9 +54,11 @@ cfr = [
   { title = 16, part = 301, why = "FTC 毛皮产品标签" },
   { title = 16, part = 423, why = "FTC 护理标签" },
 ]
-keywords = ["apparel", "garment", "garments", "clothing", "sleepwear", "pajama", "pajamas", "nightgown", "nightwear",
-            "robe", "robes", "hoodie", "hoodies", "sweatshirt", "jacket", "outerwear", "drawstring", "drawstrings",
-            "care label", "care labeling", "wool products", "fur products", "flammability of clothing"]
+keywords = ["apparel", "garment", "garments", "clothing", "sleepwear", "pajama", "pajamas", "nightgown", "nightgowns", "nightwear",
+            "robe", "robes", "bathrobe", "bathrobes", "hoodie", "hoodies", "sweatshirt", "sweatshirts", "sweater", "sweaters",
+            "jacket", "jackets", "outerwear", "drawstring", "drawstrings",
+            "care label", "care labeling", "wool products", "fur products", "flammability of clothing",
+            "sock", "socks", "underwear", "swimwear", "swimsuit", "swimsuits", "shirt", "shirts", "dress", "dresses"]
 recall_product_types = ["Nightwear", "Clothing"]
 
 [categories.home_textiles]
@@ -60,13 +69,21 @@ cfr = [
   { title = 16, part = 1632, why = "床垫和床垫垫易燃性" },
   { title = 16, part = 1633, why = "床垫套件明火易燃性" },
   { title = 16, part = 1640, why = "软垫家具易燃性" },
+  { title = 16, part = 1241, why = "婴儿床床垫安全标准（Crib Mattresses）" },
 ]
-keywords = ["mattress", "mattresses", "mattress pad", "bedding", "blanket", "blankets", "comforter", "duvet", "pillow",
+keywords = ["mattress", "mattresses", "mattress pad", "bedding", "blanket", "blankets", "comforter", "comforters", "duvet",
+            "duvets", "quilt", "quilts", "crib bumper", "crib bumpers", "pillow",
             "pillows", "bed sheets", "upholstered", "upholstery", "rug", "rugs", "carpet", "carpets", "curtain", "curtains",
             "towel", "towels", "weighted blanket", "electric blanket", "heated blanket"]
 recall_product_types = ["Nonbaby Mattresses", "Mattresses, Not Otherwise Specified", "Mattresses & Covers",
                         "Electric Blankets/Warmers", "Carpets/Rugs", "Towels or Cloths",
                         "Infant Bedding- Blankets, Pads, Pillows, Sheets, Etc", "Electric Heating Pads"]
+# 电热毯/暖手宝类型很宽（锂电池暖手宝也归 Electric Blankets/Warmers、Electric Heating Pads），只靠类型命中只到 B；
+# 标题或产品名里出现下面的家纺词才升到 A。
+recall_type_tier = "B"
+strong_keywords = ["mattress", "mattresses", "mattress pad", "mattress pads", "rug", "rugs", "carpet", "carpets", "blanket",
+                   "blankets", "pillow", "pillows", "bedding", "sheet", "sheets", "towel", "towels", "comforter", "comforters",
+                   "duvet", "duvets", "quilt", "quilts", "mattress cover", "mattress covers"]
 
 [categories.accessories]
 label = "配饰"
@@ -74,10 +91,15 @@ cfr = [
   { title = 16, part = 1263, why = "纽扣/硬币电池及含此类电池的产品（发光饰品等）" },
   { title = 16, part = 1262, why = "磁铁（磁性饰品）" },
   { title = 16, part = 1500, why = "危险物质管理（尖点、利边、小部件相关条款）" },
+  { title = 16, part = 24, why = "FTC 皮革和仿皮产品指南（皮包、皮带等）" },
 ]
 keywords = ["jewelry", "necklace", "necklaces", "bracelet", "bracelets", "earring", "earrings", "handbag", "handbags",
             "purse", "purses", "backpack", "backpacks", "scarf", "scarves", "hat", "hats",
-            "gloves", "mittens", "hair accessories", "sunglasses", "button cell", "coin battery", "coin batteries"]
+            "gloves", "mittens", "hair accessories", "sunglasses"]
+# 纽扣电池词放这里：FR 文件里有用；召回里几乎所有带纽扣电池的产品（卡尺、派对彩带）都会命中，噪音太大。
+fr_keywords = ["button cell", "coin battery", "coin batteries"]
+# bag 只看召回标题和产品名：2024-01 至 2026-12 的 1301 条召回里，描述命中 bag 的多是洗衣液袋、包装袋等无关产品。
+recall_title_keywords = ["bag", "bags"]
 recall_product_types = ["Jewelry", "Costume/Children`s Jewelry", "Purses"]
 
 [categories.textile_toys]
@@ -121,7 +143,8 @@ states = ["WA", "OR", "ME", "MN", "VT", "CA", "NY"]   # 州来源在批 5 接入
 id = "uflpa_entity_list"
 label = "UFLPA 实体清单"
 agency = "DHS"
-title_regex = "Uyghur Forced Labor Prevention Act Entity List"
+# 机构是 DHS，标题同时含 Entity List 和 UFLPA / Uyghur 任一（不只认完整短语，标题变体也能命中）
+title_regex = "(?=.*\\bentity\\s+list\\b)(?=.*\\b(uflpa|uyghur)\\b)"
 event_type = "fr.list_update"
 severity = "P1"
 categories = ["apparel", "home_textiles", "accessories", "textile_toys"]

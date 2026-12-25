@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import datetime as dt
 
+from .fr_rules import WITHDRAWAL_TYPES
 from .util import parse_date
 
 STATUS_ZH = {
@@ -23,7 +24,7 @@ def link_dfr_actions(fr_latest: list[dict]) -> dict[str, list[dict]]:
     by_docket: dict[str, list[dict]] = {}
     for rec in fr_latest:
         f = rec["fields"]
-        if f.get("event_type") in ("fr.dfr_withdrawal", "fr.dfr_confirmation"):
+        if f.get("event_type") in WITHDRAWAL_TYPES | {"fr.dfr_confirmation"}:
             for d in f.get("docket_ids", []):
                 by_docket.setdefault(d, []).append(rec)
     links: dict[str, list[dict]] = {}
@@ -49,7 +50,7 @@ def fr_status(fields: dict, today: dt.date, linked: list[dict] | None = None) ->
     if et == "fr.direct_final_rule":
         for other in linked or []:
             ot = other["fields"].get("event_type")
-            if ot == "fr.dfr_withdrawal":
+            if ot in WITHDRAWAL_TYPES:
                 return "dfr_withdrawn"
             if ot == "fr.dfr_confirmation":
                 return "dfr_confirmed"
