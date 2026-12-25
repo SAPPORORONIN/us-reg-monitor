@@ -12,7 +12,7 @@ import re
 import urllib.request
 from pathlib import Path
 
-from .fr_rules import SHORT_TAG, WITHDRAWAL_TYPES
+from .fr_rules import SHORT_TAG, WITHDRAWAL_TYPES, dates_in_text
 from .status import STATUS_ZH, fr_status, link_dfr_actions
 from .store import Store
 from .util import append_jsonl, iso, parse_date, read_json, read_jsonl, safe_name, utcnow
@@ -40,7 +40,9 @@ AUTOCLOSE_PREFIX = "<!-- autoclose: "
 # Rule types whose effective_on is the date the rule itself takes effect (a delay notice's effective_on is not).
 CLOSE_ON_EFFECTIVE_TYPES = {"fr.final_rule", "fr.interim_final_rule", "fr.direct_final_rule", "fr.dfr_confirmation"}
 # A later document on the same docket that makes the stored effective date or the rule's fate uncertain.
-CLOSE_BLOCKING_TYPES = {"fr.effective_date_delay", "fr.rule_withdrawal", "fr.dfr_withdrawal", "fr.comment_period_change"}
+# fr.correction: a correction may change the effective date and the FR API does not write it back to the original.
+CLOSE_BLOCKING_TYPES = {"fr.effective_date_delay", "fr.rule_withdrawal", "fr.dfr_withdrawal", "fr.comment_period_change",
+                        "fr.correction"}
 # eCFR alerts about a rule that a person should look at before its issue goes away.
 CLOSE_BLOCKING_ECFR = {"ecfr.expected_change_missing", "ecfr.pending_amendment_removed"}
 
@@ -206,7 +208,10 @@ def close_candidates(store: Store, today: dt.date) -> dict[str, dict]:
     withdrawal_notice: that withdrawal document's own issue; it closes together with the rule's issue.
     in_effect: the effective date has passed (today is after it) and nothing is pending:
       - no other key date (comment deadline, DFR deadline, IBR approval) is today or later;
-      - no later delay / withdrawal / comment-period document on the same docket;
+      - no later delay / withdrawal / comment-period / correction document on the same docket, and no corrections
+        listed on the rule itself;
+      - no date in its `dates` text is today or later, and the text has no relative date ("18 months after ...")
+        or stray month / year that cannot be read as a full date;
       - no eCFR "expected change missing" or "pending amendment removed" alert for the rule;
       - for every CFR part of the rule that eCFR is tracked for, a section has a version dated on the effective date
         (eCFR has caught up and the text really changed that day).
@@ -254,7 +259,12 @@ def close_candidates(store: Store, today: dt.date) -> dict[str, dict]:
         later = [o for d in f.get("docket_ids") or [] for o in by_docket.get(d, [])
                  if o["record_id"] != rid and o["fields"].get("event_type") in CLOSE_BLOCKING_TYPES
                  and (o["fields"].get("publication_date") or "") >= pub]
-        if later or rid in blocked_by_ecfr:
+        if later or rid in blocked_by_ecfr or f.get("corrections") or f.get("correction_of"):
+            continue
+        # a later date written in the dates text (compliance date, reporting period ...) or text that cannot be read
+        # with certainty is a pending item too
+        written, unsure = dates_in_text(f.get("dates_text"))
+        if unsure or any(d >= today for d in written):
             continue
         tracked = [(t, p) for t, p in f.get("cfr_refs") or [] if (int(t), str(p)) in ecfr_dates]
         if any(eff.isoformat() not in ecfr_dates[(int(t), str(p))] for t, p in tracked):
@@ -298,7 +308,8 @@ def close_comment(record_id: str, c: dict, issues: dict | None = None) -> str:
             lines.append(f"- eCFR 已有 {c['effective']} 的新版本：{'、'.join(c['ecfr_confirmed'])}")
         else:
             lines.append(f"- 本规则涉及的 CFR 部分（{'、'.join(c['cfr']) or '无'}）不在 eCFR 监测范围内，只按日期判断")
-        lines.append("- 其他关键日期都已过去；同案卷没有后续的推迟生效、撤回或意见期变更文件；没有 eCFR 意外提醒")
+        lines.append("- 其他关键日期和 dates 原文里写的日期都已过去；同案卷没有后续的推迟生效、撤回、意见期变更或更正文件；"
+                     "没有 eCFR 意外提醒")
     lines += ["", "以后这条记录如有 P1 跟进，会自动重开本 issue；重开后不会再自动关闭，请人工处理。", "",
               AUTOCLOSE_MARKER.format(record_id, c["reason"])]
     return "\n".join(lines)

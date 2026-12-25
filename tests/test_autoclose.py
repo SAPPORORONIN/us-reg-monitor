@@ -184,6 +184,67 @@ class AutoClose(unittest.TestCase):
             publish_now(store, gh)
             self.assertEqual(close_comments(gh, 1), [])
 
+    def test_correction_on_the_same_docket_keeps_the_issue_open(self):
+        # 建议一（JAX 2026-12-25 定案）：更正可能改了生效日，FR 接口不会回写原文件，留给人工。
+        corr = copy.deepcopy(fr_search_row("2026-23435"))
+        corr.update({"document_number": "2027-00002", "action": "Direct final rule; correction.",
+                     "publication_date": "2026-12-20", "effective_on": None, "comments_close_on": None,
+                     "dates": "Effective December 20, 2026.", "title": "Safety Standard for Button Cell or Coin Batteries; Correction"})
+        with TempEnv("2026-12-01T01:00:00Z") as tmp:
+            store, gh = opened_1263(tmp)
+            TempEnv.current.set_now("2026-12-21T01:00:00Z")
+            rows = lambda p: [fr_search_row("2026-23435"), corr] if p.get("conditions[docket_id]") == "CPSC-2023-0004" else []
+            federal_register.run(SCOPE, store, FakeHttp(fr_routes(rows)), today(), "r")
+            TempEnv.current.set_now("2027-02-20T01:00:00Z")
+            ecfr_section(store, ["2024-01-01", "2026-11-18", "2027-02-13"])
+            self.assertNotIn(RID, close_candidates(store, today()))
+            publish_now(store, gh)
+            self.assertEqual(close_comments(gh, 1), [])
+
+    def test_corrections_listed_on_the_rule_itself_keep_the_issue_open(self):
+        # 合成：FR API 在原文件的 corrections 字段里列出了更正文件
+        row = copy.deepcopy(fr_search_row("2026-23435"))
+        row["corrections"] = ["https://www.federalregister.gov/api/v1/documents/2027-00002"]
+        with TempEnv("2026-12-01T01:00:00Z") as tmp:
+            store, gh = opened_1263(tmp)
+            federal_register.run(SCOPE, store, FakeHttp(fr_routes(
+                lambda p: [row] if p.get("conditions[docket_id]") == "CPSC-2023-0004" else [])), today(), "r")
+            TempEnv.current.set_now("2027-02-20T01:00:00Z")
+            ecfr_section(store, ["2024-01-01", "2026-11-18", "2027-02-13"])
+            self.assertNotIn(RID, close_candidates(store, today()))
+
+    def test_later_date_or_unparsed_date_in_the_dates_text_keeps_the_issue_open(self):
+        # 建议二（JAX 2026-12-25 定案）：dates 原文里有晚于今天的后续日期，或解析不确定，都不关。
+        base = fr_search_row("2026-23435")["dates"]
+        cases = {
+            "future compliance date": base + " Compliance with the labeling requirement is required by August 13, 2027.",
+            "relative date": base + " Manufacturers must comply 18 months after the effective date.",
+            "month without full date": base + " Reports are due in March 2027.",
+        }
+        for label, text in cases.items():
+            with self.subTest(label), TempEnv("2026-12-01T01:00:00Z") as tmp:
+                row = copy.deepcopy(fr_search_row("2026-23435"))
+                row["dates"] = text
+                store = Store(tmp / "data")
+                federal_register.run(SCOPE, store, FakeHttp(fr_routes(
+                    lambda p, row=row: [row] if p.get("conditions[docket_id]") == "CPSC-2023-0004" else [])), today(), "r")
+                ecfr_section(store, ["2024-01-01", "2026-11-18", "2027-02-13"])
+                TempEnv.current.set_now("2027-02-20T01:00:00Z")
+                self.assertNotIn(RID, close_candidates(store, today()))
+        # the verb "may" is not a month, and the real 1263 text reads with certainty
+        from monitor.fr_rules import dates_in_text
+        self.assertEqual(dates_in_text("CPSC may publish a notice. The rule is effective on February 13, 2027.")[1], [])
+        written, unsure = dates_in_text(base)
+        self.assertEqual(unsure, [])
+        self.assertEqual(sorted({d.isoformat() for d in written}), ["2026-12-18", "2027-02-13"])
+        # control: the real dates text only names past dates, so the rule closes
+        with TempEnv("2026-12-01T01:00:00Z") as tmp:
+            store = Store(tmp / "data")
+            federal_register.run(SCOPE, store, FakeHttp(fr_routes(dfr_1263)), today(), "r")
+            ecfr_section(store, ["2024-01-01", "2026-11-18", "2027-02-13"])
+            TempEnv.current.set_now("2027-02-20T01:00:00Z")
+            self.assertIn(RID, close_candidates(store, today()))
+
     def test_health_and_manual_issues_are_never_closed(self):
         with TempEnv("2026-12-01T01:00:00Z") as tmp:
             store, gh = opened_1263(tmp)

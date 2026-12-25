@@ -137,6 +137,42 @@ def parse_ibr_date(dates_text: str | None) -> dt.date | None:
     return _to_date(m.group(1), m.group(2), m.group(3)) if m else None
 
 
+_ANY_DATE = re.compile(_DATE, re.I)
+_ISO_DATE = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
+_NUM_DATE = re.compile(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b")
+_MONTH_WORD = re.compile(r"\b(January|February|March|April|May|June|July|August|September|October|November|December|"
+                         r"Jan\.|Feb\.|Mar\.|Apr\.|Aug\.|Sept?\.|Oct\.|Nov\.|Dec\.)")  # case-sensitive: "may" is a verb
+_YEAR = re.compile(r"\b(19|20)\d{2}\b")
+_RELATIVE = re.compile(r"\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|eighteen|twenty[- ]four|"
+                       r"thirty|sixty|ninety)\s+(calendar\s+|business\s+)?(day|days|week|weeks|month|months|year|years)\s+"
+                       r"(after|from|following|of)\b", re.I)
+
+
+def dates_in_text(text: str | None) -> tuple[list[dt.date], list[str]]:
+    """Every full date written in an FR `dates` text, plus the reasons the text could not be read with certainty:
+    a relative date ("18 months after ..."), or a month name or year that is not part of a full date."""
+    if not text:
+        return [], []
+    found, uncertain, used = [], [], []
+    for rx, conv in ((_ANY_DATE, lambda m: _to_date(m.group(1), m.group(2), m.group(3))),
+                     (_ISO_DATE, lambda m: dt.date(int(m.group(1)), int(m.group(2)), int(m.group(3)))),
+                     (_NUM_DATE, lambda m: dt.date(int(m.group(3)), int(m.group(1)), int(m.group(2))))):
+        for m in rx.finditer(text):
+            try:
+                found.append(conv(m))
+                used.append((m.start(), m.end()))
+            except (ValueError, StopIteration):
+                uncertain.append(f"日期写法无法解析：{m.group(0)}")
+    inside = lambda m: any(a <= m.start() and m.end() <= b for a, b in used)
+    for m in _RELATIVE.finditer(text):
+        uncertain.append(f"相对日期：{m.group(0)}")
+    for rx, what in ((_MONTH_WORD, "月份"), (_YEAR, "年份")):
+        for m in rx.finditer(text):
+            if not inside(m):
+                uncertain.append(f"没有构成完整日期的{what}：{m.group(0)}")
+    return found, uncertain
+
+
 _DOCKET_FULL = re.compile(r"\b([A-Z]{2,10})[-–](\d{4})[-–](\d{3,6})\b")
 _DOCKET_AGENCY_NO = re.compile(r"\b([A-Z]{2,10})\s+Docket\s+No\.?\s*(\d{4})[-–](\d{3,6})\b", re.I)
 
