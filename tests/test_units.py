@@ -6,7 +6,7 @@ from pathlib import Path
 from monitor import fr_rules
 from monitor.config import ConfigError, load_scope
 from monitor.events import change_event_id
-from monitor.relevance import find_keyword, score_fr, score_recall
+from monitor.relevance import find_keyword, score_fr
 from monitor.store import Store
 from monitor.util import business_days_between, parse_date
 
@@ -92,17 +92,6 @@ class RelevanceRules(unittest.TestCase):
                      title="Extension of Import Restrictions Imposed on Archaeological Material", abstract="", is_rule_type=True)
         self.assertEqual(r.tier, "C")
         self.assertEqual(r.excluded_by, "archaeological")
-
-    def test_recall_rules(self):
-        r = score_recall(SCOPE, product_types=["Nightwear"], text="Recalls Children's Pajama Sets")
-        self.assertEqual(r.tier, "A")
-        toy = score_recall(SCOPE, product_types=["Toys"], text="Recalls Squishy Toys")
-        self.assertEqual(toy.tier, "B")  # toy type alone is not textile
-        plush = score_recall(SCOPE, product_types=["Toys"], text="Recalls Plush Toys")
-        self.assertEqual(plush.tier, "A")
-        dresser = score_recall(SCOPE, product_types=[""], text="Recalls 8-Drawer Fabric Dressers clothing storage")
-        self.assertNotEqual(dresser.tier, "A")
-        self.assertEqual(dresser.excluded_by, "clothing storage")
 
 
 class StoreHistory(unittest.TestCase):

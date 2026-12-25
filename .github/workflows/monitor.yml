@@ -3,20 +3,21 @@ name: monitor
 #   1) 只在 main 分支运行；
 #   2) 仓库变量 MONITOR_ENABLED = true（Settings > Secrets and variables > Actions > Variables）。
 # 开 issue 还要第三道闸门：仓库变量 ISSUES_ENABLED = true；否则只生成预览，不碰 issue。
-# 本批三个来源都不需要 key；以后要 key 的来源只从 GitHub Secrets 读取。
+# 现在的两个来源（Federal Register、eCFR）都不需要 key；以后要 key 的来源只从 GitHub Secrets 读取。
+# CPSC 召回已于 2026-12-25 移除（JAX 定案：召回交给 CPSC 召回看板项目）；手动运行填 recall 会直接报错。
 # 上线前：默认分支必须是 main（定时任务只在默认分支触发）；两个变量要同时设为小写 true；main 有分支保护时要给
 # github-actions[bot] 留直推通道（否则数据提交会失败，工作流以失败结束）。
 # 60 天无活动停用：GitHub 文档只写了「公开仓库 60 天没有仓库活动会自动停用定时工作流」，没有定义什么算活动，
 # 机器人（GITHUB_TOKEN）提交算不算没有官方说法——未验证，不能假设每天的数据提交能保活。兜底办法见 docs/decisions.md。
 on:
   schedule:
-    - cron: "17 0,12 * * *"   # FR + 召回：UTC 00:17 / 12:17（新加坡 08:17 / 20:17）
+    - cron: "17 0,12 * * *"   # FR：UTC 00:17 / 12:17（新加坡 08:17 / 20:17）
     - cron: "37 1 * * *"      # eCFR：UTC 01:37（新加坡 09:37）
   workflow_dispatch:
     inputs:
       sources:
-        description: "来源，逗号分隔：fr,ecfr,recall"
-        default: "fr,ecfr,recall"
+        description: "来源，逗号分隔：fr,ecfr"
+        default: "fr,ecfr"
         required: true
 permissions:
   contents: write
@@ -43,7 +44,7 @@ jobs:
         run: |
           if [ "$EVENT" = "workflow_dispatch" ]; then list="$INPUT_SOURCES"
           elif [ "$SCHEDULE" = "37 1 * * *" ]; then list="ecfr"
-          else list="fr,recall"; fi
+          else list="fr"; fi
           case "$list" in *[!a-z,]*) echo "非法来源列表"; exit 1;; esac
           echo "list=$list" >> "$GITHUB_OUTPUT"
       - name: 抓取并写入数据

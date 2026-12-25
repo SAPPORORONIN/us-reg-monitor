@@ -1,4 +1,4 @@
-"""第 2 步：相关度和范围。排除词只降关键词类命中；召回看描述但描述命中最多 B 级；
+"""第 2 步：相关度和范围。排除词只降关键词类命中（召回的相关度规则已随召回来源在 2026-12-25 移除）；
 FR 撤回/推迟/确认的分类；eCFR 待生效链接被删、条文与注释同时变；UFLPA 标题变体；新增 CFR 部分。
 
 带「合成」字样的用例是在官方原始响应副本上改出来的，fixture 文件本身不改。
@@ -7,9 +7,9 @@ import copy
 import unittest
 
 from monitor import fr_rules
-from monitor.adapters import cpsc_recall, ecfr, federal_register
+from monitor.adapters import ecfr, federal_register
 from monitor.config import load_scope
-from monitor.relevance import find_keyword, score_fr, score_recall
+from monitor.relevance import score_fr
 from monitor.status import fr_status, link_dfr_actions
 from monitor.store import Store
 from monitor.util import parse_date, today
@@ -17,15 +17,6 @@ from monitor.util import parse_date, today
 from .helpers import ECFR_FULL, FakeHttp, TempEnv, ecfr_routes, fr_doc, fr_routes, fr_search_row
 
 SCOPE = load_scope()
-
-
-def recall_event(title, *, types=("",), description="", names=None):
-    """合成召回：只用来测相关度。"""
-    raw = {"RecallID": 1, "RecallNumber": "99999", "RecallDate": "2026-12-20T00:00:00", "LastPublishDate": "2026-12-20T00:00:00",
-           "Title": title, "Description": description, "URL": "https://www.cpsc.gov/x",
-           "Products": [{"Name": n, "Type": t, "CategoryID": "", "NumberOfUnits": "1"} for n, t in zip(names or [title] * len(types), types)]}
-    f = cpsc_recall.normalize(raw)
-    return cpsc_recall.build_event(SCOPE, f, "x", kind="published", diff=None, backfill=False)
 
 
 class Exclusions(unittest.TestCase):
@@ -40,8 +31,10 @@ class Exclusions(unittest.TestCase):
         self.assertIn(ev["relevance"]["excluded_by"], ("medical devices", "motor vehicles"))
 
     def test_exclusion_still_downgrades_keyword_hits(self):
-        dresser = score_recall(SCOPE, product_types=[""], text="Recalls 8-Drawer Fabric Dressers clothing storage")
-        self.assertNotEqual(dresser.tier, "A")
+        # the exclusion words added for furniture recalls stay; on FR they still downgrade the "clothing" keyword hit
+        csu = score_fr(SCOPE, agency_codes=["CPSC"], cfr_refs=[], dockets=[], title="Safety Standard for Clothing Storage Units",
+                       abstract="", is_rule_type=True)
+        self.assertEqual((csu.tier, csu.excluded_by), ("C", "clothing storage"))
         water = score_fr(SCOPE, agency_codes=["EPA"], cfr_refs=[], dockets=[], title="PFAS in drinking water; approval",
                          abstract="", is_rule_type=True)
         self.assertEqual(water.tier, "C")  # PFAS keyword (B) downgraded by "drinking water"
@@ -50,54 +43,6 @@ class Exclusions(unittest.TestCase):
         r = score_fr(SCOPE, agency_codes=["CBP"], cfr_refs=[(19, "12")], dockets=[],
                      title="Import Restrictions on Archaeological Material", abstract="", is_rule_type=True)
         self.assertEqual(r.tier, "C")
-
-
-class RecallKeywords(unittest.TestCase):
-    def test_new_apparel_words(self):
-        for title in ("Recalls Women's Socks", "Recalls Children's Underwear", "Recalls Girls' Swimwear",
-                      "Recalls Boys' Shirts", "Recalls Toddler Dresses"):
-            self.assertIn("apparel", recall_event(title)["categories"], title)
-
-    def test_bags_only_in_title_or_product_name(self):
-        ev = recall_event("Recalls Canvas Tote Bags")
-        self.assertEqual(ev["categories"], ["accessories"])
-        self.assertEqual(ev["severity"], "P2")
-        desc_only = recall_event("Recalls Laundry Pods", description="Sold in a resealable bag of 40 pods.")
-        self.assertNotIn("accessories", desc_only["categories"])
-
-    def test_description_counts_but_only_up_to_b(self):
-        ev = recall_event("Recalls Baby Bouncers", description="The seat has a fabric cover and a plush toy bar.")
-        self.assertIsNotNone(ev["relevance"]["tier"])
-        self.assertEqual(ev["severity"], "P2")
-        self.assertIn("Description", ev["relevance"]["explanation"])
-        # a toy type plus a textile word only in the description is not upgraded to A
-        toy = recall_event("Recalls Activity Centers", types=("Toys",), description="fabric cover")
-        self.assertEqual(toy["relevance"]["tier"], "B")
-
-    def test_common_keywords_apply_to_recalls(self):
-        ev = recall_event("Recalls Textile Wall Hangings")
-        self.assertEqual(ev["relevance"]["tier"], "B")
-        self.assertEqual(ev["categories"], ["apparel", "home_textiles", "accessories", "textile_toys"])
-
-    def test_hyphenated_forms_match(self):
-        self.assertEqual(find_keyword(["button cell"], "Button-Cell Batteries"), "button cell")
-        self.assertEqual(find_keyword(["stuffed toy"], "stuffed-toy"), "stuffed toy")
-        self.assertEqual(find_keyword(["care labeling"], "Care-Labeling Rule"), "care labeling")
-
-    def test_battery_words_do_not_pull_every_battery_recall_into_accessories(self):
-        ev = recall_event("Recalls Digital Calipers Due to Ingestion Hazard", description="contains coin batteries")
-        self.assertNotIn("accessories", ev["categories"])
-        fr = score_fr(SCOPE, agency_codes=["CPSC"], cfr_refs=[], dockets=[], title="Button-cell batteries; notice", abstract="",
-                      is_rule_type=False)
-        self.assertIn("accessories", fr.categories)  # still a keyword for FR documents
-
-    def test_heating_pads_are_not_home_textile_p1(self):
-        warmer = recall_event("Recalls Rechargeable Hand Warmers", types=("Electric Heating Pads",))
-        self.assertEqual(warmer["severity"], "P2")
-        blanket = recall_event("Recalls Electric Blankets", types=("Electric Blankets/Warmers",))
-        self.assertEqual(blanket["severity"], "P1")
-        rugs = recall_event("Recalls Area Rugs", types=("Carpets/Rugs",))
-        self.assertEqual(rugs["severity"], "P1")
 
 
 class FrClassification(unittest.TestCase):
@@ -216,44 +161,3 @@ class ScopeAdditions(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-
-
-class ApparelStrongWords(unittest.TestCase):
-    """第二轮复核必须改：产品类型为空的童睡衣、浴袍、抽绳童装召回要到 P1。数据是官方原始召回，未改动。"""
-
-    def _events(self):
-        import json
-        from .helpers import FIX
-        rows = json.loads((FIX / "recall" / "recalls-review2-26567-26275-26053-24109.json").read_text(encoding="utf-8"))
-        out = {}
-        for r in rows:
-            f = cpsc_recall.normalize(r)
-            out[f["recall_number"]] = cpsc_recall.build_event(SCOPE, f, "x", kind="published", diff=None, backfill=False)
-        return out
-
-    def test_untyped_sleepwear_and_drawstring_recalls_are_p1(self):
-        ev = self._events()
-        for n in ("26567", "26275", "26053"):
-            self.assertEqual(ev[n]["severity"], "P1", (n, ev[n]["relevance"]["explanation"]))
-            self.assertIn("apparel", ev[n]["categories"])
-
-    def test_garment_steamer_stays_p2(self):
-        self.assertEqual(self._events()["24109"]["severity"], "P2")
-
-
-class JewelryStrongWord(unittest.TestCase):
-    """JAX 2026-12-25 定案：配饰只把 jewelry 设为强关键词。数据是官方原始召回，未改动。"""
-
-    def test_untyped_childrens_jewelry_recalls_are_p1(self):
-        import json
-        from .helpers import FIX
-        rows = json.loads((FIX / "recall" / "recalls-review3-24366-25082.json").read_text(encoding="utf-8"))
-        self.assertEqual({r["RecallNumber"] for r in rows}, {"24366", "25082"})
-        for r in rows:
-            f = cpsc_recall.normalize(r)
-            ev = cpsc_recall.build_event(SCOPE, f, "x", kind="published", diff=None, backfill=False)
-            self.assertEqual(ev["severity"], "P1", (r["RecallNumber"], ev["relevance"]["explanation"]))
-            self.assertIn("accessories", ev["categories"])
-
-    def test_other_accessory_words_stay_b(self):
-        self.assertEqual(recall_event("Recalls Children's Backpacks")["severity"], "P2")

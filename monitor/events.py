@@ -6,6 +6,8 @@ from typing import Any
 from . import SCHEMA_VERSION
 from .util import iso, short_hash, utcnow
 
+# "recall" stays in the list although the CPSC recall source was removed on 2026-12-25: every event carries every key
+# (null when unused), and dropping it would change the shape of FR and eCFR events.
 DATE_FIELDS = ("published", "effective", "comment_close", "dfr_withdrawal_deadline", "compliance", "ibr_approval",
                "amended", "recall")
 

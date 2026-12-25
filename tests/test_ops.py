@@ -110,12 +110,12 @@ class RunBudget(unittest.TestCase):
     def test_run_sources_records_health_when_budget_runs_out(self):
         opened = Scripted()
         with TempEnv("2026-12-25T01:00:00Z") as tmp:
-            rows, _ = run_sources(["fr", "ecfr", "recall"], data_dir=tmp / "d", calendar_dir=tmp / "c", budget_seconds=0,
+            rows, _ = run_sources(["fr", "ecfr"], data_dir=tmp / "d", calendar_dir=tmp / "c", budget_seconds=0,
                                   http_factory=lambda: HttpClient(opener=opened, sleep=lambda s: None, pause=0))
             self.assertEqual(opened.calls, 0)
-            self.assertEqual([r["ok"] for r in rows], [False, False, False])
+            self.assertEqual([r["ok"] for r in rows], [False, False])
             self.assertTrue(all("整轮时限" in r["problems"][0] for r in rows))
-            self.assertEqual(set(Store(tmp / "d").health_latest()), {"federal_register", "ecfr", "cpsc_recall"})
+            self.assertEqual(set(Store(tmp / "d").health_latest()), {"federal_register", "ecfr"})
 
     def test_ecfr_stops_at_the_budget_instead_of_failing_every_part(self):
         calls = {"n": 0}
@@ -139,14 +139,14 @@ class Watchdog(unittest.TestCase):
     def test_recent_runs_are_fine(self):
         with TempEnv("2026-12-25T01:40:00Z") as tmp:
             store = Store(tmp)
-            self._health(store, "2026-12-25T01:37:00Z", ["federal_register", "ecfr", "cpsc_recall"])
+            self._health(store, "2026-12-25T01:37:00Z", ["federal_register", "ecfr"])
             self.assertEqual(watchdog_state(store, SCOPE)["problems"], {})
 
     def test_no_run_for_36_hours(self):
         with TempEnv("2026-12-23T00:17:00Z") as tmp:
             env = TempEnv.current
             store = Store(tmp)
-            self._health(store, "2026-12-23T00:17:00Z", ["federal_register", "ecfr", "cpsc_recall"])
+            self._health(store, "2026-12-23T00:17:00Z", ["federal_register", "ecfr"])
             env.set_now("2026-12-24T13:00:00Z")  # 36 h 43 min later, nothing ran
             st = watchdog_state(store, SCOPE)
             self.assertIn("(定时任务)", st["problems"])
@@ -158,7 +158,7 @@ class Watchdog(unittest.TestCase):
             store = Store(tmp)
             self._health(store, "2026-12-22T01:37:00Z", ["ecfr"])
             env.set_now("2026-12-24T12:17:00Z")
-            self._health(store, "2026-12-24T12:17:00Z", ["federal_register", "cpsc_recall"])
+            self._health(store, "2026-12-24T12:17:00Z", ["federal_register"])
             st = watchdog_state(store, SCOPE)
             self.assertEqual(list(st["problems"]), ["ecfr"])  # 58 h without an eCFR success (limit 48 h)
 

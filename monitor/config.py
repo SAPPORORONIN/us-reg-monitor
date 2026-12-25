@@ -17,13 +17,14 @@ class ConfigError(ValueError):
 
 # Every key the config may contain. An unknown key is an error: a misspelt "keyword" would otherwise silently drop a
 # whole list of keywords.
-CATEGORY_KEYS = {"label", "cfr", "keywords", "recall_product_types", "recall_type_tier", "strong_keywords", "fr_keywords",
-                 "recall_title_keywords"}
-COMMON_KEYS = {"label", "applies_to", "agencies", "cfr", "keywords", "fr_keywords", "recall_title_keywords"}
+# The recall keys (recall_product_types, recall_type_tier, strong_keywords, recall_title_keywords) went with the CPSC
+# recall source on 2026-12-25; left in the config they are reported as unknown keys.
+CATEGORY_KEYS = {"label", "cfr", "keywords", "fr_keywords"}
+COMMON_KEYS = {"label", "applies_to", "agencies", "cfr", "keywords", "fr_keywords"}
 CFR_KEYS = {"title", "part", "match", "why"}
 FR_LIST_KEYS = {"id", "label", "agency", "title_regex", "event_type", "severity", "categories"}
 SOURCE_KEYS = {
-    "": {"agencies", "federal_register", "ecfr", "cpsc_recall", "dashboard"},
+    "": {"agencies", "federal_register", "ecfr", "dashboard"},
     "dashboard": {"build_json_url", "max_lag_hours", "expect_live"},
     "federal_register": {"base_url", "backfill_days", "overlap_days", "per_page", "max_pages", "freshness_business_days",
                          "sanity_days", "watchdog_hours", "schedule_note", "queries", "canary", "horizon_conditions"},
@@ -33,14 +34,11 @@ SOURCE_KEYS = {
                                        "comments_close_on", "docket_ids", "agency_slug"},
     "ecfr": {"base_url", "freshness_days", "watchdog_hours", "schedule_note", "canary"},
     "ecfr.canary": {"title", "part", "section", "expect_version_date"},
-    "cpsc_recall": {"base_url", "backfill_days", "overlap_days", "sanity_days", "freshness_days", "watchdog_hours",
-                    "schedule_note", "canary", "sanity_min_count", "retry_delays_seconds"},
-    "cpsc_recall.canary": {"recall_number", "expect_title_contains"},
 }
 # FR API search conditions usable for the catch-up queries (verified 2026-12-25; comments_close_date returns 400)
 HORIZON_CONDITIONS = {"effective_date", "comment_date"}
 NON_NEGATIVE = {"backfill_days", "overlap_days", "freshness_business_days", "freshness_days", "sanity_days"}
-POSITIVE = {"per_page", "max_pages", "watchdog_hours", "sanity_min_count"}
+POSITIVE = {"per_page", "max_pages", "watchdog_hours"}
 US_STATES = set("AL AK AZ AR CA CO CT DE FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK "
                 "OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC PR GU VI AS MP".split())
 _SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
@@ -73,11 +71,7 @@ class Category:
     label: str
     cfr: list[CfrEntry]
     keywords: list[str]
-    recall_product_types: list[str]
-    recall_type_tier: str = "A"
-    strong_keywords: list[str] = field(default_factory=list)
-    fr_keywords: list[str] = field(default_factory=list)            # FR documents only, not recalls
-    recall_title_keywords: list[str] = field(default_factory=list)  # recalls, title and product names only
+    fr_keywords: list[str] = field(default_factory=list)  # also FR title/abstract; kept apart for the reasons in the config
 
 
 @dataclass
@@ -142,7 +136,7 @@ def _check_sources(src: dict) -> None:
     for code, slug in (src.get("agencies") or {}).items():
         if not (isinstance(slug, str) and _SLUG.fullmatch(slug)):
             raise ConfigError(f"[agencies] {code}: FR 机构 slug 格式不对：{slug!r}（应为小写和连字符，例如 federal-trade-commission）")
-    for name in ("federal_register", "ecfr", "cpsc_recall"):
+    for name in ("federal_register", "ecfr"):
         sec = src.get(name)
         if sec is None:
             raise ConfigError(f"sources.toml: missing [{name}]")
@@ -169,9 +163,6 @@ def _check_sources(src: dict) -> None:
             raise ConfigError(f"[dashboard] max_lag_hours 必须大于 0：{h!r}")
         if not isinstance(dash.get("expect_live", False), bool):
             raise ConfigError(f"[dashboard] expect_live 应为 true 或 false：{dash.get('expect_live')!r}")
-    rd = src["cpsc_recall"].get("retry_delays_seconds", [2, 5, 10])
-    if not (isinstance(rd, list) and all(isinstance(x, int) and not isinstance(x, bool) and 0 <= x <= 60 for x in rd)):
-        raise ConfigError(f"[cpsc_recall] retry_delays_seconds 应为 0–60 的整数列表：{rd!r}")
     hc = src["federal_register"].get("horizon_conditions", [])
     if not isinstance(hc, list) or not set(hc) <= HORIZON_CONDITIONS:
         raise ConfigError(f"[federal_register] horizon_conditions 只能是 {sorted(HORIZON_CONDITIONS)} 中的值：{hc!r}"
@@ -207,19 +198,15 @@ def load_scope(scope_dir: Path | None = None) -> Scope:
         if cid not in CATEGORY_IDS:
             raise ConfigError(f"unknown category id {cid!r}; allowed: {CATEGORY_IDS}")
         _keys(f"categories.{cid}", c, CATEGORY_KEYS)
-        tier = c.get("recall_type_tier", "A")
-        if tier not in ("A", "B"):
-            raise ConfigError(f"{cid}: recall_type_tier must be A or B")
         categories[cid] = Category(cid, c.get("label", cid), _cfr_list(c.get("cfr"), cid), list(c.get("keywords", [])),
-                                   list(c.get("recall_product_types", [])), tier, list(c.get("strong_keywords", [])),
-                                   list(c.get("fr_keywords", [])), list(c.get("recall_title_keywords", [])))
+                                   list(c.get("fr_keywords", [])))
     missing = set(CATEGORY_IDS) - set(categories)
     if missing:
         raise ConfigError(f"missing categories: {sorted(missing)}")
     cr = raw_cats["common"]
     _keys("categories.common", cr, COMMON_KEYS)
-    common = Category("common", cr.get("label", "common"), _cfr_list(cr.get("cfr"), "common"), list(cr.get("keywords", [])), [],
-                      fr_keywords=list(cr.get("fr_keywords", [])), recall_title_keywords=list(cr.get("recall_title_keywords", [])))
+    common = Category("common", cr.get("label", "common"), _cfr_list(cr.get("cfr"), "common"), list(cr.get("keywords", [])),
+                      fr_keywords=list(cr.get("fr_keywords", [])))
     applies = list(cr.get("applies_to", CATEGORY_IDS))
     bad_applies = set(applies) - set(CATEGORY_IDS)
     if bad_applies:

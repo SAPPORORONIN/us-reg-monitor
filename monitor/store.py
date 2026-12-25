@@ -7,6 +7,12 @@ from typing import Iterable
 
 from .util import append_jsonl, iso, read_json, read_jsonl, safe_name, sha256, utcnow, write_json
 
+# Sources this repository no longer runs. CPSC recalls were removed on 2026-12-25 (JAX: recall alerts and statistics
+# belong to the separate CPSC recall dashboard project). Whatever they left in data/ is read-only history: their
+# events are skipped by iter_events() (so they reach no issue, calendar or dashboard page) and their entries are
+# dropped from the health summary (so a source that no longer runs can neither open nor hold open a health issue).
+RETIRED_SOURCES = frozenset({"cpsc_recall"})
+
 
 @dataclass
 class UpsertResult:
@@ -78,11 +84,14 @@ class Store:
         return self._event_ids
 
     def iter_events(self) -> Iterable[dict]:
+        """Events of the sources this repository runs (events of RETIRED_SOURCES stay on disk but are skipped)."""
         folder = self.root / "events"
         if not folder.exists():
             return
         for path in sorted(folder.glob("*.jsonl")):
-            yield from read_jsonl(path)
+            for ev in read_jsonl(path):
+                if (ev.get("source") or {}).get("adapter") not in RETIRED_SOURCES:
+                    yield ev
 
     def has_event(self, event_id: str) -> bool:
         return event_id in self._load_event_ids()
@@ -116,7 +125,8 @@ class Store:
             return
         now = utcnow()
         append_jsonl(self.root / "health" / f"runs-{now:%Y-%m}.jsonl", rows)
-        latest = read_json(self.root / "health" / "latest.json", {}) or {}
+        latest = {k: v for k, v in (read_json(self.root / "health" / "latest.json", {}) or {}).items()
+                  if k not in RETIRED_SOURCES}
         for row in rows:
             entry = latest.get(row["source"], {})
             entry.update({"last_run_at": row["run_at"], "ok": row["ok"], "problems": row["problems"],
@@ -130,7 +140,10 @@ class Store:
                                                            "ok": all(r["ok"] for r in rows)})
 
     def health_latest(self) -> dict:
-        return read_json(self.root / "health" / "latest.json", {}) or {}
+        """Last result per source, without RETIRED_SOURCES (an old entry may still be in latest.json until the next
+        run rewrites it)."""
+        return {k: v for k, v in (read_json(self.root / "health" / "latest.json", {}) or {}).items()
+                if k not in RETIRED_SOURCES}
 
     # ---- quarantine ----
     def quarantine(self, source: str, run_id: str, payload: dict) -> Path:

@@ -27,12 +27,12 @@ _MARKER_RE = re.compile(r"<!-- record: (\S+) -->")
 CAT_LABEL = {"apparel": "cat:apparel", "home_textiles": "cat:home-textiles", "accessories": "cat:accessories",
              "textile_toys": "cat:textile-toys"}
 CAT_ZH = {"apparel": "服装", "home_textiles": "家纺", "accessories": "配饰", "textile_toys": "纺织玩具"}
-SRC_LABEL = {"federal_register": "src:fr", "ecfr": "src:ecfr", "cpsc_recall": "src:cpsc-recall", "calendar": "src:calendar"}
+SRC_LABEL = {"federal_register": "src:fr", "ecfr": "src:ecfr", "calendar": "src:calendar"}
 TYPE_LABEL = {"fr.direct_final_rule": "type:dfr", "fr.dfr_withdrawal": "type:dfr", "fr.dfr_confirmation": "type:dfr",
               "fr.dfr_status_changed": "type:dfr", "fr.final_rule": "type:final", "fr.interim_final_rule": "type:final",
               "fr.rule_withdrawal": "type:final", "fr.effective_date_delay": "type:final",
               "fr.proposed_rule": "type:proposed", "fr.anprm": "type:proposed", "fr.notice_of_availability": "type:proposed",
-              "fr.list_update": "type:list", "recall.published": "type:recall", "recall.updated": "type:recall"}
+              "fr.list_update": "type:list"}
 LABEL_COLORS = {"src": "1d76db", "type": "5319e7", "cat": "0e8a16", "sev": "b60205", "jur": "fbca04", "monitor": "ededed",
                 "health": "d93f0b"}
 PUBLISH_WINDOW_DAYS = 14
@@ -57,8 +57,6 @@ def _d(ev: dict, key: str) -> str | None:
 def issue_title(ev: dict) -> str:
     sev = ev["severity"]
     agency = "/".join(ev.get("agency") or []) or "eCFR"
-    if ev["source"]["adapter"] == "cpsc_recall":
-        return f"[{sev}][CPSC][召回] {ev['recall']['number']} | {ev['title']}"[:TITLE_LIMIT]
     if ev["source"]["adapter"] == "ecfr":
         refs = ev.get("cfr_refs") or []
         where = f"{refs[0]['title']} CFR {refs[0].get('section') or refs[0]['part']}" if refs else ev.get("title") or ev["record_id"]
@@ -92,8 +90,7 @@ def labels(ev: dict) -> list[str]:
 
 def _date_lines(ev: dict) -> list[str]:
     names = {"published": "发布", "effective": "生效", "comment_close": "意见截止（comments_close_on）",
-             "dfr_withdrawal_deadline": "DFR 撤回截止", "ibr_approval": "引用标准批准", "amended": "条文版本日期",
-             "recall": "召回日期"}
+             "dfr_withdrawal_deadline": "DFR 撤回截止", "ibr_approval": "引用标准批准", "amended": "条文版本日期"}
     out = []
     for k, label in names.items():
         v = (ev.get("dates") or {}).get(k)
@@ -132,13 +129,6 @@ def issue_body(ev: dict, calendar_entries: list[dict] | None = None, record_id: 
         lines.append(f"**FR 引用**：{ev['fr_citation']}（页 {pages[0]}–{pages[1]}）" if len(pages) == 2 and pages[0] else f"**FR 引用**：{ev['fr_citation']}")
     if ev.get("categories"):
         lines.append("**相关品类**：" + "、".join(CAT_ZH.get(c, c) for c in ev["categories"]))
-    if ev.get("recall"):
-        r = ev["recall"]
-        lines.append("**产品**：" + "；".join(p or "—" for p in r["products"]))
-        if r["hazards"]:
-            lines.append("**危害（官方原文）**：" + "；".join(r["hazards"]))
-        if r["remedies"]:
-            lines.append("**补救措施**：" + "、".join(r["remedies"]))
     dl = _date_lines(ev)
     if dl:
         lines += ["", "### 关键日期", *dl]
@@ -216,7 +206,7 @@ def close_candidates(store: Store, today: dt.date) -> dict[str, dict]:
       - no eCFR "expected change missing" or "pending amendment removed" alert for the rule;
       - for every CFR part of the rule that eCFR is tracked for, a section has a version dated on the effective date
         (eCFR has caught up and the text really changed that day).
-    Anything else (proposed rules, notices, recalls, eCFR-only issues) is never closed automatically."""
+    Anything else (proposed rules, notices, eCFR-only issues) is never closed automatically."""
     fr = list(store.iter_latest("federal_register"))
     links = link_dfr_actions(fr)
     ecfr_dates: dict[tuple[int, str], set[str]] = {}
@@ -572,7 +562,7 @@ def _apply(client, store: Store, issues: dict, comments_cache: dict, a: dict) ->
 def health_state(store: Store, now: dt.datetime, max_age_minutes: int = 90) -> dict:
     """Overall health = the latest status of EVERY source (data/health/latest.json), not just the sources of this run.
 
-    eCFR runs once a day and FR/recalls twice, so a run that only covers FR and recalls must not close an issue that
+    eCFR runs once a day and FR twice, so a run that only covers FR must not close an issue that
     eCFR opened. The run that just finished must also have written data/health/last_run.json; if it is missing or
     older than `max_age_minutes`, that counts as a failure (the run crashed before recording anything)."""
     latest = store.health_latest()

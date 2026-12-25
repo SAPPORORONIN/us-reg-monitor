@@ -18,14 +18,13 @@ from pathlib import Path
 from .model import CATEGORY_EXTRA, SOURCES, safe_url
 
 ASSETS = Path(__file__).parent / "assets"
-NAV = [("index.html", "首页"), ("events.html", "事件"), ("calendar.html", "日历"), ("recalls.html", "召回"),
+NAV = [("index.html", "首页"), ("events.html", "事件"), ("calendar.html", "日历"),
        ("cfr.html", "CFR 条文"), ("health.html", "系统健康"), ("scope.html", "关注范围")]
 WEEKDAY = "一二三四五六日"
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; "
        "base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
 URL_LABEL = {"html": "官方原文", "pdf": "PDF", "api": "API"}
 SITE_TITLE = "美国消费品法规变更监测"
-OLD_TAG = ' <span class="tag warn">旧召回重新发布</span>'
 
 
 def e(value) -> str:
@@ -97,7 +96,7 @@ def frame(model: dict, page: str, title: str, body: str, depth: int = 0) -> str:
 {body}
 </main>
 <footer>
-<p>本页由程序从官方公开数据（Federal Register、eCFR、CPSC 召回接口）自动生成，不构成法律意见，以官方原文为准。页面不加载任何外部资源。</p>
+<p>本页由程序从官方公开数据（Federal Register、eCFR）自动生成，不构成法律意见，以官方原文为准。页面不加载任何外部资源。</p>
 <p>数据截至最近一次运行 {e(meta["generated_display"] or "未知")}（新加坡时间）{f" · 构建自提交 {e(commit[:7])}" if commit else ""} · 共 {meta["event_count"]} 条事件、{meta["record_count"]} 条官方记录。</p>
 </footer>
 </body>
@@ -130,7 +129,7 @@ def filter_bar(table: str, groups: list[tuple[str, str, list[dict]]], *, relevan
         parts.append(f'<label class="tog"><input type="checkbox" name="{e(name)}" value="1"{" checked" if checked else ""}> {e(label)}</label>')
     parts.append(f'<span class="count" data-count-for="{e(table)}"></span></form>')
     if relevance or toggles:
-        parts.append('<p class="nojs">（没开 JavaScript 时只显示默认视图：只看相关、隐藏旧召回；切换和筛选要开 JavaScript。）</p>')
+        parts.append('<p class="nojs">（没开 JavaScript 时只显示默认视图：只看相关；切换和筛选要开 JavaScript。）</p>')
     else:
         parts.append('<p class="nojs">（没开 JavaScript 时显示全部条目，筛选不起作用。）</p>')
     return "".join(parts)
@@ -152,8 +151,6 @@ def event_row(ev: dict, repo: str, depth: int = 0, *, default_filter: bool = Fal
     tags = []
     if ev["backfill"]:
         tags.append('<span class="tag">首跑补抓</span>')
-    if ev.get("recall") and ev["recall"]["old_republished"]:
-        tags.append('<span class="tag warn">旧召回重新发布</span>')
     hide = ' class="hidden"' if default_filter and not ev["relevant"] else ""
     return (f'<tr{a}{hide}><td>{e(ev["first_seen"])}</td><td>{sev_badge(ev["severity"])}</td>'
             f'<td>{e(ev["type_label"])}<br><span class="muted">{e(ev["status_label"])}</span></td>'
@@ -277,38 +274,6 @@ def _disp(ts):
     return to_display(ts) or "未记录"
 
 
-def page_recalls(model: dict) -> str:
-    repo = model["meta"]["repo"]
-    recs = [ev for ev in model["events"] if ev["recall"]]
-    rows = []
-    for ev in recs:
-        r = ev["recall"]
-        a = attrs(sev=ev["severity"], cat=ev["categories"], rel=int(ev["relevant"]), old=int(r["old_republished"]),
-                  first=ev["first_seen"], keydate=r["recall_date"] or "")
-        hits = "; ".join(f'{x.get("field")} = {x.get("matched")}' for x in ev["rules_fired"])
-        hide = ' class="hidden"' if not ev["relevant"] or r["old_republished"] else ""
-        rows.append(f'<tr{a}{hide}><td>{e(r["recall_date"])}</td><td>{e(r["published"])}</td><td>{sev_badge(ev["severity"])}</td>'
-                    f'<td><a href="{e(ev["page"])}">{e("; ".join(r["products"]) or ev["title"])}</a>'
-                    f'{OLD_TAG if r["old_republished"] else ""}'
-                    f'<br><span class="muted">危害：{e(" ".join(r["hazards"]))}</span>'
-                    f'<br><span class="muted">补救：{e(" ".join(r["remedies"]))}</span></td>'
-                    f'<td>{e("; ".join(r["units"]))}</td>'
-                    f'<td>{cats(ev["category_labels"])}<br><span class="muted">{e(hits)}</span></td>'
-                    f'<td>{link(ev["urls"].get("html"), "CPSC 原文", repo)} {issue_link(ev["issue"], repo)}</td></tr>')
-    f = model["facets"]
-    cat_opts = [{"value": o["value"], "label": o["label"], "count": sum(1 for ev in recs if o["value"] in ev["categories"])} for o in f["category"]]
-    sev_opts = [{"value": s, "label": s, "count": sum(1 for ev in recs if ev["severity"] == s)} for s in ("P1", "P2", "P3")]
-    bar = filter_bar("rc", [("cat", "品类", cat_opts), ("sev", "级别", sev_opts)],
-                     toggles=[("hide-old", "隐藏旧召回重新发布（召回日比 CPSC 发布日早一年以上）", True)])
-    shown = sum(1 for ev in recs if ev["relevant"] and not ev["recall"]["old_republished"])
-    bar = bar.replace('<span class="count" data-count-for="rc"></span>',
-                      f'<span class="count" data-count-for="rc">显示 {shown} 条（共 {len(recs)} 条）</span>')
-    body = f"""<p class="note">只列召回和相关度依据，不做缺陷统计（统计在另一个项目的 CPSC 召回看板）。不显示企业联系方式，详情以 CPSC 原文为准。</p>
-{bar}
-<div class="tw"><table id="rc" data-filter-table><tr><th>召回日</th><th>发布日</th><th>级别</th><th>产品 · 危害 · 补救（官方原文）</th><th>数量</th><th>品类 · 依据</th><th>链接</th></tr>{"".join(rows)}</table></div>"""
-    return frame(model, "recalls.html", "召回", body)
-
-
 def page_cfr(model: dict) -> str:
     rows = []
     for p in model["cfr_parts"]:
@@ -348,7 +313,7 @@ def page_health(model: dict) -> str:
     q = "".join(f"<li>{e(x)}</li>" for x in model["quarantine"]) or "<li>隔离区是空的。</li>"
     head = "".join(f"<th>{e(s['label'])}</th>" for s in model["sources"])
     body = f"""<div class="tw"><table><tr><th>来源</th><th>最近状态</th><th>上次成功（新加坡时间）</th><th>超时阈值</th><th>本月运行</th><th>本月失败</th><th>近 7 天重试</th><th>金丝雀</th><th>新鲜度</th><th>运行频率</th></tr>{srcs}</table></div>
-<p class="note">超时阈值来自 scope/sources.toml 的 watchdog_hours，和看门狗用同一个数。重试次数 = HTTP 重试 + 召回三个请求多试的次数；批 3a 之前的运行没有记录这两个字段，显示「未记录」。</p>
+<p class="note">超时阈值来自 scope/sources.toml 的 watchdog_hours，和看门狗用同一个数。重试次数 = HTTP 重试次数；批 3a 之前的运行没有记录这个字段，显示「未记录」。</p>
 <h2>每天重试次数（最近 30 天，新加坡日期）</h2>
 <div class="tw"><table><tr><th>日期</th>{head}</tr>{daily or '<tr><td colspan="4">没有运行记录。</td></tr>'}</table></div>
 <h2>最近 20 次运行</h2>
@@ -364,22 +329,19 @@ def page_scope(model: dict) -> str:
     blocks = []
     for c in sc["categories"]:
         cfr = "".join(f'<li>{e(x["name"])}：{e(x["why"])}{"（宽口径，只算 B 级）" if x["match"] == "weak" else ""}</li>' for x in c["cfr"])
-        rows = [("关键词", c["keywords"]), ("强关键词（召回标题或产品名命中升到 A）", c["strong_keywords"]),
-                ("只对 FR 生效的关键词", c["fr_keywords"]), ("只看召回标题和产品名的关键词", c["recall_title_keywords"]),
-                ("召回产品类型", c["recall_product_types"])]
+        rows = [("关键词", c["keywords"]), ("关键词（fr_keywords 组）", c["fr_keywords"])]
         extra = "".join(f'<p><b>{e(lab)}</b>：{e("、".join(v))}</p>' for lab, v in rows if v)
-        tier = f'<p>召回产品类型命中时的相关度：{e(c["recall_type_tier"])} 级</p>' if c["recall_product_types"] else ""
-        blocks.append(f'<section class="scope"><h2>{e(c["label"])}</h2><ul>{cfr}</ul>{extra}{tier}</section>')
+        blocks.append(f'<section class="scope"><h2>{e(c["label"])}</h2><ul>{cfr}</ul>{extra}</section>')
     srcs = "".join(f'<tr><td>{e(s["label"])}</td><td>{e(s["schedule"])}</td><td>{e(s["watchdog_hours"])} 小时</td>'
                    f'<td>{link(s["base_url"], s["base_url"], model["meta"]["repo"]) or e(s["base_url"])}</td></tr>' for s in sc["sources"])
     lists = "".join(f'<li>{e(w["label"])}（机构 {e(w["agency"])}，直接定为 {e(w["severity"])}）</li>' for w in sc["fr_lists"])
     body = f"""<p class="note">本页全部从 scope/categories.toml 和 scope/sources.toml 生成。任何一条事件都能在这里查到它为什么被抓、为什么是这个级别。</p>
 <h2>分级规则</h2>
 <ul>
-<li><b>P1</b>：A 级相关的规则类文件、清单更新、日期提醒和 A 级召回，开 GitHub issue。</li>
+<li><b>P1</b>：A 级相关的规则类文件、清单更新、日期提醒，开 GitHub issue。</li>
 <li><b>P2</b>：B 级相关，或 C 级（CPSC 规则类文件但没有命中范围，「未归类」），进汇总。</li>
 <li><b>P3</b>：没有命中任何规则，只入库可查。</li>
-<li><b>A 级</b>：重点案卷、范围内 CFR 部分（强口径）、清单类通知、召回产品类型或强关键词；<b>B 级</b>：宽口径 CFR 部分、机构在范围内且命中关键词、召回描述里命中关键词；<b>C 级</b>：CPSC 规则类文件、没有命中范围。命中排除词时，靠文字匹配的命中降一级。</li>
+<li><b>A 级</b>：重点案卷、范围内 CFR 部分（强口径）、清单类通知；<b>B 级</b>：宽口径 CFR 部分、机构在范围内且命中关键词；<b>C 级</b>：CPSC 规则类文件、没有命中范围。命中排除词时，靠文字匹配的命中降一级。</li>
 </ul>
 <p>以上为概括，每条事件页面上的「为什么判为相关」写明了实际命中的规则、字段、值和配置位置。</p>
 <h2>来源和运行频率</h2>
@@ -417,15 +379,6 @@ def page_record(model: dict, rec: dict) -> str:
         hist.append(f'<li>{e(h["fetched_display"])} 有变化：<table><tr><th>字段</th><th>旧值</th><th>新值</th></tr>{ch}</table></li>')
     if len(rec["history"]) == 1:
         hist.append("<li>之后没有变化。</li>")
-    recall = ""
-    if rec.get("recall"):
-        r = rec["recall"]
-        items = [("召回编号", r["number"]), ("召回日", r["recall_date"]), ("发布日（LastPublishDate）", r["published"]),
-                 ("产品", "; ".join(r["products"])), ("产品类型", "; ".join(x for x in r["product_types"] if x)),
-                 ("危害", " ".join(r["hazards"])), ("补救", " ".join(r["remedies"])), ("数量", "; ".join(r["units"]))]
-        recall = ("<h2>召回内容（官方原文）</h2>" + (f'<p class="tag warn">旧召回重新发布：召回日比发布日早一年以上</p>' if r["old_republished"] else "")
-                  + "<dl>" + "".join(f"<dt>{e(k)}</dt><dd>{e(v) or '–'}</dd>" for k, v in items) + "</dl>"
-                  + '<p class="muted">不显示企业联系方式，请看 CPSC 原文。</p>')
     closed = ""
     if rec.get("auto_closed"):
         c = rec["auto_closed"]
@@ -435,7 +388,6 @@ def page_record(model: dict, rec: dict) -> str:
 {closed}
 <h2>关键日期</h2><ul>{dates}</ul>
 {f'<h2>官方摘要（英文原文）</h2><p class="summary">{e(rec["summary"])}</p>' if rec.get("summary") else ""}
-{recall}
 <h2>为什么判为相关</h2>
 <p>{e(rec["explanation"]) or "没有命中任何相关度规则。"}</p>
 {f'<div class="tw"><table><tr><th>规则</th><th>字段</th><th>命中值</th><th>品类</th><th>配置位置</th><th>级别</th></tr>{rules}</table></div>' if rules else ""}
@@ -493,7 +445,7 @@ def build_site(model: dict, out: Path, calendar_dir: Path | None = None) -> list
     (out / "data").mkdir()
     (out / "calendar").mkdir()
     pages = {"index.html": page_index, "events.html": page_events, "calendar.html": page_calendar,
-             "recalls.html": page_recalls, "cfr.html": page_cfr, "health.html": page_health, "scope.html": page_scope}
+             "cfr.html": page_cfr, "health.html": page_health, "scope.html": page_scope}
     for name, fn in pages.items():
         _write(out / name, fn(model))
     for rec in model["records"].values():
@@ -533,7 +485,8 @@ class _Refs(HTMLParser):
 
 def check_site(out: Path, repo: str | None = None) -> list[str]:
     """Build self-check (also run in the pages workflow): outside links only to official hosts over https, no
-    resource from another host, every inside link resolves, no consumer_contact anywhere, every page carries the CSP."""
+    resource from another host, every inside link resolves, every page carries the CSP, no consumer_contact anywhere
+    (kept as a guard: the CPSC recall history removed on 2026-12-25 may still sit in data/), no page for recalls."""
     from .model import DEFAULT_REPO
     repo = repo or DEFAULT_REPO
     out = Path(out)
@@ -547,6 +500,8 @@ def check_site(out: Path, repo: str | None = None) -> list[str]:
         text = p.read_text(encoding="utf-8") if p.suffix in (".html", ".json", ".js", ".css", ".ics") else ""
         if "consumer_contact" in text:
             problems.append(f"{rel}：出现了 consumer_contact")
+        if str(rel).startswith("r/cpsc-recall") or rel.name == "recalls.html":
+            problems.append(f"{rel}：召回已于 2026-12-25 移出本仓库，不应再有召回页面")
         if p.suffix != ".html":
             continue
         if CSP not in text:

@@ -1,23 +1,22 @@
 """批 3a 第 1 步：健康记录补结构化重试次数（看板「每天重试次数」用）。
 
 - http.py 每次运行数一下自己的重试次数（HTTP 429/5xx、断流、HTML 验证页），写进运行记录 http_retries。
-- 召回三个请求（业务查询、合理性查询、金丝雀）各记 attempts，写进运行记录 query_attempts。
-- 旧运行记录没有这两个字段：retries_of 返回 None，看板显示「未记录」，不报错。
+- 旧运行记录没有这个字段：retries_of 返回 None，看板显示「未记录」，不报错。
+（召回请求各自的 attempts / query_attempts 随召回来源在 2026-12-25 移除。）
 全部用假的网络层，不连外网。
 """
 import unittest
 
-from monitor.adapters import cpsc_recall
 from monitor.adapters.base import RunResult, retries_of
 from monitor.config import load_scope
-from monitor.store import Store
-from monitor.util import today
 
-from .helpers import FakeHttp, TempEnv, recall_routes, recalls
 from .test_ops import Resp, client, http_error
-from .test_recall_sanity_retry import ERROR_ROW, canary_row, flaky
 
 SCOPE = load_scope()
+
+
+class FakeHttpNoCounter:
+    calls = []
 
 
 class HttpRetryCount(unittest.TestCase):
@@ -42,39 +41,20 @@ class HttpRetryCount(unittest.TestCase):
         self.assertEqual(c.retries_done, 1)
 
 
-class RecallAttempts(unittest.TestCase):
-    def test_error_row_once_then_success_records_attempts_2(self):
-        good = {"business": recalls(), "sanity": recalls(), "canary": canary_row()}
-        for kind in ("business", "sanity", "canary"):
-            with self.subTest(kind), TempEnv("2026-12-25T01:00:00Z") as tmp:
-                route, _ = flaky(kind, [ERROR_ROW, good[kind]])
-                http = FakeHttp(route, recall_routes())
-                res = cpsc_recall.run(SCOPE, Store(tmp), http, today(), "r")
-                self.assertTrue(res.ok, res.problems)
-                expected = {"business": 1, "sanity": 1, "canary": 1, kind: 2}
-                self.assertEqual(res.query_attempts, expected)
-                row = res.health_row(http)
-                self.assertEqual(row["query_attempts"], expected)
-                # FakeHttp has no retry counter: the HTTP part is not recorded, the query retries still are
-                self.assertNotIn("http_retries", row)
-                self.assertEqual(retries_of(row), 1)
-
-    def test_clean_run_records_attempts_1_each(self):
-        with TempEnv("2026-12-25T01:00:00Z") as tmp:
-            res = cpsc_recall.run(SCOPE, Store(tmp), FakeHttp(recall_routes()), today(), "r")
-            self.assertEqual(res.query_attempts, {"business": 1, "sanity": 1, "canary": 1})
-
-
 class OldRecords(unittest.TestCase):
     def test_old_row_without_fields_is_not_recorded_not_an_error(self):
         old = {"source": "federal_register", "ok": True, "http_calls": 50, "http_errors": []}
         self.assertIsNone(retries_of(old))
-        old_recall = {"source": "cpsc_recall", "ok": True, "sanity": {"attempts": 2}}
-        self.assertIsNone(retries_of(old_recall))
 
-    def test_new_row_sums_http_and_query_retries(self):
-        row = {"http_retries": 2, "query_attempts": {"business": 1, "sanity": 3, "canary": 1}}
-        self.assertEqual(retries_of(row), 4)
+    def test_new_row_counts_http_retries_only(self):
+        self.assertEqual(retries_of({"http_retries": 2}), 2)
+        # query_attempts only ever came from the removed recall source; it no longer adds anything
+        self.assertEqual(retries_of({"http_retries": 2, "query_attempts": {"business": 3}}), 2)
+        self.assertIsNone(retries_of({"query_attempts": {"business": 3}}))
+
+    def test_run_result_has_no_recall_fields(self):
+        row = RunResult("federal_register", "r").health_row(FakeHttpNoCounter())
+        self.assertNotIn("query_attempts", row)
 
 
 if __name__ == "__main__":

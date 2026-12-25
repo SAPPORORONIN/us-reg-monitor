@@ -14,15 +14,13 @@ RULE_TEXT = {
     "R2_agency_keyword": "机构在范围内，且标题或摘要命中关键词",
     "R3_cpsc_rule_unmatched": "CPSC 规则类文件，没有命中范围，进「未归类」",
     "R4_keyword_only": "只命中关键词，机构不在范围内",
-    "R5_recall_type": "召回产品类型命中",
-    "R5_recall_keyword": "召回标题或产品名命中关键词",
-    "R5_recall_description": "只在召回描述（Description）里命中关键词，最多 B 级",
     "R6_watch_list": "清单类通知（按机构和标题识别）",
-    "X1_exclusion": "命中排除词，关键词类命中降一级（案卷、强 CFR、清单、召回产品类型不降）",
+    "X1_exclusion": "命中排除词，关键词类命中降一级（案卷、强 CFR、清单不降）",
 }
 # Hits that rest on text matching can be wrong in context, so an exclusion word downgrades them. Hits on structured
-# fields (watched docket, strong CFR part, watch list, the recall's own product type) are kept as they are.
-DOWNGRADABLE = {"R1w_cfr_part_weak", "R2_agency_keyword", "R4_keyword_only", "R5_recall_keyword", "R5_recall_description"}
+# fields (watched docket, strong CFR part, watch list) are kept as they are. (The R5 recall rules went with the CPSC
+# recall source on 2026-12-25.)
+DOWNGRADABLE = {"R1w_cfr_part_weak", "R2_agency_keyword", "R4_keyword_only"}
 
 
 @dataclass
@@ -120,36 +118,6 @@ def score_fr(scope: Scope, *, agency_codes: list[str], cfr_refs: list[tuple[int,
     if not rel.hits and is_rule_type and "CPSC" in agency_codes:
         rel.add(Hit("R3_cpsc_rule_unmatched", "agencies", "CPSC", "monitor/relevance.py#R3", [], "C"))
     _apply_exclusions(scope, rel, text)
-    return rel
-
-
-def score_recall(scope: Scope, *, product_types: list[str], text: str, description: str = "") -> Relevance:
-    """text = title + product names; description = Description fields. A keyword found only in the description is
-    weaker evidence (a fabric cover on a bouncer, a bag of laundry pods, "Santa Hats" as a print name), so the
-    description is read only when the title, product names and product types matched nothing; it then reaches tier B
-    at most. `recall_title_keywords` (e.g. bag) are only looked for in the title and names."""
-    rel = Relevance()
-    groups = [("common", scope.common), *scope.categories.items()]
-    for cid, cat in groups:
-        cats = _cats_for(scope, cid)
-        for t in product_types:
-            if t and t in cat.recall_product_types:
-                strong = find_keyword(cat.strong_keywords, text) if cat.recall_type_tier == "B" else None
-                tier = "A" if (cat.recall_type_tier == "A" or strong) else "B"
-                rel.add(Hit("R5_recall_type", "Products.Type", t + (f" + {strong}" if strong else ""),
-                            f"scope/categories.toml#categories.{cid}.recall_product_types", cats, tier))
-        kw = find_keyword(cat.keywords + cat.recall_title_keywords, text)
-        if kw:
-            strong = find_keyword(cat.strong_keywords, text)
-            rel.add(Hit("R5_recall_keyword", "Title/Products.Name", kw + (f" + {strong}" if strong else ""),
-                        f"scope/categories.toml#categories.{cid}.keywords", cats, "A" if strong else "B"))
-    if not rel.hits:
-        for cid, cat in groups:
-            kw_d = find_keyword(cat.keywords, description)
-            if kw_d:
-                rel.add(Hit("R5_recall_description", "Description", kw_d, f"scope/categories.toml#categories.{cid}.keywords",
-                            _cats_for(scope, cid), "B"))
-    _apply_exclusions(scope, rel, f"{text}\n{description}")
     return rel
 
 

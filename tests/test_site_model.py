@@ -1,8 +1,8 @@
 """批 3a 第 2 步：看板数据模型（monitor/site/model.py）。
 
 数据来自 tests/site_fixture.py：用 tests/fixtures 里的官方原始响应跑真适配器，再加几行合成数据（见那个文件的说明）。
-统计数和手算对比；每条事件都出现；未知事件类型归「其他」；1999 召回标旧召回；两行快照能列出变化字段；
-首页「P1 待跟进」口径不是 issue 开着的数量。
+统计数和手算对比；每条事件都出现；未知事件类型归「其他」；两行快照能列出变化字段；
+首页「P1 待跟进」口径不是 issue 开着的数量；已移除的召回来源留在 data/ 里的历史（2026-12-25 JAX 定案移除）不出现在看板上。
 """
 import unittest
 
@@ -10,7 +10,7 @@ from monitor.site import model as m
 from monitor.site.model import build_model
 
 from .helpers import TempEnv
-from .site_fixture import build, events_on_disk
+from .site_fixture import LEGACY_RECALL_ID, build, events_on_disk
 
 NOW = "2026-12-25T01:00:00Z"
 
@@ -22,7 +22,8 @@ class ModelFromFixture(unittest.TestCase):
         tmp = cls.env.__enter__()
         cls.data, cls.cal = build(tmp)
         cls.model = build_model(cls.data, cls.cal)
-        cls.raw = events_on_disk(cls.data)
+        # what the dashboard should show: every event on disk except the removed recall source's history
+        cls.raw = [e for e in events_on_disk(cls.data) if e["source"]["adapter"] != "cpsc_recall"]
 
     @classmethod
     def tearDownClass(cls):
@@ -43,7 +44,7 @@ class ModelFromFixture(unittest.TestCase):
                 self.assertEqual(self.model["matrix"][cat][s], hand, (cat, s))
 
     def test_unknown_event_type_goes_to_other(self):
-        odd = next(e for e in self.model["events"] if e["event_id"] == "cpsc-recall:27137/odd")
+        odd = next(e for e in self.model["events"] if e["event_id"] == "fr:2026-15628/odd")
         self.assertEqual(odd["type_group"], "other")
         self.assertEqual(m.type_group("something.never.seen"), ("other", "其他"))
         other = next(f for f in self.model["facets"]["type_group"] if f["value"] == "other")
@@ -54,20 +55,19 @@ class ModelFromFixture(unittest.TestCase):
         self.assertEqual(m.type_group("ecfr.section_amended")[0], "text_change")
         self.assertEqual(m.type_group("date.effective_approaching")[0], "date_reminder")
         self.assertEqual(m.type_group("fr.list_update")[0], "list_update")
-        self.assertEqual(m.type_group("recall.published")[0], "recall")
+        self.assertEqual(m.type_group("recall.published")[0], "other")  # no recall group any more
         self.assertEqual(m.type_group("fr.meeting")[0], "notice")
 
-    def test_1999_recall_is_marked_old_republished(self):
-        ev = next(e for e in self.model["events"] if e["record_id"] == "cpsc-recall:27094")
-        self.assertTrue(ev["recall"]["old_republished"])
-        self.assertEqual(ev["recall"]["recall_date"], "1999-04-07")
-        fresh = next(e for e in self.model["events"] if e["record_id"] == "cpsc-recall:27147")
-        self.assertFalse(fresh["recall"]["old_republished"])
-
-    def test_recall_view_has_no_consumer_contact(self):
-        for e in self.model["events"]:
-            if e["recall"]:
-                self.assertNotIn("consumer_contact", e["recall"])
+    def test_removed_recall_history_is_not_shown(self):
+        on_disk = events_on_disk(self.data)
+        self.assertIn(f"{LEGACY_RECALL_ID}/published", [e["event_id"] for e in on_disk])  # the history is still there
+        self.assertFalse([e for e in self.model["events"] if e["record_id"].startswith("cpsc-recall:")])
+        self.assertNotIn(LEGACY_RECALL_ID, self.model["records"])
+        self.assertNotIn("cpsc_recall", [s["key"] for s in self.model["sources"]])
+        self.assertNotIn("cpsc_recall", [r["source"] for r in self.model["runs"]])
+        self.assertNotIn("recall", [f["value"] for f in self.model["facets"]["type_group"]])
+        self.assertNotIn("cpsc_recall", [s["key"] for s in self.model["scope"]["sources"]])
+        self.assertNotIn("consumer_contact", repr(self.model))
 
     def test_two_snapshots_list_changed_fields(self):
         rec = self.model["records"]["fr:2026-23435"]
@@ -90,7 +90,7 @@ class ModelFromFixture(unittest.TestCase):
 
     def test_p1_follow_up_is_status_and_future_date_not_issue_count(self):
         h = self.model["headline"]
-        # the DFR (P1, effective date ahead) counts; the UFLPA list update (P1, no dates) and P1 recalls do not
+        # the DFR (P1, effective date ahead) counts; the UFLPA list update (P1, no dates) does not
         self.assertEqual(h["p1_follow_up_records"], ["fr:2026-23435"])
         self.assertIn("不是 GitHub issue", h["p1_follow_up_rule"])
 
@@ -114,12 +114,12 @@ class ModelFromFixture(unittest.TestCase):
 
     def test_health_sources_and_retry_fields(self):
         by = {s["key"]: s for s in self.model["sources"]}
-        self.assertEqual(set(by), {"federal_register", "ecfr", "cpsc_recall"})
+        self.assertEqual(set(by), {"federal_register", "ecfr"})
         self.assertEqual(by["federal_register"]["watchdog_hours"], 36)
         self.assertEqual(by["ecfr"]["watchdog_hours"], 48)
-        # FakeHttp has no HTTP retry counter, recall attempts are recorded: recall has a number, FR is 未记录 (None)
-        self.assertEqual(by["cpsc_recall"]["retries_7d"], 0)
+        # FakeHttp has no HTTP retry counter: 未记录 (None)
         self.assertIsNone(by["federal_register"]["retries_7d"])
+        self.assertTrue(all(s["ok"] for s in self.model["sources"]))  # the failed recall entry is not counted
 
     def test_deterministic(self):
         again = build_model(self.data, self.cal)
@@ -128,23 +128,21 @@ class ModelFromFixture(unittest.TestCase):
 
 class Helpers(unittest.TestCase):
     def test_safe_url_whitelist(self):
-        ok = ["https://www.federalregister.gov/documents/x", "https://www.govinfo.gov/a.pdf", "https://cpsc.gov/Recalls/x",
-              "https://www.saferproducts.gov/RestWebServices/Recall?x=1", "https://www.ecfr.gov/current/title-16",
+        ok = ["https://www.federalregister.gov/documents/x", "https://www.govinfo.gov/a.pdf", "https://cpsc.gov/x",
+              "https://www.ecfr.gov/current/title-16",
               "https://www.regulations.gov/docket/X", "https://github.com/SAPPORORONIN/us-reg-monitor/issues/1"]
         bad = ["http://www.cpsc.gov/x", "https://evil.example.com/", "https://cpsc.gov.evil.com/", "javascript:alert(1)",
-               "https://github.com/other/repo/issues/1", "https://user@www.cpsc.gov/", None, ""]
+               "https://github.com/other/repo/issues/1", "https://user@www.cpsc.gov/",
+               "https://www.saferproducts.gov/RestWebServices/Recall?x=1", None, ""]  # recall API host dropped 2026-12-25
         for u in ok:
             self.assertEqual(m.safe_url(u), u, u)
         for u in bad:
             self.assertIsNone(m.safe_url(u), u)
 
-    def test_contact_details_in_recall_text_are_redacted(self):
-        t = "Consumers will be asked to email helpdesk@arborsci.com or call 800-555-0123 or (888) 555-0199 for a refund."
-        out = m.redact_contacts(t)
-        self.assertNotIn("@", out)
-        self.assertNotIn("555", out)
-        self.assertEqual(out.count(m.CONTACT_NOTE), 3)
-        self.assertEqual(m.redact_contacts("About 9,236 units; recalled 2026-12-17"), "About 9,236 units; recalled 2026-12-17")
+    def test_old_exclusion_wording_is_shown_without_recall(self):
+        old = "相关度 C 级：……；命中排除词，关键词类命中降一级（案卷、强 CFR、清单、召回产品类型不降）（title/abstract = drinking water）。"
+        self.assertEqual(m.current_wording(old), "相关度 C 级：……；命中排除词，关键词类命中降一级（案卷、强 CFR、清单不降）（title/abstract = drinking water）。")
+        self.assertEqual(m.current_wording("没有命中任何相关度规则，只入库。"), "没有命中任何相关度规则，只入库。")
 
     def test_display_time_is_utc_plus_8(self):
         self.assertEqual(m.to_display("2026-12-25T05:35:18Z"), "2026-12-25 13:35")

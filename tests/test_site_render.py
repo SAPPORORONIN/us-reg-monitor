@@ -1,8 +1,9 @@
 """批 3a 第 3 步：渲染静态网站（monitor/site/render.py、assets/、python -m monitor site）。
 
 数据同 tests/site_fixture.py，另加两条合成的「坏」事件：标题带 <script>、链接指向非官方网站和 http。
-检查：转义；链接白名单；不出现 consumer_contact；没有外部资源（无 CDN）；内部链接都能找到文件；同一份数据两次构建逐字节相同；
-健康横条阈值等于 scope/sources.toml；默认「只看相关」、召回默认隐藏旧召回；P1 待跟进写明口径。
+检查：转义；链接白名单；没有外部资源（无 CDN）；内部链接都能找到文件；同一份数据两次构建逐字节相同；
+健康横条阈值等于 scope/sources.toml；默认「只看相关」；P1 待跟进写明口径；
+召回已于 2026-12-25 移除（JAX 定案）：没有召回页、导航里没有「召回」，data/ 里留下的召回历史和联系方式一个字也不出现。
 """
 import re
 import unittest
@@ -14,8 +15,7 @@ from monitor.site.model import build_model
 from monitor.site.render import build_site, check_site
 
 from .helpers import TempEnv
-from .site_fixture import build, load
-from monitor.util import read_jsonl
+from .site_fixture import LEGACY_RECALL_ID, build, load
 
 NOW = "2026-12-25T01:00:00Z"
 
@@ -40,7 +40,7 @@ class SiteFromFixture(unittest.TestCase):
         cls.env.__exit__(None, None, None)
 
     def test_pages_exist(self):
-        for name in ("index.html", "events.html", "calendar.html", "recalls.html", "cfr.html", "health.html", "scope.html",
+        for name in ("index.html", "events.html", "calendar.html", "cfr.html", "health.html", "scope.html",
                      "assets/site.css", "assets/site.js", "data/build.json", "data/index.json", "calendar/upcoming.ics",
                      "r/fr_2026-23435.html", ".nojekyll"):
             self.assertTrue((self.out / name).exists(), name)
@@ -52,7 +52,7 @@ class SiteFromFixture(unittest.TestCase):
     def test_text_is_escaped(self):
         self.assertFalse("<script>alert" in self.text)
         self.assertFalse("<img src=x" in self.text)
-        page = (self.out / "r" / "cpsc-recall_99999.html").read_text(encoding="utf-8")
+        page = (self.out / "r" / "fr_2099-99999.html").read_text(encoding="utf-8")
         self.assertIn("&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &quot;quoted&quot;", page)
         self.assertIn("&lt;img src=x onerror=alert(1)&gt;", page)
 
@@ -65,16 +65,20 @@ class SiteFromFixture(unittest.TestCase):
         for h in external:
             self.assertTrue(h.startswith("https://"), h)
 
-    def test_no_consumer_contact(self):
-        contacts = [r["fields"]["consumer_contact"] for p in (self.data / "records" / "cpsc_recall").glob("*.jsonl")
-                    for r in read_jsonl(p) if r["fields"].get("consumer_contact")]
-        self.assertTrue(contacts)
-        self.assertFalse("consumer_contact" in self.text)
-        # company names are in official titles; what must not appear are the contact details themselves
-        details = {m for c in contacts for m in re.findall(r"[\w.+-]+@[\w-]+\.[\w.]+|\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}", c)}
-        self.assertTrue(details)
-        for d in details:
-            self.assertFalse(d in self.text, d)
+    def test_no_recall_anywhere(self):
+        self.assertFalse((self.out / "recalls.html").exists())
+        self.assertFalse(list((self.out / "r").glob("cpsc-recall*")))
+        for word in ("召回", "consumer_contact", "synthetic contact", LEGACY_RECALL_ID, "cpsc_recall", "recall.published",
+                     "saferproducts.gov", "旧召回"):
+            self.assertFalse(word in self.text, word)
+        self.assertTrue((self.data / "records" / "cpsc_recall").exists())  # the history itself is left alone
+
+    def test_self_check_flags_a_recall_page(self):
+        (self.out / "recalls.html").write_text("x", encoding="utf-8")
+        try:
+            self.assertTrue(any("召回" in p for p in check_site(self.out)))
+        finally:
+            (self.out / "recalls.html").unlink()
 
     def test_no_external_resources(self):
         for p in self.out.rglob("*.html"):
@@ -107,19 +111,15 @@ class SiteFromFixture(unittest.TestCase):
         bar = (self.out / "index.html").read_text(encoding="utf-8")
         found = re.findall(r'class="src" data-ts="[^"]*" data-limit="([\d.]+)" data-display="[^"]*"><span class="dot"></span>([^<]+?) <', bar)
         self.assertEqual({name: float(limit) for limit, name in found},
-                         {"Federal Register": float(cfg["federal_register"]["watchdog_hours"]), "eCFR": float(cfg["ecfr"]["watchdog_hours"]),
-                          "CPSC 召回": float(cfg["cpsc_recall"]["watchdog_hours"])})
+                         {"Federal Register": float(cfg["federal_register"]["watchdog_hours"]), "eCFR": float(cfg["ecfr"]["watchdog_hours"])})
 
-    def test_defaults_relevant_only_and_hide_old_recalls(self):
+    def test_defaults_relevant_only(self):
         ev = (self.out / "events.html").read_text(encoding="utf-8")
         self.assertIn('name="rel" value="rel" checked', ev)
-        rc = (self.out / "recalls.html").read_text(encoding="utf-8")
-        self.assertIn('name="hide-old" value="1" checked', rc)
-        self.assertIn('data-old="1"', rc)   # the 1999 recall
-        self.assertIn("旧召回重新发布", rc)
+        self.assertRegex(ev, r'<tr [^>]*data-rel="0"[^>]* class="hidden">')  # the synthetic P3 event is hidden by default
 
     def test_default_view_is_pre_rendered(self):
-        """JAX 2026-12-25 08:09Z：生成页面时按默认把不相关和旧召回先藏好，脚本只管切换，本地预览和线上一致。"""
+        """JAX 2026-12-25 08:09Z：生成页面时按默认把不相关的先藏好，脚本只管切换，本地预览和线上一致。"""
         ev = (self.out / "events.html").read_text(encoding="utf-8")
         rows = re.findall(r"<tr data-sev=[^>]*>", ev)
         self.assertTrue(rows)
@@ -127,13 +127,7 @@ class SiteFromFixture(unittest.TestCase):
             self.assertEqual('class="hidden"' in tr, 'data-rel="0"' in tr, tr)
         shown = sum(1 for e in self.model["events"] if e["relevant"])
         self.assertIn(f"显示 {shown} 条（共 {len(rows)} 条）", ev)
-        rc = (self.out / "recalls.html").read_text(encoding="utf-8")
-        rrows = re.findall(r"<tr data-sev=[^>]*>", rc)
-        for tr in rrows:
-            self.assertEqual('class="hidden"' in tr, 'data-rel="0"' in tr or 'data-old="1"' in tr, tr)
-        old = [tr for tr in rrows if 'data-old="1"' in tr]
-        self.assertTrue(old and all('class="hidden"' in tr for tr in old))
-        self.assertIn("显示 ", rc)
+        self.assertLess(shown, len(rows))
 
     def test_every_event_is_on_the_events_page(self):
         ev = (self.out / "events.html").read_text(encoding="utf-8")
