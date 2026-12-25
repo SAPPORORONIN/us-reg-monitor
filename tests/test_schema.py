@@ -64,5 +64,18 @@ class Schema(unittest.TestCase):
                 self.assertEqual(check(ev), [], ev["event_id"])
 
 
+    def test_a_recall_event_is_rejected(self):
+        """召回已于 2026-12-25 移出本仓库，数据也删了（JAX 定案）：误写的召回事件要被 schema 拦下。"""
+        base = {"schema_version": "1.0", "event_id": "cpsc-recall:27147/published", "record_id": "cpsc-recall:27147",
+                "event_type": "recall.published", "severity": "P1",
+                "source": {"adapter": "cpsc_recall", "native_id": "27147", "fetched_at": "2026-12-25T00:00:00Z"},
+                "jurisdiction": "US-federal", "agency": ["CPSC"], "title": "x", "dates": {}, "cfr_refs": [], "docket_ids": [],
+                "official_urls": {}, "content_fingerprint": "sha256:x", "categories": [],
+                "relevance": {"tier": None, "rules_fired": [], "explanation": ""}, "related": [], "backfill": False,
+                "first_seen_at": "2026-12-25T00:00:00Z"}  # 合成
+        self.assertIn("record_id: 'cpsc-recall:27147' does not match pattern", check(base))
+        self.assertEqual(check(dict(base, record_id="fr:2026-23435", event_id="fr:2026-23435/published")), [])
+
+
 if __name__ == "__main__":
     unittest.main()
