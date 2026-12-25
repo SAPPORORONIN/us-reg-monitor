@@ -1,0 +1,27 @@
+name: watchdog
+# 看门狗：每天检查一次 monitor 是否还在按时运行（看 data/health/ 里的最近记录）。
+# 超过 36 小时没有任何运行、或某个来源超过 scope/sources.toml 里 watchdog_hours 没有成功，就开/评论健康 issue，
+# 并让本工作流以失败结束（GitHub 会发邮件）。和 monitor 用同样的闸门：只在 main、MONITOR_ENABLED = true 时运行。
+# 局限：如果 GitHub 因 60 天无活动把仓库所有定时工作流都停用，看门狗也一起停用。仓库外的兜底见 docs/decisions.md。
+on:
+  schedule:
+    - cron: "53 6 * * *"   # UTC 06:53（新加坡 14:53），避开 monitor 的运行时间
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main' && vars.MONITOR_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 检查最近运行记录
+        env:
+          ISSUES_ENABLED: ${{ vars.ISSUES_ENABLED }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m monitor watchdog

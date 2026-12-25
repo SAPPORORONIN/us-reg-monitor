@@ -16,6 +16,7 @@ per_page = 200
 max_pages = 10              # FR API 只能翻前 2000 条
 freshness_business_days = 3 # 全库超过 3 个工作日没有新发布 -> 告警
 sanity_days = 7             # 合理性查询：最近 7 天全库发布量必须 > 0
+watchdog_hours = 36         # 看门狗：超过 36 小时没有成功运行就告警（每天跑两次，等于连续 3 次没成功）
 schedule_note = "每天两次（UTC 00:17、12:17，新加坡 08:17、20:17）"
 
 # 查询：每条单独请求；结果合并去重。另外会对 categories.toml 里每个 CFR 部分、每个重点案卷各发一次查询。
@@ -49,6 +50,7 @@ expect = { type = "Rule", action = "Direct final rule.", start_page = 74086, end
 [ecfr]
 base_url = "https://www.ecfr.gov/api/versioner/v1"
 freshness_days = 7          # up_to_date_as_of 超过 7 天不前进 -> 告警
+watchdog_hours = 48         # 看门狗：每天跑一次，超过 48 小时没有成功运行就告警
 schedule_note = "每天一次（UTC 01:37，新加坡 09:37）"
 
 [ecfr.canary]
@@ -63,6 +65,7 @@ backfill_days = 60
 overlap_days = 7
 sanity_days = 30            # 合理性查询：最近 30 天召回数必须 > 0（2026-11-01 至 12-24 实测 74 条）
 freshness_days = 30
+watchdog_hours = 36
 schedule_note = "每天两次，和 FR 同一时间"
 
 [cpsc_recall.canary]

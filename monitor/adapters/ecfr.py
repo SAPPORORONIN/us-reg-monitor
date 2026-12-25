@@ -19,7 +19,7 @@ import re
 from ..config import Scope
 from ..events import date_entry, make_event
 from ..fr_rules import RULE_TYPES, parse_fr_citation
-from ..http import FetchError, HttpClient
+from ..http import BudgetExceeded, FetchError, HttpClient
 from ..relevance import Hit, Relevance
 from ..status import fr_status, link_dfr_actions
 from ..store import Store
@@ -145,6 +145,8 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
         result.canary = {"section": f"{can['title']} CFR {can['section']}", "ok": ok, "version_dates": dates}
         if not ok:
             result.fail(f"金丝雀小节 {can['section']} 的版本列表里找不到 {can['expect_version_date']}（来源可能改版）")
+    except BudgetExceeded:
+        raise
     except FetchError as exc:
         result.canary = {"ok": False, "error": str(exc)}
         result.fail(f"金丝雀小节取不到：{exc}")
@@ -155,6 +157,8 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
     for title, part in parts:
         try:
             data = http.get_json(f"{base}/versions/title-{title}.json", {"part": part})
+        except BudgetExceeded:
+            raise  # stop the whole source, do not record a failure for every remaining part
         except FetchError as exc:
             result.fail(f"{title} CFR {part} 版本列表取不到：{exc}")
             continue
@@ -203,6 +207,8 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
             ev = _section_event(scope, http, base, rid, key, sec, fields, res, part_key in baselined, fr_latest, result)
         except _NotYet:
             continue  # full text not available this run: keep the old snapshot so the change is seen again
+        except BudgetExceeded:
+            raise
         except Exception as exc:  # noqa: BLE001
             result.fail(f"{key} 事件生成失败（快照未写入，下次重试）：{type(exc).__name__}: {exc}")
             continue
@@ -282,6 +288,8 @@ def _section_event(scope, http, base, rid, key, sec, fields, res, part_baselined
     try:
         old_xml = http.get_text(f"{base}/full/{old_date}/title-{sec['title']}.xml", {"part": sec["part"], "section": sec["section"]})
         new_xml = http.get_text(f"{base}/full/{new_date}/title-{sec['title']}.xml", {"part": sec["part"], "section": sec["section"]})
+    except BudgetExceeded:
+        raise
     except FetchError as exc:
         result.changed_records -= 1
         result.fail(f"{key} 条文取不到（新版本未写入快照，下次重试）：{exc}")

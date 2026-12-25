@@ -7,7 +7,7 @@ import urllib.parse
 from ..config import Scope
 from ..events import change_event_id, date_entry, diff_fields, make_event
 from ..fr_rules import EVENT_LABEL_ZH, RULE_TYPES, classify, normalize_docket, parse_dfr_deadline, parse_ibr_date
-from ..http import FetchError, HttpClient
+from ..http import BudgetExceeded, FetchError, HttpClient
 from ..relevance import score_fr
 from ..status import fr_status, link_dfr_actions
 from ..store import Store
@@ -258,6 +258,8 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
         result.canary = {"document_number": can["document_number"], "ok": not bad and not miss, "mismatch": bad, "missing": miss}
         if bad or miss:
             result.fail(f"金丝雀文件 {can['document_number']} 字段不符或缺失（来源可能改版）：{bad or miss}")
+    except BudgetExceeded:
+        raise
     except FetchError as exc:
         result.canary = {"document_number": can["document_number"], "ok": False, "error": str(exc)}
         result.fail(f"金丝雀文件取不到：{exc}")

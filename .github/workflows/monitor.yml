@@ -4,6 +4,10 @@ name: monitor
 #   2) 仓库变量 MONITOR_ENABLED = true（Settings > Secrets and variables > Actions > Variables）。
 # 开 issue 还要第三道闸门：仓库变量 ISSUES_ENABLED = true；否则只生成预览，不碰 issue。
 # 本批三个来源都不需要 key；以后要 key 的来源只从 GitHub Secrets 读取。
+# 上线前：默认分支必须是 main（定时任务只在默认分支触发）；两个变量要同时设为小写 true；main 有分支保护时要给
+# github-actions[bot] 留直推通道（否则数据提交会失败，工作流以失败结束）。
+# 60 天无活动停用：GitHub 文档只写了「公开仓库 60 天没有仓库活动会自动停用定时工作流」，没有定义什么算活动，
+# 机器人（GITHUB_TOKEN）提交算不算没有官方说法——未验证，不能假设每天的数据提交能保活。兜底办法见 docs/decisions.md。
 on:
   schedule:
     - cron: "17 0,12 * * *"   # FR + 召回：UTC 00:17 / 12:17（新加坡 08:17 / 20:17）
@@ -48,7 +52,7 @@ jobs:
           SOURCES: ${{ steps.src.outputs.list }}
         run: |
           set +e
-          python -m monitor run --sources "$SOURCES"
+          python -m monitor run --sources "$SOURCES" --budget-seconds 1200   # 整轮时限 20 分钟，留时间给发布和提交
           echo "code=$?" >> "$GITHUB_OUTPUT"
       - name: 开 issue / 写预览（失败时也会处理健康 issue）
         if: always()
@@ -56,7 +60,15 @@ jobs:
           ISSUES_ENABLED: ${{ vars.ISSUES_ENABLED }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python -m monitor publish
-      - name: 提交数据（每天都有提交，也让公开仓库保持活跃，避免 60 天无活动停用定时任务）
+      - name: 保存 issue 预览（没开 ISSUES_ENABLED 时这是唯一能看到「本来会开的 issue」的地方）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: issues-preview-${{ github.run_id }}
+          path: out/issues-preview/
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: 提交数据
         if: always()
         env:
           SOURCES: ${{ steps.src.outputs.list }}
@@ -67,11 +79,16 @@ jobs:
           git add data calendar
           if git diff --cached --quiet; then echo "无数据变化"; exit 0; fi
           git commit -m "data: $SOURCES (run $RUN_ID)"
+          # 定时运行由 concurrency 串行，冲突只会来自有人同时往 main 推了 data/ 或 calendar/。
+          # 这些都是生成文件：rebase 冲突时以本次运行的版本为准（-X theirs 在 rebase 里指正在重放的本次提交）；
+          # 仍然失败就放弃这次 rebase 再试，最后一次 pull 之后还会再推一次。
           for i in 1 2 3 4; do
             git push && exit 0
-            sleep $((i * 5)); git pull --rebase
+            sleep $((i * 5))
+            git pull --rebase -X theirs || git rebase --abort || true
           done
-          exit 1
+          git push && exit 0
+          echo "数据提交失败：多次推送都被拒绝"; exit 1
       - name: 有来源不健康时让本次运行失败（GitHub 会发邮件）
         if: steps.run.outputs.code != '0'
         run: |

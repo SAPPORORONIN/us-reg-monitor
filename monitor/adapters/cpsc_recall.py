@@ -9,7 +9,7 @@ import datetime as dt
 
 from ..config import Scope
 from ..events import change_event_id, date_entry, diff_fields, make_event
-from ..http import FetchError, HttpClient
+from ..http import BudgetExceeded, FetchError, HttpClient
 from ..relevance import score_recall
 from ..store import Store
 from ..util import iso, parse_date, sha256, utcnow
@@ -140,6 +140,8 @@ def run(scope: Scope, store: Store, http: HttpClient, today: dt.date, run_id: st
         result.canary = {"recall_number": can["recall_number"], "ok": ok}
         if not ok:
             result.fail(f"金丝雀召回 {can['recall_number']} 取回结果不符（来源可能改版）")
+    except BudgetExceeded:
+        raise
     except FetchError as exc:
         result.canary = {"recall_number": can["recall_number"], "ok": False, "error": str(exc)}
         result.fail(f"金丝雀召回取不到：{exc}")

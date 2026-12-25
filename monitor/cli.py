@@ -11,6 +11,7 @@ import argparse
 import datetime as dt
 import json
 import sys
+import time
 import traceback
 from pathlib import Path
 
@@ -18,7 +19,7 @@ from . import calendar as cal_mod
 from .adapters import cpsc_recall, ecfr, federal_register
 from .adapters.base import RunResult
 from .config import ROOT, ConfigError, load_scope
-from .http import HttpClient
+from .http import BudgetExceeded, HttpClient
 from .issues import client_from_env, health_state, publish
 from .store import Store
 from .util import iso, today as today_fn, utcnow
@@ -26,9 +27,16 @@ from .util import iso, today as today_fn, utcnow
 ADAPTERS = {"fr": federal_register, "ecfr": ecfr, "recall": cpsc_recall}
 
 
+DEFAULT_BUDGET_SECONDS = 20 * 60  # the workflow job is killed at 30 min; leave time for publish and the data commit
+
+
 def run_sources(names: list[str], *, data_dir: Path, calendar_dir: Path, scope=None, http_factory=HttpClient,
-                today: dt.date | None = None) -> tuple[list[dict], list[RunResult]]:
+                today: dt.date | None = None, budget_seconds: float | None = None) -> tuple[list[dict], list[RunResult]]:
+    """Run the adapters in order under one shared time budget. When the budget runs out, the remaining requests fail
+    fast with BudgetExceeded; every source still gets a health row and the calendar is still rebuilt."""
     scope = scope or load_scope()
+    budget = DEFAULT_BUDGET_SECONDS if budget_seconds is None else budget_seconds
+    deadline = time.monotonic() + budget
     store = Store(data_dir)
     today = today or today_fn()
     run_id = iso(utcnow())
@@ -37,11 +45,16 @@ def run_sources(names: list[str], *, data_dir: Path, calendar_dir: Path, scope=N
     for name in sorted(names, key=["fr", "ecfr", "recall"].index):
         mod = ADAPTERS[name]
         http = http_factory()
+        if hasattr(http, "deadline"):
+            http.deadline = deadline
         try:
             res = mod.run(scope, store, http, today, f"{run_id}-{name}")
         except Exception as exc:  # noqa: BLE001 - any crash must still leave a health record and a non-zero exit
             res = RunResult(mod.SOURCE, f"{run_id}-{name}")
-            res.fail(f"运行异常：{type(exc).__name__}: {exc}")
+            if isinstance(exc, BudgetExceeded):
+                res.fail(f"整轮时限（{budget:.0f} 秒）已到，本来源没跑完：{exc}")
+            else:
+                res.fail(f"运行异常：{type(exc).__name__}: {exc}")
             res.warnings.append(traceback.format_exc(limit=3)[-1500:])
         rows.append(res.health_row(http))
         results.append(res)
@@ -101,11 +114,15 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--sources", default="fr,ecfr,recall")
+    r.add_argument("--budget-seconds", type=float, default=DEFAULT_BUDGET_SECONDS,
+                   help="整轮时限（秒）；到时不再发请求，照常写健康记录")
     sub.add_parser("calendar")
     p = sub.add_parser("publish")
     p.add_argument("--preview-dir", default=str(ROOT / "out" / "issues-preview"))
     p.add_argument("--max-age-minutes", type=int, default=90,
                    help="本次运行的健康记录最长多久以前写的还算数；更早就当本次运行失败")
+    w = sub.add_parser("watchdog")
+    w.add_argument("--max-hours", type=float, default=36, help="最近一次运行（任何来源）超过这么多小时就告警")
     c = sub.add_parser("check-config")
     c.add_argument("--online", action="store_true")
     args = ap.parse_args(argv)
@@ -116,7 +133,7 @@ def main(argv: list[str] | None = None) -> int:
         bad = [n for n in names if n not in ADAPTERS]
         if bad:
             ap.error(f"unknown sources {bad}")
-        rows, _ = run_sources(names, data_dir=data_dir, calendar_dir=cal_dir)
+        rows, _ = run_sources(names, data_dir=data_dir, calendar_dir=cal_dir, budget_seconds=args.budget_seconds)
         for row in rows:
             print(json.dumps({k: row[k] for k in ("source", "ok", "records_seen", "new_records", "changed_records",
                                                    "events_written", "problems")}, ensure_ascii=False))
@@ -138,6 +155,14 @@ def main(argv: list[str] | None = None) -> int:
         if not health["all_ok"]:
             print("健康检查未通过：" + json.dumps(health["problems"], ensure_ascii=False))
         return 0
+    if args.cmd == "watchdog":
+        from .watchdog import publish_watchdog, watchdog_state
+        state = watchdog_state(Store(data_dir), load_scope(), max_hours=args.max_hours)
+        client = client_from_env()
+        if client is not None:
+            print(json.dumps(publish_watchdog(client, state), ensure_ascii=False))
+        print(json.dumps(state["problems"], ensure_ascii=False) if state["problems"] else "看门狗：所有来源都在按时运行")
+        return 0 if state["all_ok"] else 1
     if args.cmd == "check-config":
         problems = check_config(args.online)
         for pr in problems:
