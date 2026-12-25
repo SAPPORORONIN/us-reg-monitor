@@ -14,10 +14,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+# 最小权限（JAX 2026-12-25 定）：默认只读；写权限（pages、id-token）只给发布那一步（deploy），构建只能读。
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -26,6 +25,8 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,7 +38,6 @@ jobs:
         run: python -m unittest tests.test_site_model tests.test_site_render -v
       - name: 构建看板并自检（链接白名单、无外部资源、内部链接、无 consumer_contact）
         run: python -m monitor site --out site --commit "$(git rev-parse HEAD)" --check
-      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
@@ -46,6 +46,9 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

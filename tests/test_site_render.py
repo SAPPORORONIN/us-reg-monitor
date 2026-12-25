@@ -118,6 +118,23 @@ class SiteFromFixture(unittest.TestCase):
         self.assertIn('data-old="1"', rc)   # the 1999 recall
         self.assertIn("旧召回重新发布", rc)
 
+    def test_default_view_is_pre_rendered(self):
+        """JAX 2026-12-25 08:09Z：生成页面时按默认把不相关和旧召回先藏好，脚本只管切换，本地预览和线上一致。"""
+        ev = (self.out / "events.html").read_text(encoding="utf-8")
+        rows = re.findall(r"<tr data-sev=[^>]*>", ev)
+        self.assertTrue(rows)
+        for tr in rows:
+            self.assertEqual('class="hidden"' in tr, 'data-rel="0"' in tr, tr)
+        shown = sum(1 for e in self.model["events"] if e["relevant"])
+        self.assertIn(f"显示 {shown} 条（共 {len(rows)} 条）", ev)
+        rc = (self.out / "recalls.html").read_text(encoding="utf-8")
+        rrows = re.findall(r"<tr data-sev=[^>]*>", rc)
+        for tr in rrows:
+            self.assertEqual('class="hidden"' in tr, 'data-rel="0"' in tr or 'data-old="1"' in tr, tr)
+        old = [tr for tr in rrows if 'data-old="1"' in tr]
+        self.assertTrue(old and all('class="hidden"' in tr for tr in old))
+        self.assertIn("显示 ", rc)
+
     def test_every_event_is_on_the_events_page(self):
         ev = (self.out / "events.html").read_text(encoding="utf-8")
         self.assertEqual(ev.count("<tr data-sev="), self.model["meta"]["event_count"])

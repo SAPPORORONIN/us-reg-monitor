@@ -129,11 +129,16 @@ def filter_bar(table: str, groups: list[tuple[str, str, list[dict]]], *, relevan
     for name, label, checked in toggles:
         parts.append(f'<label class="tog"><input type="checkbox" name="{e(name)}" value="1"{" checked" if checked else ""}> {e(label)}</label>')
     parts.append(f'<span class="count" data-count-for="{e(table)}"></span></form>')
-    parts.append('<p class="nojs">（没开 JavaScript 时显示全部条目，筛选不起作用。）</p>')
+    if relevance or toggles:
+        parts.append('<p class="nojs">（没开 JavaScript 时只显示默认视图：只看相关、隐藏旧召回；切换和筛选要开 JavaScript。）</p>')
+    else:
+        parts.append('<p class="nojs">（没开 JavaScript 时显示全部条目，筛选不起作用。）</p>')
     return "".join(parts)
 
 
-def event_row(ev: dict, repo: str, depth: int = 0) -> str:
+def event_row(ev: dict, repo: str, depth: int = 0, *, default_filter: bool = False) -> str:
+    """default_filter: the row sits in a filterable table whose default view is 只看相关; rows that view hides are
+    rendered hidden already, so the page looks the same with and without the script (JAX 2026-12-25 08:09Z)."""
     up = "../" * depth
     cite = " · ".join(x for x in [", ".join(ev["cfr"]), ", ".join(ev["dockets"]),
                                    (ev["fr_citation"] or "") + (f"–{ev['fr_pages'][1]}" if ev.get("fr_pages") and len(ev["fr_pages"]) == 2 and ev["fr_pages"][1] != ev["fr_pages"][0] else "")] if x)
@@ -149,7 +154,8 @@ def event_row(ev: dict, repo: str, depth: int = 0) -> str:
         tags.append('<span class="tag">首跑补抓</span>')
     if ev.get("recall") and ev["recall"]["old_republished"]:
         tags.append('<span class="tag warn">旧召回重新发布</span>')
-    return (f'<tr{a}><td>{e(ev["first_seen"])}</td><td>{sev_badge(ev["severity"])}</td>'
+    hide = ' class="hidden"' if default_filter and not ev["relevant"] else ""
+    return (f'<tr{a}{hide}><td>{e(ev["first_seen"])}</td><td>{sev_badge(ev["severity"])}</td>'
             f'<td>{e(ev["type_label"])}<br><span class="muted">{e(ev["status_label"])}</span></td>'
             f'<td><a href="{up}{e(ev["page"])}">{e(ev["title"])}</a> {"".join(tags)}'
             f'{cite_html}'
@@ -222,7 +228,10 @@ def page_events(model: dict) -> str:
                             ("jur", "辖区", f["jurisdiction"])],
                      toggles=[("only-issue", "只看有 issue 的", False), ("hide-backfill", "隐藏首跑补抓", False),
                               ("only-future", "只看有日期在今天以后的", False)])
-    rows = "".join(event_row(ev, model["meta"]["repo"]) for ev in model["events"])
+    rows = "".join(event_row(ev, model["meta"]["repo"], default_filter=True) for ev in model["events"])
+    shown = sum(1 for ev in model["events"] if ev["relevant"])
+    bar = bar.replace('<span class="count" data-count-for="ev"></span>',
+                      f'<span class="count" data-count-for="ev">显示 {shown} 条（共 {len(model["events"])} 条）</span>')
     body = f"""{bar}
 <p class="sort">排序：<button type="button" data-sort="ev" data-key="default">级别 + 首次发现</button>
 <button type="button" data-sort="ev" data-key="keydate">关键日期</button></p>
@@ -277,7 +286,8 @@ def page_recalls(model: dict) -> str:
         a = attrs(sev=ev["severity"], cat=ev["categories"], rel=int(ev["relevant"]), old=int(r["old_republished"]),
                   first=ev["first_seen"], keydate=r["recall_date"] or "")
         hits = "; ".join(f'{x.get("field")} = {x.get("matched")}' for x in ev["rules_fired"])
-        rows.append(f'<tr{a}><td>{e(r["recall_date"])}</td><td>{e(r["published"])}</td><td>{sev_badge(ev["severity"])}</td>'
+        hide = ' class="hidden"' if not ev["relevant"] or r["old_republished"] else ""
+        rows.append(f'<tr{a}{hide}><td>{e(r["recall_date"])}</td><td>{e(r["published"])}</td><td>{sev_badge(ev["severity"])}</td>'
                     f'<td><a href="{e(ev["page"])}">{e("; ".join(r["products"]) or ev["title"])}</a>'
                     f'{OLD_TAG if r["old_republished"] else ""}'
                     f'<br><span class="muted">危害：{e(" ".join(r["hazards"]))}</span>'
@@ -289,7 +299,10 @@ def page_recalls(model: dict) -> str:
     cat_opts = [{"value": o["value"], "label": o["label"], "count": sum(1 for ev in recs if o["value"] in ev["categories"])} for o in f["category"]]
     sev_opts = [{"value": s, "label": s, "count": sum(1 for ev in recs if ev["severity"] == s)} for s in ("P1", "P2", "P3")]
     bar = filter_bar("rc", [("cat", "品类", cat_opts), ("sev", "级别", sev_opts)],
-                     toggles=[("hide-old", "隐藏旧召回重新发布（召回日比发布日早一年以上）", True)])
+                     toggles=[("hide-old", "隐藏旧召回重新发布（召回日比 CPSC 发布日早一年以上）", True)])
+    shown = sum(1 for ev in recs if ev["relevant"] and not ev["recall"]["old_republished"])
+    bar = bar.replace('<span class="count" data-count-for="rc"></span>',
+                      f'<span class="count" data-count-for="rc">显示 {shown} 条（共 {len(recs)} 条）</span>')
     body = f"""<p class="note">只列召回和相关度依据，不做缺陷统计（统计在另一个项目的 CPSC 召回看板）。不显示企业联系方式，详情以 CPSC 原文为准。</p>
 {bar}
 <div class="tw"><table id="rc" data-filter-table><tr><th>召回日</th><th>发布日</th><th>级别</th><th>产品 · 危害 · 补救（官方原文）</th><th>数量</th><th>品类 · 依据</th><th>链接</th></tr>{"".join(rows)}</table></div>"""

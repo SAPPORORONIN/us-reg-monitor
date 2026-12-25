@@ -37,9 +37,24 @@ class Workflows(unittest.TestCase):
         self.assertRegex(on, r"workflow_run:[\s\S]*branches: \[main\]")
         self.assertRegex(on, r"push:\s*\n\s*branches: \[main\]")
         self.assertIn("workflow_dispatch:", on)
-        perms = s[s.index("\npermissions:"):s.index("\nconcurrency:")]
-        lines = sorted(x.strip() for x in perms.splitlines()[2:] if x.strip() and not x.strip().startswith("#"))
-        self.assertEqual(lines, ["contents: read", "id-token: write", "pages: write"])
+        # JAX 2026-12-25 08:09Z：写权限只给发布那一步，构建只能读
+        def perm_block(text, start):
+            lines = text[start:].splitlines()
+            i = next(n for n, line in enumerate(lines) if line.strip() == "permissions:")
+            indent = len(lines[i]) - len(lines[i].lstrip())
+            out = []
+            for line in lines[i + 1:]:
+                if not line.strip() or len(line) - len(line.lstrip()) <= indent:
+                    break
+                out.append(line.strip())
+            return sorted(x for x in out if not x.startswith("#"))
+        self.assertEqual(perm_block(s, s.index("\npermissions:")), ["contents: read"])
+        build = s.index("\n  build:")
+        deploy = s.index("\n  deploy:")
+        self.assertEqual(perm_block(s, build), ["contents: read"])
+        self.assertEqual(perm_block(s, deploy), ["id-token: write", "pages: write"])
+        self.assertEqual(s.count("pages: write"), 1)
+        self.assertEqual(s.count("id-token: write"), 1)
         self.assertNotIn("contents: write", s)
         self.assertIn("cancel-in-progress: false", s)
         self.assertGreaterEqual(s.count("if: github.ref == 'refs/heads/main'"), 2)  # build and deploy
