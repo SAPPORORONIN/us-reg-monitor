@@ -63,3 +63,32 @@ details.why summary { cursor: pointer; color: var(--muted); font-size: .85rem; }
 .summary { max-width: 60rem; }
 del { background: rgba(179, 38, 30, .15); } ins { background: rgba(27, 127, 59, .18); text-decoration: none; }
 .scope ul { margin-top: .2rem; }
+/* 101 handbook */
+nav.subnav { margin: .2rem 0 .4rem; padding: .3rem .5rem; background: var(--soft); border-radius: 6px; font-size: .9rem; }
+.step { margin-top: 0; }
+.st { display: inline-block; min-width: 1.6rem; text-align: center; border-radius: 3px; font-size: .8rem; font-weight: 600; padding: 0 .15rem; }
+.st-explicit { background: #1b7f3b; color: #fff; }
+.st-presumed { background: #cfe8d6; color: #13502a; }
+.st-catch_all { background: #dfe6f3; color: #1f3d73; }
+.st-not_applicable { color: var(--muted); }
+.st-material_trigger { background: #efe3c8; color: #5c4200; }
+.st-unverified { background: #f7d9d6; color: #8a1c14; }
+.st-missing { background: var(--bad); color: #fff; }
+.ms { white-space: nowrap; font-size: .82rem; }
+.ms-in_scope { color: var(--ok); } .ms-config_only { color: var(--p2); } .ms-no_source { color: var(--muted); }
+.fl { display: inline-block; border-radius: 3px; padding: 0 .3rem; font-size: .8rem; text-decoration: none; white-space: nowrap; }
+.fl-in_effect { background: var(--p1); color: #fff; } .fl-published { background: var(--p2); color: #fff; }
+.fl-proposed { border: 1px solid var(--p2); color: var(--p2); }
+.hbmx th, .hbmx td { text-align: center; padding: .2rem .25rem; }
+.hbmx th:first-child { text-align: left; min-width: 14rem; }
+.hbcats { display: flex; flex-wrap: wrap; gap: 1rem; }
+.hbcat { flex: 1 1 20rem; } .hbcat h3 { margin: .4rem 0 .2rem; font-size: 1rem; } .hbcat ul { margin: 0; padding-left: 1.2rem; }
+.legend { margin: .5rem 0; } .legend summary { cursor: pointer; color: var(--muted); font-size: .88rem; }
+.legend-cols { display: flex; flex-wrap: wrap; gap: 1rem 2rem; font-size: .88rem; } .legend-cols > div { flex: 1 1 18rem; }
+.legend ul { padding-left: 1rem; list-style: none; }
+table.facts th { width: 11rem; }
+.filters.cols { gap: .3rem 1rem; }
+@media (prefers-color-scheme: dark) {
+  .st-presumed { background: #2c4a36; color: #cfe8d6; } .st-catch_all { background: #2a3550; color: #dfe6f3; }
+  .st-material_trigger { background: #4a3d20; color: #efe3c8; } .st-unverified { background: #5a2420; color: #f7d9d6; }
+}

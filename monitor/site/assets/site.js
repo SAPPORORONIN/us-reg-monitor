@@ -8,6 +8,7 @@
     ages();
     document.querySelectorAll("form[data-filter-for]").forEach(setupFilters);
     document.querySelectorAll("button[data-sort]").forEach(setupSort);
+    document.querySelectorAll("form[data-cols-for]").forEach(setupCols);
   });
 
   function ago(hours) {
@@ -52,7 +53,8 @@
     return { groups: groups, rel: rel ? rel.value : "all" };
   }
 
-  var TOGGLES = { "only-issue": ["issue", "1"], "hide-backfill": ["backfill", "0"], "only-future": ["future", "1"] };
+  var TOGGLES = { "only-issue": ["issue", "1"], "hide-backfill": ["backfill", "0"], "only-future": ["future", "1"],
+                  "only-flag": ["flag", "1"] };
 
   function apply(form, table) {
     var s = selected(form), shown = 0, rows = rowsOf(table);
@@ -94,6 +96,21 @@
       box.checked = !!(want[box.name] && want[box.name].indexOf(box.value) !== -1);
       if (box.checked) { var d = box.closest("details"); if (d) d.open = true; }
     });
+  }
+
+  // 101 matrix: show or hide the columns of a category (cells carry data-col = category code)
+  function setupCols(form) {
+    var table = document.getElementById(form.getAttribute("data-cols-for"));
+    if (!table) return;
+    function apply() {
+      var off = {};
+      form.querySelectorAll("input[name=col]").forEach(function (box) { off[box.value] = !box.checked; });
+      table.querySelectorAll("[data-col]").forEach(function (cell) {
+        cell.classList.toggle("hidden", !!off[cell.getAttribute("data-col")]);
+      });
+    }
+    form.addEventListener("change", apply);
+    apply();
   }
 
   function setupSort(btn) {

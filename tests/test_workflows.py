@@ -76,7 +76,7 @@ class Workflows(unittest.TestCase):
         self.assertIn("python -m monitor check-handbook", ci)
         pages = (WF / "pages.yml").read_text(encoding="utf-8")
         self.assertIn("python -m monitor check-handbook", pages)
-        self.assertIn("tests.test_handbook_data tests.test_handbook_validate tests.test_handbook_flags", pages)
+        self.assertIn("tests.test_handbook_data tests.test_handbook_validate tests.test_handbook_flags tests.test_handbook_site", pages)
         self.assertLess(pages.index("check-handbook"), pages.index("upload-pages-artifact"))
 
 
