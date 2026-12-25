@@ -10,6 +10,8 @@ from monitor.handbook.validate import validate
 
 SCOPE = load_scope()
 BATCH_B = {"C-1610", "C-1611", "C-SLEEP", "C-1120"}
+BATCH_C = {"C-1632", "C-1633", "C-1640", "L-UPH", "C-RUG", "C-1241", "C-1236", "C-1242", "C-1243", "C-1309", "C-1310",
+           "L-SSBA", "C-1130", "C-INF", "C-1501"}
 
 
 def with_card(mutate, reg_id="C-1107"):
@@ -29,7 +31,7 @@ class RepoCards(unittest.TestCase):
         hb = load_handbook()
         crosscut = {r["id"] for r in hb.regs if r["layer"] == "crosscut"}
         state = {r for r in crosscut if r.startswith("S-")}
-        self.assertEqual(set(hb.cards), (crosscut - state) | {"L-FFA", "C-1500"} | BATCH_B)
+        self.assertEqual(set(hb.cards), (crosscut - state) | {"L-FFA", "C-1500"} | BATCH_B | BATCH_C)
 
     def test_batch_b_apparel_cards(self):
         """Batch B = the federal regulations specific to apparel: some 明/推/兜 cell in AP, outside the crosscut layer,
@@ -46,6 +48,39 @@ class RepoCards(unittest.TestCase):
                          {"material_trigger"})
         for rid in BATCH_B:
             self.assertEqual(hb.cards[rid]["batch"], "101 第二步 B 批")
+
+    def test_batch_c_home_textile_cards(self):
+        """Batch C = the federal regulations specific to home textiles: some 明/推/兜 cell in HT, outside the crosscut
+        and material layers (E-721 HT-05 and E-751 HT-06 stay with the material batch), not a state group, not already
+        filled (L-FFA, C-1500 batch A; C-1120 batch B), and not C-1303, which JAX 2026-12-25 put in the material batch
+        with fur and G-CPSC-OFR."""
+        hb = load_handbook()
+        cells = {(c["reg_id"], c["subcat_id"]): c["strength"] for c in hb.matrix}
+        applying = {r["id"] for r in hb.regs if r["layer"] == "specific" and not r["id"].startswith("S-")
+                    and any(cells[(r["id"], s["id"])] in ("explicit", "presumed", "catch_all")
+                            for s in hb.subcategories if s["category"] == "HT")}
+        self.assertEqual(applying - {"L-FFA", "C-1500", "C-1120", "C-1303"}, BATCH_C)
+        self.assertNotIn("C-1303", hb.cards)
+        for rid in BATCH_C:
+            self.assertEqual(hb.cards[rid]["batch"], "101 第二步 C 批")
+
+    def test_batch_c_faq_printouts(self):
+        """JAX's expanded-FAQ printouts (2026-12-25): the drawstring answer used by C-1120 is printed, so its source is
+        the owner's download; the Clothing FAQ printout shows only the children's-apparel answer, so C-1610 keeps the
+        reviewer's online reading for the exempt-fabric certificate answer and notes what the printout covers."""
+        hb = load_handbook()
+        s7 = next(s for s in hb.cards["C-1120"]["sources"] if s["id"] == "S7")
+        self.assertEqual(s7["channel"], "仓库主人下载件")
+        s14 = next(s for s in hb.cards["C-1610"]["sources"] if s["id"] == "S14")
+        self.assertEqual(s14["channel"], "在线读取")
+        self.assertIn("仍以复核方在线读取为据", s14["note"])
+
+    def test_batch_c_upholstery_law_located(self):
+        """The registry still says the codification of Pub. L. 116-260 §2101 is unverified; the card cites the
+        statutory note under 15 U.S.C. 1191 where the law's full text is printed (registry left unchanged)."""
+        hb = load_handbook()
+        urls = [s["url"] for s in hb.cards["L-UPH"]["sources"]]
+        self.assertIn("https://uscode.house.gov/us/usc/t15/s1191/", urls)
 
     def test_every_line_cites_a_registered_source(self):
         for rid, card in load_handbook().cards.items():

@@ -115,9 +115,15 @@ class HandbookPages(unittest.TestCase):
         self.assertIn("st-unverified", row)  # C-1120 is 待 for AP-05 (C-1610 is 明† since handbook-101-v5)
 
     def test_category_page_without_file_says_so(self):
+        ac = self.page("handbook/AC.html")
+        self.assertIn("还没有写，排在本类目的填卡批次", ac)
+        self.assertNotIn('id="quickref"', ac)
+
+    def test_home_textile_page_filled(self):
         ht = self.page("handbook/HT.html")
-        self.assertIn("还没有写，排在本类目的填卡批次", ht)
-        self.assertNotIn('id="quickref"', ht)
+        self.assertIn('id="quickref"', ht)
+        self.assertNotIn("还没有写，排在本类目的填卡批次", ht)
+        self.assertIn("床垫护垫、顶垫照床垫测", ht)
 
     def test_category_table_shows_body_state(self):
         ap = self.page("handbook/AP.html")

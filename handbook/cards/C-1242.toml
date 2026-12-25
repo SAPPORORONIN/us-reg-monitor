@@ -1,0 +1,100 @@
+# 16 CFR 1242 哺乳枕安全标准：卡片正文（101 第二步 C 批，家纺类目）。只写 101 要点，不写测试方法细节，不抄原文。
+reg_id = "C-1242"
+batch = "101 第二步 C 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：本部分是 CPSIA 第 104 条的耐用婴幼儿产品标准，由 FR 2024-24403（89 FR 85388，2024-10-25）设立，2025-04-23 生效，适用于 2025-04-23 以后制造的哺乳枕（1242.1(b)）。版本记录最近修订日期为 2025-05-05；FR API 检索 part 1242，此后没有影响本部分的文件。条文的性能、标识和警示要求由 CPSC 直接写出，只引用 ANSI Z535.4（警示格式）和 ASTM D3359（标签附着测试）。"
+sources = ["S1", "S2", "S3"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-08"]
+text = "哺乳枕：意图、宣传或设计用来在母乳喂养或奶瓶喂养时把婴儿托在照护人身边的产品，含一起出售的可拆外套、替换套；放在、环绕或穿戴在坐着或半躺的照护人身上（1242.2）。豁免：孕妇枕（供孕妇睡眠或躺卧时支撑身体的大型抱枕）、背巾（16 CFR 1228）、软体婴儿背带（16 CFR 1226）（1242.1(c)）。兼作婴儿躺靠用、符合婴儿躺垫定义的哺乳枕，还要受婴儿支撑垫标准约束（16 CFR 1243.1(c)，C-1243 卡）。"
+sources = ["S1", "S6"]
+
+[[obligations]]
+text = "一般要求（1242.3）：涂料和表面涂层符合 16 CFR 1303 含铅涂料规定；测试前后都不得有按 16 CFR 1501 判定的小部件，不得有尖点、利边；婴儿能接触的部件脱落不得造成小部件、尖点或利边；警示标签和直接印在产品上的警示要永久，非纸质标签不得脱出小部件，缝在织物上的警示标签在各使用位置四周都要贴合织物。"
+sources = ["S1"]
+
+[[obligations]]
+text = "性能要求（1242.4）：坚实度达到规定值；照护人开口不得把规定的头模卡在开口里；不得带任何婴儿束缚系统（绑带、安全带等）；织物和网布缝线、连接点不得在测试中开裂而产生小部件、尖点或利边；固定在照护人身上的绑带、扣件等不得失效或造成危险。测试方法本卡不写。"
+sources = ["S1"]
+
+[[obligations]]
+text = "警示（1242.6(d)–(f)）：产品上要有规定内容的永久警示，格式按 ANSI Z535.4（警示信号词、安全警示符号、颜色、字体等）；零售包装至少要写不要用于睡眠、不要放在婴儿床、睡篮、游戏围栏等睡眠产品里，并写明适用婴儿的体重、身高、年龄或发育阶段；产品和包装上的文字、图示不得暗示可以让婴儿独处、无大人照看。"
+sources = ["S1"]
+
+[[obligations]]
+text = "说明书（1242.7）：随产品提供至少英文的说明书，含组装、维护、清洁和使用信息，列出产品上的全部警示，另加阅读全部说明、保留说明、损坏后不要使用等警示，并写明适用婴儿的最大体重、身高、年龄或发育阶段。"
+sources = ["S1"]
+
+[[points]]
+kind = "标签"
+text = "产品和零售包装都要清楚标明制造商、经销商或销售商的名称、营业地（城市、州、邮寄地址含邮编）和电话，以及至少到年月的制造日期代码；产品上的标识要永久；透过包装能完整看到产品上的标识时包装可不重复（1242.6(a)、(b)）。法律要求的软垫标签不能用来代替这些标识（1242.6(c)）。"
+sources = ["S1"]
+
+[[points]]
+kind = "检测"
+text = "哺乳枕属儿童产品；CPSC 已公布本部分的第三方检测机构认可要求（1112.15(b)(56)），由 CPSC 认可的第三方检测机构检测后出具儿童产品证书（证书见 C-1110 卡）。"
+sources = ["S4"]
+
+[[points]]
+kind = "记录"
+text = "哺乳枕在耐用婴幼儿产品清单里（16 CFR 1130.2(a)(19)），要随附产品注册卡、在产品上永久标记制造商、型号和制造日期，并保存注册人信息（见 C-1130 卡）。"
+sources = ["S3", "S5"]
+
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1242 Safety Standard for Nursing Pillows（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1242"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1242.1–1242.4、1242.6–1242.8；测试方法 1242.5 只读了标签永久性部分。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1242"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1242"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "amendment_date 为 2025-04-23、2025-05-05。"
+
+[[sources]]
+id = "S3"
+title = "CPSC：Safety Standard for Nursing Pillows（FR 2024-24403，89 FR 85388，2024-10-25）"
+url = "https://www.federalregister.gov/d/2024-24403"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：终版规则，2025-04-23 生效；同时把本部分加入第三方检测要求清单，并把哺乳枕列为须产品注册的耐用婴幼儿产品，案卷 CPSC-2023-0037。FR API 检索 part 1242，此后没有文件。"
+
+[[sources]]
+id = "S4"
+title = "16 CFR 1112.15 第三方检测机构可申请认可的 CPSC 规则（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1112.15"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1112.15(b)(56) 列 1242。"
+
+[[sources]]
+id = "S5"
+title = "16 CFR part 1130 Requirements for Consumer Registration of Durable Infant or Toddler Products（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1130"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1130.2(a)(19)。"
+
+[[sources]]
+id = "S6"
+title = "16 CFR part 1243 Safety Standard for Infant Support Cushions（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1243"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1243.1(c)（符合婴儿躺垫定义的哺乳枕不豁免）。"

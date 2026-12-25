@@ -1,0 +1,100 @@
+# 16 CFR 1241 婴儿床床垫安全标准：卡片正文（101 第二步 C 批，家纺类目）。只写 101 要点，不写测试方法细节，不抄标准原文。
+reg_id = "C-1241"
+batch = "101 第二步 C 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：本部分是 CPSIA 第 104 条的耐用婴幼儿产品标准，2022 年设立（FR 2022-02414，87 FR 8640，2022-08-15 生效）。最近修订是 FR 2026-02855（91 FR 6510，2026-02-12 直接终版规则），引用标准更新为 ASTM F2933-25 并保留部分 CPSC 修改，2026-05-03 生效；eCFR 截至 2026-12-22 的现行条文即此版本，FR API 此后没有影响本部分的规则。"
+sources = ["S1", "S2", "S3", "S4"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-08"]
+text = "婴儿床床垫：ASTM F2933 范围内的全部婴儿床床垫，包括标准尺寸婴儿床床垫、非标准尺寸婴儿床床垫、游戏围栏和非标准尺寸婴儿床的售后替换床垫（1241.1）。符合 F2933 的婴儿床床垫不受婴儿睡眠产品标准（C-1236）约束（16 CFR 1236.2(b)(4)）。"
+sources = ["S1", "S6"]
+
+[[obligations]]
+text = "每张婴儿床床垫要符合 ASTM F2933-25 的全部适用条款，并按 1241.2(b) 的增改执行（1241.2(a)）。标准原文本卡不抄，测试方法不写。"
+sources = ["S1"]
+
+[[obligations]]
+text = "CPSC 增改要点（1241.2(b)）：标准尺寸床垫有最小宽度、长度和套上测试床单后的角落间隙限值；随非标准婴儿床供应的床垫和它的售后床垫，要与所配产品一起满足 ASTM F406 的稳定性、绳带长度、刚性侧面产品床垫、侧高等条款；售后床垫不得小于原配床垫，要平铺接触产品底座，原配有底板或说明书收纳位的，售后床垫也要有同等的。"
+sources = ["S1"]
+
+[[obligations]]
+text = "游戏围栏售后床垫（1241.2(b)(3)）：网面或布面游戏围栏的售后床垫，要与它准备替换的每个品牌型号一起满足 ASTM F406 的相关条款；兼作游戏围栏附加睡篮床垫的，还要与每个适用型号一起满足 ASTM F2194 的相关条款。"
+sources = ["S1"]
+
+[[points]]
+kind = "检测"
+text = "婴儿床床垫属儿童产品；CPSC 已公布本部分的第三方检测机构认可要求（1112.15(b)(50)），由 CPSC 认可的第三方检测机构检测后出具儿童产品证书（证书见 C-1110 卡，第三方检测见 C-1107、C-1112 卡）。婴儿床床垫同时受 1632、1633 床垫易燃性标准管（见 C-1632、C-1633 卡）。"
+sources = ["S5"]
+
+[[points]]
+kind = "记录"
+text = "婴儿床床垫在耐用婴幼儿产品清单里（16 CFR 1130.2(a)(18)），要随附产品注册卡、在产品上永久标记制造商和型号、制造日期，并保存注册人信息（见 C-1130 卡）。"
+sources = ["S7"]
+
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1241 Safety Standard for Crib Mattresses（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1241"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1241.1–1241.3（引用 ASTM F2933-25、F406-24、F2194-25）。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1241"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1241"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "最近 amendment_date 为 2026-05-03。"
+
+[[sources]]
+id = "S3"
+title = "CPSC：Safety Standard for Crib Mattresses（FR 2026-02855，91 FR 6510，2026-02-12）"
+url = "https://www.federalregister.gov/d/2026-02855"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：直接终版规则，按 CPSIA 更新程序引用 ASTM F2933-25 并保留部分修改，2026-05-03 生效（2026-03-16 前没收到重大反对意见即生效），案卷 CPSC-2020-0023。"
+
+[[sources]]
+id = "S4"
+title = "CPSC：Safety Standard for Crib Mattresses（FR 2022-02414，87 FR 8640，2022-02-15）"
+url = "https://www.federalregister.gov/d/2022-02414"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据：终版规则，2022-08-15 生效；FR API 检索 part 1241 在它之后还有 2022 年更正、2025 年两件和 2026-02855。"
+
+[[sources]]
+id = "S5"
+title = "16 CFR 1112.15 第三方检测机构可申请认可的 CPSC 规则（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1112.15"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1112.15(b)(50) 列 1241。"
+
+[[sources]]
+id = "S6"
+title = "16 CFR part 1236 Safety Standard for Infant Sleep Products（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1236"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1236.2(b)(4)（标准 1.3.2 条，符合 F2933 的婴儿床床垫不在范围）。"
+
+[[sources]]
+id = "S7"
+title = "16 CFR part 1130 Requirements for Consumer Registration of Durable Infant or Toddler Products（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1130"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1130.2(a)(18)。"

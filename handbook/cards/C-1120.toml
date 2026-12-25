@@ -63,7 +63,7 @@ sources = ["S1", "S6"]
 
 [[not_found]]
 what = "带抽绳的儿童浴袍算不算上衣外套：CPSC 抽绳 FAQ 给了 upper outerwear 的定义，但没有提浴袍；CPSC 对浴袍的明确说法本批查不到。"
-need = "CPSC 对浴袍是否属上衣外套的明确说明，或 ASTM F1816-97 原文（ASTM 版权，不入库，只按条款号写要点）。"
+need = "CPSC 对浴袍是否属上衣外套的明确说明，或抽绳 FAQ「Are belts considered drawstrings?」一问的展开答案（仓库主人 2026-12-25 的打印件里这一问仍折叠），或 ASTM F1816-97 原文（ASTM 版权，不入库，只按条款号写要点）。"
 
 
 [[sources]]
@@ -126,5 +126,5 @@ title = "CPSC：Drawstrings in Children's Upper Outerwear 常见问题（FAQ）"
 url = "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/Drawstrings-in-Childrens-Upper-Outerwear/Frequently-Asked-Questions-FAQs/"
 accessed = "2026-12-25"
 kind = "机构官网"
-channel = "在线读取"
-note = "复核方 2026-12-25 在线读取展开后的答案（本环境 cpsc.gov 返回 403）；仓库主人的打印件答案折叠，展开答案的打印件随后补。用到「What does \"upper outerwear\" include?」一问；全文没有提浴袍。页面是 CPSC 工作人员说明，证据强度为中。"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 下载的展开答案打印件已读（101 第二步 C 批核对）：「What does \"upper outerwear\" include?」一问的答案印出，与复核方 2026-12-25 在线读取的内容和卡上写法一致；其余各问在打印件里仍折叠。cpsc.gov 本环境返回 403。用到这一问；复核方在线读取的全文没有提浴袍。页面是 CPSC 工作人员说明，证据强度为中。"
