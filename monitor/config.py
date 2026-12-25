@@ -24,7 +24,7 @@ CFR_KEYS = {"title", "part", "match", "why"}
 FR_LIST_KEYS = {"id", "label", "agency", "title_regex", "event_type", "severity", "categories"}
 SOURCE_KEYS = {
     "": {"agencies", "federal_register", "ecfr", "cpsc_recall", "dashboard"},
-    "dashboard": {"build_json_url", "max_lag_hours"},
+    "dashboard": {"build_json_url", "max_lag_hours", "expect_live"},
     "federal_register": {"base_url", "backfill_days", "overlap_days", "per_page", "max_pages", "freshness_business_days",
                          "sanity_days", "watchdog_hours", "schedule_note", "queries", "canary", "horizon_conditions"},
     "federal_register.queries": {"id", "agencies", "term"},
@@ -167,6 +167,8 @@ def _check_sources(src: dict) -> None:
         h = dash.get("max_lag_hours", 24)
         if not (isinstance(h, (int, float)) and not isinstance(h, bool) and h > 0):
             raise ConfigError(f"[dashboard] max_lag_hours 必须大于 0：{h!r}")
+        if not isinstance(dash.get("expect_live", False), bool):
+            raise ConfigError(f"[dashboard] expect_live 应为 true 或 false：{dash.get('expect_live')!r}")
     rd = src["cpsc_recall"].get("retry_delays_seconds", [2, 5, 10])
     if not (isinstance(rd, list) and all(isinstance(x, int) and not isinstance(x, bool) and 0 <= x <= 60 for x in rd)):
         raise ConfigError(f"[cpsc_recall] retry_delays_seconds 应为 0–60 的整数列表：{rd!r}")

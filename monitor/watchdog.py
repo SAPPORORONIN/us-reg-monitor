@@ -68,14 +68,16 @@ def dashboard_state(store: Store, scope: Scope, http) -> dict:
 
     Reads the published data/build.json once and compares its data_as_of with the last run recorded in this
     repository (data/health/last_run.json). Behind by more than [dashboard].max_lag_hours (24) -> a problem.
-    The site answering 404 means Pages is not switched on yet: a warning only. Any other failure to read it
+    A 404 depends on [dashboard].expect_live: true (the site should be up; Pages switched off or the deployment
+    deleted) -> a problem; false (Pages not switched on yet) -> a warning only. Any other failure to read it
     (network, 5xx, not JSON, no data_as_of) is a problem."""
     cfg = scope.sources.get("dashboard") or {}
     url, max_lag = cfg.get("build_json_url"), float(cfg.get("max_lag_hours", 24))
+    expect_live = bool(cfg.get("expect_live", False))
     last_run = read_json(store.root / "health" / "last_run.json") or {}
     data_at = _ts(last_run.get("run_at"))
     st = {"checked_at": iso(utcnow()), "url": url, "max_lag_hours": max_lag, "repo_data_as_of": last_run.get("run_at"),
-          "live_data_as_of": None, "lag_hours": None, "problems": [], "warnings": []}
+          "live_data_as_of": None, "lag_hours": None, "problems": [], "warnings": [], "expect_live": expect_live}
     if not url:
         st["warnings"].append("sources.toml 没有配置 [dashboard] build_json_url，跳过看板检查")
     else:
@@ -85,7 +87,10 @@ def dashboard_state(store: Store, scope: Scope, http) -> dict:
             raise
         except FetchError as exc:
             live = None
-            if exc.status == 404:
+            if exc.status == 404 and expect_live:
+                st["problems"].append(f"线上看板不见了（{url} 返回 404）：Pages 可能被关掉或部署被删。看 Settings › Pages 是否还是 "
+                                      "GitHub Actions 方式，再到 Actions › pages 手动运行一次")
+            elif exc.status == 404:
                 st["warnings"].append(f"看板还没开（{url} 返回 404）：只记警告，不告警。开启办法见 README「静态看板」")
             else:
                 st["problems"].append(f"取不到线上看板的 build.json（{url}）：{exc}")
