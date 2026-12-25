@@ -24,6 +24,12 @@ Checks (each problem is one line, in Chinese, naming the file and the entry):
      兜 / 材 / 待 cell of the regulation covered); 「不存在」 never written (what was not found says 「查不到」 and what is
      needed); 「拟议」 only under pending / not_found (a proposal is never written as a current requirement); points or
      points_none (why there is nothing to test, certify or label)
+ 12. category page bodies (handbook/categories/<CAT>.toml, step 2): one file per category, named after it; one quick-
+     reference item for every subcategory of that category and none for another category's; every item cites sources
+     in the page's register and every registered source is cited; links https on a host in official_hosts;
+     misclassification items name existing subcategories and regulations; the same wording rules as cards (no
+     「不存在」, no 「拟议」: the page describes current law). Strengths are not written here: the page takes them
+     from the matrix
 """
 from __future__ import annotations
 
@@ -140,6 +146,8 @@ def validate(hb: Handbook | None = None, scope: Scope | None = None) -> list[str
             P += check_schema(a, defs["flag_ack"], defs, f"flag-acks.json[{i}]")
     for key, card in hb.cards.items():
         P += check_schema(card, defs["card"], defs, f"cards/{hb.card_files.get(key, key)}")
+    for key, page in hb.category_pages.items():
+        P += check_schema(page, defs["category_page"], defs, f"categories/{hb.category_page_files.get(key, key)}")
     if P:
         return P  # the rest assumes well-formed entries
 
@@ -284,6 +292,8 @@ def validate(hb: Handbook | None = None, scope: Scope | None = None) -> list[str
 
     # 11. card bodies
     P += check_cards(hb, hosts)
+    # 12. category page bodies
+    P += check_category_pages(hb, hosts)
     return P
 
 
@@ -369,6 +379,83 @@ def check_cards(hb: Handbook, hosts: list[str]) -> list[str]:
                     if word in text:
                         P.append(f"{where} {w}：出现「{word}」：拟议内容只写在 pending（拟议中、待生效）或 not_found 里，"
                                  "不写进正文当现行要求")
+    return P
+
+
+def _check_sources(where: str, sources: list[dict], items: list[tuple[str, dict]], hosts: list[str]) -> list[str]:
+    """Source ids unique, links on the whitelist, every item cites registered sources, every source cited."""
+    P: list[str] = []
+    ids = [s["id"] for s in sources]
+    for v, n in Counter(ids).items():
+        if n > 1:
+            P.append(f"{where}：来源编号 {v} 重复")
+    for src in sources:
+        if not host_allowed(src["url"], hosts):
+            P.append(f"{where} 来源 {src['id']}：链接 {src['url']} 不是 https 或主机不在 sources.toml 的 official_hosts 里")
+    cited: set[str] = set()
+    for w, it in items:
+        for sid in it["sources"]:
+            cited.add(sid)
+            if sid not in ids:
+                P.append(f"{where} {w}：引用的来源 {sid} 不在本页来源登记里")
+    for sid in ids:
+        if sid not in cited:
+            P.append(f"{where}：来源 {sid} 登记了但没有被任何一条引用")
+    return P
+
+
+def check_category_pages(hb: Handbook, hosts: list[str]) -> list[str]:
+    P: list[str] = []
+    codes = {c["code"] for c in hb.categories}
+    for key, page in hb.category_pages.items():
+        fname = hb.category_page_files.get(key, key)
+        where = f"categories/{fname}"
+        code = page["category"]
+        if "#" in key:
+            P.append(f"{where}：类目 {code} 已有另一个类目页文件")
+            continue
+        if code not in codes:
+            P.append(f"{where}：类目 {code} 不在 taxonomy.toml 里")
+            continue
+        if fname != f"{code}.toml":
+            P.append(f"{where}：文件名应为 {code}.toml")
+        items = ([(f"quickref[{i}]", it) for i, it in enumerate(page["quickref"])]
+                 + [(f"misclass[{i}]", it) for i, it in enumerate(page["misclass"])])
+        P += _check_sources(where, page["sources"], items, hosts)
+        # quick reference: exactly one item per subcategory of this category
+        own = [s["id"] for s in hb.subcategories if s["category"] == code]
+        seen: dict[str, int] = {}
+        for i, it in enumerate(page["quickref"]):
+            sid = it["subcat"]
+            if sid not in hb.sub_by_id:
+                P.append(f"{where} quickref[{i}]：子品类 {sid} 不存在")
+            elif hb.sub_by_id[sid]["category"] != code:
+                P.append(f"{where} quickref[{i}]：子品类 {sid} 不属于类目 {code}")
+            elif sid in seen:
+                P.append(f"{where} quickref[{i}]：子品类 {sid} 已在 quickref[{seen[sid]}] 里（每个子品类一条速查）")
+            seen[sid] = i
+        for sid in own:
+            if sid not in seen:
+                P.append(f"{where}：子品类 {sid} 没有速查要点")
+        for i, it in enumerate(page["misclass"]):
+            for sid in it["subcats"]:
+                if sid not in hb.sub_by_id:
+                    P.append(f"{where} misclass[{i}]：子品类 {sid} 不存在")
+            for rid in it["regs"]:
+                if rid not in hb.reg_by_id:
+                    P.append(f"{where} misclass[{i}]：法规 {rid} 不在 registry.json 里")
+        # wording
+        texts = ([(w, it["text"]) for w, it in items] + [(f"misclass[{i}].title", it["title"])
+                                                         for i, it in enumerate(page["misclass"])]
+                 + [(f"sources {s['id']}", s["title"] + " " + s.get("note", "")) for s in page["sources"]])
+        for w, text in texts:
+            for word, why in FORBIDDEN_WORDS:
+                if word in text:
+                    P.append(f"{where} {w}：出现「{word}」：{why}")
+            if not w.startswith("sources"):
+                for word in PROPOSAL_WORDS:
+                    if word in text:
+                        P.append(f"{where} {w}：出现「{word}」：类目页只写现行要求，拟议中的变化写在对应法规卡的 pending 里")
     return P
 
 

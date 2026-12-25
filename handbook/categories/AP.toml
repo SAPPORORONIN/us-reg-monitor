@@ -1,0 +1,184 @@
+# 服装类目页正文（101 第二步 B 批）：子品类速查要点和常见误分类。只写 101 要点，事实只取官方原文，每条引用本页来源登记。
+# 各子品类适用哪些法规、什么强度，页面从 matrix.csv 自动生成，这里不重复写强度。
+category = "AP"
+batch = "101 第二步 B 批"
+updated_on = "2026-12-25"
+
+[[quickref]]
+subcat = "AP-01"
+text = "联邦专属层的核心是 16 CFR 1610：3 级（快速剧烈燃烧）织物不得用于服装，外露部分按 1610 判，薄膜部分按 1611。主要供 12 岁以上使用的属一般用途产品（16 CFR 1200.2(b)），出具一般合规证书，不要求第三方检测；全部用 1610.1(d) 免检织物制成的，CPSC 按 2016 年政策不追究未出证书（FR 2016-04533）。儿童上衣外套抽绳规定只管 2T–16 码，成人码不受管。"
+sources = ["S1", "S2", "S6", "S8", "S9"]
+
+[[quickref]]
+subcat = "AP-02"
+text = "成人睡衣、家居服、浴袍不受儿童睡衣标准管（两部分只到 14 码），按 1610。毛圈布浴袍是 1610.61(b) 点名的易燃性结果容易波动的面料之一，一次检测不足以合理保证合规，要测足够样本。"
+sources = ["S1", "S3", "S4"]
+
+[[quickref]]
+subcat = "AP-03"
+text = "按 1610（含薄膜时 1611）。主要供 12 岁及以下使用的服装属儿童产品，按 CPSC 认可的第三方检测机构检测后出具儿童产品证书（1112.15(b)(20)）。2T–16 码带抽绳的上衣外套受 1120 管。主要供睡觉穿着的，归 AP-05 按睡衣标准管。"
+sources = ["S1", "S2", "S5", "S6", "S7", "S8"]
+
+[[quickref]]
+subcat = "AP-04"
+text = "非睡衣的 0–3 岁服装按 1610（含薄膜时 1611），属儿童产品。2T 及以上码的带抽绳上衣外套受 1120 管。9 个月及以下、长度合规、标月龄尺码且符合 1610、1611 的婴儿服装，可以当睡衣卖而不受睡衣阻燃标准约束（1615.1(c)）；其他供睡觉穿的 0–3 岁服装归 AP-05。"
+sources = ["S1", "S3", "S5"]
+
+[[quickref]]
+subcat = "AP-05"
+text = "0–6X 码按 1615，7–14 码按 1616，对睡衣 item 取代 1610、1611。紧身款和 9 个月及以下婴儿服装不属睡衣定义，但仍须符合 1610、1611，紧身款另须挂黄色吊牌和印「Wear Snug-fitting, Not Flame Resistant」。须按认可第三方检测机构检测出具儿童产品证书（1112.15(b)(22)、(23)）。带抽绳的浴袍是否受 1120 管待核实。"
+sources = ["S3", "S4", "S5", "S7"]
+
+[[quickref]]
+subcat = "AP-06"
+text = "联邦专属层与同年龄段的日常服装相同：1610；外层为薄膜的按 1611，涂层织物可选按 1611 检测（1610.33）。品类树单列这个子品类，是因为州 PFAS 法群（S-PFAS）对它另有规定，州层卡排在后续批次，本页不展开。"
+sources = ["S1", "S2"]
+
+[[quickref]]
+subcat = "AP-07"
+text = "内衣的外表面算外露部分，受 1610 管（1610.31(g)）。内衣不属儿童睡衣定义（1615.1(a)(1)、1616.2(a)(1)），儿童内衣不按睡衣标准，按 1610，属儿童产品的出具儿童产品证书。品类树单列是因为个别州 PFAS 法对内衣、经期产品另有规定，州层卡排在后续批次。"
+sources = ["S1", "S3", "S4", "S6"]
+
+[[misclass]]
+title = "儿童家居服、休闲套装当睡衣卖"
+text = "是否属儿童睡衣看是否「主要供睡觉或与睡觉相关活动穿着」，按产品性质和适用性、分销和宣传方式、实际多被当睡衣穿的可能性个案判断，这些因素不是定义要件，不全具备也可能被认定为睡衣（1615.64(c)、1616.65(c)）。不符合睡衣标准的服装不得当儿童睡衣宣传或销售，CPSC 建议零售商把相似品分区陈列（1615.64(d)、1616.65(d)）。"
+subcats = ["AP-03", "AP-05"]
+regs = ["C-SLEEP", "C-1610"]
+sources = ["S3", "S4"]
+
+[[misclass]]
+title = "把紧身睡衣当成不受任何易燃性要求约束"
+text = "紧身款只是不受睡衣阻燃标准约束：须满足各码尺寸上限、装饰物不超过 1/4 英寸等构造条件，仍须符合 1610 和 1611，标明尺码，挂规定格式的黄色吊牌并在尺码标下方印规定字样（1615.1(o)、1616.2(m)）。任何一项不满足，就要按睡衣标准做阻燃。"
+subcats = ["AP-05"]
+regs = ["C-SLEEP", "C-1610", "C-1611"]
+sources = ["S3", "S4"]
+
+[[misclass]]
+title = "婴儿睡衣一律按 9 个月以下豁免"
+text = "婴儿服装豁免只在 1615，条件要同时满足：9 个月及以下尺码、连体款不超过 25.75 英寸或两件套每件不超过 15.75 英寸、符合 1610 和 1611、以月龄标尺码（1615.1(c)）。12 个月码、超长或没有月龄尺码标签的睡衣不属这项豁免，要么按睡衣标准阻燃，要么符合紧身款条件。"
+subcats = ["AP-04", "AP-05"]
+regs = ["C-SLEEP"]
+sources = ["S3"]
+
+[[misclass]]
+title = "用一条年龄线判断所有儿童服装规定"
+text = "不同规定的年龄或尺码线不同：儿童产品（儿童产品证书、第三方检测）按主要供 12 岁及以下使用、四项因素个案判断（16 CFR 1200.2(a)）；儿童睡衣标准到 14 码（1616.2(a)）；抽绳规定管 2T–16 码上衣外套，帽兜和颈部抽绳禁止到 12 码（1120.3(b)）。例如 16 码外套已不在睡衣标准范围，是否属儿童产品仍按 1200 个案判断，但带腰部或下摆抽绳的仍受 1120 约束。"
+subcats = ["AP-01", "AP-03", "AP-05"]
+regs = ["C-1120", "C-SLEEP", "C-1200"]
+sources = ["S4", "S5", "S6"]
+
+[[misclass]]
+title = "抽绳规定套到所有带绳服装上，或只看吊牌尺码"
+text = "1120 只管上衣外套上用来收拢闭合、不可回缩的绳、带（1120.2(c)），裤腰抽绳等非上衣外套不在本项。尺码不只看吊牌：CPSC 可选用条文所列一种或几种方法认定等效尺码，如女童、男童 L 码等效 12 码，XL 码等效 16 码，标的尺码范围只要含一个受管尺码即整件受管，标签不写男女也不影响认定（1120.3(b)(2)）。"
+subcats = ["AP-03", "AP-04"]
+regs = ["C-1120"]
+sources = ["S5"]
+
+[[misclass]]
+title = "儿童浴袍当家居服或普通服装"
+text = "儿童睡衣定义明列浴袍（such as robes），0–14 码浴袍属睡衣，按 1615、1616（1615.1(a)、1616.2(a)）；14 码以上和成人浴袍按 1610。浴袍上的腰带或抽绳是否受上衣外套抽绳规定约束，条文没有写明，本手册记为待核实。"
+subcats = ["AP-02", "AP-05"]
+regs = ["C-SLEEP", "C-1610", "C-1120"]
+sources = ["S1", "S3", "S4", "S5"]
+
+[[misclass]]
+title = "以为里层、衬料和起绒内面不用管"
+text = "1610 只测外露部分，但起绒内面因设计可翻过来穿的（如内面起绒的运动衫）算外露部分（1610.36(e)）；前开拉链夹克外露的里料、无里布帽兜、翻边袖口也算（1610.31(g)）。夹在面料和里料之间的衬料不受 1610 管（1610.1(c)(4)）；卖作衬料用的织物，随货单据要写明这一用途，属 3 级的，经营者和服装制造商还要保存取得、去向和用途记录（1610.36(a)）。"
+subcats = ["AP-01", "AP-03", "AP-06"]
+regs = ["C-1610"]
+sources = ["S1"]
+
+[[misclass]]
+title = "薄膜雨衣、涂层服装都按 1610 测"
+text = "外露部分是薄膜（塑料、橡胶等无支撑薄膜）或含硝化纤维的织物时，按 1611 的燃烧速率判定，不按 1610 分级；涂层织物（硝化纤维涂层除外）可选按 1611 检测（1610.33）。多层材料外层薄膜容易剥离的，外层按 1611 测（1610.34(b)）。"
+subcats = ["AP-01", "AP-03", "AP-06"]
+regs = ["C-1610", "C-1611"]
+sources = ["S1", "S2"]
+
+[[misclass]]
+title = "角色服装、戏服当玩具，不按服装易燃性标准"
+text = "1610 适用于制成供消费者使用的服装和戏服（1610.1(e)），穿在身上的角色服装按服装管；玩偶服装不由人穿着，不落入 1610。角色服装在本手册放在纺织玩具的边界品（TY-06），玩具一侧的规定见纺织玩具类目页。"
+subcats = ["AP-03"]
+regs = ["C-1610"]
+sources = ["S1"]
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1610 Standard for the Flammability of Clothing Textiles（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1610"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1610.1、1610.31(g)、1610.33、1610.34、1610.36、1610.61。"
+
+[[sources]]
+id = "S2"
+title = "16 CFR part 1611 Standard for the Flammability of Vinyl Plastic Film（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1611"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1611.2、1611.31(i)、1611.33、1611.34。"
+
+[[sources]]
+id = "S3"
+title = "16 CFR part 1615 Standard for the Flammability of Children's Sleepwear: Sizes 0 Through 6X（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1615"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1615.1(a)、(c)、(o)，1615.2(c)，1615.64。"
+
+[[sources]]
+id = "S4"
+title = "16 CFR part 1616 Standard for the Flammability of Children's Sleepwear: Sizes 7 Through 14（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1616"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1616.1(e)、1616.2(a)、(m)，1616.65。"
+
+[[sources]]
+id = "S5"
+title = "16 CFR part 1120 Substantial Product Hazard List（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1120"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1120.2(c)、1120.3(b)。"
+
+[[sources]]
+id = "S6"
+title = "16 CFR part 1200 Definition of Children's Product Under the Consumer Product Safety Act（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1200"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1200.2(a)、(b)。"
+
+[[sources]]
+id = "S7"
+title = "16 CFR 1112.15 第三方检测机构可申请认可的 CPSC 规则（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1112.15"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本 part 1112：1112.15(b)(20)–(23)。"
+
+[[sources]]
+id = "S8"
+title = "15 U.S.C. 2063 Product certification and labeling（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2063/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)(1)(2)：一般合规证书和儿童产品第三方检测。"
+
+[[sources]]
+id = "S9"
+title = "CPSC：Statement of Policy on Enforcement Discretion Regarding General Conformity Certificates for Adult Wearing Apparel Exempt From Testing（FR 2016-04533，81 FR 12587，2016-03-10）"
+url = "https://www.federalregister.gov/d/2016-04533"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 下载的 FR 文本版（GPO 发布）全文已读：D 节政策声明和 E 节适用限制。"

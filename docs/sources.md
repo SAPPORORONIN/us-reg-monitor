@@ -59,6 +59,8 @@ FR 2026-23435（R1）：
 | D16 | FTC Clothes Captioning（护理标签业务指南） | https://www.ftc.gov/business-guidance/resources/clothes-captioning-complying-care-labeling-rule | 仓库主人下载件；网址经网页检索定位，ftc.gov 本环境被拦 | T-423 | 适用对象和豁免与卡一致；已写进卡 |
 | D17 | FTC Green Guides 法规库页面 | https://www.ftc.gov/legal-library/browse/rules/green-guides | 仓库主人下载件；页面版式对应法规库页，网址经网页检索定位，ftc.gov 本环境被拦，未在线打开；仓库主人 2026-12-25 确认下载件即此页 | T-260 | 页面列出的 FR 文件最新为 2012-10-11，看不出审查结论 |
 | D18 | FTC Complying with the Made in USA Standard | https://www.ftc.gov/business-guidance/resources/complying-made-usa-standard | 同上 | T-323、L-FTC5 | 「all or virtually all」的解释；纺织、羊毛、毛皮产品另有法律要求披露美国成分 |
+| D19 | FR 2016-04533 成人服装一般合规证书执法裁量政策声明（81 FR 12587，2016-03-10） | https://www.federalregister.gov/d/2016-04533 | 仓库主人下载件（101 第二步 B 批，2026-12-25） | C-1610、C-1110、服装类目页 | 2016-03-25 起不追究 1610.1(d) 免检成人服装未出一般合规证书；只管证书，可提前 90 天通知收回。2025 年证书规则序言（D1，90 FR 1826）写明这类产品不需要证书 |
+| D20 | FR 2026-19579 窗饰拉绳拟议修订（91 FR 60546，2026-09-24） | https://www.federalregister.gov/d/2026-19579 | 仓库主人下载件（101 第二步 B 批，2026-12-25） | C-1120 | 引用标准换 ANSI/WCMA A100.1-2022，扩大定制窗饰认定项，拟在终版发布 30 天后生效；不改抽绳一项；脚注 2 写明抽绳规则为 76 FR 42502，卡上原写 76 FR 37640，已改 |
 
 仍缺：FTC 纺织品和羊毛标签业务指南《Threading Your Way》及问答（L-TFPIA、T-303 的床垫护垫 pads 范围、背带是否属服装）；CPSC eFiling 文件库（PGA Message Set）；CPSC 年龄判定指南原文；FTC 美国原产宣称执法政策声明；DHS 四份 UFLPA 执法战略 PDF 正文。
 

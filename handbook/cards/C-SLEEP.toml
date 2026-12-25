@@ -1,0 +1,109 @@
+# 16 CFR 1615（0–6X）、1616（7–14）儿童睡衣易燃性标准：卡片正文（101 第二步 B 批，服装类目）。只写 101 要点，不写测试方法和抽样细节，不抄原文。
+reg_id = "C-SLEEP"
+batch = "101 第二步 B 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：eCFR 截至 2026-12-22 的现行条文收录 part 1615 和 1616；版本记录显示两部分最近修订日期均为 2016-10-02。FR API 检索两部分，2015 年以后没有影响它们的文件。"
+sources = ["S1", "S2", "S3", "S4"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AP-05"]
+text = "儿童睡衣：0 至 6X 码（1615）和 7 至 14 码（1616）的睡袍、睡衣裤及类似或相关物品（如浴袍），主要供睡觉或与睡觉相关活动穿着；尿布和内衣除外，紧身款除外，1615 另把 9 个月及以下的婴儿服装除外（1616 没有这项）。标准也管打算或宣传用于儿童睡衣的面料和相关材料（item）。14 码以上不在两部分范围内，成人睡衣按 1610（见 AP-02）。"
+sources = ["S1", "S2"]
+
+[[obligations]]
+text = "阻燃要求：试样垂直燃烧后，5 个试样平均炭化长度不超过 7.0 英寸（17.8 厘米），任一试样不得全长烧穿（10 英寸）（1615.3、1616.3）；面料、成衣原型和生产都按条文的抽样方案按生产单元检测，成衣生产单元不超过 500 打。对睡衣 item，两部分取代 1610、1611；符合 1615 的 7–14 码睡衣视为符合 1616（1615.2(c)，1616.1(c)、(e)）。"
+sources = ["S1", "S2"]
+
+[[obligations]]
+text = "紧身款豁免（1615.1(o)、1616.2(m)）：各码胸、腰、臀、上臂、大腿、腕、踝尺寸不超过条文上限，袖、腿逐渐收窄，装饰物离衣面不超过 1/4 英寸；仍须符合 1610、1611，标明尺码，挂规定格式的黄色吊牌（「For child's safety, garment should fit snugly. This garment is not flame resistant. Loose-fitting garment is more likely to catch fire.」），并在后中尺码标下方印「Wear Snug-fitting, Not Flame Resistant」。"
+sources = ["S1", "S2"]
+
+[[obligations]]
+text = "婴儿服装豁免（只在 1615.1(c)）：尺码为 9 个月及以下；连体款长度不超过 25.75 英寸（64.8 厘米），两件套每件不超过 15.75 英寸（40 厘米）；须符合 1610、1611；标签以月龄标尺码（如「0 to 3 mos.」），零售时看不到标签的要印在包装上。"
+sources = ["S1"]
+
+[[obligations]]
+text = "销售与宣传（1615.64(d)、1616.65(d)）：制造商、进口商和零售、批发商都不得把不符合睡衣标准的面料或服装当儿童睡衣宣传或销售；是否「主要供睡觉穿着」按产品性质和适用性、分销和宣传方式、实际多被当睡衣穿的可能性等因素个案判断。紧身款和婴儿服装可以当睡衣卖。CPSC 建议零售商把不合规的相似品分区陈列并用标识区分。"
+sources = ["S1", "S2"]
+
+[[points]]
+kind = "标签"
+text = "已知会降低阻燃性的洗涤剂或处理方式，须用永久标签标明防护性护理说明；首次检测在洗涤烘干一次后做的，须标明「穿前先洗」；零售包装看不到标签的，包装上也要印（1615.5、1615.31(b)，1616.6、1616.31(b)）。所需标签信息要和其他信息分开，除最终消费者外任何人不得拆除或损毁。"
+sources = ["S1", "S2"]
+
+[[points]]
+kind = "标签"
+text = "生产单元标识：首次把睡衣引入商业的制造商、进口商或转换商，须给每件产品编生产单元标识（可用 GPU、FPU 字样），成衣标识标签最小 0.5 × 0.75 英寸、在整个使用期内保持可读；包装零售看不到的，可在包装或吊牌上加款式标识，但出现不合规时须按整个款式采取纠正行动（1615.31(b)(8)，1616.31(b)）。"
+sources = ["S1", "S2"]
+
+[[points]]
+kind = "检测"
+text = "检测分面料、成衣原型和生产三类，按条文抽样方案和生产单元做，成品原样（或洗一次后）和规定次数洗涤后都测；可以按条文条件申请使用替代洗涤程序或替代设备（1615.32、1615.35、1615.36，1616 同号条款）。具体方法和抽样细节见条文，本卡不展开。"
+sources = ["S1", "S2"]
+
+[[points]]
+kind = "认证"
+text = "儿童睡衣属儿童产品，须由 CPSC 认可范围含 16 CFR 1615 或 1616 的第三方检测机构检测后出具儿童产品证书（15 U.S.C. 2063(a)(2)，16 CFR 1112.15(b)(22)、(23)）。按易燃织物法出具保证书时，依据的检测就是按标准抽样方案做的检测（1615.31(f)）。"
+sources = ["S1", "S5", "S6"]
+
+[[points]]
+kind = "记录"
+text = "首次引入商业者不论是否出保证书，都须保存书面和实物记录，建立从生产到销售的连续链条：抽样计划、生产单元、全部原型和生产检测结果、不合格品的处置、纤维成分和规格、阻燃处理剂的成分和施用方法、销售交付记录，以及面料留样、原型留样、每款一件未测成衣；保存 3 年，原型记录在依赖期间及其后 3 年保存（1615.31(e)，1616.31 对应条款）。"
+sources = ["S1", "S2"]
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1615 Standard for the Flammability of Children's Sleepwear: Sizes 0 Through 6X（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1615"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1615.1–1615.3、1615.5、1615.31、1615.32、1615.35、1615.36、1615.62–1615.64。"
+
+[[sources]]
+id = "S2"
+title = "16 CFR part 1616 Standard for the Flammability of Children's Sleepwear: Sizes 7 Through 14（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1616"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1616.1–1616.3、1616.6、1616.31、1616.61–1616.65。"
+
+[[sources]]
+id = "S3"
+title = "eCFR 版本记录：title 16 part 1615、1616"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1615"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "part=1615、part=1616 两次查询，最近 amendment_date 都是 2016-10-02。"
+
+[[sources]]
+id = "S4"
+title = "FR API：影响 16 CFR part 1615、1616 的文件列表（2015 年以后）"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=16&conditions%5Bcfr%5D%5Bpart%5D=1615&order=newest"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "part=1615、part=1616 两次查询，2015 年以后检索结果都为空。"
+
+[[sources]]
+id = "S5"
+title = "15 U.S.C. 2063 Product certification and labeling（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2063/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)(2)：儿童产品第三方检测和证书。"
+
+[[sources]]
+id = "S6"
+title = "16 CFR 1112.15 第三方检测机构可申请认可的 CPSC 规则（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1112.15"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本 part 1112：1112.15(b)(22)、(23) 列 16 CFR 1615、1616。"

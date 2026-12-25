@@ -1,0 +1,125 @@
+# 16 CFR 1611 乙烯塑料薄膜易燃性标准：卡片正文（101 第二步 B 批，服装类目）。只写 101 要点，不写测试方法细节，不抄原文。
+reg_id = "C-1611"
+batch = "101 第二步 B 批"
+updated_on = "2026-12-25"
+
+[status]
+text = "现行有效：eCFR 截至 2026-12-22 的现行条文收录本部分；版本记录显示最近修订日期为 2016-10-02。本部分是 1953 年商务部商业标准 CS 192-53 的燃烧要求经易燃织物法定为强制标准后的编纂。FR API 检索 part 1611 没有影响本部分的文件。"
+sources = ["S1", "S2", "S3"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-06", "AP-07"]
+text = "边界：只在服装含乙烯塑料薄膜时适用。条文管的是用于服装的非刚性、无支撑薄膜（透明、半透明、不透明，光面、压花、模压或经表面处理的都算，含 10 密耳以上厚度），如薄膜雨衣、薄膜外层（1611.2、1611.31(i)）。服装外露部分是薄膜或含硝化纤维的织物时按本部分判定；涂层织物可选按本部分检测（1611.33）。不含薄膜的服装不涉及本部分。"
+sources = ["S1"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AP-05"]
+text = "边界：儿童睡衣标准对睡衣 item 取代 1611（1615.2(c)、1616.1(e)），所以本格实际落在不属睡衣定义的紧身款和 9 个月及以下婴儿服装上，条文要求它们符合 1610 和 1611（1615.1(c)(3)、(o)(8)，1616.2(m)(8)），且只在含乙烯薄膜时适用。矩阵依据没写这层取代关系，已列为矩阵疑问交复核和仓库主人定，本批不改矩阵。"
+sources = ["S4", "S5"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["AC-04", "AC-05", "TY-06"]
+text = "可穿戴配饰和角色服装含乙烯薄膜时，按服装适用本部分。1611.36(b) 规定用于易燃织物法不管的帽、手套、鞋的织物，随货单据写明用途即不受易燃性要求约束，配饰是否落入要按 1610.1(c) 的例外逐款判断。"
+sources = ["S1", "S6"]
+
+[[obligations]]
+text = "燃烧速率：薄膜燃烧速率不得超过每秒 1.2 英寸，纵向、横向各 5 个试样分别求平均，任一方向平均超限即为不合格（1611.3、1611.32(b)(1)）；按易燃织物法第 4(a) 条判为危险易燃的服装或织物不得经营（1611.32(a)）。试样少于两个点燃时怎么判，条文另有规定，本卡不展开。"
+sources = ["S1"]
+
+[[obligations]]
+text = "只测外露部分（1611.34）：多层材料外层薄膜容易剥离的，外层按本部分测；外层与下层粘合的，可按 1610 或本部分测，1610 的预处理会损坏薄膜或涂层时按本部分测。一次性尿裤外层的塑料薄膜，整层厚度样品通过适用标准时豁免（1611.36(f)）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "保证书和记录：保证书不是强制的，出具的须以合理且有代表性的检测为依据，分类检测的条件见 1611.37；出具保证书并做过检测的，保存检测记录（薄膜的配方号、颜色、厚度、概述和留样、检测结果），保存 3 年，不保存视为提供虚假保证书（1611.38）。"
+sources = ["S1"]
+
+[[points]]
+kind = "检测"
+text = "检测按条文规定的设备和方法做，纵横两向分别取样；取不出规定尺寸试样的方向不测（1611.35(d)）。本卡不展开方法细节。"
+sources = ["S1"]
+
+[[points]]
+kind = "认证"
+text = "受本标准管的产品须出具合规证书（15 U.S.C. 2063(a)(1)）；儿童服装含乙烯薄膜、属儿童产品时，须由 CPSC 认可范围含 16 CFR 1611 的第三方检测机构检测后出具儿童产品证书（2063(a)(2)，16 CFR 1112.15(b)(21)）。"
+sources = ["S7", "S8"]
+
+[[points]]
+kind = "进口"
+text = "为阻燃处理而运送或进口的不合格薄膜、织物或服装，适用与 1610 相同的单据、记录和向 CBP 提交宣誓书的规定（1611.39）。"
+sources = ["S1"]
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1611 Standard for the Flammability of Vinyl Plastic Film（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1611"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：编纂注、1611.1–1611.3、1611.31–1611.39。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1611"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1611"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "最近 amendment_date 为 2016-10-02。"
+
+[[sources]]
+id = "S3"
+title = "FR API：影响 16 CFR part 1611 的文件列表（2015 年以后）"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=16&conditions%5Bcfr%5D%5Bpart%5D=1611&order=newest"
+accessed = "2026-12-25"
+kind = "FR 原文"
+channel = "在线读取"
+note = "2015 年以后检索结果为空。"
+
+[[sources]]
+id = "S4"
+title = "16 CFR part 1615 Standard for the Flammability of Children's Sleepwear: Sizes 0 Through 6X（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1615"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1615.1(c)、(o) 和 1615.2(c)。"
+
+[[sources]]
+id = "S5"
+title = "16 CFR part 1616 Standard for the Flammability of Children's Sleepwear: Sizes 7 Through 14（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1616"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1616.1(e)、1616.2(m)。"
+
+[[sources]]
+id = "S6"
+title = "16 CFR 1610.1 Purpose, scope and applicability（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1610.1"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1610.1(c) 帽、手套、鞋、衬料例外。"
+
+[[sources]]
+id = "S7"
+title = "15 U.S.C. 2063 Product certification and labeling（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2063/"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "读取 (a)(1)(2)。"
+
+[[sources]]
+id = "S8"
+title = "16 CFR 1112.15 第三方检测机构可申请认可的 CPSC 规则（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1112.15"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本 part 1112：1112.15(b)(21) 列 16 CFR 1611。"
