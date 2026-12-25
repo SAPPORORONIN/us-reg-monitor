@@ -57,7 +57,7 @@ FR 2026-23435（R1）：
 | D14 | CPSC eFiling 页面 | https://www.cpsc.gov/eFiling | 同上 | C-1110 | 入口页，没有数据要素 |
 | D15 | CPSC 实验室认可页面 | https://www.cpsc.gov/Business--Manufacturing/Testing-Certification/Lab-Accreditation | 同上 | C-1112 | 入口页，提供已接受检测机构检索；名单本身未核对 |
 | D16 | FTC Clothes Captioning（护理标签业务指南） | https://www.ftc.gov/business-guidance/resources/clothes-captioning-complying-care-labeling-rule | 仓库主人下载件；网址经网页检索定位，ftc.gov 本环境被拦 | T-423 | 适用对象和豁免与卡一致；已写进卡 |
-| D17 | FTC Green Guides 专题页 | https://www.ftc.gov/news-events/topics/truth-advertising/green-guides | 同上 | T-260 | 页面列出的 FR 文件最新为 2012-10-11，看不出审查结论 |
+| D17 | FTC Green Guides 法规库页面 | https://www.ftc.gov/legal-library/browse/rules/green-guides | 仓库主人下载件；页面版式对应法规库页，网址经网页检索定位，ftc.gov 本环境被拦，未在线打开 | T-260 | 页面列出的 FR 文件最新为 2012-10-11，看不出审查结论 |
 | D18 | FTC Complying with the Made in USA Standard | https://www.ftc.gov/business-guidance/resources/complying-made-usa-standard | 同上 | T-323、L-FTC5 | 「all or virtually all」的解释；纺织、羊毛、毛皮产品另有法律要求披露美国成分 |
 
 仍缺：FTC 纺织品和羊毛标签业务指南《Threading Your Way》及问答（L-TFPIA、T-303 的床垫护垫 pads 范围、背带是否属服装）；CPSC eFiling 文件库（PGA Message Set）；CPSC 年龄判定指南原文；FTC 美国原产宣称执法政策声明；DHS 四份 UFLPA 执法战略 PDF 正文。
