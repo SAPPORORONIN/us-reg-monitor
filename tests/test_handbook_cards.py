@@ -13,6 +13,7 @@ BATCH_B = {"C-1610", "C-1611", "C-SLEEP", "C-1120"}
 BATCH_C = {"C-1632", "C-1633", "C-1640", "L-UPH", "C-RUG", "C-1241", "C-1236", "C-1242", "C-1243", "C-1309", "C-1310",
            "L-SSBA", "C-1130", "C-INF", "C-1501"}
 BATCH_D = {"C-1226", "C-1228", "T-23"}
+BATCH_ACC = {"C-1262", "T-24", "L-NGSSA"}  # 配饰补批（JAX 2026-12-26）
 
 
 def with_card(mutate, reg_id="C-1107"):
@@ -32,7 +33,7 @@ class RepoCards(unittest.TestCase):
         hb = load_handbook()
         crosscut = {r["id"] for r in hb.regs if r["layer"] == "crosscut"}
         state = {r for r in crosscut if r.startswith("S-")}
-        self.assertEqual(set(hb.cards), (crosscut - state) | {"L-FFA", "C-1500"} | BATCH_B | BATCH_C | BATCH_D)
+        self.assertEqual(set(hb.cards), (crosscut - state) | {"L-FFA", "C-1500"} | BATCH_B | BATCH_C | BATCH_D | BATCH_ACC)
 
     def test_batch_b_apparel_cards(self):
         """Batch B = the federal regulations specific to apparel: some 明/推/兜 cell in AP, outside the crosscut layer,
@@ -80,14 +81,14 @@ class RepoCards(unittest.TestCase):
                     and any(cells[(r["id"], s)] in ("explicit", "presumed", "catch_all") for s in ac)}
 
         # 数据小批 4（v8，JAX 2026-12-25 14:42Z）：C-1262、T-24 改记专属层，登记表加国家金银印记法（L-NGSSA）；
-        # 三部的卡随配饰补批，这里还没有卡
-        followup = {"C-1262", "T-24", "L-NGSSA"}
+        # 三部的卡在配饰补批（JAX 2026-12-26）填
+        followup = BATCH_ACC
         self.assertEqual(applying("specific") - {"L-FFA", "C-1500", "C-1610", "C-1130", "C-INF", "C-1501"} - followup,
                          BATCH_D)
         self.assertEqual(applying("material") - {"C-1611"}, set())
         self.assertLessEqual(followup, applying("specific"))
         for rid in followup:
-            self.assertNotIn(rid, hb.cards)
+            self.assertEqual(hb.cards[rid]["batch"], "101 配饰补批")
         for rid in BATCH_D:
             self.assertEqual(hb.cards[rid]["batch"], "101 第二步 D 批")
 
@@ -102,7 +103,38 @@ class RepoCards(unittest.TestCase):
         self.assertIn("F2907-22", sling)
         self.assertIn("1228.2(b)(1)(ii)", sling)
         self.assertIn("以 FR 为准", sling)
-        self.assertEqual(len(hb.cards["T-23"].get("not_found", [])), 1)
+        # 配饰补批用仓库主人交来的 FR 2023-26064 全文补了审查年份，查不到项清零
+        self.assertEqual(hb.cards["T-23"].get("not_found", []), [])
+
+    def test_accessory_followup_cards(self):
+        """Accessory follow-up batch (JAX 2026-12-26): C-1262, T-24 and L-NGSSA cards from eCFR, the FR API and
+        uscode.house.gov; T-23 gets the review year from the FR 2023-26064 full text JAX supplied ("计划 2028 年启动审查")
+        and its AC-03..AC-05 cells line up with L-NGSSA (材†, handbook-101-v9)."""
+        hb = load_handbook()
+        t23 = hb.cards["T-23"]
+        self.assertIn("计划 2028 年启动审查", t23["status"]["text"])
+        s9 = next(s for s in t23["sources"] if s["id"] == "S9")
+        self.assertEqual((s9["url"], s9["channel"]), ("https://www.federalregister.gov/d/2023-26064", "仓库主人下载件"))
+        self.assertEqual([(x["strength"], x["subcats"]) for x in t23["scope"]],
+                         [("explicit", ["AC-01", "AC-02"]), ("material_trigger", ["AC-03", "AC-04", "AC-05"]),
+                          ("not_applicable", ["AC-06"])])
+        # 磁铁：50 kG²mm²、2022-10-21、儿童首饰第三方检测范围 1112.15(b)(52)；诉讼结果查不到，不写结论
+        mag = hb.cards["C-1262"]
+        text = " ".join(x["text"] for x in mag["obligations"] + mag["points"]) + mag["status"]["text"]
+        for k in ("50 kG²mm²", "2022-10-21", "1112.15(b)(52)", "2063(a)(2)"):
+            self.assertIn(k, text)
+        self.assertEqual(len(mag["not_found"]), 1)
+        self.assertIn("22-9578", mag["not_found"][0]["what"])
+        self.assertNotIn("驳回", mag["not_found"][0]["what"])
+        # 皮革：审查中（2019 征求意见，2023 审查表 Currently Under Review），bonded leather 百分比
+        lea = hb.cards["T-24"]
+        self.assertIn("2019-03970", lea["status"]["text"])
+        self.assertTrue(any("24.2(f)" in o["text"] for o in lea["obligations"]))
+        # 金银印记法：公差按法典原文
+        ng = " ".join(o["text"] for o in hb.cards["L-NGSSA"]["obligations"])
+        for k in ("千分之三", "千分之七", "925/1000", "900/1000", "千分之十", "297(a)"):
+            self.assertIn(k, ng)
+        self.assertEqual({len(hb.cards[r]["sources"]) for r in ("C-1262", "T-24", "L-NGSSA")}, {6, 7})
 
     def test_batch_c_faq_printouts(self):
         """JAX's expanded-FAQ printouts (2026-12-25): the drawstring answers used by C-1120 (upper outerwear; belts, data

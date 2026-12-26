@@ -1,0 +1,110 @@
+# 16 CFR 24 部分皮革与仿皮产品指南（Leather Guides）：卡片正文（101 配饰补批，配饰类目）。性质是 FTC 指南，不是有约束力的规则；只写 101 要点。
+reg_id = "T-24"
+batch = "101 配饰补批"
+updated_on = "2026-12-26"
+
+[status]
+text = "现行（指南）：现行文本出自 FR 96-25358（61 FR 51577，1996-10-03，1996-12-02 生效），把原手袋、箱包、鞋类指南和皮带规则合并为本指南。2008 年 FTC 完成定期审查，决定原样保留（FR E8-13656，73 FR 34626，2008-06-18）。2019 年再次启动审查、征求意见（FR 2019-03970，84 FR 8045，意见期 2019-04-22 截止）；FTC 2023-11-30 公布的十年审查表仍把本指南列为审查中。FR 上之后查不到审查结果。"
+sources = ["S1", "S2", "S3", "S4", "S5", "S6"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AC-03"]
+text = "边界：指南按名称列出各类皮革或仿皮产品（24.0(a)）：箱、行李箱、旅行包、公文包、钱夹、钱包、钥匙包、零钱包、卡包、首饰盒、相机包、女士手袋、肩包、手包，以及不作服装一部分出售的皮带和类似物品（另列鞋类，鞋类不在本手册范围）。只在产品是皮革或看起来像皮革的仿皮时适用。"
+sources = ["S1"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AC-05"]
+text = "边界：条文不分年龄，儿童的包袋、钱包、皮带只要是皮革或仿皮，同样落入 24.0(a) 所列产品。儿童帽、围巾、发饰不在 24.0(a) 所列之内。"
+sources = ["S1"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["AC-01", "AC-02", "AC-04", "AC-06"]
+text = "按矩阵，首饰（24.0(a) 列的是首饰盒，不是首饰）、成人纺织配饰和婴儿背带不在 24.0(a) 所列产品之内。"
+sources = ["S1"]
+
+[[obligations]]
+text = "法律后果从哪里来：指南是 FTC 对 FTC 法第 5 条在这些产品上如何适用的行政解释，供业界自愿遵守；与指南不符的做法，FTC 调查后有理由认为属第 5 条禁止的行为时，可以采取纠正行动（24.0(b)）。一般原则：不得在种类、等级、材料成分、厚度、表面处理、耐用性、产地、构造等任何重要方面误导（24.1）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "成分（24.2）：不加限定的「leather」或暗示皮革的词，只能用于所有主要部分都是皮革的产品。看起来像皮革的非皮革材料要标明不是皮革，如 Not leather、Imitation leather、Vinyl（(a)）；压纹、染色仿另一种皮的要写明实际皮种（(b)）；不明显的背衬要写明（(c)）；不得用兽皮形状或动物剪影的吊牌暗示是真皮（(d)）；只说某一部分的成分时要写明是哪一部分（(e)）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "再生皮（24.2(f)）：含磨碎、粉碎、撕碎、再生或粘合皮革（bonded leather）的材料不应直接称作皮革；用这些词时，要同时写出皮革纤维和非皮革物质的百分比，例如 Bonded Leather Containing 60% Leather Fibers and 40% Non-leather Substances。"
+sources = ["S1"]
+
+[[obligations]]
+text = "性能用语（24.3）：「Waterproof」「Dustproof」「Warpproof」「Scuffproof」「Scratchproof」只有在产品在预期寿命内真正做到时才能用；「Scuff Resistant」「Scratch Resistant」要有依据，且外表面确实明显耐磨、耐刮。"
+sources = ["S1"]
+
+[[points]]
+kind = "标签"
+text = "披露的形式（24.2(g)）：压印在产品上，或写在附着于产品的吊牌、标签、卡片上，并保持到消费者购买时；广告中的陈述或图片会让人误以为是某种成分时，广告里也要披露；披露要足够醒目清楚，随意查看或阅读、收听的人都能注意到，并紧挨着相关陈述。"
+sources = ["S1"]
+
+[[points]]
+kind = "声明"
+text = "以皮革为主、另有看起来像皮革的非皮革部件的产品，可以称为皮革制品，但要清楚披露非皮革部件，例如 Top Grain Cowhide With Plastic Frame Covering, Gussets and Partitions（24.2(e)）。"
+sources = ["S1"]
+
+[[not_found]]
+what = "FTC 2019 年启动的本指南审查现在进行到哪一步、会不会修改：FR 2019-03970 之后 FR 上查不到针对 part 24 的文件；FTC 审查表网页（FR 2023-26064 脚注给的网址）本环境返回 404。"
+need = "FTC 官网本指南审查的最新状态页面，或 2023-11-30 之后 FTC 更新的十年审查表（https://www.ftc.gov/ 上的审查表页面）。"
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 24 Guides for Select Leather and Imitation Leather Products（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-24"
+accessed = "2026-12-26"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：24.0–24.3；来源注 61 FR 51583，1996-10-03。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 24"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=24"
+accessed = "2026-12-26"
+kind = "条文原文"
+channel = "在线读取"
+note = "4 条版本记录，修订日期只有 2016-12-22。"
+
+[[sources]]
+id = "S3"
+title = "FTC：Guides for Select Leather and Imitation Leather Products（终版指南，FR 96-25358，61 FR 51577，1996-10-03）"
+url = "https://www.federalregister.gov/d/96-25358"
+accessed = "2026-12-26"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据、摘要和 DATES：合并原手袋、箱包、鞋类指南和皮带规则，1996-12-02 生效。"
+
+[[sources]]
+id = "S4"
+title = "FTC：Guides for Select Leather and Imitation Leather Products（确认保留，FR E8-13656，73 FR 34626，2008-06-18）"
+url = "https://www.federalregister.gov/d/E8-13656"
+accessed = "2026-12-26"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取摘要和 DATES：完成定期审查，决定原样保留，2008-06-18 起有效。"
+
+[[sources]]
+id = "S5"
+title = "FTC：Guides for Select Leather and Imitation Leather Products（定期审查征求意见，FR 2019-03970，84 FR 8045，2019-03-06）"
+url = "https://www.federalregister.gov/d/2019-03970"
+accessed = "2026-12-26"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取摘要和意见截止日：作为定期审查的一部分征求意见，2019-04-22 截止。另读影响 part 24 的文件列表，共 9 件，这件是最新的。"
+
+[[sources]]
+id = "S6"
+title = "FTC：Regulatory Review Schedule（更新后的十年审查表，FR 2023-26064，88 FR 83498–83499，2023-11-30）"
+url = "https://www.federalregister.gov/d/2023-26064"
+accessed = "2026-12-26"
+kind = "FR 原文"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 交来全文（下载件不入库）：附录审查表把 16 CFR part 24 列为 Currently Under Review。"

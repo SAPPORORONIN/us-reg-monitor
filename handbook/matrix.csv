@@ -1845,9 +1845,9 @@ T-23,HT-09,not_applicable,,
 T-23,HT-10,not_applicable,,
 T-23,AC-01,explicit,,首饰明文对象（指南）
 T-23,AC-02,explicit,,首饰明文对象（指南）
-T-23,AC-03,not_applicable,,
-T-23,AC-04,not_applicable,,
-T-23,AC-05,not_applicable,,
+T-23,AC-03,material_trigger,boundary,†含贵金属（金、银、铂族金属）、贵金属合金或其仿制品制成的部件（如皮带扣、包袋五金、发饰），或含宝石、珍珠及其仿制品、锡镴部件，并就这些部件作宣称时（23.0(a)、(c)）；指南，不约束（23.0(d)）
+T-23,AC-04,material_trigger,boundary,†含贵金属（金、银、铂族金属）、贵金属合金或其仿制品制成的部件（如皮带扣、包袋五金、发饰），或含宝石、珍珠及其仿制品、锡镴部件，并就这些部件作宣称时（23.0(a)、(c)）；指南，不约束（23.0(d)）
+T-23,AC-05,material_trigger,boundary,†含贵金属（金、银、铂族金属）、贵金属合金或其仿制品制成的部件（如皮带扣、包袋五金、发饰），或含宝石、珍珠及其仿制品、锡镴部件，并就这些部件作宣称时（23.0(a)、(c)）；指南，不约束（23.0(d)）
 T-23,AC-06,not_applicable,,
 T-23,TY-01,not_applicable,,
 T-23,TY-02,not_applicable,,

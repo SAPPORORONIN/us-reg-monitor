@@ -1,0 +1,102 @@
+# 16 CFR 1262 磁铁安全标准：卡片正文（101 配饰补批，配饰类目；本卡一并写纺织玩具 TY-05 格）。只写 101 要点，不写测试方法细节，不抄 ASTM F963 正文。
+reg_id = "C-1262"
+batch = "101 配饰补批"
+updated_on = "2026-12-26"
+
+[status]
+text = "现行有效：本部分由 FR 2022-20200（87 FR 57756–57792，2022-09-21，案卷 CPSC-2021-0037）设立，2022-10-21 生效，适用于 2022-10-21 以后制造的受管磁铁产品（1262.1(b)）。eCFR 截至 2026-12-22 的现行条文收录本部分，版本记录只有 2022-10-21 一个修订日期；FR API 检索 part 1262，2022-20200 之后没有影响本部分的文件。"
+sources = ["S1", "S2", "S3", "S4"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AC-01", "AC-02"]
+text = "边界：条文按用途点名首饰，明写含儿童首饰（1262.2(b)「jewelry (including children's jewelry)」）。只有含一个或多个松散或可分离磁铁（loose or separable magnets）的首饰才受管；磁铁固定、不可分离的首饰不在这一定义内。只卖给学校教师、研究人员、专业人员或商业、工业用户，且只供这些用途的磁铁产品不在内（1262.2(b)）。"
+sources = ["S1"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["TY-05"]
+text = "边界：受 16 CFR 1250 玩具规则管的玩具豁免（1262.1(c)），玩具里的磁铁按玩具规则（C-1250 卡排在纺织玩具批次）。成人收藏型毛绒、潮玩如果不受 1250 管，又是设计、宣传或用于娱乐、益智、减压的产品，并含松散或可分离磁铁，落入 1262.2(b)。"
+sources = ["S1"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["AC-03", "AC-04", "AC-05", "AC-06"]
+text = "按矩阵，包袋、纺织配饰、儿童配饰（非首饰）、婴儿背带不属 1262.2(b) 列的娱乐、首饰、益智、减压用途，产品上的磁扣不在这个范围。"
+sources = ["S1"]
+
+[[obligations]]
+text = "核心要求：受管产品里每一个能完全放进小部件圆筒（16 CFR 1501.4）的松散或可分离磁铁，磁通指数（flux index）必须低于 50 kG²mm²（1262.3）。达到或超过这个值、又能放进圆筒的磁铁，定义为危险磁铁（1262.2(a)）。磁通指数按 1262.4 规定的方法测（每种形状、尺寸至少取一个磁铁，按 ASTM F963-17 的相关条款），本手册不写测试方法。"
+sources = ["S1"]
+
+[[obligations]]
+text = "规则的理由（1262.5 的认定）：误吞多个强磁铁或一个强磁铁加铁磁物体，会在体内隔着肠壁互相吸引，造成穿孔、梗阻、坏死等严重伤害甚至死亡；CPSC 认定这是不合理的风险，考虑过警示、包装、自愿标准等替代办法，认为都不能充分降低风险。"
+sources = ["S1", "S3"]
+
+[[points]]
+kind = "认证"
+text = "成人首饰：本部分是 CPSA 下的消费品安全规则，制造商（贴牌的还有贴牌方）要按每件检测或合理的检测方案出具一般符合性证书，列明适用的规则（15 U.S.C. 2063(a)(1)）。"
+sources = ["S6"]
+
+[[points]]
+kind = "检测"
+text = "儿童首饰：属儿童产品安全规则，须由 CPSC 已接受、接受范围包含 16 CFR part 1262 的第三方检测机构检测（1112.15(b)(52)），据此出具儿童产品证书（15 U.S.C. 2063(a)(2)）。儿童首饰同时还有总铅含量等儿童产品要求，见 C-1500 卡和 CPSIA 卡。"
+sources = ["S5", "S6"]
+
+[[not_found]]
+what = "针对本规则的法院诉讼结果：登记表证据说明写「诉讼结果待核实」。网上二手线索指向第十巡回上诉法院案号 22-9578（2025 年判决），法院官网本环境被拦（403），没有读到判决原文，本卡不写诉讼结论。eCFR 截至 2026-12-22 仍收录本部分，FR 上查不到撤销或中止的文件。"
+need = "第十巡回上诉法院案号 22-9578 的判决原文（法院官网 https://www.ca10.uscourts.gov/ ，搜索结果列出的 https://www.ca10.uscourts.gov/sites/ca10/files/opinions/010111196725.pdf 是否为这份判决尚未核对），由仓库主人下载。"
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1262 Safety Standard for Magnets（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1262"
+accessed = "2026-12-26"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1262.1–1262.5。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1262"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1262"
+accessed = "2026-12-26"
+kind = "条文原文"
+channel = "在线读取"
+note = "6 条版本记录，修订日期只有 2022-10-21。"
+
+[[sources]]
+id = "S3"
+title = "CPSC：Safety Standard for Magnets（终版规则，FR 2022-20200，87 FR 57756，2022-09-21）"
+url = "https://www.federalregister.gov/d/2022-20200"
+accessed = "2026-12-26"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据、摘要和 DATES：2022-10-21 生效，适用于该日以后制造的受管磁铁产品；案卷 CPSC-2021-0037。FR 全文页本环境跳人机验证页，没有去做验证。"
+
+[[sources]]
+id = "S4"
+title = "FR API：影响 16 CFR part 1262 的文件列表"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=16&conditions%5Bcfr%5D%5Bpart%5D=1262&order=newest"
+accessed = "2026-12-26"
+kind = "FR 原文"
+channel = "在线读取"
+note = "共 3 件：2021-27826（拟议规则）、2022-03166（口头意见陈述通知）、2022-20200（终版），之后没有新文件。"
+
+[[sources]]
+id = "S5"
+title = "16 CFR 1112.15 第三方检测机构可申请接受的范围（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1112.15"
+accessed = "2026-12-26"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：(b)(52) 列 16 CFR part 1262 Safety Standard for Magnets。"
+
+[[sources]]
+id = "S6"
+title = "15 U.S.C. 2063 Product certification and labeling（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2063/"
+accessed = "2026-12-26"
+kind = "条文原文"
+channel = "在线读取"
+note = "(a)(1) 一般符合性证书；(a)(2) 儿童产品第三方检测和证书。"

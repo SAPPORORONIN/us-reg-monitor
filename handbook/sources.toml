@@ -5,26 +5,26 @@
 [meta]
 title = "品类 × 美国法规 101 手册"
 skeleton = "101 手册第一步体系骨架（研究线程 2026-12-25 编制，JAX 2026-12-25 批准方向、三处判断按研究方推荐定案）"
-imported_from = "共享文件夹 us-reg-monitor/handbook-101-v8/（骨架冻结版 v8：skeleton.md、registry.csv、matrix.csv、material-matrix.csv、california-list.csv）"
-imported_on = "2026-12-25"
-source_version = "handbook-101-v8"
+imported_from = "共享文件夹 us-reg-monitor/handbook-101-v9/（骨架冻结版 v9：skeleton.md、registry.csv、matrix.csv、material-matrix.csv、california-list.csv）"
+imported_on = "2026-12-26"
+source_version = "handbook-101-v9"
 state_layer_note = "州层不完整：只收已有全国影响或多州成片的法规（65 号提案、州 PFAS、填充物注册等），以「群」登记；加州单州法规单列加州清单，不进矩阵。"
-step = "第二步分批填卡：A 批已填横切层（州层群除外）和四类目共用的 L-FFA、C-1500，共 24 张卡的正文；数据小批按复核方 9 处意见改矩阵，把 HT-03 拆成床垫本体和床垫护垫、褥垫（HT-10），cbp.gov、cpsc.gov、ftc.gov 加入白名单；B 批按类目填服装：服装专属的 C-1610、C-1611、C-SLEEP、C-1120 四张卡和服装类目页（子品类速查、常见误分类）；数据小批 2 按复核方 4 处意见改 C-1610、C-1611 的矩阵格（冻结版 v5；v6 只补 C-1120 浴袍格依据），并用仓库主人下载的 cpsc.gov 页面补卡；C 批填家纺专属的 15 张卡和家纺类目页；数据小批 3 按复核方对 C 批的意见改 C-1640、C-INF 的矩阵格和 C-1120 浴袍格依据，更新登记表 L-UPH、C-1242、C-1243、C-INF（冻结版 v7）；D 批填配饰专属的 3 张卡和配饰类目页；数据小批 4 按仓库主人对 D 批疑问的定案把 C-1262、T-24 改记专属层，改 C-1501 儿童配饰格，登记表新增国家金银印记法（L-NGSSA），更新 C-1640 证据说明（冻结版 v8）；其余类目的卡片和类目页排在后续批次。"
+step = "第二步分批填卡：A 批已填横切层（州层群除外）和四类目共用的 L-FFA、C-1500，共 24 张卡的正文；数据小批按复核方 9 处意见改矩阵，把 HT-03 拆成床垫本体和床垫护垫、褥垫（HT-10），cbp.gov、cpsc.gov、ftc.gov 加入白名单；B 批按类目填服装：服装专属的 C-1610、C-1611、C-SLEEP、C-1120 四张卡和服装类目页（子品类速查、常见误分类）；数据小批 2 按复核方 4 处意见改 C-1610、C-1611 的矩阵格（冻结版 v5；v6 只补 C-1120 浴袍格依据），并用仓库主人下载的 cpsc.gov 页面补卡；C 批填家纺专属的 15 张卡和家纺类目页；数据小批 3 按复核方对 C 批的意见改 C-1640、C-INF 的矩阵格和 C-1120 浴袍格依据，更新登记表 L-UPH、C-1242、C-1243、C-INF（冻结版 v7）；D 批填配饰专属的 3 张卡和配饰类目页；数据小批 4 按仓库主人对 D 批疑问的定案把 C-1262、T-24 改记专属层，改 C-1501 儿童配饰格，登记表新增国家金银印记法（L-NGSSA），更新 C-1640 证据说明（冻结版 v8）；配饰补批填配饰专属的 C-1262 磁铁、T-24 皮革指南、国家金银印记法（L-NGSSA）3 张卡，首饰指南的成人包袋、成人纺织配饰、儿童配饰三格与金银印记法对齐改记材†（冻结版 v9）。至此服装、家纺、配饰三个类目的专属卡和类目页都已填。还没有填的排在后续批次：纺织玩具批次（纺织玩具专属卡、纺织玩具类目页，含邻苯 C-PHTH）、州层批次（8 个州层群）、材料层批次（材料层 12 部，含毛皮两部，另加 C-1303、G-CPSC-OFR）。"
 
-# 导入所用的骨架冻结版文件和 sha256（与共享文件夹 us-reg-monitor/handbook-101-v8.sha256 一致）。
+# 导入所用的骨架冻结版文件和 sha256（与共享文件夹 us-reg-monitor/handbook-101-v9.sha256 一致）。
 # 以后更新数据走同样流程：研究方出新的冻结版（v2 …）和 sha256 清单，sha256sum -c 校验通过后用
 # tools/import_handbook.py 重新导入，改这里的版本和 sha256，跑全部检查，复核后上线。
 [[source_files]]
 name = "skeleton.md"
-sha256 = "3fec02032cd2d4d681fc8500af7da9d776b2d71cb76f9e8ef67cf08996d13002"
+sha256 = "807ab6e5cd0323dd3ec8c5a52ec5bce0e3b99ef6dd3ccf33924279e8f43eb437"
 
 [[source_files]]
 name = "registry.csv"
-sha256 = "ca3ef537c5a66f44a0bc6efb0416d2864c0c67daa5655233d82f3b928e071224"
+sha256 = "1729eca9584aa800beba5a6c7e947e523d34ed914ef04ca154040aa1e62a7ff3"
 
 [[source_files]]
 name = "matrix.csv"
-sha256 = "e182e4b5eb13950a81471f32fa5521178c1dbea0d2df4c9217fc57c781124160"
+sha256 = "b487fe220b6f1b1a8b3999504bd4ff4a2b0201a5e272e79aeb8659fcacccd09b"
 
 [[source_files]]
 name = "material-matrix.csv"
