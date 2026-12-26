@@ -38,7 +38,7 @@ text = "再生皮（24.2(f)）：含磨碎、粉碎、撕碎、再生或粘合�
 sources = ["S1"]
 
 [[obligations]]
-text = "性能用语（24.3）：「Waterproof」「Dustproof」「Warpproof」「Scuffproof」「Scratchproof」只有在产品在预期寿命内真正做到时才能用；「Scuff Resistant」「Scratch Resistant」要有依据，且外表面确实明显耐磨、耐刮。"
+text = "性能用语（24.3）：「Waterproof」须在预期寿命内、正常使用时使内容物不接触水（(a)）；「Dustproof」须构造上关上后灰尘进不去（(b)）；「Warpproof」须不会翘曲（(c)）；「Scuffproof」「Scratchproof」等表示不会磨损的词，须外表面不受刮擦、磨痕或不会如所称磨损（(d)）；「Scuff Resistant」「Scratch Resistant」等须有依据，且外表面确实明显耐磨、耐刮（(e)）。"
 sources = ["S1"]
 
 [[points]]
