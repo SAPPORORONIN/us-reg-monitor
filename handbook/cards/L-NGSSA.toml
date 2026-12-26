@@ -1,0 +1,124 @@
+# 国家金银印记法（National Gold and Silver Stamping Act of 1906，15 U.S.C. 294–300）：卡片正文（101 配饰补批，配饰类目）。法律层，没有实施细则；只写 101 要点。
+reg_id = "L-NGSSA"
+batch = "101 配饰补批"
+updated_on = "2026-12-26"
+
+[status]
+text = "现行法律：1906 年 6 月 13 日法（ch. 3289，34 Stat. 260），法典注释写明 294–300 条俗称 National Gold and Silver Stamping Act of 1906。主要修订：1961 年加 297(b) 商标要求（Pub. L. 87-354），1970 年加 298(b)–(e) 民事诉讼和 299(b)、(c) 定义（Pub. L. 91-366），1976 年把金制品公差改为千分之三（Pub. L. 94-450，Gold Labeling Act of 1976）。uscode.house.gov 现行文本更新到 Pub. L. 119-162（2026-12-17）。法条没有指定主管机构，也没有实施细则；FTC 首饰指南引用本法的公差和商标要求。"
+sources = ["S1", "S2", "S3", "S4", "S5", "S6"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["AC-01", "AC-02"]
+text = "边界：本法管全部或部分由金、银或其合金制成，以及镀金、包金、镀银的物品（294、297），不分年龄，儿童首饰同样适用；义务只在物品或其吊牌、标签、包装上标了成色（金、银含量、sterling、coin 等）时才产生。经营者限金银首饰、金器、银器的制造商和批发、零售商（294）。"
+sources = ["S1", "S4"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["AC-03", "AC-04", "AC-05"]
+text = "边界：包袋、成人纺织配饰、儿童配饰本身不是金银制品，但「全部或部分由金银制成」的物品都在 294 范围内，如含金银或镀金银的皮带扣、包袋五金、发饰；只有这类部件或其吊牌、包装标了成色时适用，经营者限金银首饰、金银制品的制造商和经销商（294、297）。"
+sources = ["S1", "S4"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["AC-06"]
+text = "本法只管全部或部分由金银及其合金制成、或镀金银的物品的成色标记（294、297），婴儿背带不在内。"
+sources = ["S1", "S4"]
+
+[[obligations]]
+text = "禁止什么（294）：经营者不得进口、出口、邮寄或跨州运输 1907-06-13 以后制造、全部或部分为金银的物品，而物品本身或其吊牌、卡片、标签、盒、包装上标示的成色高于实际成色。成色按 295、296 的标准和公差判断。"
+sources = ["S1"]
+
+[[obligations]]
+text = "金（295）：实际成色比标示低不得超过千分之三，检测取不含焊料的部分；另按含焊料整件一起测，比标示低也不得超过千分之三（表壳、餐具）或千分之七（其他物品）。两种检测同时适用，不是二选一。"
+sources = ["S2"]
+
+[[obligations]]
+text = "银（296）：标「sterling」「sterling silver」的须含纯银 925/1000，标「coin」「coin silver」的须含 900/1000，允许偏差千分之四；标其他成色的，实际成色比标示低不得超过千分之四。按含焊料整件一起测，比标示低不得超过千分之十。"
+sources = ["S3"]
+
+[[obligations]]
+text = "镀件（297(a)）：贱金属上镀金、包金、镀银的物品（rolled gold plate、gold plate、gold filled、silver plate、electroplate 等），标通常表示金成色的字样时，必须同时写明是镀金、包金或电镀金；镀件一律不得印「sterling」或「coin」，单用或与其他字样连用都不行。"
+sources = ["S4"]
+
+[[points]]
+kind = "标签"
+text = "商标（297(b)）：经营者在卖给消费者的成品上打金银成色标记，或进口带这种标记的物品，跨州销售前要在物品上加自己的商标（带该商标的物品投入商业或进口后 30 天内已注册或已申请注册）或名称；商标或名称用同样方式标注，字号不小于成色标记，位置尽量靠近。由两件以上成色不同的部件组成、其中一件有成色标记的，其他部件也要标同样式样和大小的成色。"
+sources = ["S4"]
+
+[[points]]
+kind = "标签"
+text = "标在哪里都算：成色标记写在物品本身，或写在附着的吊牌、卡片、标签上，或写在盒子、包装上，都受 294–297 约束。"
+sources = ["S1", "S2", "S3", "S4"]
+
+[[points]]
+kind = "声明"
+text = "和 FTC 首饰指南的关系：首饰指南写明金、银标记受本法公差约束（23.3(d)、23.5(c)），并在注中引用本法对镀银件不得印 sterling、coin（297(a)）和商标（297）的规定。两者同时适用：本法管成色标记的公差和商标，指南管各类宣称不得误导（T-23 卡）。"
+sources = ["S7"]
+
+[[obligations]]
+text = "后果（298、300）：明知违反构成轻罪，罚金不超过 500 美元或监禁不超过 3 个月，或两者并处（298(a)）；竞争者、客户、客户的竞争者和后续买家可诉请禁令并索赔（298(b)），首饰行业协会可诉请禁令（298(c)），由联邦地区法院专属管辖（298(e)）。运入各州的物品同时受该州法律管（300）。"
+sources = ["S5", "S6"]
+
+[[sources]]
+id = "S1"
+title = "15 U.S.C. 294 Importation or transportation of falsely marked gold or silver ware prohibited（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s294/"
+accessed = "2026-12-26"
+kind = "条文原文"
+channel = "在线读取"
+note = "条文全文和法典注释：294–300 条俗称 Jewelers' Liability Act (Gold and Silver Articles)，也称 National Gold and Silver Stamping Act of 1906；1976 年修订简称 Gold Labeling Act of 1976。"
+
+[[sources]]
+id = "S2"
+title = "15 U.S.C. 295 Standard of fineness of gold articles; deviation（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s295/"
+accessed = "2026-12-26"
+kind = "条文原文"
+channel = "在线读取"
+note = "金制品千分之三的公差，含焊料整件千分之三（表壳、餐具）或千分之七（其他物品）；Pub. L. 94-450 修订。"
+
+[[sources]]
+id = "S3"
+title = "15 U.S.C. 296 Standard of fineness of silver articles; deviation（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s296/"
+accessed = "2026-12-26"
+kind = "条文原文"
+channel = "在线读取"
+note = "sterling 925/1000、coin 900/1000，偏差千分之四；含焊料整件千分之十。"
+
+[[sources]]
+id = "S4"
+title = "15 U.S.C. 297 Stamping plated articles（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s297/"
+accessed = "2026-12-26"
+kind = "条文原文"
+channel = "在线读取"
+note = "(a) 镀件标金成色须注明镀金、包金，不得印 sterling、coin；(b) 商标或名称的要求（Pub. L. 87-354 加，Pub. L. 91-366 修订）。"
+
+[[sources]]
+id = "S5"
+title = "15 U.S.C. 298 Violations of law（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s298/"
+accessed = "2026-12-26"
+kind = "条文原文"
+channel = "在线读取"
+note = "(a) 刑罚；(b) 竞争者、客户、后续买家的民事诉讼；(c) 首饰行业协会的诉讼；(d) 被告胜诉可得费用；(e) 联邦地区法院专属管辖。"
+
+[[sources]]
+id = "S6"
+title = "15 U.S.C. 300 Application of State laws（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s300/"
+accessed = "2026-12-26"
+kind = "条文原文"
+channel = "在线读取"
+note = "运入各州并留在该州使用、销售或储存的物品，受该州法律管。另读 299 定义（article of merchandise、person、jewelry trade association）。"
+
+[[sources]]
+id = "S7"
+title = "16 CFR part 23 Guides for the Jewelry, Precious Metals, and Pewter Industries（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-23"
+accessed = "2026-12-26"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：23.3(d)、23.5(c) 及其脚注，23.5 注 1、23.10 注 2 引用本法。"
