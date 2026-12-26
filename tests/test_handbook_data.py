@@ -40,7 +40,7 @@ class MatrixDataBatch(unittest.TestCase):
         self.assertEqual(len(subs), 29)
         self.assertEqual(subs["HT-03"]["name"], "床垫本体（成人）")
         self.assertEqual((subs["HT-10"]["category"], subs["HT-10"]["name"]), ("HT", "床垫护垫、褥垫（成人）"))
-        self.assertEqual(len(self.hb.matrix), 79 * 29)
+        self.assertEqual(len(self.hb.matrix), 80 * 29)  # 79 部（v3）；数据小批 4（v8）加 L-NGSSA 一行 29 格
         expect = {("T-303", "HT-10"): "explicit", ("T-303", "HT-03"): "material_trigger",
                   ("C-1632", "HT-03"): "explicit", ("C-1632", "HT-10"): "explicit",
                   ("C-1633", "HT-03"): "explicit", ("C-1633", "HT-10"): "not_applicable",
@@ -69,7 +69,7 @@ class MatrixDataBatch(unittest.TestCase):
     def test_source_version(self):
         import tomllib
         src = tomllib.loads((ROOT / "handbook" / "sources.toml").read_text(encoding="utf-8"))
-        self.assertEqual(src["meta"]["source_version"], "handbook-101-v7")
+        self.assertEqual(src["meta"]["source_version"], "handbook-101-v8")
         hosts = [h["host"] for h in src["official_hosts"]]
         for h in ("cbp.gov", "cpsc.gov", "ftc.gov"):
             self.assertIn(h, hosts)
@@ -207,9 +207,92 @@ class MatrixDataBatch3(unittest.TestCase):
 
     def test_cell_totals(self):  # 明 163→165、推 329→327、待 9→8、— 1,142→1,143
         from collections import Counter
+        # v7 的总数：去掉数据小批 4（v8）新增的 L-NGSSA 一行，C-1501 AC-05 按 v7 记「不适用」
+        got = Counter(c["strength"] for c in self.hb.matrix if c["reg_id"] != "L-NGSSA")
+        self.assertEqual(self.cell[("C-1501", "AC-05")]["strength"], "presumed")
+        got["presumed"] -= 1
+        got["not_applicable"] += 1
+        self.assertEqual(got, Counter(explicit=165, presumed=327, catch_all=145, material_trigger=503,
+                                      not_applicable=1143, unverified=8))
+
+
+class MatrixDataBatch4(unittest.TestCase):
+    """101 数据小批 4（handbook-101-v8，JAX 2026-12-25 14:42Z 定案）：配饰 D 批的 4 条疑问。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.hb = load_handbook()
+        cls.cell = {(c["reg_id"], c["subcat_id"]): c for c in cls.hb.matrix}
+        cls.reg = {r["id"]: r for r in cls.hb.regs}
+
+    def sm(self, reg, sub):
+        c = self.cell[(reg, sub)]
+        return c["strength"], "boundary" in c["markers"]
+
+    def test_magnet_and_leather_now_specific_layer(self):  # 1：层改专属，矩阵格不变，卡随配饰补批
+        self.assertEqual(self.reg["C-1262"]["layer"], "specific")
+        self.assertEqual(self.reg["T-24"]["layer"], "specific")
+        self.assertEqual(self.sm("C-1262", "AC-01"), ("explicit", True))
+        self.assertEqual(self.sm("C-1262", "AC-02"), ("explicit", True))
+        self.assertEqual(self.sm("C-1262", "TY-05"), ("material_trigger", True))
+        self.assertEqual(self.sm("T-24", "AC-03"), ("explicit", True))
+        self.assertEqual(self.sm("T-24", "AC-05"), ("explicit", True))
+        for rid in ("C-1262", "T-24"):
+            self.assertEqual(self.reg[rid]["subcat_counts"], {"applies": 2, "material_trigger": 1 if rid == "C-1262" else 0,
+                                                              "unverified": 0})
+            self.assertNotIn(rid, self.hb.cards)
+
+    def test_1501_child_accessories_presumed_boundary(self):  # 2：AC-05 — → 推†
+        self.assertEqual(self.sm("C-1501", "AC-05"), ("presumed", True))
+        note = self.cell[("C-1501", "AC-05")]["note"]
+        for k in ("1501.2(a) 末句", "1501.3(d)", "1501.3(e)", "幼儿背包", "3 岁以下"):
+            self.assertIn(k, note)
+        scope = [x for x in self.hb.cards["C-1501"]["scope"] if "AC-05" in x["subcats"]]
+        self.assertEqual([x["strength"] for x in scope], ["presumed"])
+        self.assertIn("幼儿背包", scope[0]["text"])
+
+    def test_gold_silver_stamping_act_registered(self):  # 3：国家金银印记法入登记表，推†，没有来源
+        r = self.reg["L-NGSSA"]
+        self.assertEqual((r["level"], r["layer"], r["monitor_status"]), ("法律", "specific", "no_source"))
+        self.assertEqual([(k["kind"], k["title"], k["section"]) for k in r["monitor_keys"]],
+                         [("usc", 15, str(n)) for n in range(294, 301)])
+        self.assertEqual(r["official_url"], "https://uscode.house.gov/us/usc/t15/s294/")
+        self.assertIn("297(b)", r["core_obligation"])
+        self.assertTrue(r["monitor_gap_need"])  # 进缺口表
+        self.assertEqual(self.sm("L-NGSSA", "AC-01"), ("presumed", True))
+        self.assertEqual(self.sm("L-NGSSA", "AC-02"), ("presumed", True))
+        for sub in ("AC-03", "AC-04", "AC-05"):
+            self.assertEqual(self.sm("L-NGSSA", sub), ("material_trigger", True))
+        other = {c["strength"] for (rid, sub), c in self.cell.items()
+                 if rid == "L-NGSSA" and sub not in ("AC-01", "AC-02", "AC-03", "AC-04", "AC-05")}
+        self.assertEqual(other, {"not_applicable"})
+        self.assertIn(("M-12", "L-NGSSA"), {(m["material_id"], m["reg_id"]) for m in self.hb.material_links})
+        self.assertNotIn("L-NGSSA", self.hb.cards)
+
+    def test_1640_evidence_full_read(self):  # 4：C-1640 证据说明改「已读全文」
+        self.assertIn("1640.3 已读全文", self.reg["C-1640"]["evidence"])
+        self.assertNotIn("已读开头", self.reg["C-1640"]["evidence"])
+
+    def test_phthalate_accessory_cells_untouched(self):  # 5：C-PHTH 配饰格随纺织玩具批次，本批不动
+        for sub in ("AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06"):
+            self.assertEqual(self.cell[("C-PHTH", sub)]["strength"], "not_applicable")
+
+    def test_ac_page_points_to_accessory_followup(self):
+        import tomllib
+        page = tomllib.loads((ROOT / "handbook" / "categories" / "AC.toml").read_text(encoding="utf-8"))
+        text = " ".join(x["text"] for x in page["quickref"] + page["misclass"])
+        self.assertNotIn("材料层批次", text)
+        self.assertIn("卡片随配饰补批", text)
+        self.assertIn("幼儿背包", {x["subcat"]: x["text"] for x in page["quickref"]}["AC-05"])
+
+    def test_cell_totals(self):  # 推 327→330、材 503→506、— 1,143→1,166，格数 2,291→2,320
+        from collections import Counter
+        self.assertEqual(len(self.hb.regs), 80)
+        self.assertEqual(len(self.hb.matrix), 80 * 29)
         self.assertEqual(Counter(c["strength"] for c in self.hb.matrix),
-                         Counter(explicit=165, presumed=327, catch_all=145, material_trigger=503,
-                                 not_applicable=1143, unverified=8))
+                         Counter(explicit=165, presumed=330, catch_all=145, material_trigger=506,
+                                 not_applicable=1166, unverified=8))
+        self.assertEqual(Counter(r["layer"] for r in self.hb.regs), Counter(crosscut=26, specific=41, material=13))
 
 
 class Keys(unittest.TestCase):

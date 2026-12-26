@@ -68,8 +68,9 @@ class RepoCards(unittest.TestCase):
     def test_batch_d_accessory_cards(self):
         """Batch D = the federal regulations specific to accessories, by the batch-C rule: specific layer, some 明/推/兜
         cell in AC, not a state group, not already filled (L-FFA, C-1500 batch A; C-1610 batch B; C-1130, C-INF, C-1501
-        batch C). C-1262 (magnets) and T-24 (leather guides) are 明† in AC but sit in the material layer, which JAX keeps
-        for a later batch; they are listed in decisions.md as a question, not filled."""
+        batch C). C-1262 (magnets) and T-24 (leather guides) are 明† in AC; in batch D they sat in the material layer and
+        were listed as a question. Data batch 4 (v8) moved both to the specific layer and added the National Gold and
+        Silver Stamping Act (L-NGSSA); the three cards come in the accessory follow-up batch."""
         hb = load_handbook()
         cells = {(c["reg_id"], c["subcat_id"]): c["strength"] for c in hb.matrix}
         ac = [s["id"] for s in hb.subcategories if s["category"] == "AC"]
@@ -78,10 +79,15 @@ class RepoCards(unittest.TestCase):
             return {r["id"] for r in hb.regs if r["layer"] == layer and not r["id"].startswith("S-")
                     and any(cells[(r["id"], s)] in ("explicit", "presumed", "catch_all") for s in ac)}
 
-        self.assertEqual(applying("specific") - {"L-FFA", "C-1500", "C-1610", "C-1130", "C-INF", "C-1501"}, BATCH_D)
-        self.assertEqual(applying("material") - {"C-1611"}, {"C-1262", "T-24"})
-        self.assertNotIn("C-1262", hb.cards)
-        self.assertNotIn("T-24", hb.cards)
+        # 数据小批 4（v8，JAX 2026-12-25 14:42Z）：C-1262、T-24 改记专属层，登记表加国家金银印记法（L-NGSSA）；
+        # 三部的卡随配饰补批，这里还没有卡
+        followup = {"C-1262", "T-24", "L-NGSSA"}
+        self.assertEqual(applying("specific") - {"L-FFA", "C-1500", "C-1610", "C-1130", "C-INF", "C-1501"} - followup,
+                         BATCH_D)
+        self.assertEqual(applying("material") - {"C-1611"}, set())
+        self.assertLessEqual(followup, applying("specific"))
+        for rid in followup:
+            self.assertNotIn(rid, hb.cards)
         for rid in BATCH_D:
             self.assertEqual(hb.cards[rid]["batch"], "101 第二步 D 批")
 

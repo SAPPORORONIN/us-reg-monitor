@@ -445,6 +445,73 @@
   ]
  },
  {
+  "id": "L-NGSSA",
+  "name": "国家金银印记法",
+  "citation": "15 U.S.C. 294–300（1906 年 6 月 13 日法，ch. 3289，34 Stat. 260）",
+  "agency": "法条未指定主管机构（298：刑事追诉；竞争者、客户、首饰行业协会可诉）",
+  "level": "法律",
+  "layer": "specific",
+  "monitor_key_text": "15 U.S.C. 294；295；296；297；298；299；300",
+  "monitor_keys": [
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "294"
+   },
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "295"
+   },
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "296"
+   },
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "297"
+   },
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "298"
+   },
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "299"
+   },
+   {
+    "kind": "usc",
+    "title": 15,
+    "section": "300"
+   }
+  ],
+  "monitor_status": "no_source",
+  "monitor_gap_need": "新增法典来源（uscode.house.gov 或 Congress.gov）；多数修法也会经 FR 规则体现",
+  "core_obligation": "金银首饰、金银制品的制造商和经销商进出口、邮寄或跨州运输的金银（含部分为金银、镀金银）物品，标示的成色不得高于实际：金不得低于标示千分之三以上（含焊料整件计，表壳和餐具千分之三、其他千分之七），银千分之四，sterling 须 925、coin 须 900（295、296）；镀金银物品标金成色须注明镀金、包金等，不得印 sterling、coin（297(a)）；标成色的须在标记旁加注册商标或名称（297(b)）；明知违反为轻罪（298）。",
+  "official_url": "https://uscode.house.gov/us/usc/t15/s294/",
+  "other_official_urls": [
+   "https://uscode.house.gov/us/usc/t15/s297/",
+   "https://uscode.house.gov/us/usc/t15/s295/",
+   "https://uscode.house.gov/us/usc/t15/s296/",
+   "https://uscode.house.gov/us/usc/t15/s298/"
+  ],
+  "evidence": "已读原文：uscode.house.gov 15 U.S.C. 294–300（2026-12-25 在线读取；294 条法典注释写明 294–300 条俗称 National Gold and Silver Stamping Act of 1906）；首饰指南 23.3(d)、23.5(c) 和 23.5、23.10 的注引用本法（eCFR 2026-12-22 版）",
+  "deep_handbook": "",
+  "state_members": "",
+  "subcat_counts": {
+   "applies": 2,
+   "material_trigger": 3,
+   "unverified": 0
+  },
+  "category_tags": [
+   "accessories"
+  ]
+ },
+ {
   "id": "L-FTC5",
   "name": "联邦贸易委员会法第 5 条与美国制造条款",
   "citation": "15 U.S.C. 45、45a",
@@ -1422,7 +1489,7 @@
   "citation": "16 CFR 1262",
   "agency": "CPSC",
   "level": "法规",
-  "layer": "material",
+  "layer": "specific",
   "monitor_key_text": "16 CFR 1262",
   "monitor_keys": [
    {
@@ -1686,7 +1753,7 @@
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
-   "applies": 4,
+   "applies": 5,
    "material_trigger": 0,
    "unverified": 0
   },
@@ -1986,7 +2053,7 @@
   "core_obligation": "室内软垫座椅家具须满足 TB 117-2013 阴燃要求并加永久合规标签；床品另有定义。",
   "official_url": "https://www.ecfr.gov/current/title-16/part-1640",
   "other_official_urls": [],
-  "evidence": "F-33 已读原文；1640.3 定义已读开头",
+  "evidence": "F-33 已读原文；1640.3 已读全文",
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
@@ -2281,7 +2348,7 @@
   "citation": "16 CFR 24",
   "agency": "FTC",
   "level": "指南",
-  "layer": "material",
+  "layer": "specific",
   "monitor_key_text": "16 CFR 24",
   "monitor_keys": [
    {

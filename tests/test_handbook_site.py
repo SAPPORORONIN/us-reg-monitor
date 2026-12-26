@@ -154,7 +154,7 @@ class HandbookPages(unittest.TestCase):
     def test_crosscut_and_regs_show_body_state(self):
         self.assertIn("正文已填 22 / 26 部", self.page("handbook/crosscut.html"))
         self.assertIn("<th>正文</th>", self.page("handbook/regs.html"))
-        self.assertIn("张法规卡已填正文（共 79 张）", self.page("handbook/index.html"))
+        self.assertIn("张法规卡已填正文（共 80 张）", self.page("handbook/index.html"))
 
     def test_flag_lands_on_card_and_record_page(self):
         card = self.page("handbook/reg/C-1263.html")
