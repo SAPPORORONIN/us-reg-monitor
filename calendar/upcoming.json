@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T18:44:04Z",
+  "generated_at": "2026-12-26T05:54:09Z",
   "past_deadline_unconfirmed": [
     {
       "agency": [
@@ -17,7 +17,7 @@
       "effective": "2026-12-29",
       "kind": "dfr_withdrawal_deadline",
       "kind_zh": "DFR 撤回截止（重大反对意见截止）",
-      "last_checked": "2026-12-25T18:44:04Z",
+      "last_checked": "2026-12-26T05:54:09Z",
       "record_id": "fr:2026-22213",
       "severity": "P2",
       "status": "dfr_deadline_passed_no_withdrawal_seen",
@@ -44,7 +44,7 @@
       "effective": "2027-02-13",
       "kind": "dfr_withdrawal_deadline",
       "kind_zh": "DFR 撤回截止（重大反对意见截止）",
-      "last_checked": "2026-12-25T18:44:04Z",
+      "last_checked": "2026-12-26T05:54:09Z",
       "record_id": "fr:2026-23435",
       "severity": "P1",
       "status": "dfr_deadline_passed_no_withdrawal_seen",
@@ -53,7 +53,7 @@
       "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23435/safety-standard-for-button-cell-or-coin-batteries-and-consumer-products-containing-such-batteries"
     }
   ],
-  "today": "2026-12-25",
+  "today": "2026-12-26",
   "upcoming": [
     {
       "agency": [
@@ -64,7 +64,7 @@
         "16 CFR 1218"
       ],
       "date": "2026-12-28",
-      "days_until": 3,
+      "days_until": 2,
       "docket_ids": [
         "CPSC-2010-0028"
       ],
@@ -88,7 +88,7 @@
         "16 CFR 1211"
       ],
       "date": "2026-12-29",
-      "days_until": 4,
+      "days_until": 3,
       "docket_ids": [
         "CPSC-2015-0025"
       ],
@@ -113,7 +113,7 @@
         "16 CFR 1221"
       ],
       "date": "2026-12-29",
-      "days_until": 4,
+      "days_until": 3,
       "docket_ids": [
         "CPSC-2024-0034"
       ],
@@ -140,7 +140,7 @@
         "16 CFR 1263"
       ],
       "date": "2027-02-13",
-      "days_until": 50,
+      "days_until": 49,
       "docket_ids": [
         "CPSC-2023-0004"
       ],
@@ -156,5 +156,5 @@
       "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23435/safety-standard-for-button-cell-or-coin-batteries-and-consumer-products-containing-such-batteries"
     }
   ],
-  "window_end": "2027-03-25"
+  "window_end": "2027-03-26"
 }

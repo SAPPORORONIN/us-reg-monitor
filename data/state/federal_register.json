@@ -1,5 +1,5 @@
 {
-  "cursor_date": "2026-12-25",
+  "cursor_date": "2026-12-26",
   "horizon_done": {
     "cbp_forced_labor|comment_date|sha256:a0f9c": "2026-12-25",
     "cbp_forced_labor|effective_date|sha256:a0f9c": "2026-12-25",
@@ -99,5 +99,5 @@
     "ftc_all|effective_date|sha256:87e9d": "2026-12-25"
   },
   "last_since": "2026-12-22",
-  "last_success_at": "2026-12-25T18:44:04Z"
+  "last_success_at": "2026-12-26T05:54:09Z"
 }
