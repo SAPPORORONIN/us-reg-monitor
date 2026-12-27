@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "run_at": "2026-12-27T05:45:19Z",
-  "run_id": "2026-12-27T05:44:45Z",
+  "run_at": "2026-12-27T07:43:52Z",
+  "run_id": "2026-12-27T07:43:33Z",
   "sources": [
-    "federal_register"
+    "ecfr"
   ]
 }
