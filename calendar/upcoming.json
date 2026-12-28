@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T08:46:29Z",
+  "generated_at": "2026-12-28T22:28:27Z",
   "past_deadline_unconfirmed": [
     {
       "agency": [
@@ -17,7 +17,7 @@
       "effective": "2026-12-29",
       "kind": "dfr_withdrawal_deadline",
       "kind_zh": "DFR 撤回截止（重大反对意见截止）",
-      "last_checked": "2026-12-28T06:32:32Z",
+      "last_checked": "2026-12-28T22:28:27Z",
       "record_id": "fr:2026-22213",
       "severity": "P2",
       "status": "dfr_deadline_passed_no_withdrawal_seen",
@@ -44,7 +44,7 @@
       "effective": "2027-02-13",
       "kind": "dfr_withdrawal_deadline",
       "kind_zh": "DFR 撤回截止（重大反对意见截止）",
-      "last_checked": "2026-12-28T06:32:32Z",
+      "last_checked": "2026-12-28T22:28:27Z",
       "record_id": "fr:2026-23435",
       "severity": "P1",
       "status": "dfr_deadline_passed_no_withdrawal_seen",
