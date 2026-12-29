@@ -1,30 +1,6 @@
 {
-  "generated_at": "2026-12-28T22:28:27Z",
+  "generated_at": "2026-12-29T07:07:01Z",
   "past_deadline_unconfirmed": [
-    {
-      "agency": [
-        "CPSC"
-      ],
-      "categories": [],
-      "cfr": [
-        "16 CFR 1211"
-      ],
-      "date": "2026-11-30",
-      "docket_ids": [
-        "CPSC-2015-0025"
-      ],
-      "document_type": "直接终版规则（DFR）",
-      "effective": "2026-12-29",
-      "kind": "dfr_withdrawal_deadline",
-      "kind_zh": "DFR 撤回截止（重大反对意见截止）",
-      "last_checked": "2026-12-28T22:28:27Z",
-      "record_id": "fr:2026-22213",
-      "severity": "P2",
-      "status": "dfr_deadline_passed_no_withdrawal_seen",
-      "status_zh": "撤回截止已过，FR 上未见撤回通知，待按期生效",
-      "title": "Safety Standard for Automatic Residential Garage Door Operators",
-      "url": "https://www.federalregister.gov/documents/2026/10/30/2026-22213/safety-standard-for-automatic-residential-garage-door-operators"
-    },
     {
       "agency": [
         "CPSC"
@@ -44,7 +20,7 @@
       "effective": "2027-02-13",
       "kind": "dfr_withdrawal_deadline",
       "kind_zh": "DFR 撤回截止（重大反对意见截止）",
-      "last_checked": "2026-12-28T22:28:27Z",
+      "last_checked": "2026-12-29T07:07:01Z",
       "record_id": "fr:2026-23435",
       "severity": "P1",
       "status": "dfr_deadline_passed_no_withdrawal_seen",
@@ -53,32 +29,8 @@
       "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23435/safety-standard-for-button-cell-or-coin-batteries-and-consumer-products-containing-such-batteries"
     }
   ],
-  "today": "2026-12-28",
+  "today": "2026-12-29",
   "upcoming": [
-    {
-      "agency": [
-        "CPSC"
-      ],
-      "categories": [],
-      "cfr": [
-        "16 CFR 1218"
-      ],
-      "date": "2026-12-28",
-      "days_until": 0,
-      "docket_ids": [
-        "CPSC-2010-0028"
-      ],
-      "document_type": "标准修订可用性通知（征求意见）",
-      "kind": "comment_close",
-      "kind_zh": "意见截止",
-      "note": null,
-      "record_id": "fr:2026-25343",
-      "severity": "P2",
-      "status": "comment_open",
-      "status_zh": "意见征询中",
-      "title": "Notice of Availability and Request for Comment: Revision to the Voluntary Standard for Bassinets and Cradles",
-      "url": "https://www.federalregister.gov/documents/2026/12/14/2026-25343/notice-of-availability-and-request-for-comment-revision-to-the-voluntary-standard-for-bassinets-and"
-    },
     {
       "agency": [
         "CPSC"
@@ -88,7 +40,7 @@
         "16 CFR 1211"
       ],
       "date": "2026-12-29",
-      "days_until": 1,
+      "days_until": 0,
       "docket_ids": [
         "CPSC-2015-0025"
       ],
@@ -98,8 +50,8 @@
       "note": "同日引用标准（IBR）获批",
       "record_id": "fr:2026-22213",
       "severity": "P2",
-      "status": "dfr_deadline_passed_no_withdrawal_seen",
-      "status_zh": "撤回截止已过，FR 上未见撤回通知，待按期生效",
+      "status": "in_effect",
+      "status_zh": "已生效",
       "title": "Safety Standard for Automatic Residential Garage Door Operators",
       "url": "https://www.federalregister.gov/documents/2026/10/30/2026-22213/safety-standard-for-automatic-residential-garage-door-operators"
     },
@@ -113,7 +65,7 @@
         "16 CFR 1221"
       ],
       "date": "2026-12-29",
-      "days_until": 1,
+      "days_until": 0,
       "docket_ids": [
         "CPSC-2024-0034"
       ],
@@ -140,7 +92,7 @@
         "16 CFR 1263"
       ],
       "date": "2027-02-13",
-      "days_until": 47,
+      "days_until": 46,
       "docket_ids": [
         "CPSC-2023-0004"
       ],
@@ -156,5 +108,5 @@
       "url": "https://www.federalregister.gov/documents/2026/11/18/2026-23435/safety-standard-for-button-cell-or-coin-batteries-and-consumer-products-containing-such-batteries"
     }
   ],
-  "window_end": "2027-03-28"
+  "window_end": "2027-03-29"
 }
