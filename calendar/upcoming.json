@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T08:30:26Z",
+  "generated_at": "2026-12-30T21:57:26Z",
   "past_deadline_unconfirmed": [
     {
       "agency": [
@@ -20,7 +20,7 @@
       "effective": "2027-02-13",
       "kind": "dfr_withdrawal_deadline",
       "kind_zh": "DFR 撤回截止（重大反对意见截止）",
-      "last_checked": "2026-12-30T06:26:48Z",
+      "last_checked": "2026-12-30T21:57:26Z",
       "record_id": "fr:2026-23435",
       "severity": "P1",
       "status": "dfr_deadline_passed_no_withdrawal_seen",
