@@ -99,30 +99,37 @@ sources = ["S2", "S1"]
 [[not_found]]
 what = "康涅狄格床垫管理法（CGS §22a-905a 起）原文，本批没有；床垫定义是否含婴儿床床垫、床垫护垫待核实。"
 need = "条文：https://cga.ct.gov/current/pub/chap_446z.htm （本批下载的同章文件只含 22a-903b、22a-903c、22a-905j）"
+why = "missing_text"
 
 [[not_found]]
 what = "罗得岛床垫回收法（R.I. Gen. Laws chapter 23-90）原文，本批没有。"
 need = "整章：https://webserver.rilegislature.gov/Statutes/TITLE23/23-90/INDEX.htm"
+why = "missing_text"
 
 [[not_found]]
 what = "俄勒冈床垫管理计划（ORS chapter 459A 床垫部分）原文，本批没有。"
 need = "条文：https://www.oregonlegislature.gov/bills_laws/ors/ors459A.html"
+why = "missing_text"
 
 [[not_found]]
 what = "加州 PRC 42968 起（Chapter 19.5，2024 年 AB 863 增设的地毯生产者责任新条文）原文：42983.5 写明新规章、新计划等四项条件满足后现行 Chapter 20 失效，新章节的义务和日期查不到。"
 need = "整章：https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PRC&division=30.&part=3.&chapter=19.5."
+why = "missing_text"
 
 [[not_found]]
 what = "纽约州环保部地毯计划说明页：计划是否已获批、获批日（27-3313、27-3315 的期限从获批起算）和参加计划的生产者名单，查不到。"
 need = "DEC 页：https://dec.ny.gov/environmental-protection/recycling-composting/carpet （dec.ny.gov 不在来源白名单）"
+why = "agency_status"
 
 [[not_found]]
 what = "加州床垫回收费的现行金额：由回收组织在年度预算中设定、经 CalRecycle 批准（PRC 42989），条文没有金额，查不到。"
 need = "CalRecycle 床垫回收计划页或批准的年度预算（calrecycle.ca.gov，网址待查）"
+why = "missing_text"
 
 [[not_found]]
-what = "婴儿床品、毯子（HT-08）和成人床垫护垫（HT-10）是否属 SB 707 受管产品：条文只列「bedding」「blankets」，CalRecycle 尚无规则或说明，待核实。"
+what = "成人床垫护垫（HT-10）是否属 SB 707 受管产品：条文只列「bedding」「blankets」，CalRecycle 尚无规则或说明，待核实。"
 need = "CalRecycle 实施规则或纺织品说明页更新（https://calrecycle.ca.gov/epr/textiles/）"
+why = "agency_status"
 
 [[sources]]
 id = "S1"

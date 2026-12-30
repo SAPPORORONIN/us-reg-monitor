@@ -116,58 +116,72 @@ sources = ["S4", "S8", "S12"]
 [[not_found]]
 what = "犹他 quilted clothing 是否含填充的帽子、手套、围巾等配饰：Utah Code 4-10-102(9) 只写 garment or apparel，R70-101 没有说明。矩阵 AC-04、AC-05 维持不适用，按仓库主人定案只记疑问。"
 need = "犹他农业食品部对填充服装许可范围的说明（ag.utah.gov 床品、软垫家具、填充服装许可页，主机不在来源白名单）。"
+why = "needs_interpretation"
 
 [[not_found]]
 what = "康涅狄格州床品和软垫家具执照法条。"
 need = "CGS Chapter 420a（https://cga.ct.gov/current/pub/chap_420a.htm）。"
+why = "missing_text"
 
 [[not_found]]
 what = "特拉华州床品许可法条。"
 need = "16 Del. C. Chapter 21（https://www.delcode.delaware.gov/title16/c021/index.html）；主机不在来源白名单。"
+why = "missing_text"
 
 [[not_found]]
 what = "哥伦比亚特区床品与软垫家具登记法条和受管产品清单（研究底稿称清单含 soft toy，待核实）。"
 need = "D.C. Code Title 8 Chapter 5（https://code.dccouncil.gov/us/dc/council/code/titles/8/chapters/5/index.full.html）及 DC Health 床品页（https://dchealth.dc.gov/service/bedding-mattress-manufacturing）；主机不在来源白名单。"
+why = "missing_text"
 
 [[not_found]]
 what = "北卡罗来纳州睡眠产品执照法条。"
 need = "N.C.G.S. Chapter 106 Article 4H（https://www.ncleg.gov/enactedlegislation/statutes/html/byarticle/chapter_106/article_4h.html）；主机不在来源白名单。"
+why = "missing_text"
 
 [[not_found]]
 what = "俄克拉何马州床品执照法条和机构说明。"
 need = "63 O.S. §1-1001 起条文及州卫生部床品页（https://oklahoma.gov/health/services/licensing-inspections/consumer-health-service/licensure/bedding-industry.html）；主机不在来源白名单。"
+why = "missing_text"
 
 [[not_found]]
 what = "罗得岛州床品与软垫家具执照、标签法条（Chapter 23-26 的 §23-26-2 起）：仓库主人补下载了 §23-26-1 定义和 §23-26-3.1 阻燃剂禁令（用在 S-FR 卡），执照、标签条文还没有原文。"
 need = "R.I. Gen. Laws Chapter 23-26 整章：https://webserver.rilegislature.gov/Statutes/TITLE23/23-26/INDEX.htm"
+why = "missing_text"
 
 [[not_found]]
 what = "弗吉尼亚州床品和软垫家具检查规则。"
 need = "12VAC5-125 全文（https://law.lis.virginia.gov/admincodefull/title12/agency5/chapter125）；主机不在来源白名单。"
+why = "missing_text"
 
 [[not_found]]
 what = "西弗吉尼亚州床品与软垫家具注册法条。"
 need = "W. Va. Code §47-1A（https://code.wvlegislature.gov/47-1A/）；主机不在来源白名单。"
+why = "missing_text"
 
 [[not_found]]
 what = "纽约州床垫（只管床垫）制造商注册法条。"
 need = "N.Y. General Business Law Article 25-A 条文（纽约州参议院法律库 https://www.nysenate.gov/legislation/laws/GBS 下 Article 25-A）。"
+why = "missing_text"
 
 [[not_found]]
 what = "底特律市床品与软垫家具许可条例。"
 need = "底特律市法典相关章节（市政府官网 detroitmi.gov，具体网址待确认）；主机不在来源白名单。"
+why = "missing_text"
 
 [[not_found]]
 what = "登记表所列已废止的 TX、ME、MD 床品法：废止依据本批没有原文，本卡不写。"
 need = "TX 2015 年 SB 202、ME LD 1117、MD 2008 年 Chapter 54 的法案文本或现行法典页（各州议会官网）。"
+why = "missing_text"
 
 [[not_found]]
 what = "宾州授权法律原文：1937 年 Act 249（35 P.S. §§972–984，床品）和 1961 年 Act 372（35 P.S. §§5201–5209，毛绒玩具），包括法律层面的 stuffed toy 定义、注册费和续期规定。"
 need = "宾州议会官网的非汇编法律文本，或宾州劳工与工业部毛绒玩具、床品页（https://www.pa.gov/agencies/dli/programs-services/labor-management-relations/bureau-of-occupational-and-industrial-safety/stuffed-toys）；主机 pa.gov 不在来源白名单。"
+why = "missing_text"
 
 [[not_found]]
 what = "马萨诸塞州执照费金额（§275 规定由州行政专员每年核定）。"
 need = "马萨诸塞州公共卫生部执照申请页或收费规章（mass.gov 上的 stuffed toys、bedding 执照申请页）。"
+why = "missing_text"
 
 [[sources]]
 id = "S1"

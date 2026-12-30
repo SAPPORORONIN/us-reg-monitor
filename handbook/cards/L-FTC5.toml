@@ -47,10 +47,12 @@ sources = ["S4"]
 [[not_found]]
 what = "FTC 关于「欺骗」和「广告宣称须有依据」的两份政策声明（1983 年 Policy Statement on Deception、1984 年 Policy Statement Regarding Advertising Substantiation）原文未读：www.ftc.gov 代理返回 403。16 CFR 260.2 只引用了它们的出处。"
 need = "仓库主人在 www.ftc.gov 下载这两份政策声明原文；用于补写「欺骗」的判定要素和宣称依据的要求。"
+why = "missing_text"
 
 [[not_found]]
 what = "FTC 关于美国原产宣称的执法政策声明（1997）原文本卡未读；业务指南已读并引用。"
 need = "执法政策声明原文（ftc.gov，由仓库主人下载）。"
+why = "missing_text"
 
 [[sources]]
 id = "S1"

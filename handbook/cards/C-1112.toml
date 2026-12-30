@@ -69,6 +69,7 @@ sources = ["S4"]
 [[not_found]]
 what = "CPSC 已接受的第三方检测机构名单及各机构接受范围：本卡没有核对名单本身。"
 need = "在 CPSC 页面的检索入口按具体规则查询已接受的检测机构及其范围（本卡不复制名单）。"
+why = "missing_text"
 
 [[sources]]
 id = "S1"

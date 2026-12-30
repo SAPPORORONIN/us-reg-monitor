@@ -91,34 +91,42 @@ sources = ["S4"]
 [[not_found]]
 what = "佛蒙特儿童产品高关注化学品法（18 V.S.A. ch. 38A）：适用定义、清单、申报义务和日期，本批没有原文。"
 need = "佛蒙特州议会法典全章：https://legislature.vermont.gov/statutes/fullchapter/18/038A"
+why = "missing_text"
 
 [[not_found]]
 what = "缅因儿童产品有毒化学品法（38 M.R.S. ch. 16-D）及 DEP 优先化学品章节规则：适用产品、申报和禁售义务，本批没有原文。"
 need = "缅因法典全章 PDF：https://legislature.maine.gov/statutes/38/title38ch16-D.pdf ；DEP 规则章节另需下载（maine.gov/dep）。"
+why = "missing_text"
 
 [[not_found]]
 what = "明尼苏达无毒儿童法（Minn. Stat. §§116.9401–116.9407）：高关注化学品清单和是否有制造商申报义务，本批没有原文。"
 need = "明尼苏达法典各条：https://www.revisor.mn.gov/statutes/cite/116.9401 至 116.9407（或整章打印）。"
+why = "missing_text"
 
 [[not_found]]
 what = "纽约儿童产品有毒化学品法（ECL Article 37 Title 9）条文，以及 DEC 清单和披露规则的制定进度，本批没有原文。"
 need = "纽约州参议院法典页：https://www.nysenate.gov/legislation/laws/ENV/37-0901 至 37-0919；DEC 规则进度页（dec.ny.gov，主机不在来源白名单）。"
+why = "missing_text"
 
 [[not_found]]
 what = "俄勒冈 OAR 333-016 现行规则：HPCCCH 清单和定量限（333-016-2020、-2035）、申报内容（-2060）、收费（-2080）、去除替代与豁免（-3010、-3015、-3040），本批只从指南间接读到。"
 need = "俄勒冈州务卿行政规则库 OAR 333-016 全部条文；OHA 高关注化学品清单页：https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/HEALTHYNEIGHBORHOODS/TOXICSUBSTANCES/Pages/childrens-chemicals-of-concern.aspx"
+why = "missing_text"
 
 [[not_found]]
 what = "俄勒冈 2026 年常会是否修订了 ORS 431A.250–431A.280（ORS 2025 版页首只说本章有条文被修订）。"
 need = "俄勒冈议会 2026 年常会修订表（2026 A&R Tables，oregonlegislature.gov 的 ORS 页面）。"
+why = "missing_text"
 
 [[not_found]]
 what = "华盛顿 Safer Products（RCW 70A.350、WAC 173-337）：registry 成员表列入，RCW 70A.430.060 也引用其优先化学品申报；本卡没有读到原文。另外 Ecology 是否已按 RCW 70A.430.020(2) 把铅降到 40 ppm，已读材料里查不到。"
 need = "华盛顿 WAC 173-337 全文：https://app.leg.wa.gov/wac/default.aspx?cite=173-337&full=true ；RCW 70A.350 全章：https://app.leg.wa.gov/RCW/default.aspx?cite=70A.350&full=true"
+why = "missing_text"
 
 [[not_found]]
 what = "婴儿背带、背巾（AC-06）是否属 WA、OR 的「儿童产品」：定义没有列名，已读指南也没有说明。"
 need = "Ecology CSPA 申报说明页：https://ecology.wa.gov/regulations-permits/reporting-requirements/childrens-safe-products-act-reporting ；或 OHA TFK 计划书面答复。"
+why = "needs_interpretation"
 
 [[sources]]
 id = "S1"

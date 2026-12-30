@@ -81,6 +81,7 @@ sources = ["S4"]
 [[not_found]]
 what = "CPSC 年龄判定指南现行版本（CPSC 说明页写明为工作人员 2020 年 1 月版及其后续版本）的原文本卡未读。"
 need = "CPSC 年龄判定指南 2020 年 1 月版原文（cpsc.gov，由仓库主人下载或在线读取后补核）。"
+why = "missing_text"
 
 [[sources]]
 id = "S1"

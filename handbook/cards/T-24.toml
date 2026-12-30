@@ -54,6 +54,7 @@ sources = ["S1"]
 [[not_found]]
 what = "FTC 2019 年启动的本指南审查现在进行到哪一步、会不会修改：FR 2019-03970 之后 FR 上查不到针对 part 24 的文件；FTC 审查表网页（FR 2023-26064 脚注给的网址）本环境返回 404。"
 need = "FTC 官网本指南审查的最新状态页面，或 2023-11-30 之后 FTC 更新的十年审查表（https://www.ftc.gov/ 上的审查表页面）。"
+why = "agency_status"
 
 [[sources]]
 id = "S1"

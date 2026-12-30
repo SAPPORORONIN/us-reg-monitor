@@ -62,6 +62,7 @@ sources = ["S4"]
 [[not_found]]
 what = "FLETF 执法战略（2022）及 2023、2024、2025 年更新的 PDF 正文本卡未读，进口商指南的具体内容待核实。"
 need = "DHS 页面 https://www.dhs.gov/uflpa-strategy 所附四份 PDF（页面可在线读取；如需写入指南细节，另批读取 PDF 正文）。"
+why = "missing_text"
 
 [[sources]]
 id = "S1"

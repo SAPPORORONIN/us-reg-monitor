@@ -64,6 +64,7 @@ sources = ["S1", "S6"]
 [[not_found]]
 what = "带抽绳的儿童浴袍算不算上衣外套：CPSC 抽绳 FAQ 给了 upper outerwear 的定义，但没有提浴袍；CPSC 对浴袍的明确说法本批查不到。"
 need = "CPSC 对浴袍是否属上衣外套的明确说明，或 ASTM F1816-97 原文（ASTM 版权，不入库，只按条款号写要点）。抽绳 FAQ「Are belts considered drawstrings?」一问已补读（腰带不算抽绳），没有提浴袍。"
+why = "needs_interpretation"
 
 
 [[sources]]

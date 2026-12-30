@@ -35,9 +35,10 @@ class HandbookPages(unittest.TestCase):
         hb, h = self.hb, self.out / "handbook"
         self.assertEqual(sorted(p.stem for p in (h / "reg").glob("*.html")), sorted(r["id"] for r in hb.regs))
         self.assertEqual(sorted(p.stem for p in (h / "sub").glob("*.html")), sorted(s["id"] for s in hb.subcategories))
-        for name in ("index", "AP", "HT", "AC", "TY", "regs", "matrix", "crosscut", "materials", "california", "gaps"):
+        for name in ("index", "AP", "HT", "AC", "TY", "regs", "matrix", "crosscut", "materials", "california", "gaps",
+                     "notfound"):  # 查不到清单: 101 收尾批
             self.assertTrue((h / f"{name}.html").exists(), name)
-        self.assertEqual(len(list(h.rglob("*.html"))), 11 + len(hb.regs) + len(hb.subcategories))
+        self.assertEqual(len(list(h.rglob("*.html"))), 12 + len(hb.regs) + len(hb.subcategories))
 
     def test_self_check_covers_handbook_pages(self):
         self.assertEqual(check_site(self.out), [])
@@ -97,8 +98,18 @@ class HandbookPages(unittest.TestCase):
         self.assertNotIn("<th>深度手册</th>", text)
 
     def test_unfilled_card_says_so(self):
-        card = self.page("handbook/reg/C-1260.html")  # court-vacated rule, the only card left unfilled after the material batch
-        self.assertIn("本卡正文还没有填，排在后续批次", card)
+        # 收尾批：C-1260（被法院撤销）列在 sources.toml no_body，写明为什么不写正文，不再说「排在后续批次」
+        card = self.page("handbook/reg/C-1260.html")
+        self.assertIn("本卡不写正文：规则已被法院撤销", card)
+        self.assertIn("No. 22-1300", card)
+        self.assertNotIn("排在后续批次", card)
+        # a regulation with no card and not listed as no-body still says it is not filled yet
+        import copy
+        from monitor.site.handbook import card_body
+        model = copy.deepcopy(self.model)
+        model["handbook"]["no_body"] = {}
+        reg = model["handbook"]["reg_by_id"]["C-1260"]
+        self.assertIn("本卡正文还没有填，排在后续批次", card_body(model, reg))
 
     def test_category_page_quickref_and_misclass(self):
         ap = self.page("handbook/AP.html")
@@ -149,7 +160,9 @@ class HandbookPages(unittest.TestCase):
         ap = self.page("handbook/AP.html")
         self.assertIn("专属 · 正文已填", ap)
         self.assertNotIn("正文待填", ap)  # F batch filled the state groups; no unfilled law has an AP cell shown here
-        self.assertIn("正文待填", self.page("handbook/HT.html"))  # C-1260 (court-vacated) is the only unfilled card
+        ht = self.page("handbook/HT.html")
+        self.assertNotIn("正文待填", ht)  # 收尾批：C-1260 (court-vacated) shows 不写正文
+        self.assertIn("专属 · 不写正文", ht)
 
     def test_pending_kept_apart_from_current(self):
         card = self.page("handbook/reg/C-1119.html")
@@ -166,9 +179,14 @@ class HandbookPages(unittest.TestCase):
         self.assertIn("缺口表", _flag_line({"flags": [], "monitor_status": "no_source"}))
 
     def test_crosscut_and_regs_show_body_state(self):
-        self.assertIn("正文已填 26 / 26 部", self.page("handbook/crosscut.html"))
-        self.assertIn("<th>正文</th>", self.page("handbook/regs.html"))
-        self.assertIn("张法规卡已填正文（共 80 张）", self.page("handbook/index.html"))
+        cross = self.page("handbook/crosscut.html")
+        self.assertIn("正文已填 26 / 26 部", cross)
+        self.assertNotIn("排在后续批次", cross)  # all crosscut cards filled
+        regs = self.page("handbook/regs.html")
+        self.assertIn("<th>正文</th>", regs)
+        self.assertIn("<td>不写正文</td>", regs)
+        self.assertNotIn("<td>未填</td>", regs)
+        self.assertIn("<b>79</b><span>张法规卡已填正文（共 80 张；C-1260 不写正文）", self.page("handbook/index.html"))
 
     def test_flag_lands_on_card_and_record_page(self):
         card = self.page("handbook/reg/C-1263.html")

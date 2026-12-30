@@ -86,10 +86,12 @@ sources = ["S3"]
 [[not_found]]
 what = "102.21 表 1 中第 62 章梭织服装「6201–6208」条目的现行文本：eCFR 现行表中查不到该条目（编辑注称 CBP Dec. 22-25 修正指令不准确未能并入），梭织服装按表 1 的具体税则改变规则待核实。"
 need = "FR 2022-23329（87 FR 68338 起，CBP Dec. 22-25）全文和 19 CFR 102.21 的 CFR 年度版；federalregister.gov 全文链接被重定向到验证页、www.govinfo.gov 被拦，需仓库主人下载。"
+why = "missing_text"
 
 [[not_found]]
 what = "床垫、软垫家具、婴儿床床垫、婴儿背带、玩偶和角色服装等边界品的 HTSUS 归类（决定是否落入 102.21(b)(5) 范围）本卡未核实。"
 need = "HTSUS 现行版（美国国际贸易委员会 hts.usitc.gov，不在 official_hosts 白名单）相关章节和品目注释。"
+why = "missing_text"
 
 [[sources]]
 id = "S1"

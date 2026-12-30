@@ -42,6 +42,7 @@ sources = ["S3", "S5"]
 [[not_found]]
 what = "FHSA 和 FFA 的罚款上限法条（15 U.S.C. 1264(c)、1194(e)）本卡没有读法典原文；两份罚款公告的全文已读（仓库主人下载件），公告正文写明三部法律的上限相同。"
 need = "15 U.S.C. 1264(c)、1194(e) 可经 uscode.house.gov 补读。"
+why = "missing_text"
 
 [[sources]]
 id = "S1"

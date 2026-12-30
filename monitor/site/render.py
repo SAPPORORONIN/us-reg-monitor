@@ -212,7 +212,11 @@ def _handbook_box(model: dict) -> str:
     if not hb:
         return ""
     fs = hb["flag_summary"]
-    return (f'<h2>101 手册</h2><p>品类 × 美国法规适用地图：{len(hb["regs"])} 部法规、{len(hb["subcategories"])} 个子品类。'
+    no_body = "、".join(hb["no_body"])
+    done = (f'法规卡正文已全部填完（{len(hb["filled"])} / {len(hb["regs"])} 张'
+            + (f'，{no_body} 不写正文，原因见查不到清单' if no_body else "") + '）；'
+            f'查不到 {len(hb["not_found"])} 处、待核实 {hb["counts"]["cells"].get("unverified", 0)} 格，见<a href="handbook/notfound.html">查不到清单</a>。')
+    return (f'<h2>101 手册</h2><p>品类 × 美国法规适用地图：{len(hb["regs"])} 部法规、{len(hb["subcategories"])} 个子品类。{done}'
             f'监测标记落在 {len(fs["flagged_cards"])} 张法规卡上（已生效待更新 {fs["counts"]["in_effect"]}、已发布待生效 {fs["counts"]["published"]}、'
             f'拟议中 {fs["counts"]["proposed"]}）。<a href="handbook/index.html">进入 101 手册</a> · <a href="handbook/index.html#flags">看监测标记</a></p>')
 

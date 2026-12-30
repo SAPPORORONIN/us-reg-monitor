@@ -12,6 +12,8 @@ Files (all in handbook/, the only source for the handbook pages):
                     conditions per strength (明 / 推 / 兜 / 材 / 待 kept apart, consistent with the matrix), core
                     obligations, testing / certification / labeling points, current status, pending changes (never
                     written as current law), what could not be found, and the source register
+  unverified.toml   one entry per 待核实 cell of matrix.csv: what the cell is stuck on and what it takes to decide it
+                    (closing batch 2026-12-30; the cell's current reason stays in matrix.csv, strengths are not written here)
   categories/<CAT>.toml  category page bodies (step 2), one file per category, filled batch by batch: quick-reference
                     points per subcategory (the regulations and strengths per subcategory come from the matrix, not
                     from this file), common misclassifications, and the source register
@@ -87,6 +89,14 @@ EVIDENCE = {
 }
 CHANNELS = {"在线读取": "本批联网读取官方网站", "仓库主人下载件": "仓库主人从官方网站下载后交来（下载件不入库，只以链接引用）"}
 POINT_KINDS = ("检测", "认证", "标签", "申报", "记录", "进口", "声明")
+# Why something on a card could not be found (closing batch 2026-12-30). One code per not_found item, set by whoever
+# writes the item after reading it; the 查不到清单 page groups and counts by it. Never inferred from the text.
+NOT_FOUND_WHY = {
+    "missing_text": "缺原文：本批没有读到原文或下载件",
+    "needs_interpretation": "条文已读，没有界定：要主管机构的解释",
+    "agency_status": "机构后续动向查不到（审查、提案、计划获批、实施规则）",
+    "not_pursued": "仓库主人定案先不追查，如实记缺口",
+}
 PENDING_STAGES = {"proposed": "拟议中，未生效（不是现行要求）", "published": "已发布，尚未生效（不是现行要求）"}
 
 LAYERS = {"crosscut": "横切", "specific": "专属", "material": "材料触发"}
@@ -216,6 +226,7 @@ class Handbook:
     card_files: dict = field(default_factory=dict)  # reg_id -> file name, for messages
     category_pages: dict = field(default_factory=dict)  # category code -> page body (handbook/categories/<code>.toml)
     category_page_files: dict = field(default_factory=dict)  # category code -> file name, for messages
+    unverified: list = field(default_factory=list)  # handbook/unverified.toml cells: where each 待核实 cell is stuck
     reg_by_id: dict = field(default_factory=dict)
     sub_by_id: dict = field(default_factory=dict)
 
@@ -268,7 +279,10 @@ def load_handbook(hb_dir: Path | None = None) -> Handbook:
         if key in pages:  # the validator reports duplicates by file name
             key = f"{key}#{path.name}"
         pages[key], page_files[key] = body, path.name
+    unv_path = d / "unverified.toml"
+    unverified = tomllib.loads(unv_path.read_text(encoding="utf-8")).get("cells", []) if unv_path.exists() else []
     return Handbook(meta=tax.get("meta", {}), categories=tax.get("categories", []),
                     subcategories=tax.get("subcategories", []), materials=tax.get("materials", []), regs=regs,
                     matrix=matrix, material_links=mats, california=california, acks=acks, sources=sources, cards=cards,
-                    card_files=card_files, category_pages=pages, category_page_files=page_files)
+                    card_files=card_files, category_pages=pages, category_page_files=page_files,
+                    unverified=unverified)

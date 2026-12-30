@@ -63,18 +63,22 @@ sources = ["S2"]
 [[not_found]]
 what = "OEHHA 化学品清单现行版本（版本日期、与纺织品相关物质如邻苯、铅、PFAS 类的列名状态）：本批没有下载件。"
 need = "OEHHA 清单页及清单文件：https://oehha.ca.gov/proposition-65/proposition-65-list"
+why = "missing_text"
 
 [[not_found]]
 what = "27 CCR Article 6 官方现行文本和 2025 年短格式警告修订的批准、生效日期：本卡只读到 OEHHA 非官方汇编本（自带免责声明，可能过时），生效日期待核实。"
 need = "OEHHA 规章制定页（最终条文与批准日期）：https://oehha.ca.gov/proposition-65/crnr/proposition-65-clear-and-reasonable-warnings-safe-harbor-methods-and-content"
+why = "missing_text"
 
 [[not_found]]
 what = "安全港水平（NSRL、MADL）现行完整数值表：汇编本的 25705、25805 可能过时，待核实。"
 need = "OEHHA 安全港水平说明页：https://oehha.ca.gov/proposition-65/general-info/proposition-65-no-significant-risk-levels-nsrls-and-maximum-allowable-dose-levels-madls"
+why = "missing_text"
 
 [[not_found]]
 what = "OEHHA 2026 年是否在推进新的警告规章修订或纺织品相关物质（如 PFHxA）的意向列名：研究底稿有线索，本批没有原文，查不到。"
 need = "OEHHA 通知页：https://oehha.ca.gov/proposition-65/notices"
+why = "agency_status"
 
 [[sources]]
 id = "S1"

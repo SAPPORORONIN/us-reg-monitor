@@ -125,42 +125,52 @@ sources = ["S4", "S1"]
 [[not_found]]
 what = "纽约 ECL Article 37 Title 10（软垫家具、床垫阻燃剂禁令）原文，本批没有。"
 need = "条文全文：https://www.nysenate.gov/legislation/laws/ENV/A37T10"
+why = "missing_text"
 
 [[not_found]]
 what = "缅因 38 M.R.S. §1609-A（家用软垫家具阻燃剂）、§1609（PBDE）原文，本批没有。"
 need = "条文：https://legislature.maine.gov/statutes/38/title38sec1609-A.html 、https://legislature.maine.gov/statutes/38/title38sec1609.html"
+why = "missing_text"
 
 [[not_found]]
 what = "佛蒙特 9 V.S.A. chapter 80（阻燃剂）原文，本批没有；儿童产品对服装、玩具的覆盖待核实。"
 need = "整章：https://legislature.vermont.gov/statutes/fullchapter/09/080"
+why = "missing_text"
 
 [[not_found]]
 what = "马里兰 Health-General §24-306、§24-306.1（儿童用品、床垫、软垫家具阻燃剂）原文，本批没有。"
 need = "条文：https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=ghg&section=24-306 和 section=24-306.1（主机尚未在来源白名单）"
+why = "missing_text"
 
 [[not_found]]
 what = "新罕布什尔 RSA 359-Q（软垫家具阻燃剂）原文，本批没有。"
 need = "整章：https://gc.nh.gov/rsa/html/XXXI/359-Q/359-Q-mrg.htm"
+why = "missing_text"
 
 [[not_found]]
 what = "哥伦比亚特区 D.C. Code §8-108.02a、§8-108.02b（阻燃剂禁令）原文，本批没有。"
 need = "条文：https://code.dccouncil.gov/us/dc/council/code/sections/8-108.02a 和 …/8-108.02b（主机尚未在来源白名单）"
+why = "missing_text"
 
 [[not_found]]
 what = "伊利诺伊 410 ILCS 48（溴化阻燃剂）原文，本批没有。"
 need = "全文：https://www.ilga.gov/ftp/ILCS/Ch%200410/Act%200048/041000480K5.html 起各条"
+why = "missing_text"
 
 [[not_found]]
 what = "明尼苏达 2019 c 47 把禁令扩至全部有机卤素阻燃剂后，制造商、批发商和零售商各自的起始日期：§325F.071 现行文本没有写，查不到。"
 need = "会期法：https://www.revisor.mn.gov/laws/2019/0/47"
+why = "missing_text"
 
 [[not_found]]
 what = "华盛顿 RCW 70A.405.030(2)(3) 家用软垫家具 deca-BDE 禁令是否已按替代品报告生效、生效日：条文只写程序，查不到。"
 need = "华盛顿生态部按 70A.405.030(2)(d) 提交议会的报告或 Washington State Register 公告（ecology.wa.gov，网址待查）"
+why = "agency_status"
 
 [[not_found]]
 what = "明尼苏达 §325F.071 subd. 2a(3)「有联邦或全国阻燃标准的产品」豁免对床垫、儿童服装等怎样适用：条文没有说明，待核实。"
 need = "明尼苏达污染控制署对 §325F.071 的说明页（网址待查）"
+why = "needs_interpretation"
 
 [[sources]]
 id = "S1"

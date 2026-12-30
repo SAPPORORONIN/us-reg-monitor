@@ -74,6 +74,7 @@ sources = ["S10"]
 [[not_found]]
 what = "HT-04 软垫家具及靠垫是否属本法排除的 upholsteries，仍查不到 FTC 的界定：FTC 业务指南 Threading Your Way（仓库主人下载件）已读，羊毛法不管的只列「Upholsteries」，没有界定；纺织法部分把靠垫（cushions）、家具套列为管，把软垫家具、床垫的外覆面料列为不管。"
 need = "可找 FTC 的意见函或问答；HT-04 是否改强度另开数据小批。"
+why = "needs_interpretation"
 
 [[sources]]
 id = "S1"

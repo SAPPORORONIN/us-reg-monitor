@@ -138,6 +138,7 @@ sources = ["S1"]
 [[not_found]]
 what = "HT-10（床垫护垫、褥垫）：FTC 对床品定义里 pads 一词的范围解释查不到。FTC 业务指南 Threading Your Way（仓库主人下载件）已读，只写床品含 pads、不含床垫和弹簧床垫的外覆面料，没有再界定可拆床垫保护罩、顶垫。HT-03 已按 JAX 2026-12-25 批准拆成床垫本体（HT-03）和床垫护垫、褥垫（HT-10）。"
 need = "可找 FTC 工作人员意见函；矩阵 HT-10 维持明。"
+why = "needs_interpretation"
 
 [[sources]]
 id = "S1"

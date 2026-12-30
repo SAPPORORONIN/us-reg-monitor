@@ -32,6 +32,10 @@ Checks (each problem is one line, in Chinese, naming the file and the entry):
      misclassification items name existing subcategories and regulations; the same wording rules as cards (no
      「不存在」, no 「拟议」: the page describes current law). Strengths are not written here: the page takes them
      from the matrix
+ 13. closing batch (2026-12-30): handbook/unverified.toml has exactly one entry for every 待核实 cell of matrix.csv and
+     none for any other cell, each citing sources registered on that regulation's card; every regulation either has a
+     card body or is listed in sources.toml [[no_body]] with the reason (and a listed one has no card); every not_found
+     item on a card carries why (schema enum), so the 查不到清单 page can group them
 """
 from __future__ import annotations
 
@@ -150,6 +154,10 @@ def validate(hb: Handbook | None = None, scope: Scope | None = None) -> list[str
         P += check_schema(card, defs["card"], defs, f"cards/{hb.card_files.get(key, key)}")
     for key, page in hb.category_pages.items():
         P += check_schema(page, defs["category_page"], defs, f"categories/{hb.category_page_files.get(key, key)}")
+    for i, u in enumerate(hb.unverified):
+        P += check_schema(u, defs["unverified_cell"], defs, f"unverified.toml cells[{i}]")
+    for i, nb in enumerate(hb.sources.get("no_body", [])):
+        P += check_schema(nb, defs["no_body"], defs, f"sources.toml no_body[{i}]")
     if P:
         return P  # the rest assumes well-formed entries
 
@@ -302,6 +310,47 @@ def validate(hb: Handbook | None = None, scope: Scope | None = None) -> list[str
     P += check_cards(hb, hosts)
     # 12. category page bodies
     P += check_category_pages(hb, hosts)
+    # 13. closing batch: 待核实 cells explained one by one, every regulation filled or listed as no-body
+    P += check_closing(hb)
+    return P
+
+
+def check_closing(hb: Handbook) -> list[str]:
+    P: list[str] = []
+    unv_cells = {(c["reg_id"], c["subcat_id"]) for c in hb.matrix if c["strength"] == UNVERIFIED}
+    seen: Counter = Counter()
+    for i, u in enumerate(hb.unverified):
+        where = f"unverified.toml cells[{i}] {u['reg_id']} × {u['subcat_id']}"
+        key = (u["reg_id"], u["subcat_id"])
+        seen[key] += 1
+        if key not in unv_cells:
+            P.append(f"{where}：矩阵里这一格不是「待核实」（定下来以后要删掉这一条）")
+        card = hb.cards.get(u["reg_id"])
+        ids = {s["id"] for s in card["sources"]} if card else set()
+        for sid in u["sources"]:
+            if sid not in ids:
+                P.append(f"{where}：引用的来源 {sid} 不在 cards/{u['reg_id']}.toml 的来源登记里")
+        for w in ("blocked_on", "need"):
+            for word, why in FORBIDDEN_WORDS:
+                if word in u[w]:
+                    P.append(f"{where} {w}：出现「{word}」：{why}")
+    P += [f"unverified.toml：{r} × {s} 写了 {n} 条，只应一条" for (r, s), n in seen.items() if n > 1]
+    P += [f"unverified.toml：矩阵里 {r} × {s} 是「待核实」，没有写卡在哪、需要什么才能定" for r, s in sorted(unv_cells - set(seen))]
+    listed = {}
+    for nb in hb.sources.get("no_body", []):
+        if nb["id"] in listed:
+            P.append(f"sources.toml no_body：{nb['id']} 重复")
+        listed[nb["id"]] = nb
+        if nb["id"] not in hb.reg_by_id:
+            P.append(f"sources.toml no_body：法规 {nb['id']} 不在 registry.json 里")
+        elif nb["id"] in hb.cards:
+            P.append(f"sources.toml no_body：{nb['id']} 已有卡片正文，不应再列为不写正文")
+        for word, why in FORBIDDEN_WORDS:
+            if word in nb["why"]:
+                P.append(f"sources.toml no_body {nb['id']}：出现「{word}」：{why}")
+    for r in hb.regs:
+        if r["id"] not in hb.cards and r["id"] not in listed:
+            P.append(f"{r['id']}：没有卡片正文，也没有列进 sources.toml 的 no_body（填卡已全部完成，没有正文的卡要写明为什么）")
     return P
 
 

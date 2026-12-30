@@ -52,74 +52,92 @@ sources = ["S5"]
 [[not_found]]
 what = "康涅狄格州包装重金属法：registry 记为 19 个成员州之一（名单只来自研究底稿引的州际组织页面，是线索），本批没有原文，条号、限值、生效日、是否已加入 PFAS 或邻苯都查不到。"
 need = "该州议会官方法典网站 https://www.cga.ct.gov/ 上的现行条文（条号待查，名单本身也要靠原文确认）。"
+why = "missing_text"
 
 [[not_found]]
 what = "佛罗里达州包装重金属法：registry 记为 19 个成员州之一（名单只来自研究底稿引的州际组织页面，是线索），本批没有原文，条号、限值、生效日、是否已加入 PFAS 或邻苯都查不到。"
 need = "该州议会官方法典网站 https://www.leg.state.fl.us/statutes/ 上的现行条文（条号待查，名单本身也要靠原文确认）。"
+why = "missing_text"
 
 [[not_found]]
 what = "佐治亚州包装重金属法：registry 记为 19 个成员州之一（名单只来自研究底稿引的州际组织页面，是线索），本批没有原文，条号、限值、生效日、是否已加入 PFAS 或邻苯都查不到。"
 need = "该州议会官方法典网站 https://www.legis.ga.gov/ 上的现行条文（条号待查，名单本身也要靠原文确认）。"
+why = "missing_text"
 
 [[not_found]]
 what = "伊利诺伊州包装重金属法：registry 记为 19 个成员州之一（名单只来自研究底稿引的州际组织页面，是线索），本批没有原文，条号、限值、生效日、是否已加入 PFAS 或邻苯都查不到。"
 need = "该州议会官方法典网站 https://www.ilga.gov/ 上的现行条文（条号待查，名单本身也要靠原文确认）。"
+why = "missing_text"
 
 [[not_found]]
 what = "爱荷华州包装重金属法：registry 记为 19 个成员州之一（名单只来自研究底稿引的州际组织页面，是线索），本批没有原文，条号、限值、生效日、是否已加入 PFAS 或邻苯都查不到。"
 need = "该州议会官方法典网站 https://www.legis.iowa.gov/ 上的现行条文（条号待查，名单本身也要靠原文确认）。"
+why = "missing_text"
 
 [[not_found]]
 what = "马里兰州包装重金属法：registry 记为 19 个成员州之一（名单只来自研究底稿引的州际组织页面，是线索），本批没有原文，条号、限值、生效日、是否已加入 PFAS 或邻苯都查不到。"
 need = "该州议会官方法典网站 https://mgaleg.maryland.gov/ 上的现行条文（条号待查，名单本身也要靠原文确认）。"
+why = "missing_text"
 
 [[not_found]]
 what = "缅因州包装重金属法：registry 记为 19 个成员州之一（名单只来自研究底稿引的州际组织页面，是线索），本批没有原文，条号、限值、生效日、是否已加入 PFAS 或邻苯都查不到。"
 need = "该州议会官方法典网站 https://legislature.maine.gov/statutes/ 上的现行条文（条号待查，名单本身也要靠原文确认）。"
+why = "missing_text"
 
 [[not_found]]
 what = "明尼苏达州包装重金属法：registry 记为 19 个成员州之一（名单只来自研究底稿引的州际组织页面，是线索），本批没有原文，条号、限值、生效日、是否已加入 PFAS 或邻苯都查不到。"
 need = "该州议会官方法典网站 https://www.revisor.mn.gov/ 上的现行条文（条号待查，名单本身也要靠原文确认）。"
+why = "missing_text"
 
 [[not_found]]
 what = "密苏里州包装重金属法：registry 记为 19 个成员州之一（名单只来自研究底稿引的州际组织页面，是线索），本批没有原文，条号、限值、生效日、是否已加入 PFAS 或邻苯都查不到。"
 need = "该州议会官方法典网站 https://revisor.mo.gov/ 上的现行条文（条号待查，名单本身也要靠原文确认）。"
+why = "missing_text"
 
 [[not_found]]
 what = "新罕布什尔州包装重金属法：registry 记为 19 个成员州之一（名单只来自研究底稿引的州际组织页面，是线索），本批没有原文，条号、限值、生效日、是否已加入 PFAS 或邻苯都查不到。"
 need = "该州议会官方法典网站 https://gc.nh.gov/rsa/html/ 上的现行条文（条号待查，名单本身也要靠原文确认）。"
+why = "missing_text"
 
 [[not_found]]
 what = "新泽西州包装重金属法：registry 记为 19 个成员州之一（名单只来自研究底稿引的州际组织页面，是线索），本批没有原文，条号、限值、生效日、是否已加入 PFAS 或邻苯都查不到。"
 need = "该州议会官方法典网站 https://www.njleg.state.nj.us/ 上的现行条文（条号待查，名单本身也要靠原文确认）。"
+why = "missing_text"
 
 [[not_found]]
 what = "宾夕法尼亚州包装重金属法：registry 记为 19 个成员州之一（名单只来自研究底稿引的州际组织页面，是线索），本批没有原文，条号、限值、生效日、是否已加入 PFAS 或邻苯都查不到。"
 need = "宾夕法尼亚州议会官方法典网站上的现行条文（网址待查）（条号待查，名单本身也要靠原文确认）。"
+why = "missing_text"
 
 [[not_found]]
 what = "罗德岛州包装重金属法：registry 记为 19 个成员州之一（名单只来自研究底稿引的州际组织页面，是线索），本批没有原文，条号、限值、生效日、是否已加入 PFAS 或邻苯都查不到。"
 need = "该州议会官方法典网站 https://webserver.rilegislature.gov/Statutes/ 上的现行条文（条号待查，名单本身也要靠原文确认）。"
+why = "missing_text"
 
 [[not_found]]
 what = "佛蒙特州包装重金属法：registry 记为 19 个成员州之一（名单只来自研究底稿引的州际组织页面，是线索），本批没有原文，条号、限值、生效日、是否已加入 PFAS 或邻苯都查不到。"
 need = "该州议会官方法典网站 https://legislature.vermont.gov/statutes/ 上的现行条文（条号待查，名单本身也要靠原文确认）。"
+why = "missing_text"
 
 [[not_found]]
 what = "弗吉尼亚州包装重金属法：registry 记为 19 个成员州之一（名单只来自研究底稿引的州际组织页面，是线索），本批没有原文，条号、限值、生效日、是否已加入 PFAS 或邻苯都查不到。"
 need = "该州议会官方法典网站 https://law.lis.virginia.gov/vacode/ 上的现行条文（条号待查，名单本身也要靠原文确认）。"
+why = "missing_text"
 
 [[not_found]]
 what = "威斯康星州包装重金属法：registry 记为 19 个成员州之一（名单只来自研究底稿引的州际组织页面，是线索），本批没有原文，条号、限值、生效日、是否已加入 PFAS 或邻苯都查不到。"
 need = "该州议会官方法典网站 https://docs.legis.wisconsin.gov/statutes/ 上的现行条文（条号待查，名单本身也要靠原文确认）。"
+why = "missing_text"
 
 [[not_found]]
 what = "纽约 ECL 第 37 条第 2 标题中 37-0205 以后各条（37-0207 豁免、合规证书和执法条款）：本批只下载了 37-0201、37-0203、37-0205。"
 need = "纽约参议院法律网站 37-0207 起各条：https://www.nysenate.gov/legislation/laws/ENV/37-0207"
+why = "missing_text"
 
 [[not_found]]
 what = "挂在产品上的吊牌、缝在产品上的标签是否算「包装组件」：三州定义只列「labels」，没有区分产品标签和包装标签，待核实。"
 need = "各州主管机构的说明（华盛顿生态部、纽约 DEC、加州有毒物质控制部）；加州部门包装页 https://dtsc.ca.gov/toxics-in-products/toxics-in-packaging/ （主机不在白名单，需批准）。"
+why = "needs_interpretation"
 
 [[sources]]
 id = "S1"

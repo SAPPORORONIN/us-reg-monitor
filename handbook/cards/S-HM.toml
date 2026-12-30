@@ -115,22 +115,27 @@ sources = ["S1"]
 [[not_found]]
 what = "康涅狄格儿童首饰镉禁令（CGS §21a-12d）：限值、年龄、生效日，本批没有原文。"
 need = "康涅狄格法典 chap. 416：https://www.cga.ct.gov/current/pub/chap_416.htm"
+why = "missing_text"
 
 [[not_found]]
 what = "马里兰儿童首饰镉禁令（2011 年 Ch. 578 / HB 145，Environment Article §6-1401 起）：限值、年龄、生效日，本批没有原文。"
 need = "马里兰 2011 Ch. 578 原文：https://mgaleg.maryland.gov/2011rs/chapters_noln/Ch_578_hb0145E.pdf ，以及现行 Environment Article 条文（mgaleg.maryland.gov，主机不在来源白名单）。"
+why = "missing_text"
 
 [[not_found]]
 what = "佛蒙特消费品铅法（9 V.S.A. §§2470e–2470g）：儿童产品铅限值、成人首饰标示要求，本批没有原文；矩阵 HT-08、HT-09 依据列了佛蒙特。"
 need = "佛蒙特法典单条：https://legislature.vermont.gov/statutes/section/09/063/02470e 、…/02470f 、…/02470g"
+why = "missing_text"
 
 [[not_found]]
 what = "明尼苏达 325E.3892 的生效日：已读法典文本只有来源注（2023 c 60 art 3 s 24；1Sp2025 c 4 art 7 s 27、28），没有写生效日。"
 need = "明尼苏达 2023 年会期法第 60 章第 3 条第 24 节原文（revisor.mn.gov 会期法页面），或 MPCA 铅镉说明页（pca.state.mn.us，主机不在来源白名单）。"
+why = "missing_text"
 
 [[not_found]]
 what = "明尼苏达 325E.3892 没有定义「玩具」「配饰」：14 岁以上收藏型毛绒（TY-05）和婴儿背带（AC-06）是否落入，查不到。"
 need = "MPCA 铅镉消费品说明页或书面答复（pca.state.mn.us，主机不在来源白名单）。"
+why = "needs_interpretation"
 
 [[sources]]
 id = "S1"

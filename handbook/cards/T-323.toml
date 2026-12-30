@@ -47,6 +47,7 @@ sources = ["S9"]
 [[not_found]]
 what = "FTC 美国原产宣称执法政策声明（1997）原文和终版规则前言（86 FR 37022）本卡未读；「几乎全部」的解释已按 FTC 业务指南写入。"
 need = "FTC 执法政策声明原文（ftc.gov）；86 FR 37022 全文（federalregister.gov 全文页被人机验证拦，可由仓库主人下载）。"
+why = "missing_text"
 
 [[sources]]
 id = "S1"

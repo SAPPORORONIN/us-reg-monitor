@@ -62,6 +62,7 @@ sources = ["S8"]
 [[not_found]]
 what = "Green Guides 审查的结论查不到：FR 上见到的是 2022–2023 年的征求意见、延长评论期和研讨会文件，FTC 法规库页面也没有列出修订稿或结论。"
 need = "FTC 发布审查结论或修订稿后再核（FR 和 FTC 法规库页面）。"
+why = "agency_status"
 
 [[sources]]
 id = "S1"

@@ -74,6 +74,7 @@ sources = ["S7"]
 [[not_found]]
 what = "FTC 是否已按 2023 年审查计划启动本部分审查，仍查不到：FTC 审查计划页（Retrospective Review of FTC Rules and Guides）仓库主人 2026-12-30 下载了打印件，但只有页首说明，排期表没有一起打印出来；FR API 检索 2023 年以后 FTC 的文件，FR 2023-26064 之后没有新的审查排期公告。"
 need = "仓库主人在 FTC 审查计划页另存排期表（可按「保存网页」或复制表格），或找 FTC 2024 年以后的审查启动公告；确认 16 CFR 300、301、303 的审查状态。"
+why = "agency_status"
 
 [[sources]]
 id = "S1"

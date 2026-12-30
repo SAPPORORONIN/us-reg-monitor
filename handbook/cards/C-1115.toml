@@ -72,14 +72,17 @@ sources = ["S4"]
 [[not_found]]
 what = "1115.10(b) 与 15 U.S.C. 2064(b)(2) 对 FFA、FHSA 规则不合规是否须报告的措辞不一致；CPSC 官网工作人员说明按法律口径列出（见上），委员会层面的正式解释本卡查不到。"
 need = "CPSC 委员会对两者衔接的正式解释或 1115 的修订文件（查 FR 和 cpsc.gov）。"
+why = "needs_interpretation"
 
 [[not_found]]
 what = "现行报告渠道：1115.10、1115.13 条文里的 CPSC 地址和电话是条文原文，CPSC 现行的网上报告方式本卡没有核对。"
 need = "CPSC 现行网上报告方式的页面（仓库主人下载的第 15(b) 条说明页没有写）。"
+why = "missing_text"
 
 [[not_found]]
 what = "CPSC 2013 年就自愿纠正行动及其公众通知发布的规则提案（FR 文件 2013-27656，78 FR 69793）后续状态查不到：FR 接口按 part 1115 未检索到终版或撤回文件。"
 need = "FR 或 CPSC 官网上该提案的后续文件（终版、撤回或搁置说明）。"
+why = "agency_status"
 
 [[sources]]
 id = "S1"

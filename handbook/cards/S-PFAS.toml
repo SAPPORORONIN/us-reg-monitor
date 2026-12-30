@@ -143,50 +143,67 @@ sources = ["S3"]
 [[not_found]]
 what = "罗德岛 Consumer PFAS Ban Act（R.I. Gen. Laws ch. 23-18.18）原文：矩阵依据 AP-06、HT-08 点名 RI，本批没有读到。"
 need = "罗德岛州议会 ch. 23-18.18 全文：https://webserver.rilegislature.gov/Statutes/TITLE23/23-18.18/INDEX.htm"
+why = "missing_text"
 
 [[not_found]]
 what = "新墨西哥 PFAS 保护法（HB 212 of 2025）原文：矩阵依据 HT-01/02/04–09、AC-01/02、TY-05 点名 NM，本批没有读到。"
 need = "新墨西哥环境部 HB 212 页和签署本 PDF：https://www.env.nm.gov/pfas/pfas-protection-act-hb212/"
+why = "missing_text"
 
 [[not_found]]
 what = "马里兰地毯 PFAS 禁令（2022 年 SB 273/HB 275）原文：矩阵依据 HT-05 点名 MD，本批没有读到。"
 need = "马里兰州议会 2022 SB 273 签署本：https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/sb0273?ys=2022RS"
+why = "missing_text"
 
 [[not_found]]
 what = "新泽西 Protecting Against Forever Chemicals Act（P.L. 2025, c. 202）原文：成员表列 NJ，本批没有读到。"
 need = "新泽西州议会 P.L. 2025 c.202：https://pub.njleg.state.nj.us/Bills/2024/AL25/202_.PDF（该主机不是 .gov，要登记须另改校验规则，需批准）"
+why = "missing_text"
 
 [[not_found]]
 what = "伊利诺伊 PFAS 削减法产品禁令（P.A. 104-0231）原文：矩阵依据 AP-01–05、AP-07 点名 IL，本批没有读到。"
 need = "伊利诺伊州议会 P.A. 104-0231 全文：https://www.ilga.gov/Legislation/PublicActs/View/104-0231"
+why = "missing_text"
 
 [[not_found]]
 what = "华盛顿 Safer Products PFAS 限制与申报（RCW 70A.350、WAC 173-337）原文：矩阵依据 AP-01–05、AC-03–05 点名 WA，本批没有读到。"
 need = "华盛顿 WAC 173-337 全文：https://app.leg.wa.gov/wac/default.aspx?cite=173-337&full=true ；RCW 70A.350 全章：https://app.leg.wa.gov/RCW/default.aspx?cite=70A.350&full=true"
+why = "missing_text"
 
 [[not_found]]
 what = "科罗拉多 C.R.S. 25-15-601 至 -605 现行合并文本：基础法（HB22-1345）里的地毯、儿童产品、软垫家具、纺织家居用品禁令和 textile、menstruation products 定义本批没有读到；SB24-081 签署本上的州长签署日期扫描不清。"
 need = "科罗拉多州议会官网 C.R.S. title 25 article 15 part 6 现行文本，或 HB22-1345 签署本（leg.colorado.gov）"
+why = "missing_text"
 
 [[not_found]]
 what = "佛蒙特 9 V.S.A. §2494a、§2494b（化妆品和经期产品，含经期内裤定义）、§2494h（合规证书）条文：本批只有 AGO 指南转述。"
 need = "佛蒙特州议会条文：https://legislature.vermont.gov/statutes/section/09/063/02494a 、…/02494b 、…/02494h"
+why = "missing_text"
 
 [[not_found]]
-what = "ME §1614、MN §116.943 都禁 menstruation products，但所读条文没有定义该词，是否含经期内裤待核实；两州的申报、收费、目前不可避免用途实施规则本批没有读到。"
+what = "ME §1614、MN §116.943 都禁 menstruation products，但所读条文没有定义该词，是否含经期内裤待核实。"
+need = "两州主管机构（缅因 DEP、明尼苏达污染控制署）对该词范围的说明；两州实施规则里如有定义也可（见下一条）。"
+why = "needs_interpretation"
+
+[[not_found]]
+what = "ME §1614、MN §116.943 的申报、收费、目前不可避免用途实施规则本批没有读到。"
 need = "缅因 DEP 规则 06-096 CMR ch. 90 和明尼苏达 Minn. R. ch. 7026（研究底稿线索，待核实），分别在 maine.gov/dep、pca.state.mn.us 下载"
+why = "missing_text"
 
 [[not_found]]
 what = "NH Env-Sw 2300（PFAS 产品控制规则）全文和生效日：NHDES 说明页只列章号。"
 need = "NHDES 规则全文（des.nh.gov 的 Env-Sw 2300 页面）"
+why = "missing_text"
 
 [[not_found]]
 what = "CT DEEP 批准的 PFAS 标签文字或符号、事先通知的提交方式：§22a-903c(b)(c) 授权部门批准，本批没有读到。"
 need = "CT DEEP PFAS 消费品页面或指南（portal.ct.gov/deep）"
+why = "missing_text"
 
 [[not_found]]
 what = "CA HSC 108952「制造商」定义（HSC 108970(b) 引用）本批没有读到。"
 need = "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=108952"
+why = "missing_text"
 
 [[sources]]
 id = "S1"

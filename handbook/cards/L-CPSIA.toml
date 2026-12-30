@@ -83,6 +83,7 @@ sources = ["S11"]
 [[not_found]]
 what = "CPSC 年龄判定指南（2020 年 1 月版）原文、CPSC 认可实验室名单本身仍未读。"
 need = "指南原文和认可实验室名单在 cpsc.gov（实验室检索入口见 C-1112 卡）。"
+why = "missing_text"
 
 [[sources]]
 id = "S1"

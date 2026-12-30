@@ -1,0 +1,40 @@
+# 待核实格逐格说明（101 收尾批，2026-12-30，JAX 2026-12-30 10:18Z 要求「待核实 5 格逐格列明卡在哪」）。
+# 每个 matrix.csv 里记「待」的格在这里有且只有一条（校验会核对两边一一对应）。这里只写卡在哪、需要什么才能定；
+# 格子现在的依据仍以 matrix.csv 的 note 为准，页面直接取那一列，不在这里重复。强度不在这里写，也不在这里改：
+# 定下来以后另开数据小批改矩阵，再删掉这里对应的一条。
+# sources 指向该法规卡（handbook/cards/<reg_id>.toml）来源登记里的编号，校验会核对编号存在。
+
+[[cells]]
+reg_id = "L-WPLA"
+subcat_id = "HT-04"
+blocked_on = "羊毛法 15 U.S.C. 68j 把 upholsteries 排除在本法之外，但法律和 16 CFR 300 都没有界定 upholsteries。FTC 业务指南 Threading Your Way（仓库主人下载件）只列「Upholsteries」不受羊毛法管，没有说软垫家具的可拆靠垫、靠垫套算不算。"
+need = "FTC 对 upholsteries 范围的书面解释（意见函或问答）。拿到以后另开数据小批定强度，L-WPLA、T-300 的 HT-04 两格一起定。"
+sources = ["S9", "S10"]
+
+[[cells]]
+reg_id = "T-300"
+subcat_id = "HT-04"
+blocked_on = "与 L-WPLA × HT-04 是同一个问题：16 CFR 300 沿用法律 §68j 对 upholsteries 的排除，本部分没有另作界定；FTC 业务指南 Threading Your Way 也没有界定。"
+need = "同 L-WPLA × HT-04：FTC 对 upholsteries 范围的书面解释，两格一起定。"
+sources = ["S1", "S7"]
+
+[[cells]]
+reg_id = "C-1120"
+subcat_id = "AP-05"
+blocked_on = "问题是带抽绳的儿童浴袍算不算「上衣外套」。16 CFR 1120.3(b) 按 ASTM F1816-97 管儿童上衣外套的抽绳，条文没有定义上衣外套；CPSC 抽绳常见问题给的定义（一般穿在其他衣服外面，如夹克、运动衫）没有提浴袍，只答了腰带不算抽绳。浴袍常见的系腰带因此一般不按抽绳管，真正带抽绳的浴袍仍定不了。"
+need = "CPSC 对浴袍是否属上衣外套的明确说明；或 ASTM F1816-97 的定义条款（标准原文受版权保护，只按条款号写要点，不入库）。"
+sources = ["S1", "S7"]
+
+[[cells]]
+reg_id = "S-CHEM"
+subcat_id = "AC-06"
+blocked_on = "婴儿背带、背巾算不算儿童产品：华盛顿 RCW 70A.430.010(4)、俄勒冈 ORS 431A.253(3) 的儿童产品定义都没有列名背带，已读的俄勒冈卫生局申报常见问题页也没有说明；只有按「帮助睡眠、放松」的产品或儿童穿着物判定落入时，才有申报义务。"
+need = "华盛顿生态部儿童安全产品法申报说明页（ecology.wa.gov，州网站本环境打不开，需仓库主人下载），或俄勒冈卫生局 Toxic-Free Kids 计划对背带的书面答复。"
+sources = ["S1", "S4", "S5"]
+
+[[cells]]
+reg_id = "S-EPR"
+subcat_id = "HT-10"
+blocked_on = "成人床垫护垫、褥垫：加州床垫回收法 PRC 42986(g)(3)(A) 明文把未固定的床垫护垫、床垫顶垫排除在床垫回收之外；它们是否属加州纺织品回收法 SB 707 的「床品」（PRC 42984.3(ae)），条文没有说，CalRecycle 也还没有实施规则或说明。康涅狄格、罗得岛、俄勒冈的床垫回收法原文本批没有读到。"
+need = "CalRecycle 的 SB 707 实施规则或纺织品说明页更新；康涅狄格 CGS §22a-905a 起、罗得岛 R.I. Gen. Laws chapter 23-90、俄勒冈 ORS chapter 459A 床垫部分的原文（州网站本环境打不开，需仓库主人下载）。"
+sources = ["S1", "S2", "S3"]

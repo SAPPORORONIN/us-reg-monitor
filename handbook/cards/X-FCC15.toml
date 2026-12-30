@@ -38,6 +38,7 @@ sources = ["S1", "S2"]
 [[not_found]]
 what = "设备授权程序（47 CFR part 2 subpart J，SDoC 和认证的具体义务、标识）和 FCC 的 KDB 指南（如对玩具、可穿戴设备的说明）本批没有读：part 2 不在本卡范围内，fcc.gov 本环境被拦（JAX 2026-12-30 已批准加入白名单）。毛绒玩具具体适用仍是按电路逐个判断。"
 need = "如需补充，可另读 eCFR 47 CFR 2.901 起（在线可读）；FCC KDB 页面本环境打不开，需仓库主人下载。"
+why = "missing_text"
 
 [[sources]]
 id = "S1"

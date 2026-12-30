@@ -48,6 +48,7 @@ sources = ["S3"]
 [[not_found]]
 what = "海关落实本条的现行规则（实验室认证程序等）仍查不到：FR 只有 2001-08-10 海关的拟议规则（FR 01-20081），没有检到终版；eCFR 没有 19 CFR 条文。CBP 说明（Fact Sheet，2016-09-14，仓库主人下载件）已读，没有提到实验室认证程序或落实规则；网页检索见到 CBP 另有 Mitigation Guidelines ICP: Dog and Cat Fur，未读。"
 need = "毛皮类产品很少，按仓库主人 2026-12-30 的意见先不追查，如实记缺口。"
+why = "not_pursued"
 
 [[sources]]
 id = "S1"

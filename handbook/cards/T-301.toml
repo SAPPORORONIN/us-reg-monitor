@@ -64,6 +64,7 @@ sources = ["S1", "S3"]
 [[not_found]]
 what = "FTC 是否已按 2023 年审查计划启动本部分审查，仍查不到：FTC 审查计划页（Retrospective Review of FTC Rules and Guides）仓库主人 2026-12-30 下载了打印件，但只有页首说明，排期表没有一起打印出来；FR API 检索 2023 年以后 FTC 的文件，FR 2023-26064 之后没有新的审查排期公告。"
 need = "毛皮类产品很少，按仓库主人 2026-12-30 的意见先不追查，如实记缺口。"
+why = "not_pursued"
 
 [[sources]]
 id = "S1"

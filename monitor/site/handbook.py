@@ -8,13 +8,17 @@ Step 1 shows the skeleton data (core obligation in one sentence, applicability s
 Step 2 adds the card bodies from handbook/cards/<REG>.toml batch by batch (applicability and boundary conditions per
 strength, core obligations, testing / certification / labeling points, current status next to the live monitor flags,
 pending changes kept apart from current law, what could not be found, the source register); a card not filled yet says so.
+The closing batch (2026-12-30) adds the 查不到清单 page: every not_found item of every card, grouped by layer and by the
+why code its writer set, and the 待核实 cells one by one (handbook/unverified.toml); a regulation listed in
+sources.toml [[no_body]] says why it has no body instead of "not filled yet".
 """
 from __future__ import annotations
 
+import re
 from collections import Counter
 
 from ..handbook.data import (APPLIES, CATEGORIES, CATEGORY_LABEL, CELL_INFO, CHANNELS, EVIDENCE, LAYERS, MARKERS,
-                             MATERIAL_TRIGGER, MONITOR_STATUS, PENDING_STAGES, UNVERIFIED, Handbook, cfr_link_keys,
+                             MATERIAL_TRIGGER, MONITOR_STATUS, NOT_FOUND_WHY, PENDING_STAGES, UNVERIFIED, Handbook, cfr_link_keys,
                              key_label)
 from ..handbook.flags import STAGES, flag_summary
 
@@ -42,7 +46,15 @@ def cat_page(code: str) -> str:
 SUBNAV = [(f"{HB}index.html", "总览"), (cat_page("AP"), "服装"), (cat_page("HT"), "家纺"), (cat_page("AC"), "配饰"),
           (cat_page("TY"), "纺织玩具"), (f"{HB}regs.html", "法规清单"), (f"{HB}matrix.html", "适用矩阵"),
           (f"{HB}crosscut.html", "横切层"), (f"{HB}materials.html", "材料触发"), (f"{HB}california.html", "加州清单"),
-          (f"{HB}gaps.html", "缺口表")]
+          (f"{HB}notfound.html", "查不到清单"), (f"{HB}gaps.html", "缺口表")]
+# Groups on the 查不到清单 page (state groups first: JAX 2026-12-30 asked for 州层、材料层 and the rest)
+NF_GROUPS = (("state", "州层（8 个群）"), ("material", "材料层"), ("crosscut", "联邦横切层"), ("specific", "联邦专属层"))
+# Subcategory ids written in a not_found text (e.g. 「HT-10」「AP-01–05」「HT-01/02/04–09」), shown as written
+CELL_REF = re.compile(r"(?:AP|HT|AC|TY)-\d{2}(?:[/–～-]\d{2})*")
+
+
+def nf_group(reg: dict) -> str:
+    return "state" if reg["id"].startswith("S-") else reg["layer"]
 
 
 # ---------------------------------------------------------------- view model
@@ -82,6 +94,12 @@ def handbook_view(hb: Handbook, flags: dict, records: dict) -> dict:
         "flag_summary": flag_summary(flags), "by_record": by_record,
         "cfr_cards": cfr_cards,
         "filled": [r["id"] for r in regs if r["card"]],
+        "no_body": {nb["id"]: nb["why"] for nb in hb.sources.get("no_body", [])},
+        "not_found": [{"reg_id": r["id"], "group": nf_group(r), "index": i, **it,
+                       "cells": CELL_REF.findall(it["what"])}
+                      for r in regs if r["card"] for i, it in enumerate(r["card"].get("not_found", []))],
+        "unverified": [{**u, "note": hb.cell(u["reg_id"], u["subcat_id"])["note"] if hb.cell(u["reg_id"], u["subcat_id"]) else ""}
+                       for u in hb.unverified],
         "category_pages": dict(hb.category_pages),
         "counts": {"cells": Counter(c["strength"] for c in hb.matrix), "status": Counter(r["monitor_status"] for r in hb.regs),
                    "layer": Counter(r["layer"] for r in hb.regs), "state_groups": sum(1 for r in hb.regs if r["id"].startswith("S-")),
@@ -161,8 +179,12 @@ def subnav(page: str, depth: int) -> str:
 
 def hb_frame(model: dict, page: str, title: str, body: str, depth: int) -> str:
     r = _r()
-    step = model["handbook"]["meta"].get("step", "")
-    head = f'{subnav(page, depth)}<p class="note step">{r.e(step)}</p>'
+    view = model["handbook"]
+    step = view["meta"].get("step", "")
+    up = "../" * depth
+    nf = (f' <a href="{up}{HB}notfound.html">查不到清单</a>：查不到 {len(view["not_found"])} 处、'
+          f'待核实 {view["counts"]["cells"].get(UNVERIFIED, 0)} 格。')
+    head = f'{subnav(page, depth)}<p class="note step">{r.e(step)}{nf}</p>'
     return r.frame(model, page, title, head + body, depth=depth, footer=FOOTER)
 
 
@@ -184,12 +206,14 @@ def page_index(model: dict) -> str:
     fs = view["flag_summary"]
     n_regs, n_state = len(view["regs"]), c["state_groups"]
     cells = c["cells"]
+    no_body_note = "".join(f"；{rid} 不写正文" for rid in view["no_body"])
     cards = f"""<section class="cards">
 <a class="card" href="regs.html"><b>{n_regs}</b><span>部法规（联邦 {n_regs - n_state}，州层群 {n_state}）</span></a>
 <a class="card" href="matrix.html"><b>{len(view["subcategories"])}</b><span>个子品类（4 个类目）</span></a>
 <a class="card" href="matrix.html"><b>{sum(cells.values())}</b><span>格适用矩阵</span></a>
 <a class="card" href="gaps.html"><b>{c["status"].get("config_only", 0) + c["status"].get("no_source", 0)}</b><span>部不在监测范围（缺口表）</span></a>
-<a class="card" href="regs.html"><b>{len(view["filled"])}</b><span>张法规卡已填正文（共 {n_regs} 张）</span></a>
+<a class="card" href="regs.html"><b>{len(view["filled"])}</b><span>张法规卡已填正文（共 {n_regs} 张{no_body_note}）</span></a>
+<a class="card" href="notfound.html"><b>{len(view["not_found"])}</b><span>处查不到、{cells.get(UNVERIFIED, 0)} 格待核实（查不到清单）</span></a>
 <a class="card" href="#flags"><b>{len(fs["flagged_cards"])}</b><span>张法规卡有监测标记</span></a>
 </section>"""
     dist = "、".join(f'{CELL_INFO[k]["label"]} {cells.get(k, 0)}' for k in CELL_ORDER)
@@ -220,6 +244,8 @@ def page_index(model: dict) -> str:
 <h2 id="flags">监测标记（{len(flag_rows)} 条，落在 {len(fs["flagged_cards"])} 张卡上）</h2>
 <p class="note">已生效的排在最前（优先处理）。标记规则：按编号落卡，拟议、终版、生效三档；宽口径 CFR 部分命中、通知类文件不标记，列在卡片的「相关监测动态」里。</p>
 <div class="tw"><table><tr><th>法规卡</th><th>标记</th><th>变化类型</th><th>监测记录</th><th>关键日期</th><th>按什么编号落卡</th></tr>{"".join(flag_rows) or '<tr><td colspan="6">目前没有标记。</td></tr>'}</table></div>
+<h2>填卡经过</h2>
+<details><summary>第二步各批次（A 批到数据小批 7）</summary><p>{e(meta.get("history", ""))}</p></details>
 <h2>数据来源</h2>
 <ul><li>{e(meta.get("skeleton", ""))}</li><li>转换自：{e(meta.get("imported_from", ""))}（{e(meta.get("imported_on", ""))}，数据版本 {e(meta.get("source_version", "未记录"))}，各文件 sha256 记在 handbook/sources.toml）</li>
 <li>数据文件在仓库 handbook/ 目录，是这些页面唯一的数据来源；每次推送 CI 都校验（id 唯一、引用存在、强度合法、监测编号格式、链接白名单、法规与矩阵双向计数、监测状态与监测配置一致）。</li></ul>"""
@@ -254,7 +280,7 @@ def page_category(model: dict, cat: dict) -> str:
         cs = [reg["cells"][s["id"]] for s in subs]
         if not any(c["strength"] in APPLIES + (UNVERIFIED,) or (c["strength"] == "not_applicable" and c["note"]) for c in cs):
             continue
-        filled = "正文已填" if reg["card"] else "正文待填"
+        filled = "正文已填" if reg["card"] else "不写正文" if reg["id"] in view["no_body"] else "正文待填"
         rows.append(f'<tr><th>{reg_link(reg, up)}<br><span class="muted">{e(LAYERS[reg["layer"]])} · {e(filled)} · {status_badge(reg["monitor_status"])}</span></th>'
                     + "".join(f"<td>{cell_badge(c)}</td>" for c in cs) + f'<td>{flag_badges(reg, up)}</td></tr>')
     head = "".join(f'<th><a href="sub/{e(s["id"])}.html" title="{e(s["name"])}">{e(s["id"])}</a></th>' for s in subs)
@@ -465,6 +491,9 @@ def card_body(model: dict, reg: dict) -> str:
     e, repo = r.e, model["meta"]["repo"]
     card = reg["card"]
     if not card:
+        why = model["handbook"]["no_body"].get(reg["id"])
+        if why:
+            return f'<h2>正文</h2><p class="note">本卡不写正文：{e(why)}</p>'
         return ('<h2>正文</h2><p class="note">本卡正文还没有填，排在后续批次（101 第二步分批填卡）。'
                 '现在只有上面的骨架数据：核心义务一句话、适用强度、监测状态。</p>')
     order = {k: i for i, k in enumerate(CELL_ORDER)}
@@ -515,7 +544,7 @@ def page_regs(model: dict) -> str:
     for reg in view["regs"]:
         a = r.attrs(kind="reg", layer=reg["layer"], status=reg["monitor_status"], level=reg["level"],
                     flag="1" if reg["flags"] else "0", cat=reg["category_tags"])
-        rows.append(f'<tr{a}><td>{reg_link(reg, "../", name=False)}</td><td>{e(reg["name"])}</td><td>{"已填" if reg["card"] else "未填"}</td><td>{e(reg["citation"])}</td>'
+        rows.append(f'<tr{a}><td>{reg_link(reg, "../", name=False)}</td><td>{e(reg["name"])}</td><td>{"已填" if reg["card"] else "不写正文" if reg["id"] in view["no_body"] else "未填"}</td><td>{e(reg["citation"])}</td>'
                     f'<td>{e(reg["agency"])}</td><td>{e(reg["level"])}</td><td>{e(LAYERS[reg["layer"]])}</td>'
                     f'<td>{e(reg["core_obligation"])}</td><td>{e("、".join(reg["key_labels"]))}</td>'
                     f'<td>{status_badge(reg["monitor_status"])} {flag_badges(reg, "../")}</td>'
@@ -574,14 +603,15 @@ def page_crosscut(model: dict) -> str:
             cnt = Counter(reg["cells"][s["id"]]["strength"] for s in view["subcategories"] if s["category"] == cat["code"])
             cells.append("<td>" + " ".join(f'<span class="st st-{k}">{e(CELL_INFO[k]["short"])}</span>{cnt[k]}' for k in CELL_ORDER if cnt.get(k)) + "</td>")
         notes = sorted({c["note"] for c in reg["cells"].values() if c["note"]})
-        body_cell = (f'<a href="../{e(reg["page"])}#body">已填</a>' if reg["card"] else '<span class="muted">未填</span>')
+        body_cell = (f'<a href="../{e(reg["page"])}#body">已填</a>' if reg["card"]
+                     else '<span class="muted">不写正文</span>' if reg["id"] in view["no_body"] else '<span class="muted">未填</span>')
         rows.append(f'<tr><td>{reg_link(reg, "../")}</td><td>{body_cell}</td>{"".join(cells)}<td>{e("；".join(notes))}</td><td>{status_badge(reg["monitor_status"])} {flag_badges(reg, "../")}</td></tr>')
     head = "".join(f'<th>{e(c["label"])} {e(c["code"])}</th>' for c in view["categories"])
     n_cross = sum(1 for g in view["regs"] if g["layer"] == "crosscut")
     n_cross_filled = sum(1 for g in view["regs"] if g["layer"] == "crosscut" and g["card"])
     body = f"""<p>横切层 {sum(1 for g in view["regs"] if g["layer"] == "crosscut")} 部：CPSIA 通用要求（儿童产品定义、第三方检测、证书、实验室）、报告与罚款、标签（纤维、护理、美国制造、环保声明、原产地标记）、进口（UFLPA、强迫劳动、纺织品原产地）、化学品（TSCA、PFAS 申报、65 号提案、州 PFAS、州儿童化学品、州包装重金属）。
 跨品类，只在这里列一次，不在各品类下重复。格子里的数字是该类目子品类中各强度的个数，逐格见法规卡。</p>
-<p class="note">正文已填 {n_cross_filled} / {n_cross} 部（适用品类与边界条件、核心义务、检测认证标签要点、现行状态、来源登记都在法规卡上）；未填的排在后续批次。</p>
+<p class="note">正文已填 {n_cross_filled} / {n_cross} 部（适用品类与边界条件、核心义务、检测认证标签要点、现行状态、来源登记都在法规卡上）{"" if n_cross_filled == n_cross else "；未填的排在后续批次"}。</p>
 {legend()}
 <div class="tw"><table><tr><th>法规</th><th>正文</th>{head}<th>触发条件和依据</th><th>监测</th></tr>{"".join(rows)}</table></div>"""
     return hb_frame(model, f"{HB}crosscut.html", "横切层", body, depth=1)
@@ -635,12 +665,68 @@ def page_gaps(model: dict) -> str:
     return hb_frame(model, f"{HB}gaps.html", "缺口表", body, depth=1)
 
 
+def page_notfound(model: dict) -> str:
+    """查不到清单 (closing batch, JAX 2026-12-30 10:18Z): every not_found item of every card in one place, grouped by layer
+    (state groups, material layer, federal crosscut, federal specific) and counted by the why code its writer set; the
+    待核实 cells one by one (current reason from matrix.csv, what it is stuck on and what it takes from unverified.toml);
+    the cards that have no body and why. Everything is taken from handbook/, nothing typed here."""
+    r, view = _r(), model["handbook"]
+    e = r.e
+    up = "../"
+    items = view["not_found"]
+    by_group = Counter(it["group"] for it in items)
+    by_why = Counter(it["why"] for it in items)
+    group_line = "、".join(f"{lab} {by_group.get(k, 0)}" for k, lab in NF_GROUPS)
+    why_rows = "".join(f'<tr><td>{e(lab)}</td><td>{by_why.get(k, 0)}</td>'
+                       + "".join(f'<td>{sum(1 for it in items if it["why"] == k and it["group"] == g)}</td>' for g, _ in NF_GROUPS)
+                       + "</tr>" for k, lab in NOT_FOUND_WHY.items())
+    why_head = "".join(f"<th>{e(lab)}</th>" for _, lab in NF_GROUPS)
+    # 待核实 cells
+    unv_rows = []
+    for u in view["unverified"]:
+        reg, sub = view["reg_by_id"][u["reg_id"]], next(s for s in view["subcategories"] if s["id"] == u["subcat_id"])
+        unv_rows.append(f'<tr><td>{reg_link(reg, up)}</td><td><a href="sub/{e(sub["id"])}.html">{e(sub["id"])} {e(sub["name"])}</a></td>'
+                        f'<td>{e(u["note"])}</td><td>{e(u["blocked_on"])}</td><td>{e(u["need"])} '
+                        f'<span class="muted">（来源：本卡{"、".join(e(x) for x in u["sources"])}）</span></td></tr>')
+    # not_found by group
+    parts = []
+    for g, lab in NF_GROUPS:
+        rows = []
+        for it in (x for x in items if x["group"] == g):
+            reg = view["reg_by_id"][it["reg_id"]]
+            cells = "、".join(it["cells"]) if it["cells"] else "没有点名具体格"
+            rows.append(f'<tr><td>{reg_link(reg, up)}</td><td>{e(cells)}</td><td>{e(it["what"])}</td><td>{e(it["need"])}</td>'
+                        f'<td>{e(NOT_FOUND_WHY[it["why"]])}</td></tr>')
+        n_cards = len({x["reg_id"] for x in items if x["group"] == g})
+        parts.append(f'<h3>{e(lab)}（{by_group.get(g, 0)} 处，{n_cards} 张卡）</h3>'
+                     + (f'<div class="tw"><table><tr><th>法规卡</th><th>涉及的格</th><th>查不到什么</th><th>需要什么原文（为什么查不到）</th>'
+                        f'<th>原因</th></tr>{"".join(rows)}</table></div>' if rows else '<p class="note">没有。</p>'))
+    no_body = "".join(f'<li>{reg_link(view["reg_by_id"][rid], up)}：{e(why)}</li>' for rid, why in view["no_body"].items()
+                      if rid in view["reg_by_id"])
+    n_unv = view["counts"]["cells"].get(UNVERIFIED, 0)
+    body = f"""<p>101 填卡已全部完成。这一页把各张法规卡上「查不到、待核实」的事项和矩阵里的待核实格汇在一处：哪张卡、哪一格、缺什么原文、为什么查不到。
+「查不到」只说明本批没有读到决定性的官方原文或解释，不等于没有这项规定；「待核实」不等于不适用。逐条内容都取自法规卡和矩阵，这一页不另写事实。</p>
+<p class="note">{e(view["meta"].get("state_layer_note", ""))}州网站本环境打不开，州层只用仓库主人下载的州原文；需要下载的网址写在每条的「需要什么」里。</p>
+<h2 id="unverified">待核实格（{n_unv} 格）</h2>
+<p class="note">强度还没定的格。定下来以后另开数据小批改矩阵；「现在的依据」取自适用矩阵，「卡在哪」「需要什么才能定」逐格写在 handbook/unverified.toml。</p>
+<div class="tw"><table><tr><th>法规</th><th>子品类</th><th>现在的依据（矩阵）</th><th>卡在哪</th><th>需要什么才能定</th></tr>{"".join(unv_rows)}</table></div>
+<h2 id="notfound">查不到（{len(items)} 处，{len({x["reg_id"] for x in items})} 张卡）</h2>
+<p>按层分：{e(group_line)}。按原因分：</p>
+<div class="tw"><table><tr><th>原因</th><th>合计</th>{why_head}</tr>{why_rows}</table></div>
+<p class="note">原因由写卡的人逐条标注（handbook/cards 里每条查不到的 why），不是程序按文字推断的。「涉及的格」是条目文字里写到的子品类编号，没写的列「没有点名具体格」。</p>
+{"".join(parts)}
+<h2 id="nobody">不写正文的法规卡</h2>
+<ul>{no_body or "<li>没有。</li>"}</ul>"""
+    return hb_frame(model, f"{HB}notfound.html", "查不到清单", body, depth=1)
+
+
 def build_pages(model: dict) -> dict[str, str]:
     """path -> html for every handbook page."""
     view = model["handbook"]
     pages = {f"{HB}index.html": page_index(model), f"{HB}regs.html": page_regs(model), f"{HB}matrix.html": page_matrix(model),
              f"{HB}crosscut.html": page_crosscut(model), f"{HB}materials.html": page_materials(model),
-             f"{HB}california.html": page_california(model), f"{HB}gaps.html": page_gaps(model)}
+             f"{HB}california.html": page_california(model), f"{HB}gaps.html": page_gaps(model),
+             f"{HB}notfound.html": page_notfound(model)}
     for cat in view["categories"]:
         pages[cat_page(cat["code"])] = page_category(model, cat)
     for s in view["subcategories"]:
