@@ -34,8 +34,8 @@ sources = ["S1", "S2", "S5", "S6", "S7", "S9", "S10", "S15"]
 [[scope]]
 strength = "explicit"
 subcats = ["HT-05"]
-text = "地毯地垫：ME §1614(5)(A) 2023-01-01 起；MN subd.5(a)(1) 2025-01-01 起；VT §2494f(a)(8) 住宅地毯 2026-01-01 起；CT §22a-903c 2026-07-01 起申报和标签，2028-01-01 起禁售；NH RSA 149-M:64 IV(a) 2027-01-01 起。CA HSC 108970(i)(2)(A) 把地毯地垫排除出纺织制品，交州安全消费品计划管。矩阵依据里的 CO（基础法）、NM、MD 本批没有读到原文。"
-sources = ["S1", "S2", "S5", "S7", "S9", "S15"]
+text = "地毯地垫：ME §1614(5)(A) 2023-01-01 起；MN subd.5(a)(1) 2025-01-01 起；VT §2494f(a)(8) 住宅地毯 2026-01-01 起；CT §22a-903c 2026-07-01 起申报和标签，2028-01-01 起禁售；NH RSA 149-M:64 IV(a) 2027-01-01 起；NY ECL 27-3313(2) 自 2026-12-31 起在州内销售的地毯不得含或经 PFAS 处理（地毯按 27-3301(2)，不含手工地毯、area rug 和垫子，见 S-EPR 卡）（数据小批 6，冻结版 v14）。CA HSC 108970(i)(2)(A) 把地毯地垫排除出纺织制品，交州安全消费品计划管。矩阵依据里的 CO（基础法）、NM、MD 本批没有读到原文。"
+sources = ["S1", "S2", "S5", "S7", "S9", "S15", "S17"]
 
 [[scope]]
 strength = "explicit"
@@ -69,9 +69,15 @@ sources = ["S1", "S2", "S4", "S5", "S6", "S9"]
 
 [[scope]]
 strength = "material_trigger"
-subcats = ["TY-01", "TY-02", "TY-03", "TY-04", "TY-06"]
-text = "纺织玩具：所读各州 juvenile product 定义都没有点名玩具——ME、MN、CT、NH 是「包括但不限于」列举，VT 列举里没有玩具，CA HSC 108945(c) 经 AB 347 改为穷尽列举，不含玩具；纺织制品定义也没有点名玩具。看成分：含有意添加 PFAS 时逐州判断；ME、MN 2032-01-01 起全面禁售时覆盖。TY-06 里的角色服装：CO、CT、VT、CA 服装定义明文列 costumes，按服装格处理。"
+subcats = ["TY-01", "TY-02", "TY-03", "TY-04"]
+text = "纺织玩具：所读各州 juvenile product 定义都没有点名玩具——ME、MN、CT、NH 是「包括但不限于」列举，VT 列举里没有玩具，CA HSC 108945(c) 经 AB 347 改为穷尽列举，不含玩具；纺织制品定义也没有点名玩具。看成分：含有意添加 PFAS 时逐州判断；ME、MN 2032-01-01 起全面禁售时覆盖。"
 sources = ["S1", "S2", "S4", "S5", "S6", "S13", "S15"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["TY-06"]
+text = "†仅角色服装：CO（SB24-081 增设的服装定义 (1.5)）、CT §22a-903c(a)(3)、VT §2494e(3)、CA HSC 108970（AB 1817）的服装定义都明文列 costumes，角色服装按服装格适用，各州日期同服装格。安抚巾、玩偶服装不在服装定义内，按纺织玩具格看成分。矩阵由材改明†（数据小批 6，冻结版 v13）。"
+sources = ["S4", "S5", "S6", "S9"]
 
 [[scope]]
 strength = "material_trigger"
@@ -325,3 +331,12 @@ accessed = "2026-12-25"
 kind = "机构官网"
 channel = "仓库主人下载件"
 note = "机构说明页打印件 3 页，打印件上没有网址和打印日期；页面说明 2027-01-01 起生效，列配套规则 Env-Sw 2300。"
+
+[[sources]]
+id = "S17"
+title = "New York Environmental Conservation Law §§27-3301、27-3313（Article 27 Title 33 地毯生产者责任：定义、标签和设计要求）"
+url = "https://www.nysenate.gov/legislation/laws/ENV/A27T33"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "文件 NY-ECL-27-3301、27-3313（2026-12-30 下载，纽约州参议院法律库网页打印件）；读 27-3301(2)(8) 地毯和 PFAS 定义、27-3313 全文。"

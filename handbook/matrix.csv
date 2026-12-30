@@ -2122,92 +2122,92 @@ S-PFAS,AP-03,explicit,,多州明文列服装（NY、CO、CT、VT、WA、IL、CA 
 S-PFAS,AP-04,explicit,,多州明文列服装（NY、CO、CT、VT、WA、IL、CA 等；VT「apparel」定义含内衣、连体衣、围嘴、戏服、鞋；CA AB 1817「服装」明文含内衣、连体衣、围嘴、尿布、戏服、围巾、鞋，2025-01-01 起）；NH 未列服装
 S-PFAS,AP-05,explicit,,多州明文列服装（NY、CO、CT、VT、WA、IL、CA 等；VT「apparel」定义含内衣、连体衣、围嘴、戏服、鞋；CA AB 1817「服装」明文含内衣、连体衣、围嘴、尿布、戏服、围巾、鞋，2025-01-01 起）；NH 未列服装
 S-PFAS,AP-06,explicit,,多州单列严苛湿冷户外服装（ME、CO、RI、NY 等；VT 2028-07-01 起纳入；CA 禁令豁免到 2028-01-01，但 2025-01-01 起须标「Made with PFAS chemicals」，网店同样适用）
-S-PFAS,AP-07,explicit,,经期产品明文含经期内裤：VT（2026-01-01）、CA AB 2515（有意添加自 2025-01-01；2027-01-01 起另加 DTSC 定的总有机氟限值）、NH 女性卫生用品（2027-01-01）；IL 内衣
-S-PFAS,HT-01,explicit,,纺织品、纺织家居用品、软垫家具（ME、MN、CO、CT、VT、NM、NH、CA 等；VT「textile articles」和 CA AB 1817「纺织制品」明文含窗帘、浴帘、床品、毛巾、桌布、软垫面料；NH 纺织家居用品、软垫家具 2027-01-01）
-S-PFAS,HT-02,explicit,,纺织品、纺织家居用品、软垫家具（ME、MN、CO、CT、VT、NM、NH、CA 等；VT「textile articles」和 CA AB 1817「纺织制品」明文含窗帘、浴帘、床品、毛巾、桌布、软垫面料；NH 纺织家居用品、软垫家具 2027-01-01）
+S-PFAS,AP-07,explicit,,经期内裤：CT §22a-903c(a)(17) 经期产品明文含经期内裤；NH RSA 149-M:64 I(h) 女性卫生用品含经期内裤（2027-01-01 起）；CA HSC 25258(b)（AB 2515）经期产品明文含 menstruation underwear（有意添加自 2025-01-01；2027-01-01 起另加 DTSC 定的总有机氟限值）；VT 经期产品条文（9 V.S.A. §2494a、§2494b）本批没有读到原文，只有 AGO 指南（指南）说定义含经期内裤、2026-01-01 起；矩阵依据里的 IL 本批没有读到原文
+S-PFAS,HT-01,explicit,,纺织品、纺织家居用品、软垫家具（ME、MN、CO、CT、VT、NM、NH、CA 等；VT「textile articles」和 CA AB 1817「纺织制品」明文含窗帘、浴帘、床品、毛巾、桌布、软垫面料；NH 纺织家居用品、软垫家具 2027-01-01）；CO 一项靠基础法 C.R.S. 25-15-601 起，本批只读到修正案 SB24-081，基础法条文待补
+S-PFAS,HT-02,explicit,,纺织品、纺织家居用品、软垫家具（ME、MN、CO、CT、VT、NM、NH、CA 等；VT「textile articles」和 CA AB 1817「纺织制品」明文含窗帘、浴帘、床品、毛巾、桌布、软垫面料；NH 纺织家居用品、软垫家具 2027-01-01）；CO 一项靠基础法 C.R.S. 25-15-601 起，本批只读到修正案 SB24-081，基础法条文待补
 S-PFAS,HT-03,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；成人床垫是否属「纺织品」逐州不同（第二步逐州核对）
-S-PFAS,HT-04,explicit,,纺织品、纺织家居用品、软垫家具（ME、MN、CO、CT、VT、NM、NH、CA 等；VT「textile articles」和 CA AB 1817「纺织制品」明文含窗帘、浴帘、床品、毛巾、桌布、软垫面料；NH 纺织家居用品、软垫家具 2027-01-01）
-S-PFAS,HT-05,explicit,,地毯地垫（ME、MN、CO、CT、VT、NM、MD、NH 等）；CA AB 1817 明文排除地毯地垫，归 DTSC 安全消费品优先产品管（加州清单 CA-19，单州未进矩阵）
-S-PFAS,HT-06,explicit,,纺织品、纺织家居用品、软垫家具（ME、MN、CO、CT、VT、NM、NH、CA 等；VT「textile articles」和 CA AB 1817「纺织制品」明文含窗帘、浴帘、床品、毛巾、桌布、软垫面料；NH 纺织家居用品、软垫家具 2027-01-01）
-S-PFAS,HT-07,explicit,,纺织品、纺织家居用品、软垫家具（ME、MN、CO、CT、VT、NM、NH、CA 等；VT「textile articles」和 CA AB 1817「纺织制品」明文含窗帘、浴帘、床品、毛巾、桌布、软垫面料；NH 纺织家居用品、软垫家具 2027-01-01）
-S-PFAS,HT-08,explicit,,儿童产品/juvenile products（ME、MN、CO、CT、VT、RI、NM、NH；CA AB 652 经 AB 347 改为穷尽列举，明文含婴儿床床垫、换尿布垫、哺乳枕、游戏垫、泡沫枕等）
-S-PFAS,HT-09,explicit,,纺织品、纺织家居用品、软垫家具（ME、MN、CO、CT、VT、NM、NH、CA 等；VT「textile articles」和 CA AB 1817「纺织制品」明文含窗帘、浴帘、床品、毛巾、桌布、软垫面料；NH 纺织家居用品、软垫家具 2027-01-01）
+S-PFAS,HT-04,explicit,,纺织品、纺织家居用品、软垫家具（ME、MN、CO、CT、VT、NM、NH、CA 等；VT「textile articles」和 CA AB 1817「纺织制品」明文含窗帘、浴帘、床品、毛巾、桌布、软垫面料；NH 纺织家居用品、软垫家具 2027-01-01）；CO 一项靠基础法 C.R.S. 25-15-601 起，本批只读到修正案 SB24-081，基础法条文待补
+S-PFAS,HT-05,explicit,,地毯地垫（ME、MN、CO、CT、VT、NM、MD、NH 等）；纽约 ECL 27-3313(2) 自 2026-12-31 起在州内销售的地毯不得含或经 PFAS 处理（地毯按 27-3301(2)，不含手工地毯、area rug 和垫子）；CA AB 1817 明文排除地毯地垫，归 DTSC 安全消费品优先产品管（加州清单 CA-19，单州未进矩阵）；CO 一项靠基础法，本批只读到修正案 SB24-081
+S-PFAS,HT-06,explicit,,纺织品、纺织家居用品、软垫家具（ME、MN、CO、CT、VT、NM、NH、CA 等；VT「textile articles」和 CA AB 1817「纺织制品」明文含窗帘、浴帘、床品、毛巾、桌布、软垫面料；NH 纺织家居用品、软垫家具 2027-01-01）；CO 一项靠基础法 C.R.S. 25-15-601 起，本批只读到修正案 SB24-081，基础法条文待补
+S-PFAS,HT-07,explicit,,纺织品、纺织家居用品、软垫家具（ME、MN、CO、CT、VT、NM、NH、CA 等；VT「textile articles」和 CA AB 1817「纺织制品」明文含窗帘、浴帘、床品、毛巾、桌布、软垫面料；NH 纺织家居用品、软垫家具 2027-01-01）；CO 一项靠基础法 C.R.S. 25-15-601 起，本批只读到修正案 SB24-081，基础法条文待补
+S-PFAS,HT-08,explicit,,儿童产品/juvenile products（ME、MN、CO、CT、VT、RI、NM、NH；CA AB 652 经 AB 347 改为穷尽列举，明文含婴儿床床垫、换尿布垫、哺乳枕、游戏垫、泡沫枕等）；VT §2494e(11) 列举含幼儿床垫（toddler mattress），没有列婴儿床床垫（crib mattress）；CO 一项靠基础法，本批只读到修正案 SB24-081
+S-PFAS,HT-09,explicit,,纺织品、纺织家居用品、软垫家具（ME、MN、CO、CT、VT、NM、NH、CA 等；VT「textile articles」和 CA AB 1817「纺织制品」明文含窗帘、浴帘、床品、毛巾、桌布、软垫面料；NH 纺织家居用品、软垫家具 2027-01-01）；CO 一项靠基础法 C.R.S. 25-15-601 起，本批只读到修正案 SB24-081，基础法条文待补
 S-PFAS,HT-10,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；床垫护垫、褥垫按「纺织制品/床品」通用定义推定（VT、CA AB 1817 纺织制品明文含床品，未点名床垫护垫；逐州核对）
 S-PFAS,AC-01,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；ME/MN/NM 2032 起全面禁售（CUU 除外）
 S-PFAS,AC-02,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；ME/MN/NM 2032 起全面禁售（CUU 除外）
 S-PFAS,AC-03,explicit,,CO、VT、CA（AB 1817）明文列配饰、手袋、背包；WA 服装配饰
 S-PFAS,AC-04,explicit,,CO、VT、CA（AB 1817）明文列配饰、手袋、背包；WA 服装配饰
 S-PFAS,AC-05,explicit,,CO、VT、CA（AB 1817）明文列配饰、手袋、背包；WA 服装配饰
-S-PFAS,AC-06,explicit,boundary,†VT、NH、CA（AB 652 穷尽列举）juvenile product 定义明文列 infant carrier；其他州逐州核对
+S-PFAS,AC-06,explicit,boundary,†juvenile product 定义明文列 infant carrier：ME 38 M.R.S. §1614(1)(D-1)、MN §116.943 subd. 1(n)、CT §22a-903c(a)(7)、VT 9 V.S.A. §2494e(11)、NH RSA 149-M:64 I(k)、CA HSC 108945(c)（AB 652 经 AB 347 改为穷尽列举）；背巾（sling）各定义没有点名，是否属 infant carrier 逐款判断
 S-PFAS,TY-01,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；多以 juvenile/children's products 覆盖，是否含玩具逐州不同（VT 定义为「为 12 岁以下设计或营销的产品，包括……」，列举里没有玩具；CA AB 652 经 AB 347 改为穷尽列举，不含玩具；NH 为「包括但不限于」列举，未点名玩具）
 S-PFAS,TY-02,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；多以 juvenile/children's products 覆盖，是否含玩具逐州不同（VT 定义为「为 12 岁以下设计或营销的产品，包括……」，列举里没有玩具；CA AB 652 经 AB 347 改为穷尽列举，不含玩具；NH 为「包括但不限于」列举，未点名玩具）
 S-PFAS,TY-03,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；多以 juvenile/children's products 覆盖，是否含玩具逐州不同（VT 定义为「为 12 岁以下设计或营销的产品，包括……」，列举里没有玩具；CA AB 652 经 AB 347 改为穷尽列举，不含玩具；NH 为「包括但不限于」列举，未点名玩具）
 S-PFAS,TY-04,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；多以 juvenile/children's products 覆盖，是否含玩具逐州不同（VT 定义为「为 12 岁以下设计或营销的产品，包括……」，列举里没有玩具；CA AB 652 经 AB 347 改为穷尽列举，不含玩具；NH 为「包括但不限于」列举，未点名玩具）
 S-PFAS,TY-05,material_trigger,boundary,看成分：含有意添加 PFAS 或超总有机氟阈值时；†2032 起全面禁售州覆盖
-S-PFAS,TY-06,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；多以 juvenile/children's products 覆盖，是否含玩具逐州不同（VT 定义为「为 12 岁以下设计或营销的产品，包括……」，列举里没有玩具；CA AB 652 经 AB 347 改为穷尽列举，不含玩具；NH 为「包括但不限于」列举，未点名玩具）
-S-STUFF,AP-01,explicit,boundary,†仅犹他州：填充服装（quilted clothing）
-S-STUFF,AP-02,not_applicable,,
-S-STUFF,AP-03,explicit,boundary,†仅犹他州：填充服装（quilted clothing）
-S-STUFF,AP-04,not_applicable,,
-S-STUFF,AP-05,not_applicable,,
-S-STUFF,AP-06,explicit,boundary,†仅犹他州：填充服装（quilted clothing）
-S-STUFF,AP-07,not_applicable,,
+S-PFAS,TY-06,explicit,boundary,†仅角色服装：CO（SB24-081 增设的服装定义 (1.5)）、CT §22a-903c(a)(3)、VT §2494e(3)、CA HSC 108970（AB 1817）的服装定义明文列 costumes，按服装格；安抚巾、玩偶服装不在服装定义内，按玩具格看成分
+S-STUFF,AP-01,explicit,boundary,†仅犹他州：含填充物的服装（quilted clothing）。Utah Code 4-10-102(9) 指任何含填充物的服装，不分年龄、品类（装饰辅料、衬料、垫肩、衬布不算）；制造、批发须持许可（4-10-104；只修理填充服装的除外），按联邦纺织纤维标签法挂标签（4-10-107(2)(c)），羽绒、羽毛、羊毛、再生毛（shoddy）、毛发等填充物须先消毒（4-10-113(1)）；实施规则 Utah Admin. Code R70-101（2025-12-22 现行版）
+S-STUFF,AP-02,explicit,boundary,†仅犹他州：含填充物的服装（quilted clothing）。Utah Code 4-10-102(9) 指任何含填充物的服装，不分年龄、品类（装饰辅料、衬料、垫肩、衬布不算）；制造、批发须持许可（4-10-104；只修理填充服装的除外），按联邦纺织纤维标签法挂标签（4-10-107(2)(c)），羽绒、羽毛、羊毛、再生毛（shoddy）、毛发等填充物须先消毒（4-10-113(1)）；实施规则 Utah Admin. Code R70-101（2025-12-22 现行版）
+S-STUFF,AP-03,explicit,boundary,†仅犹他州：含填充物的服装（quilted clothing）。Utah Code 4-10-102(9) 指任何含填充物的服装，不分年龄、品类（装饰辅料、衬料、垫肩、衬布不算）；制造、批发须持许可（4-10-104；只修理填充服装的除外），按联邦纺织纤维标签法挂标签（4-10-107(2)(c)），羽绒、羽毛、羊毛、再生毛（shoddy）、毛发等填充物须先消毒（4-10-113(1)）；实施规则 Utah Admin. Code R70-101（2025-12-22 现行版）
+S-STUFF,AP-04,explicit,boundary,†仅犹他州：含填充物的服装（quilted clothing）。Utah Code 4-10-102(9) 指任何含填充物的服装，不分年龄、品类（装饰辅料、衬料、垫肩、衬布不算）；制造、批发须持许可（4-10-104；只修理填充服装的除外），按联邦纺织纤维标签法挂标签（4-10-107(2)(c)），羽绒、羽毛、羊毛、再生毛（shoddy）、毛发等填充物须先消毒（4-10-113(1)）；实施规则 Utah Admin. Code R70-101（2025-12-22 现行版）
+S-STUFF,AP-05,explicit,boundary,†仅犹他州：含填充物的服装（quilted clothing）。Utah Code 4-10-102(9) 指任何含填充物的服装，不分年龄、品类（装饰辅料、衬料、垫肩、衬布不算）；制造、批发须持许可（4-10-104；只修理填充服装的除外），按联邦纺织纤维标签法挂标签（4-10-107(2)(c)），羽绒、羽毛、羊毛、再生毛（shoddy）、毛发等填充物须先消毒（4-10-113(1)）；实施规则 Utah Admin. Code R70-101（2025-12-22 现行版）
+S-STUFF,AP-06,explicit,boundary,†仅犹他州：含填充物的服装（quilted clothing）。Utah Code 4-10-102(9) 指任何含填充物的服装，不分年龄、品类（装饰辅料、衬料、垫肩、衬布不算）；制造、批发须持许可（4-10-104；只修理填充服装的除外），按联邦纺织纤维标签法挂标签（4-10-107(2)(c)），羽绒、羽毛、羊毛、再生毛（shoddy）、毛发等填充物须先消毒（4-10-113(1)）；实施规则 Utah Admin. Code R70-101（2025-12-22 现行版）
+S-STUFF,AP-07,explicit,boundary,†仅犹他州：含填充物的服装（quilted clothing）。Utah Code 4-10-102(9) 指任何含填充物的服装，不分年龄、品类（装饰辅料、衬料、垫肩、衬布不算）；制造、批发须持许可（4-10-104；只修理填充服装的除外），按联邦纺织纤维标签法挂标签（4-10-107(2)(c)），羽绒、羽毛、羊毛、再生毛（shoddy）、毛发等填充物须先消毒（4-10-113(1)）；实施规则 Utah Admin. Code R70-101（2025-12-22 现行版）；文胸垫杯等是否属定义排除的衬垫材料待核实
 S-STUFF,HT-01,not_applicable,,
-S-STUFF,HT-02,explicit,,含隐藏填充物的床品、床垫、软垫家具
-S-STUFF,HT-03,explicit,,含隐藏填充物的床品、床垫、软垫家具
-S-STUFF,HT-04,explicit,,含隐藏填充物的床品、床垫、软垫家具
+S-STUFF,HT-02,explicit,,含隐藏填充物的床品、床垫、软垫家具（犹他 Utah Code 4-10-102(2) 床品含床垫、弹簧床垫、羽绒被、被子、睡袋、枕头、靠垫，(19) 软垫家具含任何用填充物制成的家具）
+S-STUFF,HT-03,explicit,,含隐藏填充物的床品、床垫、软垫家具（犹他 Utah Code 4-10-102(2) 床品含床垫、弹簧床垫、羽绒被、被子、睡袋、枕头、靠垫，(19) 软垫家具含任何用填充物制成的家具）
+S-STUFF,HT-04,explicit,,含隐藏填充物的床品、床垫、软垫家具（犹他 Utah Code 4-10-102(2) 床品含床垫、弹簧床垫、羽绒被、被子、睡袋、枕头、靠垫，(19) 软垫家具含任何用填充物制成的家具）
 S-STUFF,HT-05,not_applicable,,
 S-STUFF,HT-06,not_applicable,,
 S-STUFF,HT-07,not_applicable,,
-S-STUFF,HT-08,material_trigger,boundary,看成分：含隐藏填充物时；†填充类婴儿/儿童床品落入床品定义
+S-STUFF,HT-08,material_trigger,boundary,看成分：含隐藏填充物时；†填充类婴儿床品落入床品定义（PA 47.1 床垫含 crib pad；CA BPC 19006、MA §270 软垫家具含儿童家具）；另俄亥俄 ORC 3713.021 禁止制造、销售婴儿床围（crib bumper pad）
 S-STUFF,HT-09,material_trigger,boundary,看成分：含隐藏填充物时；†填充类婴儿/儿童床品落入床品定义
-S-STUFF,HT-10,explicit,boundary,†含隐藏填充物的床垫垫：加州 BHGS 标签要求明文列床垫垫（Type No. 6）；其他成员州按「床品」定义逐州核对
+S-STUFF,HT-10,explicit,boundary,†含隐藏填充物的床垫垫：加州 BHGS 标签要求明文列床垫垫（Type No. 6）；犹他 Utah Code 4-10-102(2)(a) 床品明文含 quilted pad、mattress pad；其他成员州按「床品」定义逐州核对
 S-STUFF,AC-01,not_applicable,,
 S-STUFF,AC-02,not_applicable,,
 S-STUFF,AC-03,not_applicable,,
 S-STUFF,AC-04,not_applicable,,
 S-STUFF,AC-05,not_applicable,,
 S-STUFF,AC-06,not_applicable,,
-S-STUFF,TY-01,explicit,,毛绒玩具：PA、OH、MA 明文（加州是否含待核实）
-S-STUFF,TY-02,explicit,,毛绒玩具：PA、OH、MA 明文（加州是否含待核实）
-S-STUFF,TY-03,explicit,,毛绒玩具：PA、OH、MA 明文（加州是否含待核实）
-S-STUFF,TY-04,explicit,,毛绒玩具：PA、OH、MA 明文（加州是否含待核实）
-S-STUFF,TY-05,explicit,boundary,†PA/OH/MA 法条按「毛绒玩具」列名，未见年龄限定（第二步核对）
-S-STUFF,TY-06,material_trigger,boundary,看成分：含隐藏填充物时；†填充安抚物
-S-FR,AP-01,not_applicable,,
-S-FR,AP-02,not_applicable,,
-S-FR,AP-03,material_trigger,,看成分：含所禁阻燃剂时；儿童产品（WA、MN、VT、DC 等）；服装是否在定义内逐州核对
-S-FR,AP-04,material_trigger,,看成分：含所禁阻燃剂时；儿童产品（WA、MN、VT、DC 等）；服装是否在定义内逐州核对
-S-FR,AP-05,material_trigger,,看成分：含所禁阻燃剂时；儿童产品（WA、MN、VT、DC 等）；服装是否在定义内逐州核对
-S-FR,AP-06,not_applicable,,
-S-FR,AP-07,not_applicable,,
-S-FR,HT-01,material_trigger,,看成分：含所禁阻燃剂时；MA「床品」、各州儿童产品
-S-FR,HT-02,explicit,,住宅软垫床品（RI）、床品（MA）
+S-STUFF,TY-01,explicit,,毛绒、布艺玩具：PA 34 Pa. Code 47.312(b)、OH ORC 3713.01(G)、MA M.G.L. c.94 §270 明文；加州 BPC 19006、19007 的定义和 BHGS 2026 版汇编全文都没有 toy、stuffed toy，加州不含毛绒玩具
+S-STUFF,TY-02,explicit,,毛绒、布艺玩具：PA 34 Pa. Code 47.312(b)、OH ORC 3713.01(G)、MA M.G.L. c.94 §270 明文；加州 BPC 19006、19007 的定义和 BHGS 2026 版汇编全文都没有 toy、stuffed toy，加州不含毛绒玩具
+S-STUFF,TY-03,explicit,,毛绒、布艺玩具：PA 34 Pa. Code 47.312(b)、OH ORC 3713.01(G)、MA M.G.L. c.94 §270 明文；加州 BPC 19006、19007 的定义和 BHGS 2026 版汇编全文都没有 toy、stuffed toy，加州不含毛绒玩具
+S-STUFF,TY-04,explicit,,毛绒、布艺玩具：PA 34 Pa. Code 47.312(b)、OH ORC 3713.01(G)、MA M.G.L. c.94 §270 明文；加州 BPC 19006、19007 的定义和 BHGS 2026 版汇编全文都没有 toy、stuffed toy，加州不含毛绒玩具
+S-STUFF,TY-05,explicit,boundary,†PA、OH 按「毛绒玩具」列名，定义没有年龄限定（OH ORC 3713.01(G)）；MA 以供婴儿或儿童使用为限（M.G.L. c.94 §270、105 CMR 620.001：intended for use by infants or children），14 岁以上定位的收藏型毛绒在 MA 要看是否供儿童使用
+S-STUFF,TY-06,material_trigger,boundary,看成分：含隐藏填充物时；†填充安抚物；含填充物的角色服装在犹他按 quilted clothing 管（Utah Code 4-10-102(9)）
+S-FR,AP-01,material_trigger,boundary,看成分：含所禁阻燃剂时；†仅华盛顿 PBDE 总禁令（deca-BDE 以外的全部 PBDE）：RCW 70A.405.010(8) 的 PBDE 包括但不限于 penta、octa、deca 三种商业混合物，70A.405.020 自 2008-01-01 起禁止制造、销售含 PBDE 的非食用产品，deca-BDE 另按 .030（床垫、家用软垫家具）；已读的 CA、MN、MA、RI 条文不覆盖本子品类
+S-FR,AP-02,material_trigger,boundary,看成分：含所禁阻燃剂时；†仅华盛顿 PBDE 总禁令（deca-BDE 以外的全部 PBDE）：RCW 70A.405.010(8) 的 PBDE 包括但不限于 penta、octa、deca 三种商业混合物，70A.405.020 自 2008-01-01 起禁止制造、销售含 PBDE 的非食用产品，deca-BDE 另按 .030（床垫、家用软垫家具）；已读的 CA、MN、MA、RI 条文不覆盖本子品类
+S-FR,AP-03,material_trigger,,看成分：含所禁阻燃剂时；儿童产品（WA、MN、VT、DC 等）；马萨诸塞儿童产品为供 12 岁及以下儿童使用的消费品（M.G.L. c.21A §28(a)、310 CMR 78.02）；服装是否在定义内逐州核对
+S-FR,AP-04,material_trigger,,看成分：含所禁阻燃剂时；儿童产品（WA、MN、VT、DC 等）；马萨诸塞儿童产品为供 12 岁及以下儿童使用的消费品（M.G.L. c.21A §28(a)、310 CMR 78.02）；服装是否在定义内逐州核对
+S-FR,AP-05,material_trigger,,看成分：含所禁阻燃剂时；儿童产品（WA、MN、VT、DC 等）；马萨诸塞儿童产品为供 12 岁及以下儿童使用的消费品（M.G.L. c.21A §28(a)、310 CMR 78.02）；服装是否在定义内逐州核对
+S-FR,AP-06,material_trigger,boundary,看成分：含所禁阻燃剂时；†仅华盛顿 PBDE 总禁令（deca-BDE 以外的全部 PBDE）：RCW 70A.405.010(8) 的 PBDE 包括但不限于 penta、octa、deca 三种商业混合物，70A.405.020 自 2008-01-01 起禁止制造、销售含 PBDE 的非食用产品，deca-BDE 另按 .030（床垫、家用软垫家具）；已读的 CA、MN、MA、RI 条文不覆盖本子品类
+S-FR,AP-07,material_trigger,boundary,看成分：含所禁阻燃剂时；†仅华盛顿 PBDE 总禁令（deca-BDE 以外的全部 PBDE）：RCW 70A.405.010(8) 的 PBDE 包括但不限于 penta、octa、deca 三种商业混合物，70A.405.020 自 2008-01-01 起禁止制造、销售含 PBDE 的非食用产品，deca-BDE 另按 .030（床垫、家用软垫家具）；已读的 CA、MN、MA、RI 条文不覆盖本子品类
+S-FR,HT-01,explicit,boundary,"†仅马萨诸塞：M.G.L. c.21A §28(a)、310 CMR 78.02「床品」明文列床单（sheeting）、毯子、被套（duvet cover），任一部件所列阻燃剂合计超 1,000 ppm 即禁售（2021-12-31 前制造的库存除外）；华盛顿 PBDE 总禁令（deca-BDE 以外的全部 PBDE）另适用"
+S-FR,HT-02,explicit,,"填充床品：罗得岛 R.I. Gen. Laws §23-26-3.1 自 2020-01-01 起禁售非聚合型有机卤素阻燃剂达 1,000 ppm 的住宅软垫床品和家具，§23-26-1(1)「床品」含供睡卧、全部或部分软垫的枕头、靠垫、被子、床垫护垫、羽绒被等；马萨诸塞 M.G.L. c.21A §28(a)、310 CMR 78.02「床品」明文含枕头、毯子、羽绒被、睡袋等供睡卧的填充物品，任一部件所列阻燃剂合计超 1,000 ppm 即禁售（2021-12-31 前制造的库存除外）"
 S-FR,HT-03,explicit,,床垫、软垫家具（CA、WA、MN、NY、ME、VT、RI、MD、NH、DC、MA）
 S-FR,HT-04,explicit,,床垫、软垫家具（CA、WA、MN、NY、ME、VT、RI、MD、NH、DC、MA）
-S-FR,HT-05,explicit,,地毯（MA）
+S-FR,HT-05,explicit,,"地毯：马萨诸塞 M.G.L. c.21A §28(a)、310 CMR 78.02「地毯」指任何织物地面覆盖物，含地毯衬垫，任一部件所列阻燃剂合计超 1,000 ppm 即禁售（2021-12-31 前制造的库存除外）；华盛顿 PBDE 总禁令（RCW 70A.405.020）对地毯同样适用，豁免以回收泡沫制成、penta-BDE 低于 0.1% 的新地毯衬垫（(11)）"
 S-FR,HT-06,explicit,,窗帘（MN、MA）
-S-FR,HT-07,not_applicable,,
-S-FR,HT-08,explicit,,儿童产品/juvenile products（WA、MN、VT、MD、DC、CA AB 2998）
-S-FR,HT-09,material_trigger,,看成分：含所禁阻燃剂时；MA「床品」、各州儿童产品
-S-FR,HT-10,material_trigger,,看成分：含所禁阻燃剂时；MA「床品」；成人床垫护垫是否属各州「床垫」定义逐州核对
-S-FR,AC-01,not_applicable,,
-S-FR,AC-02,material_trigger,,看成分：含所禁阻燃剂时；儿童产品（WA、MN、VT、DC 等）；服装是否在定义内逐州核对
-S-FR,AC-03,not_applicable,,
-S-FR,AC-04,not_applicable,,
-S-FR,AC-05,material_trigger,,看成分：含所禁阻燃剂时；儿童产品（WA、MN、VT、DC 等）；服装是否在定义内逐州核对
-S-FR,AC-06,material_trigger,,看成分：含所禁阻燃剂时；儿童产品（WA、MN、VT、DC 等）；服装是否在定义内逐州核对
-S-FR,TY-01,material_trigger,,看成分：含所禁阻燃剂时；儿童产品（WA、MN、VT、DC 等）；服装是否在定义内逐州核对
-S-FR,TY-02,material_trigger,,看成分：含所禁阻燃剂时；儿童产品（WA、MN、VT、DC 等）；服装是否在定义内逐州核对
-S-FR,TY-03,material_trigger,,看成分：含所禁阻燃剂时；儿童产品（WA、MN、VT、DC 等）；服装是否在定义内逐州核对
-S-FR,TY-04,material_trigger,,看成分：含所禁阻燃剂时；儿童产品（WA、MN、VT、DC 等）；服装是否在定义内逐州核对
-S-FR,TY-05,not_applicable,,
-S-FR,TY-06,not_applicable,,
+S-FR,HT-07,material_trigger,boundary,看成分：含所禁阻燃剂时；†仅华盛顿 PBDE 总禁令（deca-BDE 以外的全部 PBDE）：RCW 70A.405.010(8) 的 PBDE 包括但不限于 penta、octa、deca 三种商业混合物，70A.405.020 自 2008-01-01 起禁止制造、销售含 PBDE 的非食用产品，deca-BDE 另按 .030（床垫、家用软垫家具）；已读的 CA、MN、MA、RI 条文不覆盖本子品类
+S-FR,HT-08,explicit,,儿童产品/juvenile products（WA、MN、VT、MD、DC、CA AB 2998）；马萨诸塞儿童产品为供 12 岁及以下儿童使用的消费品（M.G.L. c.21A §28(a)、310 CMR 78.02）
+S-FR,HT-09,material_trigger,,看成分：含所禁阻燃剂时；MA「床品」、各州儿童产品；马萨诸塞儿童产品为供 12 岁及以下儿童使用的消费品（M.G.L. c.21A §28(a)、310 CMR 78.02）
+S-FR,HT-10,explicit,boundary,†床垫护垫：华盛顿 RCW 70A.405.010(6)「床垫」明文含 mattress pads，70A.405.030(1) 禁售含商业 deca-BDE 的床垫；马萨诸塞 M.G.L. c.21A §28(a)、310 CMR 78.02「床品」明文含 mattress pad、mattress cover；罗得岛 R.I. Gen. Laws §23-26-1(1) 床品含 bedpad，§23-26-3.1 禁令适用；CA、MN 的床垫按 16 CFR 1632.1(a)，床垫护垫另列 1632.1(b)，不在其中
+S-FR,AC-01,material_trigger,boundary,看成分：含所禁阻燃剂时；†仅华盛顿 PBDE 总禁令（deca-BDE 以外的全部 PBDE）：RCW 70A.405.010(8) 的 PBDE 包括但不限于 penta、octa、deca 三种商业混合物，70A.405.020 自 2008-01-01 起禁止制造、销售含 PBDE 的非食用产品，deca-BDE 另按 .030（床垫、家用软垫家具）；已读的 CA、MN、MA、RI 条文不覆盖本子品类
+S-FR,AC-02,material_trigger,,看成分：含所禁阻燃剂时；儿童产品（WA、MN、VT、DC 等）；马萨诸塞儿童产品为供 12 岁及以下儿童使用的消费品（M.G.L. c.21A §28(a)、310 CMR 78.02）；服装是否在定义内逐州核对
+S-FR,AC-03,material_trigger,boundary,看成分：含所禁阻燃剂时；†仅华盛顿 PBDE 总禁令（deca-BDE 以外的全部 PBDE）：RCW 70A.405.010(8) 的 PBDE 包括但不限于 penta、octa、deca 三种商业混合物，70A.405.020 自 2008-01-01 起禁止制造、销售含 PBDE 的非食用产品，deca-BDE 另按 .030（床垫、家用软垫家具）；已读的 CA、MN、MA、RI 条文不覆盖本子品类
+S-FR,AC-04,material_trigger,boundary,看成分：含所禁阻燃剂时；†仅华盛顿 PBDE 总禁令（deca-BDE 以外的全部 PBDE）：RCW 70A.405.010(8) 的 PBDE 包括但不限于 penta、octa、deca 三种商业混合物，70A.405.020 自 2008-01-01 起禁止制造、销售含 PBDE 的非食用产品，deca-BDE 另按 .030（床垫、家用软垫家具）；已读的 CA、MN、MA、RI 条文不覆盖本子品类
+S-FR,AC-05,material_trigger,,看成分：含所禁阻燃剂时；儿童产品（WA、MN、VT、DC 等）；马萨诸塞儿童产品为供 12 岁及以下儿童使用的消费品（M.G.L. c.21A §28(a)、310 CMR 78.02）；服装是否在定义内逐州核对
+S-FR,AC-06,material_trigger,,看成分：含所禁阻燃剂时；儿童产品（WA、MN、VT、DC 等）；马萨诸塞儿童产品为供 12 岁及以下儿童使用的消费品（M.G.L. c.21A §28(a)、310 CMR 78.02）；服装是否在定义内逐州核对
+S-FR,TY-01,material_trigger,,看成分：含所禁阻燃剂时；儿童产品：华盛顿儿童产品含玩具（RCW 70A.430.010(4)(a)(i)、(18)）；马萨诸塞儿童产品为供 12 岁及以下儿童使用的消费品（M.G.L. c.21A §28(a)），没有排除玩具；明尼苏达 §325F.071 subd. 1(c) 的儿童产品排除受 ASTM F963 管的儿童玩具，不作依据；矩阵依据里的 VT、DC 本批没有读到原文
+S-FR,TY-02,material_trigger,,看成分：含所禁阻燃剂时；儿童产品：华盛顿儿童产品含玩具（RCW 70A.430.010(4)(a)(i)、(18)）；马萨诸塞儿童产品为供 12 岁及以下儿童使用的消费品（M.G.L. c.21A §28(a)），没有排除玩具；明尼苏达 §325F.071 subd. 1(c) 的儿童产品排除受 ASTM F963 管的儿童玩具，不作依据；矩阵依据里的 VT、DC 本批没有读到原文
+S-FR,TY-03,material_trigger,,看成分：含所禁阻燃剂时；儿童产品：华盛顿儿童产品含玩具（RCW 70A.430.010(4)(a)(i)、(18)）；马萨诸塞儿童产品为供 12 岁及以下儿童使用的消费品（M.G.L. c.21A §28(a)），没有排除玩具；明尼苏达 §325F.071 subd. 1(c) 的儿童产品排除受 ASTM F963 管的儿童玩具，不作依据；矩阵依据里的 VT、DC 本批没有读到原文
+S-FR,TY-04,material_trigger,,看成分：含所禁阻燃剂时；儿童产品：华盛顿儿童产品含玩具（RCW 70A.430.010(4)(a)(i)、(18)）；马萨诸塞儿童产品为供 12 岁及以下儿童使用的消费品（M.G.L. c.21A §28(a)），没有排除玩具；明尼苏达 §325F.071 subd. 1(c) 的儿童产品排除受 ASTM F963 管的儿童玩具，不作依据；矩阵依据里的 VT、DC 本批没有读到原文
+S-FR,TY-05,material_trigger,boundary,看成分：含所禁阻燃剂时；†仅华盛顿 PBDE 总禁令（deca-BDE 以外的全部 PBDE）：RCW 70A.405.010(8) 的 PBDE 包括但不限于 penta、octa、deca 三种商业混合物，70A.405.020 自 2008-01-01 起禁止制造、销售含 PBDE 的非食用产品，deca-BDE 另按 .030（床垫、家用软垫家具）；已读的 CA、MN、MA、RI 条文不覆盖本子品类
+S-FR,TY-06,material_trigger,boundary,看成分：含所禁阻燃剂时；†作儿童产品定位时：华盛顿儿童产品含玩具和设计供儿童作服装穿着的产品（RCW 70A.430.010(4)(a)(i)(iv)、(18)），含所禁阻燃剂时按 70A.430.030；华盛顿 PBDE 总禁令（deca-BDE 以外的全部 PBDE，70A.405.020）另覆盖全部非食用产品；马萨诸塞儿童产品为供 12 岁及以下儿童使用的消费品（M.G.L. c.21A §28(a)）
 S-CHEM,AP-01,not_applicable,,
 S-CHEM,AP-02,not_applicable,,
-S-CHEM,AP-03,material_trigger,,看成分：儿童产品含清单化学品或超限金属、邻苯时；儿童产品定义（WA CSPA 等）；第二步逐州核对定义原文
-S-CHEM,AP-04,material_trigger,,看成分：儿童产品含清单化学品或超限金属、邻苯时；儿童产品定义（WA CSPA 等）；第二步逐州核对定义原文
-S-CHEM,AP-05,material_trigger,,看成分：儿童产品含清单化学品或超限金属、邻苯时；儿童产品定义（WA CSPA 等）；第二步逐州核对定义原文
+S-CHEM,AP-03,material_trigger,,看成分：儿童产品含清单化学品或超限金属、邻苯时；儿童服装：WA 儿童产品含设计供儿童作服装穿着、帮助睡眠和喂食的产品（RCW 70A.430.010(4)(a)(iv)）；OR 列为 12 岁以下儿童制作或营销的儿童服装和鞋类（ORS 431A.253(3)(a)(A)(ii)），但明文排除运动器材和配件，含背包、帐篷、雨具、运动包和行李（431A.253(3)(b)(O)），儿童雨衣在 OR 是边界
+S-CHEM,AP-04,material_trigger,,看成分：儿童产品含清单化学品或超限金属、邻苯时；儿童服装：WA 儿童产品含设计供儿童作服装穿着、帮助睡眠和喂食的产品（RCW 70A.430.010(4)(a)(iv)）；OR 列为 12 岁以下儿童制作或营销的儿童服装和鞋类（ORS 431A.253(3)(a)(A)(ii)），但明文排除运动器材和配件，含背包、帐篷、雨具、运动包和行李（431A.253(3)(b)(O)），儿童雨衣在 OR 是边界
+S-CHEM,AP-05,material_trigger,,看成分：儿童产品含清单化学品或超限金属、邻苯时；儿童服装：WA 儿童产品含设计供儿童作服装穿着、帮助睡眠和喂食的产品（RCW 70A.430.010(4)(a)(iv)）；OR 列为 12 岁以下儿童制作或营销的儿童服装和鞋类（ORS 431A.253(3)(a)(A)(ii)），但明文排除运动器材和配件，含背包、帐篷、雨具、运动包和行李（431A.253(3)(b)(O)），儿童雨衣在 OR 是边界
 S-CHEM,AP-06,not_applicable,,
 S-CHEM,AP-07,not_applicable,,
 S-CHEM,HT-01,not_applicable,,
@@ -2224,8 +2224,8 @@ S-CHEM,AC-01,not_applicable,,
 S-CHEM,AC-02,material_trigger,,看成分：儿童产品含清单化学品或超限金属、邻苯时；儿童产品定义（WA CSPA 等）；第二步逐州核对定义原文
 S-CHEM,AC-03,not_applicable,,
 S-CHEM,AC-04,not_applicable,,
-S-CHEM,AC-05,material_trigger,,看成分：儿童产品含清单化学品或超限金属、邻苯时；儿童产品定义（WA CSPA 等）；第二步逐州核对定义原文
-S-CHEM,AC-06,material_trigger,,看成分：儿童产品含清单化学品或超限金属、邻苯时；儿童产品定义（WA CSPA 等）；第二步逐州核对定义原文
+S-CHEM,AC-05,material_trigger,,看成分：儿童产品含清单化学品或超限金属、邻苯时；儿童配饰：WA 儿童产品含儿童首饰（RCW 70A.430.010(3)）和设计供儿童作服装穿着的产品（(4)(a)(iv)）；OR 列儿童服装鞋类、儿童首饰（ORS 431A.253(3)(a)(A)），明文排除运动器材和配件，含背包、帐篷、雨具、运动包和行李（431A.253(3)(b)(O)），儿童背包在 OR 不算儿童产品；WA 定义没有列背包，逐款判断
+S-CHEM,AC-06,unverified,,婴儿背带、背巾：WA RCW 70A.430.010(4)、OR ORS 431A.253(3) 的儿童产品定义都没有列名背带，已读的 OHA 说明页（指南）也没有说明；是否按「帮助睡眠、放松」或儿童穿着物落入待核实
 S-CHEM,TY-01,material_trigger,,看成分：儿童产品含清单化学品或超限金属、邻苯时；儿童产品定义（WA CSPA 等）；第二步逐州核对定义原文
 S-CHEM,TY-02,material_trigger,,看成分：儿童产品含清单化学品或超限金属、邻苯时；儿童产品定义（WA CSPA 等）；第二步逐州核对定义原文
 S-CHEM,TY-03,material_trigger,,看成分：儿童产品含清单化学品或超限金属、邻苯时；儿童产品定义（WA CSPA 等）；第二步逐州核对定义原文
@@ -2234,9 +2234,9 @@ S-CHEM,TY-05,not_applicable,,
 S-CHEM,TY-06,material_trigger,,看成分：儿童产品含清单化学品或超限金属、邻苯时；儿童产品定义（WA CSPA 等）；第二步逐州核对定义原文
 S-HM,AP-01,explicit,boundary,†仅明尼苏达 325E.3892：服装、鞋帽、配饰（不限年龄）
 S-HM,AP-02,explicit,boundary,†仅明尼苏达 325E.3892：服装、鞋帽、配饰（不限年龄）
-S-HM,AP-03,explicit,boundary,†仅明尼苏达 325E.3892：服装、鞋帽、配饰（不限年龄）
-S-HM,AP-04,explicit,boundary,†仅明尼苏达 325E.3892：服装、鞋帽、配饰（不限年龄）
-S-HM,AP-05,explicit,boundary,†仅明尼苏达 325E.3892：服装、鞋帽、配饰（不限年龄）
+S-HM,AP-03,explicit,boundary,†明尼苏达 325E.3892 subd. 1(b)(15) 服装、鞋帽、配饰（不限年龄）和华盛顿 RCW 70A.430.010(4)(a)(iv)、.020 儿童产品（设计供儿童作服装穿着、帮助睡眠和喂食的产品；铅 90 ppm、镉 40 ppm）两州
+S-HM,AP-04,explicit,boundary,†明尼苏达 325E.3892 subd. 1(b)(15) 服装、鞋帽、配饰（不限年龄）和华盛顿 RCW 70A.430.010(4)(a)(iv)、.020 儿童产品（设计供儿童作服装穿着、帮助睡眠和喂食的产品；铅 90 ppm、镉 40 ppm）两州
+S-HM,AP-05,explicit,boundary,†明尼苏达 325E.3892 subd. 1(b)(15) 服装、鞋帽、配饰（不限年龄）和华盛顿 RCW 70A.430.010(4)(a)(iv)、.020 儿童产品（设计供儿童作服装穿着、帮助睡眠和喂食的产品；铅 90 ppm、镉 40 ppm）两州
 S-HM,AP-06,explicit,boundary,†仅明尼苏达 325E.3892：服装、鞋帽、配饰（不限年龄）
 S-HM,AP-07,explicit,boundary,†仅明尼苏达 325E.3892：服装、鞋帽、配饰（不限年龄）
 S-HM,HT-01,not_applicable,,
@@ -2250,10 +2250,10 @@ S-HM,HT-08,material_trigger,,看成分：含铅、镉超限时；WA、VT 儿童�
 S-HM,HT-09,material_trigger,,看成分：含铅、镉超限时；WA、VT 儿童产品铅
 S-HM,HT-10,not_applicable,,
 S-HM,AC-01,explicit,,CA 首饰铅；MN 325E.3892 首饰
-S-HM,AC-02,explicit,,儿童首饰（CA、CT、IL、MD、MN）；IL 430 ILCS 140 镉 75 ppm，管 2011-07-01 后制造的，ASTM F963 已管的类别除外；联邦另有适用于儿童首饰的标准时让位（unless superseded by a federal standard applicable to children's jewelry）
+S-HM,AC-02,explicit,boundary,†加州「儿童」指 15 岁以下（HSC 25214.1(b)），加州儿童首饰限值覆盖到 13–14 岁定位的首饰，比本子品类的 12 岁边界宽；儿童首饰（CA、CT、IL、MD、MN、WA）；IL 430 ILCS 140 镉 75 ppm，管 2011-07-01 后制造的，ASTM F963 已管的类别除外；联邦另有适用于儿童首饰的标准时让位（unless superseded by a federal standard applicable to children's jewelry）
 S-HM,AC-03,explicit,boundary,†仅明尼苏达 325E.3892：服装、鞋帽、配饰（不限年龄）
-S-HM,AC-04,explicit,boundary,†仅明尼苏达 325E.3892：服装、鞋帽、配饰（不限年龄）
-S-HM,AC-05,explicit,boundary,†明尼苏达 325E.3892：服装、鞋帽、配饰（不限年龄）；IL 儿童首饰定义明文含发饰和可拆鞋服挂件
+S-HM,AC-04,explicit,boundary,†明尼苏达 325E.3892 subd. 1(b)(15) 配饰（不限年龄）；另加州首饰定义含发饰（HSC 25214.1(f)(1)(H)），成人发饰在加州须符合非儿童首饰的材料规定（25214.2(a)）
+S-HM,AC-05,explicit,boundary,†明尼苏达 325E.3892：服装、鞋帽、配饰（不限年龄）；IL 儿童首饰定义明文含发饰和可拆鞋服挂件（430 ILCS 140/10）；加州首饰含发饰和可拆鞋服挂件（HSC 25214.1(f)(1)(H)、(f)(3)），面向 15 岁以下的适用儿童首饰限值；华盛顿儿童产品含设计供儿童作服装穿着的产品（RCW 70A.430.010(4)(a)(iv)）
 S-HM,AC-06,not_applicable,,
 S-HM,TY-01,explicit,,MN 325E.3892 玩具、戏服；WA 70A.430.020 儿童产品
 S-HM,TY-02,explicit,,MN 325E.3892 玩具、戏服；WA 70A.430.020 儿童产品
@@ -2296,17 +2296,17 @@ S-EPR,AP-03,explicit,boundary,†仅加州 SB 707：服装、纺织品
 S-EPR,AP-04,explicit,boundary,†仅加州 SB 707：服装、纺织品
 S-EPR,AP-05,explicit,boundary,†仅加州 SB 707：服装、纺织品
 S-EPR,AP-06,explicit,boundary,†仅加州 SB 707：服装、纺织品
-S-EPR,AP-07,explicit,boundary,†仅加州 SB 707：服装、纺织品
+S-EPR,AP-07,explicit,boundary,†仅加州 SB 707：服装（PRC 42984.3(a)(1) 明文列内衣）；(a)(2)(C) 排除受 FDA 监管、可重复使用的经期吸收产品，经期内裤按此划界
 S-EPR,HT-01,explicit,boundary,†仅加州 SB 707：服装、纺织品
 S-EPR,HT-02,explicit,boundary,†仅加州 SB 707：服装、纺织品
 S-EPR,HT-03,explicit,,床垫回收（CA、CT、RI、OR）
 S-EPR,HT-04,not_applicable,,
-S-EPR,HT-05,explicit,,地毯（CA、NY）
-S-EPR,HT-06,explicit,boundary,†仅加州 SB 707：服装、纺织品
+S-EPR,HT-05,explicit,boundary,†仅铺装地毯（满铺和方块地毯）：加州 PRC 42971(d)、42974(b)（2012-04-01 起地毯须纳入获批计划才可销售）和纽约 ECL 27-3301(2)、27-3305、27-3307（2026-07-01 起实施回收计划，零售商不得销售未参加回收计划的生产者的地毯）；加州排除 rug、衬垫，纽约排除手工地毯、area rug 和垫子（mats），纽约含配套衬垫；加州本章按 42983.5 在四项条件都满足后失效：CalRecycle 按 42968.1 定好规章、批准 PRC 42968 起的生产者责任计划、提前 90 天通知生产者责任组织、致函议会有关委员会并在网站公布
+S-EPR,HT-06,explicit,boundary,†仅加州 SB 707：textile article 列窗帘、织物窗饰（PRC 42984.3(ae)）；(i)(2)(D) 排除用电机等自动系统操作、或靠拉绳、提升机构手动调节的窗饰，有拉绳的窗帘按此划界
 S-EPR,HT-07,explicit,boundary,†仅加州 SB 707：服装、纺织品
-S-EPR,HT-08,not_applicable,boundary,†加州床垫回收明文排除婴儿床床垫
-S-EPR,HT-09,not_applicable,,
-S-EPR,HT-10,unverified,,加州床垫回收定义排除未固定的床垫垫、顶垫（CalRecycle 计划文件，部分核实）；CT、RI、OR 的床垫定义本批未读
+S-EPR,HT-08,explicit,boundary,†仅加州 SB 707，仅婴儿床品、毯子、枕头：PRC 42984.3(ae) 的「textile article」只列毯子、床品、枕头等，没有按年龄排除；婴儿床床垫不是 textile article，也被加州床垫回收法明文排除（PRC 42986(g)(3)）
+S-EPR,HT-09,explicit,boundary,†仅加州 SB 707：儿童床品、毯子、枕头属 PRC 42984.3(ae)「textile article」，没有按年龄排除
+S-EPR,HT-10,unverified,,床垫护垫、顶垫：加州 PRC 42986(g)(3)(A) 明文把未固定的床垫护垫、床垫顶垫排除在床垫回收之外；是否属 SB 707 的床品（42984.3(ae)）待核实；CT、RI、OR 的床垫定义本批没有读到原文
 S-EPR,AC-01,not_applicable,,
 S-EPR,AC-02,not_applicable,,
 S-EPR,AC-03,explicit,boundary,†仅加州 SB 707：服装、纺织品
@@ -2318,4 +2318,4 @@ S-EPR,TY-02,not_applicable,,
 S-EPR,TY-03,not_applicable,,
 S-EPR,TY-04,not_applicable,,
 S-EPR,TY-05,not_applicable,,
-S-EPR,TY-06,not_applicable,,
+S-EPR,TY-06,explicit,boundary,†仅加州 SB 707，仅角色服装：PRC 42984.3(a)(1)「apparel」明文列 costumes；安抚巾是否属 textile article 的毯子、玩偶服装是否属 apparel 待核实

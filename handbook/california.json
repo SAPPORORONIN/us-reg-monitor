@@ -124,7 +124,7 @@
    "subcategories_ref": "HT-03、HT-04、儿童产品",
    "status_dates": "2027-01-01 生效",
    "verification": "已读原文",
-   "placement": "单州，未进矩阵（建议作 S-FR 加州成员挂入，待提案）"
+   "placement": "进群 S-FR（JAX 2026-12-30 定案，数据小批 6）"
   },
   {
    "id": "CA-15",
@@ -265,9 +265,9 @@
    "id": "CA-30",
    "name": "地毯生产者责任",
    "citation": "PRC 42970 起",
-   "subcategories_ref": "HT-05",
-   "status_dates": "计划覆盖 2023–2027",
-   "verification": "部分核实",
+   "subcategories_ref": "HT-05（只管铺装地毯，rug 和衬垫排除）",
+   "status_dates": "现行；计划覆盖 2023–2027（研究底稿，未复核）；PRC 42983.5：CalRecycle 按 42968.1 定好规章、批准 PRC 42968 起的生产者责任计划、提前 90 天通知生产者责任组织、致函议会有关委员会并在网站公布，四项都满足后本章失效；42968 起条文未读",
+   "verification": "已读原文（仓库主人下载件 PRC 42970–42983.5）",
    "placement": "进群 S-EPR"
   },
   {

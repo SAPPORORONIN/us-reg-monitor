@@ -1,23 +1,23 @@
-# 州床品、软垫家具、毛绒玩具注册与法律标签（群）：卡片正文（101 第二步 F 批，州层）。本批读了 CA（BPC 19000 起、4 CCR 1101 起，BHGS 2026 版汇编，另读 BHGS 标签 FAQ 指南）、PA（34 Pa. Code ch. 47）、OH（ORC 3713、OAC 4101:6-1）、MA（M.G.L. c.94 §§270–277、105 CMR 620）原文；UT、CT、DE、DC、NC、OK、RI、VA、WV、NY、底特律市本批没有原文，列入 not_found。只写 101 要点，不写测试方法细节。
+# 州床品、软垫家具、毛绒玩具注册与法律标签（群）：卡片正文（101 第二步 F 批，州层）。本批读了 CA（BPC 19000 起、4 CCR 1101 起，BHGS 2026 版汇编，另读 BHGS 标签 FAQ 指南）、PA（34 Pa. Code ch. 47）、OH（ORC 3713、OAC 4101:6-1）、MA（M.G.L. c.94 §§270–277、105 CMR 620）原文，数据小批 6 补读犹他法典 Title 4 ch. 10 和规则 R70-101（仓库主人补下载件）；CT、DE、DC、NC、OK、RI、VA、WV、NY、底特律市没有原文，列入 not_found。只写 101 要点，不写测试方法细节。
 reg_id = "S-STUFF"
 batch = "101 第二步 F 批（州层）"
 updated_on = "2026-12-30"
 
 [status]
-text = "各成员州法律现行（州层不完整，本卡只读了 CA、PA、OH、MA 四州）。CA：BHGS 2026 版法规汇编收 BPC 19000–19221 和 4 CCR 1101 起，BPC 19101.5 自 2027-01-01 起禁售含 textile fiberglass 的新婴幼儿产品、床垫、软垫家具。PA：Pa. Code 现行至 56 Pa.B. 6640（2026-10-03），床品分章修订至 1968 年（47.1 为 1976 年），毛绒玩具分章修订至 1969 年（个别条 1973、1978 年）。OH：ORC 3713.02 2021-09-30 起、3713.05 2023-12-29 起现行，OAC 4101:6-1 各条 2021 年 11–12 月生效。MA：105 CMR 620 为 2016-09-23 版。"
-sources = ["S1", "S3", "S4", "S5", "S12"]
+text = "各成员州法律现行（州层不完整，本卡读了 CA、PA、OH、MA、UT 五州）。CA：BHGS 2026 版汇编收 BPC 19000–19221 和 4 CCR 1101 起；其中纺织玻璃纤维禁令（BPC 19101.5）见 S-FR 卡。PA：Pa. Code 现行至 56 Pa.B. 6640（2026-10-03），床品分章修订至 1968 年（47.1 为 1976 年），毛绒玩具分章修订至 1969 年（个别条 1973、1978 年）。OH：ORC 3713.02 2021-09-30 起、3713.05 2023-12-29 起现行，OAC 4101:6-1 各条 2021 年 11–12 月生效。MA：105 CMR 620 为 2016-09-23 版。UT：法典 Title 4 ch. 10 各条修订至 2021 年，R70-101 现行版 2025-12-22。"
+sources = ["S1", "S3", "S4", "S5", "S12", "S13", "S14"]
 
 [[scope]]
 strength = "explicit"
 subcats = ["HT-02", "HT-03", "HT-04"]
-text = "四州原文都按定义明文列名：CA BPC 19007「bedding」列 comforter、quilt、sleeping bag、mattress、box spring、pillow、cushion 等可填充隐藏物的卧具，19006「upholstered furniture」含带垫或填充的座椅家具（含儿童家具，健身器材除外）；PA 47.1、47.2 管床垫、枕头、羽绒被、comfortable（被子、绗缝物）、各类软垫家具；OH ORC 3713.01(B)(F) 床品含软垫家具、床垫、被、枕、垫；MA c.94 §270 床品和软垫家具定义同类。NY（只管床垫）等其他成员州本批没有原文。"
-sources = ["S1", "S3", "S4", "S6"]
+text = "四州原文都按定义明文列名：CA BPC 19007「bedding」列 comforter、quilt、sleeping bag、mattress、box spring、pillow、cushion 等可填充隐藏物的卧具，19006「upholstered furniture」含带垫或填充的座椅家具（含儿童家具，健身器材除外）；PA 47.1、47.2 管床垫、枕头、羽绒被、comfortable（被子、绗缝物）、各类软垫家具；OH ORC 3713.01(B)(F) 床品含软垫家具、床垫、被、枕、垫；UT 4-10-102(2)(19) 床品含床垫、被子、睡袋、枕头、靠垫，软垫家具指用填充物制成的家具；MA c.94 §270 床品和软垫家具定义同类。NY（只管床垫）等其他成员州本批没有原文。"
+sources = ["S1", "S3", "S4", "S6", "S14"]
 
 [[scope]]
 strength = "explicit"
 subcats = ["HT-10"]
-text = "床垫护垫、褥垫明文列名：CA BPC 19007 列 quilted pad、mattress pad，4 CCR 1126(f) Type No. 6 法律标签用于 bed pillows、comforters、mattress pads 等床品（BHGS 标签 FAQ 指南同此说明），Type No. 7 用于 pads 等；PA 47.1「Mattress」含 mattress pad、mattress protector；OH OAC 4101:6-1-02(G) 含 mattress pad、mattress protector；MA §270 含 quilted pad、mattress pad。前提是含隐藏填充物。"
-sources = ["S1", "S2", "S3", "S5", "S6"]
+text = "床垫护垫、褥垫明文列名：CA BPC 19007 列 quilted pad、mattress pad，4 CCR 1126(f) Type No. 6 法律标签用于 bed pillows、comforters、mattress pads 等床品（BHGS 标签 FAQ 指南同此说明），Type No. 7 用于 pads 等；PA 47.1「Mattress」含 mattress pad、mattress protector；OH OAC 4101:6-1-02(G) 含 mattress pad、mattress protector；MA §270 含 quilted pad、mattress pad；UT 4-10-102(2)(a) 床品含 quilted pad、mattress pad。前提是含隐藏填充物。"
+sources = ["S1", "S2", "S3", "S5", "S6", "S14"]
 
 [[scope]]
 strength = "explicit"
@@ -33,10 +33,9 @@ sources = ["S3", "S4", "S5", "S6", "S12"]
 
 [[scope]]
 strength = "explicit"
-subcats = ["AP-01", "AP-03", "AP-06"]
-text = "本条依据待补原文：矩阵依据只有犹他州（填充服装 quilted clothing 许可），本批没有读到犹他州原文。已读的 CA、PA、OH、MA 原文中，床品定义以睡卧、休息用途为要件，软垫家具以坐卧用途为要件，毛绒玩具以玩具用途为要件，均未列服装。"
-sources = ["S1", "S3", "S4", "S6"]
-
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07"]
+text = "†仅犹他州：含填充物的服装（quilted clothing）。Utah Code 4-10-102(9) 指任何含填充物的服装，不分年龄、品类，装饰辅料、衬料、垫肩、衬布不算；R70-101-3 适用于制造、批发、零售这类服装的人，不论产地。所以成人和儿童外衣、户外服装、睡衣浴袍、婴幼儿服装、绗缝保暖内衣，只要含填充物都落入；文胸垫杯等是否属排除的衬垫材料待核实。AP-02、AP-04、AP-05、AP-07 由不适用改明†，AP-01、AP-03、AP-06 依据补法条（数据小批 6，冻结版 v14）。已读的 CA、PA、OH、MA 原文都没有列服装。"
+sources = ["S14", "S13", "S1", "S3", "S4", "S6"]
 [[scope]]
 strength = "material_trigger"
 subcats = ["HT-08", "HT-09"]
@@ -46,8 +45,8 @@ sources = ["S1", "S3", "S4", "S6"]
 [[scope]]
 strength = "material_trigger"
 subcats = ["TY-06"]
-text = "看成分：安抚巾、玩偶服装、角色服装本身不在列名里；带填充的安抚物（如带填充玩偶头的安抚巾）若作玩物，落入 OH ORC 3713.01(G)、MA §270 的 stuffed toy 定义，PA 按所有 stuffed toys 管。不含填充的不触发。"
-sources = ["S3", "S4", "S6"]
+text = "看成分：安抚巾、玩偶服装、角色服装本身不在列名里；带填充的安抚物（如带填充玩偶头的安抚巾）若作玩物，落入 OH ORC 3713.01(G)、MA §270 的 stuffed toy 定义，PA 按所有 stuffed toys 管；含填充物的角色服装在 UT 按 quilted clothing 管（4-10-102(9)）。不含填充的不触发。"
+sources = ["S3", "S4", "S6", "S14"]
 
 [[scope]]
 strength = "not_applicable"
@@ -74,6 +73,15 @@ sources = ["S4"]
 [[obligations]]
 text = "MA（M.G.L. c.94 §§270–277）：制造软垫家具、床品或毛绒玩具须每年领制造商执照，批发商、填充物供应商同样领照，州外制造商、批发商把产品运入本州前须先领照（§271）；含被面料遮盖材料的毛绒玩具、软垫家具、床品须按规定贴标签，州外制造的也一样（§272）；毛绒玩具所用材料须全新、不含危险或有害化学物质，含动物源材料的须按 §273 灭菌（§270）；动物源、二手填充物用于床品、软垫家具前须经批准工艺灭菌（§273）；违者罚款 25–500 美元或监禁不超过 6 个月（§277）。"
 sources = ["S6", "S7", "S9", "S10", "S11"]
+
+[[obligations]]
+text = "UT（Utah Code 4-10-104 至 4-10-113，R70-101）：制造、修理、批发床品、软垫家具、填充物或 quilted clothing 须向农业食品部领许可，每年 12 月 31 日前续期（4-10-104、4-10-105）；只修理填充服装的、每年卖 3 件以下且不以此为业的除外（4-10-104(2)、4-10-102(6)(b)）。床品、软垫家具挂法律标签（4-10-107(1)、R70-101-12）；quilted clothing 按联邦纺织纤维标签法挂标签（4-10-107(2)(c)），标消毒许可号「PER. NO.」（R70-101-9）；羽绒、羽毛、羊毛、再生毛（shoddy）、毛发等填充物须先消毒（4-10-113(1)）；不得销售标签不合格的物品（4-10-106）；零售商须确认供货商持有效许可（R70-101-17）。"
+sources = ["S14", "S13"]
+
+[[points]]
+kind = "标签"
+text = "UT 羽绒填充服装（R70-101-9(2)）：标 down、Goose Down、Duck Down 的须写明羽绒最低含量，且不低于 75%；含 50%–74% 羽绒的可写「Down and Waterfowl Feathers」，5%–49% 的写「Waterfowl Feathers and Down」，低于 5% 的写「Waterfowl Feathers」，缝入标签和吊牌都要写两个百分比；用了 quill feathers 须在纺织标签上写明。"
+sources = ["S13"]
 
 [[points]]
 kind = "标签"
@@ -106,8 +114,8 @@ text = "OH ORC 3713.06(B)(C)：毛绒玩具、床品的进口商、制造商、�
 sources = ["S4", "S8", "S12"]
 
 [[not_found]]
-what = "犹他州床品、软垫家具和填充服装（quilted clothing）许可法条和规则：矩阵 AP-01、AP-03、AP-06 的唯一依据，本批没有原文。"
-need = "Utah Code Title 4 Chapter 10 全文（https://le.utah.gov/xcode/Title4/Chapter10/C4-10_2017050920170701.pdf）及 Utah Admin. Code R70-101；主机 le.utah.gov 不在来源白名单。"
+what = "犹他 quilted clothing 是否含填充的帽子、手套、围巾等配饰：Utah Code 4-10-102(9) 只写 garment or apparel，R70-101 没有说明。矩阵 AC-04、AC-05 维持不适用，按仓库主人定案只记疑问。"
+need = "犹他农业食品部对填充服装许可范围的说明（ag.utah.gov 床品、软垫家具、填充服装许可页，主机不在来源白名单）。"
 
 [[not_found]]
 what = "康涅狄格州床品和软垫家具执照法条。"
@@ -130,8 +138,8 @@ what = "俄克拉何马州床品执照法条和机构说明。"
 need = "63 O.S. §1-1001 起条文及州卫生部床品页（https://oklahoma.gov/health/services/licensing-inspections/consumer-health-service/licensure/bedding-industry.html）；主机不在来源白名单。"
 
 [[not_found]]
-what = "罗得岛州床品与软垫家具执照法条。"
-need = "R.I. Gen. Laws Chapter 23-26（https://webserver.rilegislature.gov/Statutes/TITLE23/23-26/INDEX.htm）；主机不在来源白名单。"
+what = "罗得岛州床品与软垫家具执照、标签法条（Chapter 23-26 的 §23-26-2 起）：仓库主人补下载了 §23-26-1 定义和 §23-26-3.1 阻燃剂禁令（用在 S-FR 卡），执照、标签条文还没有原文。"
+need = "R.I. Gen. Laws Chapter 23-26 整章：https://webserver.rilegislature.gov/Statutes/TITLE23/23-26/INDEX.htm"
 
 [[not_found]]
 what = "弗吉尼亚州床品和软垫家具检查规则。"
@@ -268,3 +276,21 @@ accessed = "2026-12-30"
 kind = "条文原文"
 channel = "仓库主人下载件"
 note = "PDF 下载件，页脚 Mass. Register #1322（2016-09-23）。读 620.001–620.005 全文。"
+
+[[sources]]
+id = "S13"
+title = "Utah Admin. Code R70-101 Bedding, Upholstered Furniture, and Quilted Clothing（犹他州行政规则现行版）"
+url = "https://adminrules.utah.gov/"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "文件 UT-R70-101-current.pdf（2026-12-30 从犹他州行政规则办公室网站现行规则页打印，页面标 Effective Date 12/22/2025、Current Rule）；读 R70-101-1 至 -19 全文；打印件右侧有几行被截掉几个字，不影响所引条文。规则页的具体网址本环境核对不了，这里写网站首页。"
+
+[[sources]]
+id = "S14"
+title = "Utah Code Title 4 Chapter 10 Bedding, Upholstered Furniture, and Quilted Clothing Inspection Act"
+url = "https://le.utah.gov/xcode/Title4/Chapter10/C4-10_2017050920170701.pdf"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "文件 UT-Code-Title4-Ch10-current.pdf（2026-12-30 下载，7 页；页首 Effective 7/1/2017，各条注修订至 2021 年 Ch. 295，网页标明该版为现行版）；读 4-10-102 至 4-10-114 全文。"

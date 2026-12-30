@@ -14,8 +14,19 @@ from monitor.handbook.data import CELL_VALUES, load_handbook, parse_monitor_keys
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def undo_batch6(got):
+    """数据小批 6（v13、v14）改了 22 格的强度：明 +10、材 +6、待 +1、— −17。扣掉后核对数据小批 5 写下的总数。"""
+    got["explicit"] -= 10
+    got["material_trigger"] -= 6
+    got["unverified"] -= 1
+    got["not_applicable"] += 17
+    return got
+
+
 def undo_batch5(got):
-    """数据小批 5（v12）改了 9 格的强度：明 +1、推 +1、材 +6、待 −2、— −6。扣掉后核对前几批写下的总数。"""
+    """数据小批 5（v12）改了 9 格的强度：明 +1、推 +1、材 +6、待 −2、— −6。先扣数据小批 6（v13），再扣本批，
+    核对前几批写下的总数。"""
+    undo_batch6(got)
     got["explicit"] -= 1
     got["presumed"] -= 1
     got["material_trigger"] -= 6
@@ -79,7 +90,7 @@ class MatrixDataBatch(unittest.TestCase):
     def test_source_version(self):
         import tomllib
         src = tomllib.loads((ROOT / "handbook" / "sources.toml").read_text(encoding="utf-8"))
-        self.assertEqual(src["meta"]["source_version"], "handbook-101-v12")
+        self.assertEqual(src["meta"]["source_version"], "handbook-101-v14")
         hosts = [h["host"] for h in src["official_hosts"]]
         for h in ("cbp.gov", "cpsc.gov", "ftc.gov"):
             self.assertIn(h, hosts)
@@ -432,7 +443,7 @@ class MatrixDataBatch5(unittest.TestCase):
         for c in self.hb.matrix + self.hb.material_links:  # 依据写了 † 的格都有边界记号
             if "†" in c["note"]:
                 self.assertIn("boundary", c["markers"], c)
-        self.assertEqual(sum(1 for c in self.hb.matrix if "boundary" in c["markers"]), 105 + 9 + 9)
+        self.assertEqual(sum(1 for c in self.hb.matrix if "boundary" in c["markers"]), 105 + 9 + 9 + 21)  # 数据小批 6 +21
 
     def test_registry_counts(self):
         expect = {"C-1199": (0, 7, 0), "C-DET": (0, 7, 0), "C-1117": (5, 0, 0), "L-1278": (3, 0, 0),
@@ -458,9 +469,145 @@ class MatrixDataBatch5(unittest.TestCase):
         from collections import Counter
         self.assertEqual(len(self.hb.regs), 80)
         self.assertEqual(len(self.hb.matrix), 80 * 29)
-        self.assertEqual(Counter(c["strength"] for c in self.hb.matrix),
+        self.assertEqual(undo_batch6(Counter(c["strength"] for c in self.hb.matrix)),
                          Counter(explicit=166, presumed=331, catch_all=145, material_trigger=516,
                                  not_applicable=1156, unverified=6))
+
+
+class MatrixDataBatch6(unittest.TestCase):
+    """101 数据小批 6（handbook-101-v13、v14，JAX 2026-12-30 07:30Z、08:09Z 定案）：F 批写作方 7 项州层矩阵疑问全按复核意见改，
+    6 格「本条依据待补原文」用仓库主人补下载的犹他、罗得岛、马萨诸塞、加州、纽约原文补齐。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.hb = load_handbook()
+        cls.cell = {(c["reg_id"], c["subcat_id"]): c for c in cls.hb.matrix}
+        cls.reg = {r["id"]: r for r in cls.hb.regs}
+
+    def sm(self, reg, sub):
+        c = self.cell[(reg, sub)]
+        return c["strength"], "boundary" in c["markers"]
+
+    def note(self, reg, sub):
+        return self.cell[(reg, sub)]["note"]
+
+    def test_stuffed_toys_and_quilted_clothing(self):  # 1 和 6 格：S-STUFF
+        for sub in ("TY-01", "TY-02", "TY-03", "TY-04"):
+            self.assertEqual(self.sm("S-STUFF", sub), ("explicit", False))
+            self.assertIn("加州不含毛绒玩具", self.note("S-STUFF", sub))
+            self.assertNotIn("待核实", self.note("S-STUFF", sub))
+        for k in ("105 CMR 620.001", "infants or children"):
+            self.assertIn(k, self.note("S-STUFF", "TY-05"))
+        self.assertIn("3713.021", self.note("S-STUFF", "HT-08"))
+        self.assertEqual(self.sm("S-STUFF", "HT-08"), ("material_trigger", True))
+        for sub in ("AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07"):  # v14：犹他法典 4-10-102(9) 不分品类
+            self.assertEqual(self.sm("S-STUFF", sub), ("explicit", True))
+            for k in ("R70-101", "4-10-102(9)", "4-10-107(2)(c)"):
+                self.assertIn(k, self.note("S-STUFF", sub))
+        self.assertIn("垫杯", self.note("S-STUFF", "AP-07"))
+        for sub in ("AC-04", "AC-05"):  # JAX 08:09Z：只记疑问，不改强度
+            self.assertEqual(self.sm("S-STUFF", sub), ("not_applicable", False))
+        self.assertIn("quilted pad", self.note("S-STUFF", "HT-10"))
+
+    def test_chem_carrier_unverified(self):  # 2：S-CHEM
+        self.assertEqual(self.sm("S-CHEM", "AC-06"), ("unverified", False))
+        for sub in ("AP-03", "AP-04", "AP-05", "AC-05"):
+            self.assertEqual(self.sm("S-CHEM", sub), ("material_trigger", False))
+            self.assertIn("431A.253(3)(b)(O)", self.note("S-CHEM", sub))
+        self.assertEqual(self.reg["S-CHEM"]["subcat_counts"], {"applies": 0, "material_trigger": 12, "unverified": 1})
+
+    def test_heavy_metals(self):  # 3：S-HM
+        for sub in ("AP-03", "AP-04", "AP-05"):
+            self.assertIn("70A.430.010(4)(a)(iv)", self.note("S-HM", sub))
+            self.assertNotIn("仅明尼苏达", self.note("S-HM", sub))
+        self.assertIn("25214.1(f)(1)(H)", self.note("S-HM", "AC-04"))
+        for k in ("加州", "华盛顿", "25214.1(f)(1)(H)"):
+            self.assertIn(k, self.note("S-HM", "AC-05"))
+        self.assertEqual(self.sm("S-HM", "AC-02"), ("explicit", True))
+        self.assertIn("15 岁以下", self.note("S-HM", "AC-02"))
+        self.assertIn("仅明尼苏达", self.note("S-HM", "AC-03"))  # 成人包袋只有 MN
+
+    def test_pfas(self):  # 4：S-PFAS
+        for k in ("ME", "MN", "CT", "VT", "NH", "CA"):
+            self.assertIn(k, self.note("S-PFAS", "AC-06"))
+        self.assertEqual(self.sm("S-PFAS", "TY-06"), ("explicit", True))
+        self.assertIn("仅角色服装", self.note("S-PFAS", "TY-06"))
+        for k in ("(a)(17)", "I(h)", "25258(b)", "§2494a"):
+            self.assertIn(k, self.note("S-PFAS", "AP-07"))
+        for sub in ("HT-01", "HT-02", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09"):
+            self.assertIn("只读到修正案", self.note("S-PFAS", sub))
+        self.assertIn("crib mattress", self.note("S-PFAS", "HT-08"))
+        self.assertIn("27-3313(2)", self.note("S-PFAS", "HT-05"))
+
+    def test_flame_retardants(self):  # 5 和 6 格：S-FR
+        for sub in ("AP-01", "AP-02", "AP-06", "AP-07", "HT-07", "AC-01", "AC-03", "AC-04", "TY-05"):
+            self.assertEqual(self.sm("S-FR", sub), ("material_trigger", True))
+            self.assertIn("deca-BDE 以外的全部 PBDE", self.note("S-FR", sub))
+            self.assertNotIn("penta/octa", self.note("S-FR", sub))
+        self.assertEqual(self.sm("S-FR", "TY-06"), ("material_trigger", True))
+        self.assertEqual(self.sm("S-FR", "HT-10"), ("explicit", True))
+        for k in ("70A.405.010(6)", "§23-26-1(1)", "bedpad"):
+            self.assertIn(k, self.note("S-FR", "HT-10"))
+        self.assertEqual(self.sm("S-FR", "HT-01"), ("explicit", True))  # v14：材 → 明†，仅马萨诸塞
+        self.assertIn("仅马萨诸塞", self.note("S-FR", "HT-01"))
+        for sub in ("AP-03", "AP-04", "AP-05", "AC-02", "AC-05", "AC-06", "HT-08", "HT-09"):
+            self.assertIn("马萨诸塞儿童产品", self.note("S-FR", sub))
+        for sub in ("TY-01", "TY-02", "TY-03", "TY-04"):
+            self.assertIn("不作依据", self.note("S-FR", sub))
+        self.assertEqual(self.sm("S-FR", "HT-02"), ("explicit", False))
+        for k in ("§23-26-3.1", "§23-26-1(1)", "c.21A §28", "310 CMR 78.02"):
+            self.assertIn(k, self.note("S-FR", "HT-02"))
+        self.assertEqual(self.sm("S-FR", "HT-05"), ("explicit", False))
+        self.assertIn("310 CMR 78.02", self.note("S-FR", "HT-05"))
+        self.assertIn("BPC 19101.5", self.reg["S-FR"]["state_members"])
+        ca = {x["id"]: x for x in self.hb.california["laws"]}
+        self.assertTrue(ca["CA-14"]["placement"].startswith("进群 S-FR"))
+        self.assertTrue(ca["CA-30"]["verification"].startswith("已读原文"))
+
+    def test_epr(self):  # 6 和 6 格：S-EPR
+        for sub in ("HT-08", "HT-09", "TY-06"):
+            self.assertEqual(self.sm("S-EPR", sub), ("explicit", True))
+        self.assertIn("婴儿床床垫不是 textile article", self.note("S-EPR", "HT-08"))
+        self.assertIn("costumes", self.note("S-EPR", "TY-06"))
+        self.assertEqual(self.sm("S-EPR", "HT-10"), ("unverified", False))
+        self.assertIn("42986(g)(3)(A)", self.note("S-EPR", "HT-10"))
+        self.assertIn("(a)(2)(C)", self.note("S-EPR", "AP-07"))
+        self.assertIn("(i)(2)(D)", self.note("S-EPR", "HT-06"))
+        self.assertEqual(self.sm("S-EPR", "HT-05"), ("explicit", True))
+        for k in ("42971(d)", "27-3301(2)", "area rug", "42968.1", "90 天"):
+            self.assertIn(k, self.note("S-EPR", "HT-05"))
+        self.assertIn("2025-12-31 前提交计划", self.reg["S-EPR"]["core_obligation"])
+
+    def test_registry_pkg_wording(self):  # 7
+        o = self.reg["S-PKG"]["core_obligation"]
+        for k in ("WA、NY 只按有意引入", "CA 禁止有意引入", "偶然存在"):
+            self.assertIn(k, o)
+
+    def test_no_pending_original_left(self):  # 6 格补完：卡片不再写「本条依据待补原文」
+        for rid in ("S-STUFF", "S-FR", "S-EPR"):
+            for x in self.hb.cards[rid]["scope"]:
+                self.assertNotIn("本条依据待补原文", x["text"], rid)
+
+    def test_cards_follow_matrix(self):
+        def scope_of(rid, sub):
+            return [x for x in self.hb.cards[rid]["scope"] if sub in x["subcats"]]
+        for rid, sub in (("S-CHEM", "AC-06"), ("S-PFAS", "TY-06"), ("S-FR", "HT-10"), ("S-FR", "AP-01"), ("S-FR", "TY-06"),
+                         ("S-EPR", "HT-08"), ("S-EPR", "HT-09"), ("S-EPR", "TY-06"), ("S-EPR", "HT-05"),
+                         ("S-STUFF", "AP-01"), ("S-FR", "HT-02"), ("S-FR", "HT-05")):
+            got = scope_of(rid, sub)
+            self.assertEqual(len(got), 1, (rid, sub))
+            self.assertRegex(got[0]["text"], "冻结版 v1[34]", (rid, sub))
+        self.assertIn("冻结版 v14", scope_of("S-FR", "HT-01")[0]["text"])
+        self.assertIn("冻结版 v14", scope_of("S-STUFF", "AP-02")[0]["text"])
+
+    def test_cell_totals(self):  # v13 + v14：明 166→176、材 516→522、— 1,156→1,139、待 6→7
+        from collections import Counter
+        self.assertEqual(len(self.hb.regs), 80)
+        self.assertEqual(len(self.hb.matrix), 80 * 29)
+        self.assertEqual(Counter(c["strength"] for c in self.hb.matrix),
+                         Counter(explicit=176, presumed=331, catch_all=145, material_trigger=522,
+                                 not_applicable=1139, unverified=7))
+        self.assertEqual(sum(1 for c in self.hb.matrix if "boundary" in c["markers"]), 144)
 
 
 class Keys(unittest.TestCase):

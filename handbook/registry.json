@@ -2700,8 +2700,8 @@
   "deep_handbook": "",
   "state_members": "ME、MN、NY、CO、CT、VT、RI、NM、MD、NJ、IL、NH、WA、CA（AB 1817/AB 652/AB 347/AB 2515）",
   "subcat_counts": {
-   "applies": 19,
-   "material_trigger": 10,
+   "applies": 20,
+   "material_trigger": 9,
    "unverified": 0
   },
   "category_tags": [
@@ -2734,7 +2734,7 @@
   "deep_handbook": "",
   "state_members": "CA、PA、OH、MA、CT、DE、DC、NC、OK、RI、UT、VA、WV、NY（只管床垫）、底特律市；已废止 TX、ME、MD",
   "subcat_counts": {
-   "applies": 12,
+   "applies": 16,
    "material_trigger": 3,
    "unverified": 0
   },
@@ -2765,10 +2765,10 @@
   "other_official_urls": [],
   "evidence": "FR-01～FR-14、CA-12/CA-13 已读原文为主",
   "deep_handbook": "",
-  "state_members": "CA（TB 117-2013、BPC 19094、AB 2998）、WA、MN、NY、ME、VT、RI、MD、NH、DC、MA、IL",
+  "state_members": "CA（TB 117-2013、BPC 19094、AB 2998、BPC 19101.5 纺织玻璃纤维）、WA、MN、NY、ME、VT、RI、MD、NH、DC、MA、IL",
   "subcat_counts": {
-   "applies": 6,
-   "material_trigger": 13,
+   "applies": 8,
+   "material_trigger": 21,
    "unverified": 0
   },
   "category_tags": [
@@ -2802,8 +2802,8 @@
   "state_members": "WA（CSPA、Safer Products）、OR、VT、ME、MN、NY（规则制定中）",
   "subcat_counts": {
    "applies": 0,
-   "material_trigger": 13,
-   "unverified": 0
+   "material_trigger": 12,
+   "unverified": 1
   },
   "category_tags": [
    "apparel",
@@ -2862,7 +2862,7 @@
   ],
   "monitor_status": "no_source",
   "monitor_gap_need": "新增州来源（州议会法案 + 机构规则/清单页面）",
-  "core_obligation": "包装不得有意添加铅、镉、汞、六价铬，偶然存在总和 ≤100 ppm（19 州，已核实 WA、NY、CA 三州）。",
+  "core_obligation": "包装和包装组件中的铅、镉、汞、六价铬（19 州，已核实 WA、NY、CA 三州）：WA、NY 只按有意引入（NY 为作为元素加入的添加物）计四种金属总和，≤100 ppm；CA 禁止有意引入，偶然存在的四种总和 ≤100 ppm。",
   "official_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=70A.222&full=true",
   "other_official_urls": [],
   "evidence": "PK-01、CA-24 部分核实",
@@ -2896,21 +2896,22 @@
   ],
   "monitor_status": "no_source",
   "monitor_gap_need": "新增州来源（州议会法案 + 机构规则/清单页面）",
-  "core_obligation": "加州 SB 707 要求服装纺织品生产者加入 PRO；CA、CT、RI、OR 床垫回收；CA、NY 地毯生产者责任（NY 2026-12-31 计划截止）。",
+  "core_obligation": "加州 SB 707 要求服装纺织品生产者加入 PRO；CA、CT、RI、OR 床垫回收；CA、NY 地毯生产者责任（NY 2025-12-31 前提交计划，2026-07-01 起实施回收计划）。",
   "official_url": "https://calrecycle.ca.gov/epr/textiles/",
   "other_official_urls": [],
   "evidence": "CA-22/CA-29/CA-30、EP-01～EP-07",
   "deep_handbook": "",
   "state_members": "纺织：CA；床垫：CA、CT、RI、OR；地毯：CA、NY",
   "subcat_counts": {
-   "applies": 16,
+   "applies": 19,
    "material_trigger": 0,
    "unverified": 1
   },
   "category_tags": [
    "apparel",
    "home_textiles",
-   "accessories"
+   "accessories",
+   "textile_toys"
   ]
  }
 ]
