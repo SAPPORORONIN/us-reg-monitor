@@ -1,0 +1,270 @@
+# 州床品、软垫家具、毛绒玩具注册与法律标签（群）：卡片正文（101 第二步 F 批，州层）。本批读了 CA（BPC 19000 起、4 CCR 1101 起，BHGS 2026 版汇编，另读 BHGS 标签 FAQ 指南）、PA（34 Pa. Code ch. 47）、OH（ORC 3713、OAC 4101:6-1）、MA（M.G.L. c.94 §§270–277、105 CMR 620）原文；UT、CT、DE、DC、NC、OK、RI、VA、WV、NY、底特律市本批没有原文，列入 not_found。只写 101 要点，不写测试方法细节。
+reg_id = "S-STUFF"
+batch = "101 第二步 F 批（州层）"
+updated_on = "2026-12-30"
+
+[status]
+text = "各成员州法律现行（州层不完整，本卡只读了 CA、PA、OH、MA 四州）。CA：BHGS 2026 版法规汇编收 BPC 19000–19221 和 4 CCR 1101 起，BPC 19101.5 自 2027-01-01 起禁售含 textile fiberglass 的新婴幼儿产品、床垫、软垫家具。PA：Pa. Code 现行至 56 Pa.B. 6640（2026-10-03），床品分章修订至 1968 年（47.1 为 1976 年），毛绒玩具分章修订至 1969 年（个别条 1973、1978 年）。OH：ORC 3713.02 2021-09-30 起、3713.05 2023-12-29 起现行，OAC 4101:6-1 各条 2021 年 11–12 月生效。MA：105 CMR 620 为 2016-09-23 版。"
+sources = ["S1", "S3", "S4", "S5", "S12"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-02", "HT-03", "HT-04"]
+text = "四州原文都按定义明文列名：CA BPC 19007「bedding」列 comforter、quilt、sleeping bag、mattress、box spring、pillow、cushion 等可填充隐藏物的卧具，19006「upholstered furniture」含带垫或填充的座椅家具（含儿童家具，健身器材除外）；PA 47.1、47.2 管床垫、枕头、羽绒被、comfortable（被子、绗缝物）、各类软垫家具；OH ORC 3713.01(B)(F) 床品含软垫家具、床垫、被、枕、垫；MA c.94 §270 床品和软垫家具定义同类。NY（只管床垫）等其他成员州本批没有原文。"
+sources = ["S1", "S3", "S4", "S6"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-10"]
+text = "床垫护垫、褥垫明文列名：CA BPC 19007 列 quilted pad、mattress pad，4 CCR 1126(f) Type No. 6 法律标签用于 bed pillows、comforters、mattress pads 等床品（BHGS 标签 FAQ 指南同此说明），Type No. 7 用于 pads 等；PA 47.1「Mattress」含 mattress pad、mattress protector；OH OAC 4101:6-1-02(G) 含 mattress pad、mattress protector；MA §270 含 quilted pad、mattress pad。前提是含隐藏填充物。"
+sources = ["S1", "S2", "S3", "S5", "S6"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["TY-01", "TY-02", "TY-03", "TY-04"]
+text = "毛绒、布艺玩具由 PA、OH、MA 明文管：PA 34 Pa. Code 47.312(b) 适用于在本州销售、分发或赠送的所有 stuffed toys 的制造商、进口商（规章未给 stuffed toy 定义，法律原文本批未读）；OH ORC 3713.01(G) 指全部或部分填充、作玩物或教育娱乐用途的物品；MA §270 指供婴儿或儿童作玩具、含任何填充物的物品。三州原文都不分 3 岁上下、是否带电子件。CA 的 BPC 19006、19007 定义和 2026 版汇编全文未见 toy 字样，本批读到的范围内加州不含毛绒玩具。"
+sources = ["S1", "S3", "S4", "S6"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["TY-05"]
+text = "边界：PA 规章和 OH ORC 3713.01(G) 的定义都没有年龄限定；但 OH OAC 4101:6-1-02(K)(M) 把 stuffed toy 写成「could be used by children」的玩物，MA §270 和 105 CMR 620.001 写成「intended for use by infants or children」的玩具。14 岁以上定位的收藏型毛绒在 PA、OH 按列名管；在 MA 是否落入要看是否供儿童使用，逐款判断。"
+sources = ["S3", "S4", "S5", "S6", "S12"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AP-01", "AP-03", "AP-06"]
+text = "本条依据待补原文：矩阵依据只有犹他州（填充服装 quilted clothing 许可），本批没有读到犹他州原文。已读的 CA、PA、OH、MA 原文中，床品定义以睡卧、休息用途为要件，软垫家具以坐卧用途为要件，毛绒玩具以玩具用途为要件，均未列服装。"
+sources = ["S1", "S3", "S4", "S6"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["HT-08", "HT-09"]
+text = "看成分：婴幼儿和儿童床品含隐藏填充物时落入床品、软垫家具定义：PA 47.1「Mattress」明文含 crib pad；CA BPC 19006 和 MA §270 的软垫家具定义都写明含儿童家具，CA BPC 19100(d) 把哺乳枕、尿布台垫、午睡垫等「juvenile product」写成受本章管辖的产品。另 OH ORC 3713.021 禁止制造、销售婴儿床围（crib bumper pad）。"
+sources = ["S1", "S3", "S4", "S6"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["TY-06"]
+text = "看成分：安抚巾、玩偶服装、角色服装本身不在列名里；带填充的安抚物（如带填充玩偶头的安抚巾）若作玩物，落入 OH ORC 3713.01(G)、MA §270 的 stuffed toy 定义，PA 按所有 stuffed toys 管。不含填充的不触发。"
+sources = ["S3", "S4", "S6"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["HT-01"]
+text = "不含隐藏填充物的床单、被套、毯子等不落入：CA BPC 19007 和 MA §270 的床品定义以「可填充或已填充隐藏物」为要件，MA §272 的标签义务只针对材料被面料遮盖的物品。注意 CA 4 CCR 1136 护理标签条文列有 bedspreads、coverlets，带填充或绗缝的床罩要按床品定义逐款判断。"
+sources = ["S1", "S6", "S9"]
+
+[[obligations]]
+text = "CA（BPC 19049 起、4 CCR 1107–1109）：从事床品、软垫家具业务须持 BHGS 执照，进口商须持进口商执照（19053.1），在加州销售产品的家具床品制造商不论产地都须持照，境外制造商无进口商执照的须办制造商执照（1108(c)(e)）；每个生产地点一个注册号（registry number），须印在法律标签上（1109）。执照两年一续，费用见 1107。"
+sources = ["S1"]
+
+[[obligations]]
+text = "CA 标签和填充物（BPC 19072.5、19080、19087–19088，4 CCR 1125–1134）：床品、软垫家具、散装填充物须加贴法律标签才可制造、销售或陈列；进口商、批发商、零售商不得销售未贴标签的产品；标签写明填充物种类、类型和按重量计的百分比，按含量由高到低排列；不得使用误导性用语；填充物须清洁，含油、杂质、残渣超过规定比例的不得销售。"
+sources = ["S1"]
+
+[[obligations]]
+text = "PA（34 Pa. Code ch. 47）：床品分章——制造商、软垫商、二手商、翻新商、供应商须注册取注册号（47.12），每件软垫家具、床垫、枕头、被子、靠垫和散装填充物须挂标签并贴州发印花（47.11），标签注明 new 或 secondhand（47.23），羽毛、羽绒、羊毛、毛发和 shoddy 须灭菌（47.27）；毛绒玩具分章——注册时提交全部产品样品及公证声明，进口商须经批准方可进口，新品或变更 15 天内补报（47.314），每件玩具挂标签（47.315）。"
+sources = ["S3"]
+
+[[obligations]]
+text = "OH（ORC 3713.02–3713.08）：进口、制造、翻新、批发毛绒玩具或床品，须先向工业合规主管注册（3713.02(A)，注册费 50 美元，3713.05）；不得制造、销售未按规定标签或标签不实的床品、毛绒玩具（3713.02(B)(C)）；进口或在本州制造供零售的，每年报告件数并按每件 4 美分缴费（3713.06(A)）；产品材料成分须先由主管指定实验室检测分析后才能销售（3713.08(A)）。"
+sources = ["S4"]
+
+[[obligations]]
+text = "MA（M.G.L. c.94 §§270–277）：制造软垫家具、床品或毛绒玩具须每年领制造商执照，批发商、填充物供应商同样领照，州外制造商、批发商把产品运入本州前须先领照（§271）；含被面料遮盖材料的毛绒玩具、软垫家具、床品须按规定贴标签，州外制造的也一样（§272）；毛绒玩具所用材料须全新、不含危险或有害化学物质，含动物源材料的须按 §273 灭菌（§270）；动物源、二手填充物用于床品、软垫家具前须经批准工艺灭菌（§273）；违者罚款 25–500 美元或监禁不超过 6 个月（§277）。"
+sources = ["S6", "S7", "S9", "S10", "S11"]
+
+[[points]]
+kind = "标签"
+text = "CA 法律标签（4 CCR 1126）：新材料用白底黑字、含二手材料用红底、owner's material 用绿底；顶部须有「UNDER PENALTY OF LAW THIS TAG NOT TO BE REMOVED EXCEPT BY THE CONSUMER」；最小 2×3 英寸，规定文字最小 1/8 英寸大写，只用英文；床品写成品尺寸（英寸），床垫、睡袋等写填充物净重（磅、盎司）；按产品选 Type No. 1–9 格式。BHGS FAQ（指南）说明标签上不得印商品条码或 SKU。"
+sources = ["S1", "S2"]
+
+[[points]]
+kind = "标签"
+text = "毛绒玩具标签：PA 47.315 写明「all new material」或「all new（类型）material」及前缀「REG. NO. PA.」的注册号；OH OAC 4101:6-1-05(B) 写注册名称地址或注册号、「All new material」和填充物类型，4101:6-1-10 规定毛绒玩具不需标百分比；MA 105 CMR 620.002(H) 写「ALL NEW MATERIAL」（带材料类型）及制造商或销售商名称地址或 MA 执照号，标签可小于 2×3 英寸但须清晰可读。PA、OH 明文规定标签形式、颜色、尺寸由制造商或进口商自定；MA 620.002 的一般标签要求是否同样适用于毛绒玩具，原文未单列。"
+sources = ["S3", "S5", "S12"]
+
+[[points]]
+kind = "标签"
+text = "床品、软垫家具标签：PA 47.22 布质标签不小于 6 平方英寸、填充物用不小于 1/8 英寸粗体字；OH OAC 4101:6-1-05(A) 白色 vellum 布或 Tyvek，不小于 2×3 英寸，写「All New Material」、填充物、带州名的注册号（每个工厂一个号）和名称地址，床垫、枕头、被子须缝在外缝上；MA 105 CMR 620.002 顶部写「DO NOT REMOVE THIS LABEL UNDER PENALTY OF LAW」，白底黑字，不小于 2×3 英寸，背面不得印字。"
+sources = ["S3", "S5", "S12"]
+
+[[points]]
+kind = "检测"
+text = "OH：OAC 4101:6-1-20(G) 规定床品、毛绒玩具未经主管指定的实验室检测不得进口、制造、翻新、批发，指定实验室出具纤维鉴别和各成分百分比并交主管审核。PA 47.317：毛绒玩具含铅超过 20 ppm、含砷超过 2 ppm、眼鼻等饰件不安全或可拆、含锐利硬物、含前次使用痕迹材料等，判为不适合销售。"
+sources = ["S3", "S5"]
+
+[[points]]
+kind = "申报"
+text = "注册号互认：PA 47.32 接受按统一注册政策由他州核发的注册号；OH 毛绒玩具标签可用在他州的注册号（OAC 4101:6-1-04(A)、4101:6-1-05(B)），ORC 3713.04(B)(2) 授权按对等原则接受他州标签和实验室分析。OH 注册每年到期续期（ORC 3713.07）；MA 执照每年领取，费用由州行政专员（commissioner of administration）每年核定（§275）。"
+sources = ["S3", "S4", "S5"]
+
+[[points]]
+kind = "记录"
+text = "OH ORC 3713.06(B)(C)：毛绒玩具、床品的进口商、制造商、批发商须按规则保存记录并核查年报数据；MA 105 CMR 620.005(C)：制造、运输、销售、储存床品和软垫家具的人须应要求让检查员查阅、复制货物流转记录；MA §271A：已交付使用后退回的床垫、弹簧床垫、沙发床、日式床垫再售前须挂规定文字的提示标签。"
+sources = ["S4", "S8", "S12"]
+
+[[not_found]]
+what = "犹他州床品、软垫家具和填充服装（quilted clothing）许可法条和规则：矩阵 AP-01、AP-03、AP-06 的唯一依据，本批没有原文。"
+need = "Utah Code Title 4 Chapter 10 全文（https://le.utah.gov/xcode/Title4/Chapter10/C4-10_2017050920170701.pdf）及 Utah Admin. Code R70-101；主机 le.utah.gov 不在来源白名单。"
+
+[[not_found]]
+what = "康涅狄格州床品和软垫家具执照法条。"
+need = "CGS Chapter 420a（https://cga.ct.gov/current/pub/chap_420a.htm）。"
+
+[[not_found]]
+what = "特拉华州床品许可法条。"
+need = "16 Del. C. Chapter 21（https://www.delcode.delaware.gov/title16/c021/index.html）；主机不在来源白名单。"
+
+[[not_found]]
+what = "哥伦比亚特区床品与软垫家具登记法条和受管产品清单（研究底稿称清单含 soft toy，待核实）。"
+need = "D.C. Code Title 8 Chapter 5（https://code.dccouncil.gov/us/dc/council/code/titles/8/chapters/5/index.full.html）及 DC Health 床品页（https://dchealth.dc.gov/service/bedding-mattress-manufacturing）；主机不在来源白名单。"
+
+[[not_found]]
+what = "北卡罗来纳州睡眠产品执照法条。"
+need = "N.C.G.S. Chapter 106 Article 4H（https://www.ncleg.gov/enactedlegislation/statutes/html/byarticle/chapter_106/article_4h.html）；主机不在来源白名单。"
+
+[[not_found]]
+what = "俄克拉何马州床品执照法条和机构说明。"
+need = "63 O.S. §1-1001 起条文及州卫生部床品页（https://oklahoma.gov/health/services/licensing-inspections/consumer-health-service/licensure/bedding-industry.html）；主机不在来源白名单。"
+
+[[not_found]]
+what = "罗得岛州床品与软垫家具执照法条。"
+need = "R.I. Gen. Laws Chapter 23-26（https://webserver.rilegislature.gov/Statutes/TITLE23/23-26/INDEX.htm）；主机不在来源白名单。"
+
+[[not_found]]
+what = "弗吉尼亚州床品和软垫家具检查规则。"
+need = "12VAC5-125 全文（https://law.lis.virginia.gov/admincodefull/title12/agency5/chapter125）；主机不在来源白名单。"
+
+[[not_found]]
+what = "西弗吉尼亚州床品与软垫家具注册法条。"
+need = "W. Va. Code §47-1A（https://code.wvlegislature.gov/47-1A/）；主机不在来源白名单。"
+
+[[not_found]]
+what = "纽约州床垫（只管床垫）制造商注册法条。"
+need = "N.Y. General Business Law Article 25-A 条文（纽约州参议院法律库 https://www.nysenate.gov/legislation/laws/GBS 下 Article 25-A）。"
+
+[[not_found]]
+what = "底特律市床品与软垫家具许可条例。"
+need = "底特律市法典相关章节（市政府官网 detroitmi.gov，具体网址待确认）；主机不在来源白名单。"
+
+[[not_found]]
+what = "登记表所列已废止的 TX、ME、MD 床品法：废止依据本批没有原文，本卡不写。"
+need = "TX 2015 年 SB 202、ME LD 1117、MD 2008 年 Chapter 54 的法案文本或现行法典页（各州议会官网）。"
+
+[[not_found]]
+what = "宾州授权法律原文：1937 年 Act 249（35 P.S. §§972–984，床品）和 1961 年 Act 372（35 P.S. §§5201–5209，毛绒玩具），包括法律层面的 stuffed toy 定义、注册费和续期规定。"
+need = "宾州议会官网的非汇编法律文本，或宾州劳工与工业部毛绒玩具、床品页（https://www.pa.gov/agencies/dli/programs-services/labor-management-relations/bureau-of-occupational-and-industrial-safety/stuffed-toys）；主机 pa.gov 不在来源白名单。"
+
+[[not_found]]
+what = "马萨诸塞州执照费金额（§275 规定由州行政专员每年核定）。"
+need = "马萨诸塞州公共卫生部执照申请页或收费规章（mass.gov 上的 stuffed toys、bedding 执照申请页）。"
+
+[[sources]]
+id = "S1"
+title = "California Home Furnishings and Thermal Insulation Act and Rules and Regulations, 2026 Edition（BHGS 汇编：BPC 19000–19221、4 CCR 1101 起）"
+url = "https://bhgs.dca.ca.gov/laws/hfti_law_book_eff_1_1_26.pdf"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "BHGS 编印 2026 版（76 页）。读 BPC 19006–19012、19049–19055、19070–19089.5、19100(d)、19101.5、19170；4 CCR 1101–1109、1125–1136、1371–1374.2；全文检索 toy、clothing 无结果。"
+
+[[sources]]
+id = "S2"
+title = "Official Law Label Requirements for Upholstered Furniture and Bedding Products and Frequently Asked Questions（BHGS，2020 年 1 月）"
+url = "https://bhgs.dca.ca.gov/forms_pubs/labeling_req_faq.pdf"
+accessed = "2026-12-30"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "指南，不是法规。读 Q1–Q40 和 Type No. 1–9 标签说明。FAQ 第 3 问的标签颜色与 Type No. 3、9 说明及 4 CCR 1126 不一致、第 37 问把护理标签写成 4 CCR 1137（汇编现为 1136），本卡以汇编条文为准。"
+
+[[sources]]
+id = "S3"
+title = "34 Pa. Code Chapter 47 Miscellaneous Provisions（Subchapter A Bedding and Upholstery；Subchapter H Stuffed Toys）"
+url = "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/034/chapter47/chap47toc.html"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "网页另存件，现行至 56 Pa.B. 6640（2026-10-03）。读 47.1–47.32、47.311–47.322。另有 2001 年打印的 Subchapter H PDF 下载件，与网页文本一致，未单列来源。"
+
+[[sources]]
+id = "S4"
+title = "Ohio Revised Code Chapter 3713 Inspection of Bedding and Stuffed Toys"
+url = "https://codes.ohio.gov/ohio-revised-code/chapter-3713"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "网页另存件。读 3713.01–3713.10、3713.99；各条生效日见页面（3713.02 2021-09-30，3713.05 2023-12-29）。"
+
+[[sources]]
+id = "S5"
+title = "Ohio Administrative Code Chapter 4101:6-1 Bedding, Upholstered Furniture and Stuffed Toys"
+url = "https://codes.ohio.gov/ohio-administrative-code/chapter-4101:6-1"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "网页另存件。读 4101:6-1-02 至 -05、-10、-20、-21；多数条 2021-11-05 生效，-20 为 2021-12-30。"
+
+[[sources]]
+id = "S6"
+title = "M.G.L. c.94 §270 Definitions applicable to Secs. 270 to 277"
+url = "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94/Section270"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "网页另存件。读 bedding、filling material、stuffed toy、upholstered furniture 等定义。"
+
+[[sources]]
+id = "S7"
+title = "M.G.L. c.94 §271 Licensing; manufacturers, wholesalers, suppliers of upholstered furniture, bedding or stuffed toys"
+url = "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94/Section271"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "网页另存件，全文。"
+
+[[sources]]
+id = "S8"
+title = "M.G.L. c.94 §271A Resale of mattress, box spring, studio couch or futon mattress; notice to consumer"
+url = "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94/Section271A"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "网页另存件，全文。"
+
+[[sources]]
+id = "S9"
+title = "M.G.L. c.94 §272 Upholstered furniture, bedding or stuffed toy made of material hidden or concealed by fabric or other covering; labeling"
+url = "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94/Section272"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "网页另存件，全文。"
+
+[[sources]]
+id = "S10"
+title = "M.G.L. c.94 §273 Licensing; sterilizers of articles or filling materials"
+url = "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94/Section273"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "网页另存件，全文。另读 §§274–276（规则授权、执照费、检查），§§270A–270D 已于 1959 年废止。"
+
+[[sources]]
+id = "S11"
+title = "M.G.L. c.94 §277 Penalties for violation of Secs. 270 to 276"
+url = "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXV/Chapter94/Section277"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "网页另存件，全文。"
+
+[[sources]]
+id = "S12"
+title = "105 CMR 620.000 Bedding, Upholstered Furniture and Related Products（马萨诸塞州公共卫生部规章）"
+url = "https://www.mass.gov/regulations/105-CMR-62000-bedding-upholstered-furniture-and-related-products"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "PDF 下载件，页脚 Mass. Register #1322（2016-09-23）。读 620.001–620.005 全文。"

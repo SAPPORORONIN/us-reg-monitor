@@ -15,6 +15,7 @@ BATCH_C = {"C-1632", "C-1633", "C-1640", "L-UPH", "C-RUG", "C-1241", "C-1236", "
 BATCH_D = {"C-1226", "C-1228", "T-23"}
 BATCH_ACC = {"C-1262", "T-24", "L-NGSSA"}  # 配饰补批（JAX 2026-12-26）
 BATCH_E = {"C-1250", "C-PHTH", "L-1278", "C-1117", "C-1505", "C-1510", "C-1199", "C-DET"}  # 纺织玩具（JAX 2026-12-27）
+BATCH_F = {"S-P65", "S-PFAS", "S-CHEM", "S-PKG", "S-HM", "S-STUFF", "S-FR", "S-EPR"}  # 州层 8 群（JAX 2026-12-30）
 
 
 def with_card(mutate, reg_id="C-1107"):
@@ -34,7 +35,25 @@ class RepoCards(unittest.TestCase):
         hb = load_handbook()
         crosscut = {r["id"] for r in hb.regs if r["layer"] == "crosscut"}
         state = {r for r in crosscut if r.startswith("S-")}
-        self.assertEqual(set(hb.cards), (crosscut - state) | {"L-FFA", "C-1500"} | BATCH_B | BATCH_C | BATCH_D | BATCH_ACC | BATCH_E)
+        self.assertEqual(set(hb.cards), (crosscut - state) | {"L-FFA", "C-1500"} | BATCH_B | BATCH_C | BATCH_D | BATCH_ACC | BATCH_E
+                         | BATCH_F)
+
+    def test_batch_f_state_cards(self):
+        """Batch F (JAX 2026-12-30) = every state group in the registry, 8 of them (S-FR is the eighth). State sites are
+        blocked here, so every state source is the owner's download (eCFR excepted); the state layer is incomplete, so
+        every card lists what was not read; guidance pages are agency pages, never statute text."""
+        hb = load_handbook()
+        self.assertEqual({r["id"] for r in hb.regs if r["id"].startswith("S-")}, BATCH_F)
+        for rid in BATCH_F:
+            card = hb.cards[rid]
+            self.assertEqual(card["batch"], "101 第二步 F 批（州层）", rid)
+            self.assertTrue(card.get("not_found"), rid)
+            for s in card["sources"]:
+                if "ecfr.gov" in s["url"]:
+                    continue
+                self.assertEqual(s["channel"], "仓库主人下载件", (rid, s["id"]))
+                if any(k in s["title"] for k in ("FAQ", "指南", "说明页")):
+                    self.assertEqual(s["kind"], "机构官网", (rid, s["id"]))
 
     def test_batch_b_apparel_cards(self):
         """Batch B = the federal regulations specific to apparel: some 明/推/兜 cell in AP, outside the crosscut layer,

@@ -1,0 +1,180 @@
+# 州纺织品、床垫、地毯生产者责任（群）：卡片正文（101 第二步 F 批，州层）。本批读了加州纺织品（PRC 42984 起，SB 707）、CalRecycle 纺织品页（指南）、加州床垫（PRC 42985 起）原文；CT、RI、OR 床垫，CA 地毯（PRC 42970 起），NY 地毯本批没有原文，列入查不到。
+reg_id = "S-EPR"
+batch = "101 第二步 F 批（州层）"
+updated_on = "2026-12-30"
+
+[status]
+text = "州层不完整：本卡读了加州纺织品（PRC 42984 起，SB 707）和加州床垫（PRC 42985 起）原文；康涅狄格、罗得岛、俄勒冈床垫法，加州地毯法（PRC 42970 起）和纽约地毯法本批没有读到原文（见查不到）。SB 707 由 2024 年 Ch. 864 增设、2025-01-01 生效，42984.3 等条经 2025 年 Ch. 67（AB 1170）修订、2026-01-01 生效；加州床垫法由 2013 年 Ch. 388 增设，2019 年 Ch. 673（AB 187）修订，42989.1 经 2025 年 Ch. 70（AB 1478）修订、2026-01-01 生效。CalRecycle 机构说明页称 2026-03 已批准纺织品 PRO。"
+sources = ["S1", "S3", "S5", "S2"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "AC-03", "AC-04", "AC-05"]
+text = "†仅加州 SB 707：PRC 42984.3(a)(1) 的「apparel」只列名内衣、衬衫、裤、裙、连衣裙、背带裤、连体衣、戏服、泳装、校服、休闲和运动服、婴儿连身衣、围嘴、鞋、手袋、背包、针织和梭织配饰、外套、雪裤、滑雪裤、工作制服等；(a)(2) 不含军用或防护用个人防护装备，也不含可重复使用的大小便吸收产品和受 FDA 监管、可重复使用的经期吸收产品，经期内裤按此划界。义务人是生产者（42984.3(s)）。"
+sources = ["S1"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-01", "HT-02", "HT-06", "HT-07"]
+text = "†仅加州 SB 707：PRC 42984.3(ae) 的「textile article」指家庭或企业惯用、全部或主要由纤维、纱线、面料制成的物品，只列毯子、窗帘、织物窗饰、针织梭织配饰、毛巾、挂毯、床品、桌布、餐巾、亚麻织品和枕头（CalRecycle 机构说明页同列）；42984.3(i)(2) 排除受加州床垫法、地毯法、电子废物法管的产品，以及电动或靠拉绳、提升机构调节的窗饰，有拉绳的窗帘按此划界。"
+sources = ["S1", "S2"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-03"]
+text = "床垫回收：加州 PRC 42986(g) 的「mattress」指由 ticking 包覆、供睡卧的弹性材料，含床垫基座（foundation，可为弹簧床架等）、翻新床垫和蒲团床垫；不含水床和无软垫层的充气床垫，不含不带可拆床垫的软垫家具、沙发床、折叠床（(g)(3)(E)(F)）。矩阵依据里的 CT、RI、OR 本批没有读到原文。"
+sources = ["S3"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-05"]
+text = "地毯：矩阵依据是加州 PRC 42970 起（地毯产品管理法）和纽约 ECL Article 27 Title 33，本批都没有读到原文，本条依据待补原文。已读的 SB 707 只在 PRC 42984.3(i)(2)(C) 写明受加州地毯法管的产品不属纺织品 EPR 的受管产品。"
+sources = ["S1"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["HT-08"]
+text = "†加州床垫回收：PRC 42986(g)(3) 明文排除婴儿车床、婴儿床、摇篮的床垫，以及推车、游戏围栏、婴儿提篮、床围等婴幼儿用品及其垫子。另：SB 707 的「textile article」列名床品、毯子，没有按年龄排除，婴儿床品、毯子是否另受 SB 707 管待核实。"
+sources = ["S3", "S1"]
+
+[[scope]]
+strength = "unverified"
+subcats = ["HT-10"]
+text = "成人床垫护垫、褥垫：加州 PRC 42986(g)(3)(A) 明文把未固定的床垫护垫、床垫顶垫（含带弹性填充物的，有无 ticking 均同）排除在床垫回收之外；它们是否属 SB 707 的「床品」待核实；CT、RI、OR 的床垫定义本批没有读到原文。"
+sources = ["S3", "S1"]
+
+[[obligations]]
+text = "加州纺织品（PRC 42984.4）：受管产品的生产者须在 2026-07-01 前加入 CalRecycle 批准的 PRO，并按 PRO 程序登记；自计划获批或 2030-07-01（以较早者为准）起，生产者未参加 PRO 或产品未纳入获批计划即受处罚。生产者是品牌所有人或被许可人中的制造者；州内没有这样的人时，依次为品牌所有人或独家被许可人、进口商、分销商或零售商；年全球营业额不足 100 万美元（按 CPI 调整）或只卖二手的卖家不算生产者（42984.3(s)）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "加州纺织品（PRC 42984.2、42984.10、42984.11、42984.14）：PRO 按加州销量向生产者收取经生态调节（eco-modulated）的年费；生产者须达到计划中的绩效标准，2032-03-01 后还须达到 CalRecycle 设定的绩效标准。CalRecycle 实施规则的生效日不早于 2028-07-01。"
+sources = ["S1"]
+
+[[obligations]]
+text = "加州纺织品（PRC 42984.20、42984.21、42984.27）：自计划获批之日起，零售商、进口商、分销商和网上平台须查 CalRecycle 网站，生产者及其品牌、产品未列为合规的，不得在加州销售或为在加州销售而进口；网上平台每年须向 CalRecycle 和 PRO 报告上年受管产品销售额超 100 万美元的第三方卖家。罚款每天最高 1 万美元，故意或明知的每天最高 5 万美元。"
+sources = ["S1"]
+
+[[obligations]]
+text = "加州床垫（PRC 42987(b)–(d)、42993、42993.1）：床垫制造商（没有制造商时为进口商）、翻新商、分销商和零售商须在床垫回收组织登记；制造商、翻新商、分销商不合规不得在加州销售或进口床垫，零售商只能卖 CalRecycle 网站列为合规的制造商、翻新商的床垫。罚款每天最高 500 美元，故意、明知或轻率的每天最高 5,000 美元。"
+sources = ["S4", "S7", "S3"]
+
+[[obligations]]
+text = "加州床垫（PRC 42989.1、42992）：向消费者销售床垫的制造商、翻新商、零售商、分销商须在售价外加收回收组织设定的统一回收费，并在发票或收据上单列（与回收组织书面约定代缴的可不单列）；送货上门的零售商须提供免费带走旧床垫，经承运人送货（如网购）的须在送货后 30 天内安排回收旧床垫。"
+sources = ["S5", "S6"]
+
+[[points]]
+kind = "申报"
+text = "SB 707 品牌清单：实施规则生效后 30 天内，生产者或 PRO 向 CalRecycle 报送其在加州销售的受管产品品牌清单，此后每年 1 月 15 日前或应要求更新（PRC 42984.5）。"
+sources = ["S1"]
+
+[[points]]
+kind = "记录"
+text = "SB 707 下的记录保存 5 年，经要求须 14 天内提供；床垫法下的记录保存 3 年；向 CalRecycle 提交的报告和记录都须在伪证罚则下提供（PRC 42984.23、42993.3）。"
+sources = ["S1", "S7"]
+
+[[points]]
+kind = "进口"
+text = "进口商可能就是义务人：SB 707 中州内没有品牌所有人或独家被许可人时，把受管产品进口到加州销售的人即为生产者（42984.3(s)(3)），「importer」含 19 U.S.C. 1484(a)(2)(B) 的进口记录人（42984.3(l)）；床垫法中没有制造商时，把床垫进口到加州销售的人为制造商（42986(f)）。"
+sources = ["S1", "S3"]
+
+[[points]]
+kind = "认证"
+text = "合规名单：CalRecycle 公布合规的纺织品生产者及其品牌（规则生效后 12 个月内起，此后每年 7 月 1 日前）和合规的床垫制造商、翻新商、分销商（每年 3 月 1 日前）；未列名但已合规的可取得 CalRecycle 合规证明信（PRC 42984.20(a)(b)、42993(a)(b)）。"
+sources = ["S1", "S7"]
+
+[[pending]]
+stage = "proposed"
+text = "CalRecycle 正在为 SB 707 制定实施规则：机构说明页列出 2026-08、09、11 月的非正式规则概念研讨，下一次在 2027-01-12（记录保存、合规判定、处分、保密信息等）；规则文本尚未发布。法定生效日不早于 2028-07-01（PRC 42984.2）。"
+sources = ["S2", "S1"]
+
+[[not_found]]
+what = "康涅狄格床垫管理法（CGS §22a-905a 起）原文，本批没有；床垫定义是否含婴儿床床垫、床垫护垫待核实。"
+need = "条文：https://cga.ct.gov/current/pub/chap_446z.htm （本批下载的同章文件只含 22a-903b、22a-903c、22a-905j）"
+
+[[not_found]]
+what = "罗得岛床垫回收法（R.I. Gen. Laws chapter 23-90）原文，本批没有。"
+need = "整章：https://webserver.rilegislature.gov/Statutes/TITLE23/23-90/INDEX.htm （主机 rilegislature.gov 尚未在来源白名单）"
+
+[[not_found]]
+what = "俄勒冈床垫管理计划（ORS chapter 459A 床垫部分）原文，本批没有。"
+need = "条文：https://www.oregonlegislature.gov/bills_laws/ors/ors459A.html"
+
+[[not_found]]
+what = "加州地毯产品管理法（PRC 42970 起）原文，本批没有；HT-05 的矩阵依据之一。"
+need = "整章：https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PRC&division=30.&part=3.&chapter=20."
+
+[[not_found]]
+what = "纽约地毯生产者责任法（ECL Article 27 Title 33）原文和 DEC 说明页，本批没有；矩阵成员表所写 2026-12-31 计划截止日待核实。"
+need = "条文：https://www.nysenate.gov/legislation/laws/ENV/A27T33 ；DEC 页：https://dec.ny.gov/environmental-protection/recycling-composting/carpet （dec.ny.gov 尚未在来源白名单）"
+
+[[not_found]]
+what = "加州床垫回收费的现行金额：由回收组织在年度预算中设定、经 CalRecycle 批准（PRC 42989），条文没有金额，查不到。"
+need = "CalRecycle 床垫回收计划页或批准的年度预算（calrecycle.ca.gov，网址待查）"
+
+[[not_found]]
+what = "婴儿床品、毯子（HT-08）和成人床垫护垫（HT-10）是否属 SB 707 受管产品：条文只列「bedding」「blankets」，CalRecycle 尚无规则或说明，待核实。"
+need = "CalRecycle 实施规则或纺织品说明页更新（https://calrecycle.ca.gov/epr/textiles/）"
+
+[[sources]]
+id = "S1"
+title = "California Public Resources Code §§42984–42984.27, Responsible Textile Recovery Act of 2024（SB 707，ch. 20.5）"
+url = "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PRC&division=30.&part=3.&chapter=20.5."
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "文件 25-CA-PRC-42984-42984.27-ch20.5.pdf（2026-12-30 打印，16 页）；读全章，含 AB 1170 修订后的 42984.3、42984.10、42984.21；重点 42984.2、42984.3、42984.4、42984.5、42984.10、42984.11、42984.20、42984.21、42984.23、42984.27。"
+
+[[sources]]
+id = "S2"
+title = "CalRecycle: Textile Stewardship（纺织品 EPR 机构说明页，指南）"
+url = "https://calrecycle.ca.gov/epr/textiles/"
+accessed = "2026-12-30"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "文件 26-CA-CalRecycle-textiles-EPR.html；机构说明，不是法规；读时间表（2026-03 批准 PRO、2026-07-01 加入、2027-03 需求评估、2028-07 规则、2030-07 计划、2031 实施）、研讨会列表和受管产品清单。"
+
+[[sources]]
+id = "S3"
+title = "California Public Resources Code §§42985–42986, Used Mattress Recovery and Recycling Act（ch. 21 开头和第 1 条定义）"
+url = "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PRC&division=30.&part=3.&chapter=21."
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "文件 27-CA-PRC-42985-42985.1-ch21-head.pdf、27-CA-PRC-42986-article1.pdf；读 42985、42985.1 和 42986 全部定义（AB 187 修订版）。"
+
+[[sources]]
+id = "S4"
+title = "California Public Resources Code §§42987–42987.5（床垫法第 2 条 Mattress Recycling Plan）"
+url = "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PRC&division=30.&part=3.&chapter=21.&article=2."
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "文件 27-CA-PRC-42987-42987.5-article2.pdf；读 42987(b)–(d) 登记和销售条件。"
+
+[[sources]]
+id = "S5"
+title = "California Public Resources Code §§42989–42989.4（床垫法第 4 条 Mattress Recycling Charge）"
+url = "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PRC&division=30.&part=3.&chapter=21.&article=4."
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "文件 27-CA-PRC-42989-42989.4-article4.pdf；读 42989、42989.1（AB 1478 修订，2026-01-01 生效）。"
+
+[[sources]]
+id = "S6"
+title = "California Public Resources Code §42992（床垫法第 7 条 Retailer Used Mattress Take-back）"
+url = "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PRC&division=30.&part=3.&chapter=21.&article=7."
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "文件 27-CA-PRC-42992-article7.pdf；读 42992(a)–(f)。"
+
+[[sources]]
+id = "S7"
+title = "California Public Resources Code §§42993–42993.3（床垫法第 8 条 Enforcement）"
+url = "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=PRC&division=30.&part=3.&chapter=21.&article=8."
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "文件 27-CA-PRC-42993-42993.3-article8.pdf；读 42993 合规名单、42993.1 罚款、42993.3 记录。床垫法第 3、5、6、9、10 条也已读，本卡未引用。"

@@ -1,0 +1,178 @@
+# 州首饰与消费品重金属限值（群）：卡片正文（101 第二步 F 批，州层）。本批读了明尼苏达 325E.3892、加州 HSC 25214.1–25214.4.2、华盛顿 RCW 70A.430.020（及 .010 定义）、伊利诺伊 430 ILCS 140 原文；康涅狄格、马里兰、佛蒙特本批没有原文，列入查不到。
+reg_id = "S-HM"
+batch = "101 第二步 F 批（州层）"
+updated_on = "2026-12-30"
+
+[status]
+text = "州层不完整：本卡读了明尼苏达、加州、华盛顿、伊利诺伊四州原文；康涅狄格、马里兰、佛蒙特本批没有原文（见查不到）。MN 325E.3892 由 2023 c 60 制定，1Sp2025 c 4 修订定义和禁令（增加焊料、钥匙、铸铁钢锅等豁免），已读文本没有写生效日。CA 25214.2 现行文本经 2019 年 SB 647 修订，2020-06-01 起施行。WA 70A.430.020 自 2009-07-01 起。IL 430 ILCS 140 于 2010-07-29 生效，镉限值只管 2011-07-01 后制造的产品，罚则经 P.A. 102-16 修订（2021-06-17 生效）。"
+sources = ["S1", "S2", "S3", "S5"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AP-01", "AP-02", "AP-06", "AP-07"]
+text = "明尼苏达 325E.3892 subd. 1(b)(15) 把「服装、鞋类、头饰和配饰」（clothing, footwear, headwear, and accessories）列为受管产品，不限年龄，且「受管产品」含产品部件（product components），部件也要达标。四州中只有 MN 覆盖成人服装；联邦法律已优先管辖的不适用（subd. 2(b)(1)）。另：CA、IL 把可拆下、可作首饰部件的鞋服挂件算作首饰（HSC 25214.1(f)(3)；430 ILCS 140/10）。"
+sources = ["S1", "S2", "S5"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AP-03", "AP-04", "AP-05"]
+text = "儿童服装同样落入 MN 325E.3892 subd. 1(b)(15)（不限年龄）。另外华盛顿 RCW 70A.430.020 管「儿童产品」，其定义含设计供儿童作为服装穿着的产品和帮助睡眠、喂食的产品（RCW 70A.430.010(4)(a)(iv)），所以儿童服装、婴幼儿服装（含喂食围嘴）、儿童睡衣也受 WA 铅、镉限值约束（矩阵依据只写了 MN）。"
+sources = ["S1", "S3", "S4"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["HT-08", "HT-09"]
+text = "看成分：含铅、镉超限时。华盛顿「儿童产品」含帮助睡眠、放松的产品（RCW 70A.430.010(4)(a)(iv)），婴幼儿和儿童床品的部件含铅超过 90 ppm 或镉超过 40 ppm 即不得销售（70A.430.020）。MN 受管产品清单没有列床品。矩阵依据还列了佛蒙特，本批没有读到佛蒙特原文。"
+sources = ["S3", "S4"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AC-01"]
+text = "加州：非儿童首饰只能用 HSC 25214.2(a) 所列材料制作（25214.2(a)）；「首饰」含脚链、手镯、胸针、链、耳环、项链、戒指、发饰、身体穿刺首饰等人佩戴的饰品，以及其珠子、吊坠等部件和带饰品的手表（可拆表芯除外，25214.1(f)）。明尼苏达把首饰列为受管产品（subd. 1(b)(1)），不限年龄。"
+sources = ["S1", "S2"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AC-02"]
+text = "儿童首饰四州都有明文：CA「儿童」指 15 岁以下（HSC 25214.1(b)），所以加州儿童首饰的严格限值覆盖到 13–14 岁定位的首饰，比本手册 AC-02 的 12 岁边界宽；IL 指为 12 岁以下儿童设计或营销的首饰，已受 ASTM F963 镉要求管的产品类别除外（430 ILCS 140/10）；WA 儿童首饰为 12 岁以下（RCW 70A.430.010(3)），属儿童产品；MN 首饰不限年龄。矩阵依据里的康涅狄格、马里兰本批没有读到原文。"
+sources = ["S1", "S2", "S4", "S5"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AC-03", "AC-04"]
+text = "明尼苏达 subd. 1(b)(15) 的「配饰」（accessories）不限年龄，成人包袋、皮具和帽、围巾、手套、发饰等纺织配饰落入；法条没有定义「配饰」。另外加州「首饰」明文含发饰（hair accessory，HSC 25214.1(f)(1)(H)），成人发饰在加州还要符合非儿童首饰的材料规定（矩阵依据只写了 MN）。"
+sources = ["S1", "S2"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AC-05"]
+text = "明尼苏达「服装、鞋类、头饰和配饰」不限年龄，儿童配饰落入（subd. 1(b)(15)）。伊利诺伊儿童首饰定义明文含发饰和可拆下的鞋服挂件（430 ILCS 140/10）；加州同样把发饰、鞋服挂件算首饰，面向 15 岁以下的适用儿童首饰限值（HSC 25214.1）。儿童帽、围巾作为儿童穿着物也落入 WA 儿童产品（RCW 70A.430.010(4)(a)(iv)）。"
+sources = ["S1", "S2", "S4", "S5"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["TY-01", "TY-02", "TY-03", "TY-04", "TY-06"]
+text = "明尼苏达把玩具（subd. 1(b)(2)）和戏服、戏服配饰（(13)）列为受管产品；华盛顿儿童产品含玩具（制造商设计或预期供儿童玩耍的产品）和帮助吮吸、出牙、放松的产品（RCW 70A.430.010(4)、(18)）。TY-04：WA 儿童产品定义排除电池和消费电子产品；MN 对只在内部部件焊料中含铅的产品给到 2028-07-01 的有条件豁免（subd. 2(b)(2)）。"
+sources = ["S1", "S3", "S4"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["TY-05"]
+text = "看成分：含铅、镉超限时。明尼苏达「玩具」不限年龄，但法条没有定义「玩具」，14 岁以上定位的收藏型毛绒、潮玩是否算玩具待核实；华盛顿只管儿童产品，14 岁以上定位的收藏品一般不落入。"
+sources = ["S1", "S4"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-10", "AC-06"]
+text = "MN 受管产品的 15 类没有列床品、家具、地毯、窗帘、毛巾等家纺；WA 只管儿童产品；CA、IL 只管首饰。婴儿背带、背巾没有被任何已读原文列名，MN 的「配饰」没有定义，背带是否落入待核实。"
+sources = ["S1", "S2", "S4", "S5"]
+
+[[obligations]]
+text = "明尼苏达（325E.3892 subd. 2）：任何人不得在本州进口、制造、销售、持有待售、分销或提供使用含铅超过 90 ppm 或镉超过 75 ppm（均按总重量计）的受管产品或其部件。豁免：联邦法律优先管辖的；只在内部部件焊料中含铅、2028-07-01 后不再销售且提交两年一次进展报告的；钥匙按日期和 1.5% 铅上限豁免；符合条件的铸铁、钢锅。"
+sources = ["S1"]
+
+[[obligations]]
+text = "加州非儿童首饰（HSC 25214.2(a)(b)）：只能用所列材料制作，例如不锈钢、K 金、925 银、铂族金属、珍珠、玻璃和水晶、未含添加铅的织物绳带、含铅低于 500 ppm 的电镀或未电镀金属、含铅低于 200 ppm 的塑料或橡胶（含 PVC）、含铅低于 500 ppm 的染料或表面涂层和其他材料；身体穿刺首饰另有更窄的材料清单。"
+sources = ["S2"]
+
+[[obligations]]
+text = "加州儿童首饰（HSC 25214.2(c)(d)，2020-06-01 起）：每个部件含铅不超过 100 ppm（不可触及部件除外），表面涂层含铅不超过 90 ppm；部件或材料含镉不超过 300 ppm，表面涂层可溶镉不超过 75 ppm（镉条款不适用于 CPSIA 已管镉暴露的玩具）。罚则：每次违规每日最高 2,500 美元；明知且故意的为轻罪，罚款 5,000–100,000 美元（25214.3、25214.3.3）。"
+sources = ["S2"]
+
+[[obligations]]
+text = "华盛顿（RCW 70A.430.020）：自 2009-07-01，儿童产品或部件含铅超过 90 ppm、镉超过 40 ppm（及邻苯超过 1000 ppm，见 S-CHEM 卡）的不得制造、明知而销售或分销；制造商须提前 90 天通知销售方，违禁品须收回退款，首次违规每次最高 5,000 美元（70A.430.070）。"
+sources = ["S3", "S4"]
+
+[[obligations]]
+text = "伊利诺伊（430 ILCS 140/15、/25、/30）：2011-07-01 后制造的儿童首饰，油漆、表面涂层或可触及基材的镉超过 75 ppm（按 ASTM F963 重金属溶出测定）的不得制造、明知而销售或分销，联邦另有适用于儿童首饰的标准时让位；制造商须提前 90 天通知销售方，违禁品须收回退款，不知情的零售商不担责；总检察长执法，民事罚款每次最高 50,000 美元，每件、每项标准各算一次。"
+sources = ["S5"]
+
+[[points]]
+kind = "认证"
+text = "加州（HSC 25214.3.1(b)(c)）：首饰的制造商或供应商须出具证明，声明首饰的铅、镉不超限，内容须含：足以对应产品的描述、所依据的每条规定、证明方及联系方式、测试记录保管人、生产年月和地点（含城市和国家）、测试日期和地点、第三方实验室信息；证明须交给销售方，或醒目显示在运输箱或包装上。"
+sources = ["S2"]
+
+[[points]]
+kind = "记录"
+text = "加州：DTSC 要求时，制造商或供应商须在 28 天内提交证明首饰合规的技术文件（HSC 25214.3.1(a)）。明尼苏达：主管部门或总检察长要求时，须提供能证明合规的资料（325E.3892 subd. 3(b)）。"
+sources = ["S1", "S2"]
+
+[[points]]
+kind = "检测"
+text = "加州首饰合规测试须由符合 HSC 第 8.5 条（25198 起）要求的实验室做，样品制备和测试方法由 25214.4、25214.4.1 规定，儿童首饰铅也可用 CPSIA 认可的方法；伊利诺伊镉按 ASTM F963 溶出法；明尼苏达按总重量计。本卡不写测试方法细节。"
+sources = ["S1", "S2", "S5"]
+
+[[points]]
+kind = "声明"
+text = "加州零售商抗辩（HSC 25214.3.2）：零售商能证明收到并信赖了制造商或供应商的合规证明、不知道违规、收到违规通知后立即下架的，不受行政或民事罚款；三年内已有两次违规的不能援用。"
+sources = ["S2"]
+
+[[points]]
+kind = "申报"
+text = "明尼苏达：只有援用内部部件焊料豁免的制造商，须向污染控制局提交两年一次报告，说明去铅障碍、无铅替代进展和完全替代时间表（325E.3892 subd. 2(b)(2)）。"
+sources = ["S1"]
+
+[[not_found]]
+what = "康涅狄格儿童首饰镉禁令（CGS §21a-12d）：限值、年龄、生效日，本批没有原文。"
+need = "康涅狄格法典 chap. 416：https://www.cga.ct.gov/current/pub/chap_416.htm"
+
+[[not_found]]
+what = "马里兰儿童首饰镉禁令（2011 年 Ch. 578 / HB 145，Environment Article §6-1401 起）：限值、年龄、生效日，本批没有原文。"
+need = "马里兰 2011 Ch. 578 原文：https://mgaleg.maryland.gov/2011rs/chapters_noln/Ch_578_hb0145E.pdf ，以及现行 Environment Article 条文（mgaleg.maryland.gov，主机不在来源白名单）。"
+
+[[not_found]]
+what = "佛蒙特消费品铅法（9 V.S.A. §§2470e–2470g）：儿童产品铅限值、成人首饰标示要求，本批没有原文；矩阵 HT-08、HT-09 依据列了佛蒙特。"
+need = "佛蒙特法典单条：https://legislature.vermont.gov/statutes/section/09/063/02470e 、…/02470f 、…/02470g"
+
+[[not_found]]
+what = "明尼苏达 325E.3892 的生效日：已读法典文本只有来源注（2023 c 60 art 3 s 24；1Sp2025 c 4 art 7 s 27、28），没有写生效日。"
+need = "明尼苏达 2023 年会期法第 60 章第 3 条第 24 节原文（revisor.mn.gov 会期法页面），或 MPCA 铅镉说明页（pca.state.mn.us，主机不在来源白名单）。"
+
+[[not_found]]
+what = "明尼苏达 325E.3892 没有定义「玩具」「配饰」：14 岁以上收藏型毛绒（TY-05）和婴儿背带（AC-06）是否落入，查不到。"
+need = "MPCA 铅镉消费品说明页或书面答复（pca.state.mn.us，主机不在来源白名单）。"
+
+[[sources]]
+id = "S1"
+title = "Minn. Stat. 325E.3892 Lead and cadmium in consumer products; prohibition（2026 Minnesota Statutes）"
+url = "https://www.revisor.mn.gov/statutes/cite/325E.3892"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "网页另存件（15-MN-325E.3892），2026 Minnesota Statutes；读 subd. 1 定义、subd. 2 禁令和豁免、subd. 3 执法、History 和 Recent History。"
+
+[[sources]]
+id = "S2"
+title = "Cal. Health & Safety Code 25214.1–25214.4.2 Metal-Containing Jewelry（加州议会法典页）"
+url = "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=HSC&division=20.&title=&part=&chapter=6.5.&article=10.1.1."
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "网页打印 PDF（图片，8 页，页眉打印时间 2026/12/8 19:57），转图逐页看；读 25214.1 定义、25214.2 限值、25214.3–25214.3.4 罚则、证明和抗辩；25214.4、25214.4.1 测试方法只记条号。"
+
+[[sources]]
+id = "S3"
+title = "RCW 70A.430.020 Prohibition on children's products containing lead, cadmium, or phthalates（华盛顿州法典单条 PDF）"
+url = "https://app.leg.wa.gov/RCW/default.aspx?cite=70A.430.020&pdf=true"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "页脚 Certified on 7/12/2024；全文 (1)(2)。"
+
+[[sources]]
+id = "S4"
+title = "RCW 70A.430 Children's safe products（华盛顿州法典全章）"
+url = "https://app.leg.wa.gov/RCW/default.aspx?cite=70A.430&full=true"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "网页另存件（09-WA-RCW-70A.430-full）；读 .010 定义（儿童首饰、儿童产品、玩具）、.020 与 S3 一致、.070 通知收回罚则。"
+
+[[sources]]
+id = "S5"
+title = "430 ILCS 140 Cadmium-Safe Kids Act（伊利诺伊州法典打印件）"
+url = "https://www.ilga.gov/legislation/ILCS/ilcs3.asp?ActID=3270&ChapterID=39"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "ilga.gov 页面打印 PDF（图片，5 页，2026-12-25 打印）；打印件本身没有网址，网址取自 2026-12-25 的下载清单；读第 1、5、10、15、20、25、30、99 节。"

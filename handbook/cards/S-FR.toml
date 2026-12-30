@@ -1,0 +1,208 @@
+# 州阻燃剂禁令（群）：卡片正文（101 第二步 F 批，州层）。本批读了加州（BPC 19094、19100–19104、4 CCR 1374 起，AB 2998 FAQ 指南）、华盛顿（RCW 70A.430、70A.405）、明尼苏达（§325F.071）原文；NY、ME、VT、RI、MD、NH、DC、MA、IL 本批没有原文，列入查不到。TB 117-2013 只写名称和适用对象，不写测试方法。
+reg_id = "S-FR"
+batch = "101 第二步 F 批（州层）"
+updated_on = "2026-12-30"
+
+[status]
+text = "州层不完整：本卡读了 CA、WA、MN 三个成员州的原文；NY、ME、VT、RI、MD、NH、DC、MA、IL 本批没有读到原文（见查不到）。已读各条现行：CA BPC 19101 自 2020-01-01 起禁售阻燃剂超 1,000 ppm 的新儿童用品、床垫、软垫家具，成人床垫非泡棉部件的豁免到 2027-01-01 止，19101.5 自 2027-01-01 起禁含纺织玻璃纤维；WA RCW 70A.430.030 自 2017-07-01 起、RCW 70A.405 自 2008-01-01 起适用；MN §325F.071 由 2015 c 62 制定，2019 c 47 修订，第 1 分节经 2026 c 88 修订。"
+sources = ["S1", "S2", "S4", "S5"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-03", "HT-04"]
+text = "床垫、软垫家具：CA BPC 19101(a) 管新「床垫」（19100(f) 按 16 CFR 1632.1 定义，含婴儿床床垫、蒲团，不含床垫基座、枕头、睡袋）和「软垫家具」（19094(a)(2)：须符合 TB 117-2013 的软垫家具和软质聚氨酯泡沫）；WA RCW 70A.430.030 管「家用软垫家具」（70A.405.010(9)：住宅室内用、带连续软垫座和靠背的座椅），70A.405.030 管床垫；MN §325F.071 管家用软垫家具和床垫（按 1632.1）。矩阵依据里的其余 8 个州本批没有读到原文。"
+sources = ["S5", "S7", "S2", "S3", "S4", "S1"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-06"]
+text = "窗帘、窗饰：MN §325F.071 subd. 1(g) 的「residential textile」指家用窗户或墙面覆盖用纺织品，属 subd. 2 禁令对象。矩阵依据里的 MA 本批没有读到原文。已读的 CA、WA 条文没有单列窗帘。"
+sources = ["S1"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-08"]
+text = "婴幼儿睡眠与护理纺织品：CA BPC 19100(d) 的「juvenile product」指受家居用品法管、为 12 岁以下婴幼儿和儿童家用设计的产品，列名换尿布垫、地垫、哺乳垫、哺乳枕、游戏围栏边垫、儿童午睡垫等；婴儿床床垫全部部件受管（19101(c)(6)，AB 2998 FAQ 第 15、19 问，指南）。WA 70A.430.010(4) 儿童产品含帮助睡眠、喂养的产品；MN 儿童产品指主要供 12 岁以下儿童使用的产品。矩阵依据里的 VT、MD、DC 本批没有读到原文。"
+sources = ["S5", "S6", "S2", "S1"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-02"]
+text = "填充床品（枕头、被子等）：矩阵依据是 RI「住宅软垫床品」和 MA「床品」，本批没有读到 RI、MA 原文，本条依据待补原文。已读的 MN §325F.071 只在软垫家具定义里写到 cushions（subd. 1(d)）；CA 的床垫按 16 CFR 1632.1 定义，不含枕头；12 岁以下儿童用的枕头、被子落入 CA「juvenile product」（AB 2998 FAQ 第 17 问，指南），归 HT-09。"
+sources = ["S1", "S5", "S7", "S6"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-05"]
+text = "地毯、地垫：矩阵依据是 MA，本批没有读到 MA 原文，本条依据待补原文。已读原文中只有 WA RCW 70A.405.020 的 PBDE 禁令覆盖全部非食用产品，其豁免第 (11) 项提到用回收泡沫制成、penta-BDE 低于 0.1% 的新地毯衬垫；CA、MN 已读条文不含地毯。"
+sources = ["S4"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["AP-03", "AP-04", "AP-05", "AC-02", "AC-05", "AC-06"]
+text = "儿童服装、儿童首饰和配饰、婴儿背带：含所禁阻燃剂时才有义务。WA 70A.430.010(4) 儿童产品明文含儿童穿着的服装、儿童首饰和帮助喂养、睡眠的产品；MN 儿童产品为主要供 12 岁以下儿童使用的产品，但 subd. 2a(3) 豁免有联邦或全国阻燃标准的产品（对受联邦可燃性标准管的服装怎样适用待核实）；CA 的 juvenile product 限受家居用品法管的产品，列名含 infant carrier。矩阵依据里的 VT、DC 本批没有读到原文。"
+sources = ["S2", "S1", "S5"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["TY-01", "TY-02", "TY-03", "TY-04"]
+text = "纺织玩具：含所禁阻燃剂时。WA 70A.430.010(4)(a)(i)、(18) 儿童产品明文含玩具（儿童玩耍用产品）；MN subd. 1(c) 的儿童产品排除受最新版 ASTM F963 管的儿童玩具，MN 禁令对这类玩具不适用；CA BPC 19100(d) 只管受家居用品法管的儿童用品，已读条文没有列玩具。矩阵依据里的 VT、DC 本批没有读到原文。"
+sources = ["S2", "S1", "S5"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["HT-01", "HT-09"]
+text = "非填充床品、儿童床品：含所禁阻燃剂时。CA AB 2998 FAQ 第 17、20 问（指南）说为 12 岁以下儿童制造的床品、被子、枕头可属 BPC 19100(d) 的 juvenile product；WA 儿童产品含帮助睡眠的产品；MN 按儿童产品通用定义。矩阵依据里的 MA「床品」本批没有读到原文；成人非填充床品在已读的 CA、WA、MN 条文中没有单列。"
+sources = ["S6", "S5", "S2", "S1"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["HT-10"]
+text = "成人床垫护垫、褥垫：WA RCW 70A.405.010(6) 的「mattress」明文含 mattress pads，70A.405.030(1) 床垫禁商业 deca-BDE 因而适用于床垫护垫；CA、MN 的床垫按 16 CFR 1632.1(a) 定义，床垫护垫在 1632.1(b) 另行定义，不在其中。矩阵依据里的 MA「床品」本批没有读到原文。"
+sources = ["S4", "S5", "S1", "S7"]
+
+[[obligations]]
+text = "加州（BPC 19101、19100(c)）：自 2020-01-01 起，任何人不得在加州销售、分销本身或部件含「受管阻燃剂」超 1,000 ppm 的新儿童用品、床垫、软垫家具。受管阻燃剂指功能为阻燃或阻燃增效，且属卤素、有机磷、有机氮、纳米化学品，或 HSC 105440 指定化学品，或 WAC 173-334-130 清单所列阻燃剂者。豁免电子部件及外壳、19094(a)(1) 所列以外的家具部件、床垫缝线、特定芳纶和不含三氧化二锑的改性腈纶；成人床垫非泡棉部件的豁免到 2027-01-01 止。"
+sources = ["S5"]
+
+[[obligations]]
+text = "加州（BPC 19101.5）：自 2027-01-01 起，制造商、零售商、进口商、网上卖家等不得在加州制造、销售本身或部件含「纺织玻璃纤维」（含连续玻璃长丝、可织造的纱线；床垫缝线和被其他纤维包芯或包覆的纱线除外）的新儿童用品、床垫、软垫家具。"
+sources = ["S5"]
+
+[[obligations]]
+text = "加州（BPC 19094、4 CCR 1374、1374.3）：软垫家具的填充材料和面料自 2015-01-01 起须符合 BHGS Technical Bulletin 117-2013（软垫家具材料阴燃性能标准，这里只写名称和适用对象），并挂 1374.3 阻燃标签；软垫家具和软质聚氨酯泡沫的制造商须在该标签上加「阻燃剂声明」，勾选面料材料是否含添加阻燃剂（超 1,000 ppm 即为添加）。1374.2 豁免仅供户外用的垫子和所列婴幼儿用品（如换尿布垫、哺乳枕、infant carrier、童车）等。"
+sources = ["S5"]
+
+[[obligations]]
+text = "华盛顿（RCW 70A.430.030、.070；70A.405.020、.030）：自 2017-07-01 起，儿童产品和家用软垫家具任一部件不得含 TDCPP、TCEP、deca-BDE、HBCD、添加型 TBBPA 超 1,000 ppm；制造商须在限制生效前至少 90 天通知销售方，违规须收回并退款。另自 2008-01-01 起禁止制造、销售含 PBDE 的非食用产品（deca-BDE 另按 .030），并禁售含商业 deca-BDE 的床垫（含婴儿床床垫、床垫护垫）；软垫家具 deca-BDE 禁令的生效日按替代品报告确定，是否已触发查不到。"
+sources = ["S2", "S3", "S4"]
+
+[[obligations]]
+text = "明尼苏达（§325F.071 subd. 2–3）：制造商、批发商不得制造、销售、分销，零售商不得销售任一部件含有机卤素阻燃剂超 1,000 ppm 的儿童产品、家用软垫家具、家用纺织品（窗、墙覆盖物）或床垫；豁免二手品、电子部件及外壳、有联邦或全国阻燃标准的产品、床垫缝线、成人床垫泡沫以外的部件；聚合型或经 TSCA 安全认定的阻燃剂不在禁令内；制造商不得改用经可信科学证据认定已知或高度怀疑有发育毒性、致癌、内分泌干扰等危害的替代化学品。"
+sources = ["S1"]
+
+[[points]]
+kind = "标签"
+text = "加州阻燃剂声明放在 4 CCR 1374.3 阻燃标签上、紧跟该标签法定声明之后，用「X」标明含或不含添加阻燃剂；1374.3 标签须永久附着、明显可见，最小 2×3 英寸，字高至少 1/8 英寸、全大写。AB 2998 本身不另加标签，19094 的声明照旧（AB 2998 FAQ 第 27、28 问，指南）。"
+sources = ["S5", "S6"]
+
+[[points]]
+kind = "检测"
+text = "加州 BHGS 抽取标为「不含添加阻燃剂」的软垫家具和 19101 所管产品交有毒物质控制部检测；不合格可对制造商罚款（19094 下部件制造商连带），首次 1,000–2,500 美元，逐次递增至 7,500–10,000 美元，并可要求同一 SKU 更正标签或自费加测（BPC 19094(c)、19103）。"
+sources = ["S5"]
+
+[[points]]
+kind = "认证"
+text = "华盛顿生态部可要求制造商出具合规证书，证明产品符合 RCW 70A.405（70A.405.100(1)(b)）；明尼苏达由污染控制署执法（§325F.071 subd. 4）。"
+sources = ["S4", "S1"]
+
+[[not_found]]
+what = "纽约 ECL Article 37 Title 10（软垫家具、床垫阻燃剂禁令）原文，本批没有。"
+need = "条文全文：https://www.nysenate.gov/legislation/laws/ENV/A37T10"
+
+[[not_found]]
+what = "缅因 38 M.R.S. §1609-A（家用软垫家具阻燃剂）、§1609（PBDE）原文，本批没有。"
+need = "条文：https://legislature.maine.gov/statutes/38/title38sec1609-A.html 、https://legislature.maine.gov/statutes/38/title38sec1609.html"
+
+[[not_found]]
+what = "佛蒙特 9 V.S.A. chapter 80（阻燃剂）原文，本批没有；儿童产品对服装、玩具的覆盖待核实。"
+need = "整章：https://legislature.vermont.gov/statutes/fullchapter/09/080"
+
+[[not_found]]
+what = "罗得岛 R.I. Gen. Laws §23-26-3.1（住宅软垫床品和家具阻燃剂）原文，本批没有；HT-02 的矩阵依据之一。"
+need = "条文：https://webserver.rilegislature.gov/Statutes/TITLE23/23-26/23-26-3.1.htm （主机 rilegislature.gov 尚未在来源白名单）"
+
+[[not_found]]
+what = "马里兰 Health-General §24-306、§24-306.1（儿童用品、床垫、软垫家具阻燃剂）原文，本批没有。"
+need = "条文：https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=ghg&section=24-306 和 section=24-306.1（主机尚未在来源白名单）"
+
+[[not_found]]
+what = "新罕布什尔 RSA 359-Q（软垫家具阻燃剂）原文，本批没有。"
+need = "整章：https://gc.nh.gov/rsa/html/XXXI/359-Q/359-Q-mrg.htm"
+
+[[not_found]]
+what = "哥伦比亚特区 D.C. Code §8-108.02a、§8-108.02b（阻燃剂禁令）原文，本批没有。"
+need = "条文：https://code.dccouncil.gov/us/dc/council/code/sections/8-108.02a 和 …/8-108.02b（主机尚未在来源白名单）"
+
+[[not_found]]
+what = "马萨诸塞 M.G.L. c. 21A §28 和 310 CMR 78.00（床品、地毯、儿童产品、软垫家具、窗帘阻燃剂）原文，本批没有；HT-01、HT-02、HT-05、HT-06、HT-09、HT-10 的矩阵依据之一。"
+need = "条文和规章：MassDEP 页 https://www.mass.gov/info-details/flame-retardant-chemicals 及其链接的 310 CMR 78.00；malegislature.gov 上 c. 21A §28"
+
+[[not_found]]
+what = "伊利诺伊 410 ILCS 48（溴化阻燃剂）原文，本批没有。"
+need = "全文：https://www.ilga.gov/ftp/ILCS/Ch%200410/Act%200048/041000480K5.html 起各条"
+
+[[not_found]]
+what = "明尼苏达 2019 c 47 把禁令扩至全部有机卤素阻燃剂后，制造商、批发商和零售商各自的起始日期：§325F.071 现行文本没有写，查不到。"
+need = "会期法：https://www.revisor.mn.gov/laws/2019/0/47"
+
+[[not_found]]
+what = "华盛顿 RCW 70A.405.030(2)(3) 家用软垫家具 deca-BDE 禁令是否已按替代品报告生效、生效日：条文只写程序，查不到。"
+need = "华盛顿生态部按 70A.405.030(2)(d) 提交议会的报告或 Washington State Register 公告（ecology.wa.gov，网址待查）"
+
+[[not_found]]
+what = "明尼苏达 §325F.071 subd. 2a(3)「有联邦或全国阻燃标准的产品」豁免对床垫、儿童服装等怎样适用：条文没有说明，待核实。"
+need = "明尼苏达污染控制署对 §325F.071 的说明页（网址待查）"
+
+[[sources]]
+id = "S1"
+title = "Minn. Stat. §325F.071 Flame-retardant chemicals; prohibition（2026 Minnesota Statutes）"
+url = "https://www.revisor.mn.gov/statutes/cite/325F.071"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "文件 22-MN-325F.071.html；2026 Minnesota Statutes 版；读 subd. 1–4 全文和历史（2015 c 62；2019 c 47；2026 c 88 art 1 s 184 修订 subd. 1）。"
+
+[[sources]]
+id = "S2"
+title = "RCW chapter 70A.430 Children's safe products（全章）"
+url = "https://app.leg.wa.gov/RCW/default.aspx?cite=70A.430&full=true"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "文件 09-WA-RCW-70A.430-full.html；读 .010 定义（儿童产品、玩具、各阻燃剂、制造商）、.030 阻燃剂禁令、.070 通知、收回和罚款。"
+
+[[sources]]
+id = "S3"
+title = "RCW 70A.430.030（条文 PDF 打印件）"
+url = "https://app.leg.wa.gov/RCW/default.aspx?cite=70A.430.030"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "文件 RCW70A.430.030…pdf，页脚「Certified on 7/12/2024」；与 S2 中 .030 文字一致，来源注 2020 c 20 s 1406；2016 c 176 s 2。"
+
+[[sources]]
+id = "S4"
+title = "RCW chapter 70A.405 Polybrominated diphenyl ethers—Flame retardants（全章）"
+url = "https://app.leg.wa.gov/RCW/default.aspx?cite=70A.405&full=true"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "文件 23-WA-RCW-70A.405-full.html；读 .010 定义（床垫含婴儿床床垫和床垫护垫、家用软垫家具）、.020、.030、.070、.090、.100 全文。"
+
+[[sources]]
+id = "S5"
+title = "California Home Furnishings and Thermal Insulation Act Rules and Regulations, 2026 Edition（BHGS 法规汇编）"
+url = "https://bhgs.dca.ca.gov/laws/hfti_law_book_eff_1_1_26.pdf"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "文件 17-CA-HFTI-law-book-2026.pdf（2026 Edition）；读 BPC 19094、19100、19101、19101.5、19103 和 4 CCR 1374、1374.2、1374.3；TB 117-2013 只取名称和适用对象。"
+
+[[sources]]
+id = "S6"
+title = "BHGS Frequently Asked Questions: Assembly Bill 2998 (Bloom) – Consumer Products: Flame Retardant Materials（指南）"
+url = "https://bhgs.dca.ca.gov/forms_pubs/ab2998_faq.pdf"
+accessed = "2026-12-30"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "文件 24-CA-AB2998-FAQ.pdf，Updated October 2019；机构说明，不是法规；读第 15、17、19、20、27、28 问。其中「成人床垫只管泡沫」是按 2019 年条文写的，现行 19101(c)(6) 该豁免到 2027-01-01 止。"
+
+[[sources]]
+id = "S7"
+title = "16 CFR 1632.1 Definitions（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1632.1"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1632.1(a) 床垫定义（含婴儿床床垫、蒲团，排除枕头、睡袋、床垫基座、婴幼儿用品垫）、(b) 床垫护垫定义。CA、MN 的床垫定义援引本条。"

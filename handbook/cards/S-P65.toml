@@ -1,0 +1,95 @@
+# 加州 65 号提案（Cal. HSC 25249.5 起；27 CCR Art. 6 警告规章）：卡片正文（101 第二步 F 批，州层）。单州法（CA），读了 HSC 25249.5–25249.14 打印件和 OEHHA 发布的 27 CCR 规章非官方汇编本；只写消费品警告相关要点，不抄条文。
+reg_id = "S-P65"
+batch = "101 第二步 F 批（州层）"
+updated_on = "2026-12-30"
+
+[status]
+text = "现行有效（单州：加州；本卡已读加州法条原文，无其他成员州）：HSC 25249.5–25249.13 由 1986-11-04 第 65 号提案加入，1987-01-01 施行；诉讼条 25249.7 最近修订为 Stats. 2019 ch. 187（AB 1123），2020-01-01 生效；定义条 25249.11 最近修订于 1996 年；25249.14 于 2018-01-01 加入。警告规章按 OEHHA 汇编本（标注 2025 年 2 月更新、可能过时）写，含短格式警告 2028-01-01 过渡条款。"
+sources = ["S1", "S2"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "HT-10", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
+text = "法律不按品类列名，管的是「让人接触清单化学品」：在加州经营中明知且故意使人接触州清单上的致癌或生殖毒性化学品，须先给清楚合理的警告（HSC 25249.6）。规章把「消费品」定义为为消费者个人使用、消费或享用而生产、分销或销售的任何物品或其部件（27 CCR 25600.1(d)），服装、家纺、配饰、纺织玩具都落在其中；只有产品让人接触清单化学品、且不属 25249.10 豁免时才触发。"
+sources = ["S1", "S2"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["HT-04"]
+text = "触发条件同上（接触清单化学品才需警告）。软垫家具另有家具专用安全港警告（27 CCR 25607.12–25607.13：产品标签加门店告示或收据提示，网址用 P65Warnings.ca.gov/furniture）；汇编本没有给「家具产品」下定义，单独出售的家具靠垫是否按家具警告走，待核实。"
+sources = ["S2"]
+
+[[obligations]]
+text = "警告义务（HSC 25249.6）：经营者不得在未先给清楚合理警告的情况下，明知且故意使任何人接触清单化学品。「明知」只指知道接触正在发生，不要求知道违法（27 CCR 25102(n)）。雇员少于 10 人的经营者不算「经营中的人」，不受本章约束；政府机构和公共供水系统也排除在外（HSC 25249.11(b)）。"
+sources = ["S1", "S2"]
+
+[[obligations]]
+text = "警告豁免（HSC 25249.10）：联邦法以优先于州法的方式规定了警告的；化学品列入清单未满 12 个月的；经营者能证明暴露水平对致癌物「无显著风险」，或对生殖毒性物质在 1000 倍水平下仍「无可见效应」的（举证责任在被告）。清单由州长至少每年修订公布（25249.8）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "供应链责任分配（27 CCR 25600.2）：制造商、生产商、包装商、进口商、供应商或分销商可在产品标签或随附标签上给警告，或向下游企业（含零售商）指定的授权代理发书面通知并附全部警告材料，通知须每年更新、取得收讫确认，警告新增化学品名称或终点时 90 天内补发。零售商只在自有或授权品牌、自行引入化学品、遮盖警告、收到材料未张贴等情形下自负警告责任；各方可另签书面协议分配责任。"
+sources = ["S2"]
+
+[[obligations]]
+text = "执法（HSC 25249.7）：违反者可被禁令，民事罚款每项违法每日不超过 2,500 美元；州检察长、地区检察官和部分市检察官可起诉；私人原告须先向检察长、当地检察官和被指控者发出 60 天违法通知，针对警告义务的通知须附律师出具的「有据证明」（certificate of merit），且公诉方未在积极起诉时方可起诉。"
+sources = ["S1"]
+
+[[points]]
+kind = "标签"
+text = "安全港完整警告（27 CCR 25601、25603(a)）：黄底黑色感叹号三角符号，粗体大写 WARNING:（或 CA WARNING: / CALIFORNIA WARNING:），写明至少一种清单化学品名称（致癌与生殖毒性两个终点各写一种，除非同一物质两者兼列），并指向 www.P65Warnings.ca.gov；须在标签、随附标签或标识上显著展示。安全港之外的其他写法只要符合 25249.6 也可（25600(f)）。"
+sources = ["S2"]
+
+[[points]]
+kind = "标签"
+text = "短格式警告（27 CCR 25602(a)(4)、25603(b)(c)）：只能用在产品标签上，字号不小于 6 磅，须写明化学品名称（如「Can expose you to [化学品], a carcinogen」）；2028-01-01 前制造并贴标的产品可继续用不写化学品名的旧短格式（如「Cancer -- www.P65Warnings.ca.gov」），不论何时售出。标签有非英文的消费者信息时，警告也须用该语言加英文（25602(d)）。"
+sources = ["S2"]
+
+[[points]]
+kind = "标签"
+text = "网购与目录（27 CCR 25602(b)(c)）：网购须在商品展示页给警告，或用标明 WARNING / CA WARNING / CALIFORNIA WARNING 的链接，或在完成购买前显著提示；用短格式标签的，网页可用同样内容。2028-01-01 前的网购，零售商收到把旧短格式更新为新短格式的通知后有 60 个日历日更新线上警告。目录销售须在目录中与该商品对应地给警告。"
+sources = ["S2"]
+
+[[points]]
+kind = "检测"
+text = "法律不规定必须检测；是否需要警告取决于实际暴露。安全港数值在 27 CCR 25705（致癌物无显著风险水平，汇编本例：DEHP 310、DINP 146、铅经口 15 微克/天）和 25805（生殖毒性最大允许剂量，汇编本例：铅 0.5 微克/天），低于该水平不需警告，举证在经营者（HSC 25249.10(c)）。现行数值以 OEHHA 官网为准。"
+sources = ["S1", "S2"]
+
+[[points]]
+kind = "记录"
+text = "用书面通知方式履行时（27 CCR 25600.2(b)(c)）：保留通知、每年更新件和授权代理的收讫确认；零售商被主管机构 OEHHA、检察机关或发出 60 天通知的人书面要求时，须及时提供上游制造商、进口商、分销商的名称和联系方式（25600.2(g)）。"
+sources = ["S2"]
+
+[[not_found]]
+what = "OEHHA 化学品清单现行版本（版本日期、与纺织品相关物质如邻苯、铅、PFAS 类的列名状态）：本批没有下载件。"
+need = "OEHHA 清单页及清单文件：https://oehha.ca.gov/proposition-65/proposition-65-list"
+
+[[not_found]]
+what = "27 CCR Article 6 官方现行文本和 2025 年短格式警告修订的批准、生效日期：本卡只读到 OEHHA 非官方汇编本（自带免责声明，可能过时），生效日期待核实。"
+need = "OEHHA 规章制定页（最终条文与批准日期）：https://oehha.ca.gov/proposition-65/crnr/proposition-65-clear-and-reasonable-warnings-safe-harbor-methods-and-content"
+
+[[not_found]]
+what = "安全港水平（NSRL、MADL）现行完整数值表：汇编本的 25705、25805 可能过时，待核实。"
+need = "OEHHA 安全港水平说明页：https://oehha.ca.gov/proposition-65/general-info/proposition-65-no-significant-risk-levels-nsrls-and-maximum-allowable-dose-levels-madls"
+
+[[not_found]]
+what = "OEHHA 2026 年是否在推进新的警告规章修订或纺织品相关物质（如 PFHxA）的意向列名：研究底稿有线索，本批没有原文，查不到。"
+need = "OEHHA 通知页：https://oehha.ca.gov/proposition-65/notices"
+
+[[sources]]
+id = "S1"
+title = "Cal. Health and Safety Code Division 20, Chapter 6.6 (Sections 25249.5–25249.14) Safe Drinking Water and Toxic Enforcement Act of 1986（加州议会法典网站打印件）"
+url = "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=HSC&division=20.&title=&part=&chapter=6.6.&article="
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "打印日期 2026-12-19（图片 PDF，6 页，逐页看图）；读 25249.5–25249.14 全部条文及各条来源注（25249.7 Stats. 2019 ch. 187；25249.11 Stats. 1996 ch. 1023；25249.12 Stats. 2003 ch. 228；25249.14 Stats. 2017 ch. 510）。25249.7(l) 证明表格页面注明条文不完整。"
+
+[[sources]]
+id = "S2"
+title = "OEHHA, Regulations on Proposition 65: Title 27, Division 4, Chapter 1, Articles 1 through 9 (Unofficial Copy, Updated February 2025)"
+url = "https://oehha.ca.gov/proposition-65"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "OEHHA 发布的规章非官方汇编本，下载件文件名标 2025-04，封面标 Updated: February 2025；文件自带免责声明：仅供参考、可能过时、不应用于引用或官方用途，官方现行本为《加州法规汇编》。读 25102(i)(n)(p)、Article 6 的 25600、25600.1、25600.2、25601、25602、25603、25607.12–25607.13，Article 7 的 25701、25705(b)，Article 8 的 25801、25805。下载件没有带原始下载网址，链接用 OEHHA 65 号提案总页。"

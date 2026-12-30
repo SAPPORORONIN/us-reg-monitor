@@ -97,7 +97,7 @@ class HandbookPages(unittest.TestCase):
         self.assertNotIn("<th>深度手册</th>", text)
 
     def test_unfilled_card_says_so(self):
-        card = self.page("handbook/reg/S-P65.html")
+        card = self.page("handbook/reg/L-REESE.html")  # material layer, not filled yet (F batch filled the state groups)
         self.assertIn("本卡正文还没有填，排在后续批次", card)
 
     def test_category_page_quickref_and_misclass(self):
@@ -148,7 +148,8 @@ class HandbookPages(unittest.TestCase):
     def test_category_table_shows_body_state(self):
         ap = self.page("handbook/AP.html")
         self.assertIn("专属 · 正文已填", ap)
-        self.assertIn("正文待填", ap)
+        self.assertNotIn("正文待填", ap)  # F batch filled the state groups; no unfilled law has an AP cell shown here
+        self.assertIn("正文待填", self.page("handbook/HT.html"))  # C-1260, C-1303, G-CPSC-OFR still unfilled
 
     def test_pending_kept_apart_from_current(self):
         card = self.page("handbook/reg/C-1119.html")
@@ -165,7 +166,7 @@ class HandbookPages(unittest.TestCase):
         self.assertIn("缺口表", _flag_line({"flags": [], "monitor_status": "no_source"}))
 
     def test_crosscut_and_regs_show_body_state(self):
-        self.assertIn("正文已填 22 / 26 部", self.page("handbook/crosscut.html"))
+        self.assertIn("正文已填 26 / 26 部", self.page("handbook/crosscut.html"))
         self.assertIn("<th>正文</th>", self.page("handbook/regs.html"))
         self.assertIn("张法规卡已填正文（共 80 张）", self.page("handbook/index.html"))
 

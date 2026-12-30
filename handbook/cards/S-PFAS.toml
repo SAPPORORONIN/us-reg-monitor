@@ -1,0 +1,327 @@
+# 州产品 PFAS 法（群）：卡片正文（101 第二步 F 批（州层））。本批读了 ME、MN、NY、CO（只有 SB24-081 签署本）、CT、VT、NH、CA 的原文和 VT AGO 指南、NHDES 说明页；RI、NM、MD、NJ、IL、WA 本批没有原文（见 not_found）。只写 101 要点，不写测试方法，不抄条文。
+reg_id = "S-PFAS"
+batch = "101 第二步 F 批（州层）"
+updated_on = "2026-12-30"
+
+[status]
+text = "州层不完整。下载件版本：ME 38 M.R.S. §1614 最近修订 PL 2025 c.67；MN §116.943 为 2026 年版（最近 2026 c.127）；NY ECL §37-0121 现行版 2024-01-05；CT §22a-903c 为 2026 补编（最近 P.A. 25-168）；VT 9 V.S.A. §2494e、§2494f 含 2026 会期修改（Act 54 of 2025，多个生效日）；NH RSA 149-M:64 最近修订 2026 年 298:3，禁令 2027-01-01 起；CA HSC 108970–108971（AB 1817）、108945 起（AB 652，经 AB 347 修订）、25258 起（AB 2515）；CO 只读到 SB24-081 签署本。RI、NM、MD、NJ、IL、WA 本批没有读到原文。"
+sources = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S9", "S10", "S11", "S12", "S13", "S14", "S15"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05"]
+text = "服装：NY §37-0121(4)(b) apparel 列内衣、连体衣、围嘴、尿布、休闲服，2025-01-01 起；CA HSC 108970(a)(i) 服装属纺织制品，2025-01-01 起；VT §2494e(3)(22) 纺织制品含服装（列围嘴、可重复用尿布、戏服、鞋），2026-01-01 起；ME §1614(1)(N) 纺织制品含服装，2026-01-01 起；CT §22a-903c(a)(3) 服装（含围嘴、尿布），2026-07-01 起申报和标签，2028-01-01 起禁售；CO 25-15-603(1.5)(24.5) 服装属纺织制品，2028-01-01 起。各定义都是「包括」式列举，没有点名睡衣，睡衣按服装总称落入。矩阵依据里的 WA、IL 本批没有读到原文；MN、NH 所读条文没有列服装。"
+sources = ["S1", "S3", "S4", "S5", "S6", "S7", "S9", "S10"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AP-06"]
+text = "严苛湿冷户外服装（各州定义：面向户外运动专家、不面向一般消费者、防长时间极端雨淋或浸水的产品，如离岸钓鱼、离岸帆船、激流皮划艇、登山外衣）：CA 禁令豁免到 2028-01-01，2025-01-01 起须附「Made with PFAS chemicals」披露（含网店）；CO 2025-01-01 起同样披露（该款 2028-01-01 废止），2028-01-01 起禁售；CT 2026-01-01 起披露，2028-01-01 起禁售；NY 2028-01-01 起禁（有意添加或达部门限值）；VT 2028-07-01 起并入服装定义；ME 2029-01-01 起无披露不得销售。矩阵依据里的 RI 本批没有读到原文。"
+sources = ["S1", "S3", "S4", "S5", "S6", "S10"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AP-07"]
+text = "内衣与经期内裤：内衣（undergarments）在 NY、CO、CT、VT、CA 的服装定义里明文列出。经期内裤：CA HSC 25258(b)（AB 2515）经期产品明文含 menstruation underwear；NH RSA 149-M:64 I(h) 女性卫生用品含经期内裤，2027-01-01 起禁；CT §22a-903c(a)(17) 经期产品含经期内裤。VT 经期产品条文（§2494a、§2494b）本批没有读到，只有 AGO 指南（指南）说定义含经期内裤、2026-01-01 起。ME、MN、CO 也禁经期产品，但所读条文没有定义该词。矩阵依据里的 IL 本批没有读到原文。"
+sources = ["S3", "S4", "S5", "S6", "S8", "S9", "S14", "S15"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-01", "HT-02", "HT-04", "HT-06", "HT-07", "HT-09"]
+text = "家纺：ME §1614(1)(N) 纺织制品明文含窗帘、浴帘、家具陈设、软垫面料、床品、毛巾、餐巾、桌布，(O) 另列软垫家具，均 2026-01-01 起；VT §2494e(22) 列举相同，2026-01-01 起；CA HSC 108970(i) 同类列举，2025-01-01 起；MN subd.1(v)(w) 纺织家居用品（窗帘、家具陈设、床品、毛巾、桌布）和软垫家具，2025-01-01 起；CT (a)(26)(28) 同类，2026-07-01 起申报和标签，2028-01-01 起禁售；NH I(t)(v) 同类，2027-01-01 起。CO 的家纺、软垫家具条款在基础法里，本批没有读到；矩阵依据里的 NM 本批没有读到原文。"
+sources = ["S1", "S2", "S5", "S6", "S7", "S9", "S10", "S15"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-05"]
+text = "地毯地垫：ME §1614(5)(A) 2023-01-01 起；MN subd.5(a)(1) 2025-01-01 起；VT §2494f(a)(8) 住宅地毯 2026-01-01 起；CT §22a-903c 2026-07-01 起申报和标签，2028-01-01 起禁售；NH RSA 149-M:64 IV(a) 2027-01-01 起。CA HSC 108970(i)(2)(A) 把地毯地垫排除出纺织制品，交州安全消费品计划管。矩阵依据里的 CO（基础法）、NM、MD 本批没有读到原文。"
+sources = ["S1", "S2", "S5", "S7", "S9", "S15"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-08"]
+text = "婴幼儿睡眠与护理纺织品：各州 juvenile product（为 12 岁以下婴幼儿设计或营销的产品）定义列名婴儿床床垫、换尿布垫、哺乳枕、婴儿睡眠定位器、游戏垫、泡沫枕、婴儿旅行床等。ME §1614(1)(D-1)、MN subd.1(n)、CT (a)(7)、NH I(k) 是「包括但不限于」列举；VT §2494e(11) 是列举（未列婴儿床床垫，列幼儿床垫、哺乳枕等）；CA HSC 108945(c) 经 AB 347 改为穷尽列举，2023-07-01 起禁（HSC 108946）。矩阵依据里的 RI、NM 和 CO 基础法本批没有读到原文。"
+sources = ["S1", "S2", "S5", "S6", "S12", "S13", "S15"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AC-03", "AC-04", "AC-05"]
+text = "包袋与纺织配饰：ME §1614(1)(N)、VT §2494e(22)、CA HSC 108970(i) 纺织制品明文含 accessories、handbags、backpacks，CO 25-15-603(24.5)(b) 同（2028-01-01 起）；CT §22a-903c(a)(3) 把配饰、手袋、背包写进服装定义；围巾在 NY、CO、CT、VT、CA 服装定义里明文列出。ME、MN、CT、VT、CA 的「纺织品」定义含皮革，皮具随之落入。儿童配饰同样适用。矩阵依据里的 WA 本批没有读到原文。"
+sources = ["S1", "S3", "S4", "S5", "S6", "S9"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["AC-06"]
+text = "婴儿背带（边界格）：VT §2494e(11)、NH RSA 149-M:64 I(k)、CA HSC 108945(c)（穷尽列举）的 juvenile product 明文列 infant carrier；ME §1614(1)(D-1)、MN subd.1(n)、CT §22a-903c(a)(7) 也明文列。背巾（sling）各定义都没有点名，是否属 infant carrier 要逐款判断。"
+sources = ["S1", "S2", "S5", "S6", "S13", "S15"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["HT-03", "HT-10"]
+text = "成人床垫：ME、MN、CT、VT、NH、CA 的 juvenile product 定义明文排除成人床垫；纺织制品、纺织家居用品定义没有点名床垫。床垫护垫、褥垫：ME、VT、CA 纺织制品和 MN、CT、NH 纺织家居用品列「床品」，没有点名护垫，看是否算床品。两类都看成分：含有意添加 PFAS（VT、CA 纺织制品另有总有机氟阈值）时才落入；ME §1614(5)(D)、MN subd.5(d) 2032-01-01 起禁售所有含有意添加 PFAS 的产品（部门认定的目前不可避免用途除外）。"
+sources = ["S1", "S2", "S5", "S6", "S9", "S12", "S13", "S15"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["AC-01", "AC-02"]
+text = "首饰：所读条文都没有点名首饰。纺织材质的首饰可能按「配饰」落入纺织制品（ME、VT、CA、CO）或 CT 服装定义；儿童首饰是否属 juvenile product，条文没有点名。看成分：含有意添加 PFAS 时；ME §1614(5)(D)、MN subd.5(d) 2032-01-01 起全面禁售（部门认定的目前不可避免用途除外）。矩阵依据里的 NM 本批没有读到原文。"
+sources = ["S1", "S2", "S4", "S5", "S6", "S9"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["TY-01", "TY-02", "TY-03", "TY-04", "TY-06"]
+text = "纺织玩具：所读各州 juvenile product 定义都没有点名玩具——ME、MN、CT、NH 是「包括但不限于」列举，VT 列举里没有玩具，CA HSC 108945(c) 经 AB 347 改为穷尽列举，不含玩具；纺织制品定义也没有点名玩具。看成分：含有意添加 PFAS 时逐州判断；ME、MN 2032-01-01 起全面禁售时覆盖。TY-06 里的角色服装：CO、CT、VT、CA 服装定义明文列 costumes，按服装格处理。"
+sources = ["S1", "S2", "S4", "S5", "S6", "S13", "S15"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["TY-05"]
+text = "成人收藏型毛绒、潮玩（边界格）：不面向 12 岁以下时不落入 juvenile product，也没有被点名为纺织制品。看成分：含有意添加 PFAS 时；ME §1614(5)(D)、MN subd.5(d) 2032-01-01 起全面禁售所有含有意添加 PFAS 的产品时覆盖（部门认定的目前不可避免用途除外）。矩阵依据里的 NM 本批没有读到原文。"
+sources = ["S1", "S2"]
+
+[[obligations]]
+text = "禁售（服装、纺织制品）：CA 2025-01-01 起不得制造、分销、销售含受管 PFAS 的新纺织制品（HSC 108971(a)）；NY 2025-01-01 起不得销售有意添加 PFAS 的新服装（§37-0121(1)）；VT 2026-01-01 起制造商不得在州内销售有意添加受管 PFAS 的纺织品和纺织制品（§2494f(b)）；ME 2026-01-01 起禁纺织制品、软垫家具（§1614(5)(B-1)）；CT 2028-01-01 起禁服装、纺织家居用品等（§22a-903c(d)）；CO 2028-01-01 起禁纺织制品（25-15-604(5)）。ME、MN、NY、CT、VT、CA 的禁令都不适用于二手产品。"
+sources = ["S1", "S3", "S4", "S5", "S7", "S10"]
+
+[[obligations]]
+text = "禁售（其他品类）：MN 2025-01-01 起禁地毯、儿童产品、经期产品、纺织家居用品、软垫家具等 11 类（subd.5(a)），只在电子或内部部件含 PFAS 的除外；ME 2026-01-01 起禁儿童产品、经期产品（§1614(5)(B-1)）；VT 2026-01-01 起禁儿童产品、住宅地毯（§2494f(a)）；NH 2027-01-01 起禁地毯、女性卫生用品、儿童产品、软垫家具、纺织家居用品等 9 类（IV；NHDES 说明页同述），只管本条生效后制造的产品（I(o)(1)、(p)(1)；NHDES 说明页（指南）写明 2027-01-01 前制造的产品及其转售豁免），PFAS 按 40 CFR 705.3 定义（I(n)）；CA 儿童产品 2023-07-01 起（HSC 108946）、经期产品（HSC 25258.3）。"
+sources = ["S1", "S2", "S7", "S12", "S14", "S15", "S16"]
+
+[[obligations]]
+text = "限值：多数州以「有意添加」为准。VT 纺织制品的受管 PFAS 还包括总有机氟 ≥100 ppm，2027-07-01 起 ≥50 ppm（§2494e(18)）；CA 纺织制品同为 100 ppm（2025-01-01 起）、50 ppm（2027-01-01 起）（HSC 108970(g)），儿童产品 100 ppm（HSC 108945(b)）；CA 经期产品 2027-01-01 起另按 DTSC 定的总有机氟限值（HSC 25258(d)）。CA 制造商去除受管 PFAS 时须用毒性最低的替代（HSC 108971(b)、108947）。"
+sources = ["S6", "S9", "S10", "S12", "S13", "S14"]
+
+[[obligations]]
+text = "全面禁售与申报：ME §1614(5)(D)、MN subd.5(d) 2032-01-01 起禁售所有含有意添加 PFAS 的产品，部门以规则认定为目前不可避免用途的除外（ME 获豁免产品须向 DEP 申报，100 人及以下企业免申报，§1614(2)）。MN subd.2：2023-07-01 后制造、在州内销售的含有意添加 PFAS 产品，制造商须在 2026-01-01 前向 MPCA 申报用途、各 PFAS 的 CAS 号和含量等，新品和重大变化时更新。CT §22a-903c(b) 2026-07-01 起所列产品须事先书面通知 DEEP。"
+sources = ["S1", "S2", "S5"]
+
+[[obligations]]
+text = "登记（CA，已签署、将来生效）：受管儿童产品、纺织制品的制造商须在 2029-07-01 前向 DTSC 登记，提交每款产品名称和描述、登记费和合规声明，DTSC 可要求提供含检测结果的技术文件（HSC 108079，AB 347）；经期产品制造商同样须在 2029-07-01 前登记（HSC 25258.4，AB 2515）。DTSC 自 2030-07-01 起执法，首次违规行政罚款不低于 1 万美元（HSC 108079(d)、108082）。"
+sources = ["S13", "S14"]
+
+[[points]]
+kind = "声明"
+text = "合规证书：CA 纺织制品制造商须向销售方提供由授权人员签署的合规证书（可电子），分销商、零售商凭此善意免责（HSC 108971(c)(d)）；NY 销售方凭制造商签署的合规证书善意免责，提供不实证书本身违法（§37-0121(5)(6)）；CT、NH 经部门要求须提供签署的合规证书并存档（§22a-903c(g)、RSA 149-M:64 V）；ME、MN 部门有理由怀疑时可要求 30 天内提供证书或通知销售方（§1614(8)、subd.4）。"
+sources = ["S1", "S2", "S3", "S5", "S10", "S15"]
+
+[[points]]
+kind = "标签"
+text = "严苛湿冷户外服装披露：含 PFAS 时须附清晰易辨的「Made with PFAS chemicals」声明，网店同样适用——CA 2025-01-01 至 2027 年底（HSC 108971(a)(2)）、CO 2025-01-01 至 2027 年底（25-15-604(2.5)）、CT 2026-01-01 起（§22a-903c(c)(1)）、ME 2029-01-01 起（§1614(5)(B-2)）。CT 另规定 2026-07-01 起所列产品含有意添加 PFAS 须加标签：售前可见、用部门批准的文字或符号、在使用寿命内保持清晰，部件含 PFAS 时整件标示（§22a-903c(c)）。"
+sources = ["S1", "S4", "S5", "S10"]
+
+[[points]]
+kind = "检测"
+text = "检测要求是按要求提供，不是例行送检：MN 部门有理由怀疑时可要求制造商 30 天内提供各 PFAS 含量的检测结果（subd.4）；CA DTSC 可抽样检测，登记时可要求提供检测结果，检测和认证须符合 DTSC 公布的方法和实验室资质清单（HSC 108079(b)、108080、25258.2）。VT、CA 纺织制品的总有机氟阈值见限值义务。具体方法不在本卡。"
+sources = ["S2", "S13", "S14"]
+
+[[points]]
+kind = "进口"
+text = "进口商可成为责任主体：ME、MN、NY、CT 定义「制造商」时，品牌方或生产方在美国没有实体的，进口商或首个境内分销商视为制造商（§1614(1)(E)、subd.1(o)、§37-0121(4)(e)、§22a-903c(a)(15)）；VT 境外制造或组装的产品，制造商含进口商或首个境内分销商（§2494e(12)）；NH 境外生产的产品以进口商或境内分销商为制造商（I(l)）。CA 的制造商定义引 HSC 108952，本批没有读到。"
+sources = ["S1", "S2", "S3", "S5", "S6", "S9", "S15"]
+
+[[points]]
+kind = "记录"
+text = "记录：CT 合规证书由制造商或供应商存档，可放在官网或多州信息交换平台（§22a-903c(g)(3)）；NH 购买方在产品使用期间保留合规证书，制造商或供应商存档，产品改配方或新品须提交修订或新证书（RSA 149-M:64 V(c)(d)）；MN 部门要求时须提供可证明合规的信息（subd.7(b)）。"
+sources = ["S2", "S5", "S15"]
+
+[[pending]]
+stage = "proposed"
+text = "CA DTSC 规则制定中：须在 2029-01-01 前制定儿童产品、纺织制品、经期产品 PFAS 限制的实施规则（HSC 108077、25258.1），公布认可的检测方法和实验室资质清单（经期产品 2027-01-01 前，HSC 25258.2）；经期产品 2027-01-01 起的总有机氟限值由 DTSC 确定（HSC 25258(d)(2)）。本批没有读到 DTSC 规则草案或限值。"
+sources = ["S13", "S14"]
+
+[[pending]]
+stage = "proposed"
+text = "NY 环保局（DEC）须以规则设定服装 PFAS 含量限值：规则通过一年后、最迟 2027-01-01 起不得销售达到或超过该限值的新服装（§37-0121(2)）；严苛湿冷户外服装 2028-01-01 起同样按该限值（§37-0121(3)(a)）。本批没有读到 DEC 规则或限值。"
+sources = ["S3"]
+
+[[not_found]]
+what = "罗德岛 Consumer PFAS Ban Act（R.I. Gen. Laws ch. 23-18.18）原文：矩阵依据 AP-06、HT-08 点名 RI，本批没有读到。"
+need = "罗德岛州议会 ch. 23-18.18 全文：https://webserver.rilegislature.gov/Statutes/TITLE23/23-18.18/INDEX.htm"
+
+[[not_found]]
+what = "新墨西哥 PFAS 保护法（HB 212 of 2025）原文：矩阵依据 HT-01/02/04–09、AC-01/02、TY-05 点名 NM，本批没有读到。"
+need = "新墨西哥环境部 HB 212 页和签署本 PDF：https://www.env.nm.gov/pfas/pfas-protection-act-hb212/"
+
+[[not_found]]
+what = "马里兰地毯 PFAS 禁令（2022 年 SB 273/HB 275）原文：矩阵依据 HT-05 点名 MD，本批没有读到。"
+need = "马里兰州议会 2022 SB 273 签署本：https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/sb0273?ys=2022RS"
+
+[[not_found]]
+what = "新泽西 Protecting Against Forever Chemicals Act（P.L. 2025, c. 202）原文：成员表列 NJ，本批没有读到。"
+need = "新泽西州议会 P.L. 2025 c.202：https://pub.njleg.state.nj.us/Bills/2024/AL25/202_.PDF（该主机不是 .gov，要登记须另改校验规则，需批准）"
+
+[[not_found]]
+what = "伊利诺伊 PFAS 削减法产品禁令（P.A. 104-0231）原文：矩阵依据 AP-01–05、AP-07 点名 IL，本批没有读到。"
+need = "伊利诺伊州议会 P.A. 104-0231 全文：https://www.ilga.gov/Legislation/PublicActs/View/104-0231"
+
+[[not_found]]
+what = "华盛顿 Safer Products PFAS 限制与申报（RCW 70A.350、WAC 173-337）原文：矩阵依据 AP-01–05、AC-03–05 点名 WA，本批没有读到。"
+need = "华盛顿 WAC 173-337 全文：https://app.leg.wa.gov/wac/default.aspx?cite=173-337&full=true ；RCW 70A.350 全章：https://app.leg.wa.gov/RCW/default.aspx?cite=70A.350&full=true"
+
+[[not_found]]
+what = "科罗拉多 C.R.S. 25-15-601 至 -605 现行合并文本：基础法（HB22-1345）里的地毯、儿童产品、软垫家具、纺织家居用品禁令和 textile、menstruation products 定义本批没有读到；SB24-081 签署本上的州长签署日期扫描不清。"
+need = "科罗拉多州议会官网 C.R.S. title 25 article 15 part 6 现行文本，或 HB22-1345 签署本（leg.colorado.gov）"
+
+[[not_found]]
+what = "佛蒙特 9 V.S.A. §2494a、§2494b（化妆品和经期产品，含经期内裤定义）、§2494h（合规证书）条文：本批只有 AGO 指南转述。"
+need = "佛蒙特州议会条文：https://legislature.vermont.gov/statutes/section/09/063/02494a 、…/02494b 、…/02494h"
+
+[[not_found]]
+what = "ME §1614、MN §116.943 都禁 menstruation products，但所读条文没有定义该词，是否含经期内裤待核实；两州的申报、收费、目前不可避免用途实施规则本批没有读到。"
+need = "缅因 DEP 规则 06-096 CMR ch. 90 和明尼苏达 Minn. R. ch. 7026（研究底稿线索，待核实），分别在 maine.gov/dep、pca.state.mn.us 下载"
+
+[[not_found]]
+what = "NH Env-Sw 2300（PFAS 产品控制规则）全文和生效日：NHDES 说明页只列章号。"
+need = "NHDES 规则全文（des.nh.gov 的 Env-Sw 2300 页面）"
+
+[[not_found]]
+what = "CT DEEP 批准的 PFAS 标签文字或符号、事先通知的提交方式：§22a-903c(b)(c) 授权部门批准，本批没有读到。"
+need = "CT DEEP PFAS 消费品页面或指南（portal.ct.gov/deep）"
+
+[[not_found]]
+what = "CA HSC 108952「制造商」定义（HSC 108970(b) 引用）本批没有读到。"
+need = "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=108952"
+
+[[sources]]
+id = "S1"
+title = "Maine Revised Statutes Title 38 §1614 Products containing PFAS（缅因州议会法典）"
+url = "https://legislature.maine.gov/statutes/38/title38sec1614.html"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "网页另存，页面注明数据提取于 2026-10-05；读 1 定义（D-1 juvenile product、E manufacturer、E-3 严苛湿冷户外服装、M textile、N textile article、O upholstered furniture）、2 申报、5 禁售各款、8 合规证书和条文沿革（最近 PL 2025 c.67）。"
+
+[[sources]]
+id = "S2"
+title = "Minnesota Statutes 2026 §116.943 Products containing PFAS（明尼苏达州法典）"
+url = "https://www.revisor.mn.gov/statutes/cite/116.943"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "官方出版 PDF「Minnesota Statutes 2026」；读 subd.1 定义、subd.2 申报、subd.4 检测和合规证书、subd.5 禁售、subd.7 执法、subd.8 豁免和沿革（2026 c 127）。"
+
+[[sources]]
+id = "S3"
+title = "New York Environmental Conservation Law §37-0121（纽约州参议院法律库）"
+url = "https://www.nysenate.gov/legislation/laws/ENV/37-0121"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "网页 PDF，现行版 2024-01-05；读 (1)–(6) 全文。"
+
+[[sources]]
+id = "S4"
+title = "Colorado Senate Bill 24-081 签署本（修订 C.R.S. 25-15-601 起）"
+url = "https://content.leg.colorado.gov/sites/default/files/2024a_081_signed.pdf"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "扫描签署本 7 页；读 SECTION 3（25-15-603 新增定义 apparel、outdoor apparel、severe wet、textile article）、SECTION 4（25-15-604(2)(g)、(2.5)、(3.5)、(5)）；州长签署日期扫描不清；只是修正案，基础法条文不在其中。"
+
+[[sources]]
+id = "S5"
+title = "Connecticut General Statutes chapter 446z §22a-903c（2026 补编）"
+url = "https://cga.ct.gov/2026/sup/chap_446z.htm"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "2026 Supplement（配合 2025-01-01 修订版使用）；读 §22a-903c (a) 定义、(b) 事先通知、(c) 披露和标签、(d) 禁售、(g) 合规证书、(j) 豁免和沿革（P.A. 24-59、25-152、25-168）。"
+
+[[sources]]
+id = "S6"
+title = "9 V.S.A. §2494e Definitions（佛蒙特州法典在线版）"
+url = "https://legislature.vermont.gov/statutes/section/09/063/02494e"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "页面注明含 2026 会期修改；读 (3) apparel（2028-07-01 前后两版）、(10) 有意添加（2027-07-01 前后两版）、(11) juvenile product、(12) manufacturer、(15) 严苛湿冷户外服装、(18) 受管 PFAS（100/50 ppm）、(21)(22) textile、textile articles。"
+
+[[sources]]
+id = "S7"
+title = "9 V.S.A. §2494f Prohibition on PFAS in consumer products（佛蒙特州法典在线版）"
+url = "https://legislature.vermont.gov/statutes/section/09/063/02494f"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "读 (a) 各品类禁售和各款生效日、(b) 纺织品和纺织制品、(c) 二手除外；沿革 Act 131 (2023 Adj. Sess.) 2026-01-01 生效、Act 54 of 2025。"
+
+[[sources]]
+id = "S8"
+title = "Vermont Attorney General's Office: Guidance on PFAS Product Bans 2025（指南）"
+url = "https://ago.vermont.gov/sites/ago/files/Guidance%20on%20PFAS%20Product%20Bans%20(2025).pdf"
+accessed = "2026-12-25"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "指南，不是法条；PDF 13 页，文件创建 2025-11-26；只用其对 §2494a、§2494b 经期产品定义和生效日的转述。"
+
+[[sources]]
+id = "S9"
+title = "California Health and Safety Code §108970（Textile Articles 定义）"
+url = "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=108970"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "打印件，页眉 2026-12-19；读 (a)–(i) 全文，条注 Stats. 2022 ch. 762（AB 1817），2023-01-01 生效。"
+
+[[sources]]
+id = "S10"
+title = "California Health and Safety Code §108971（Textile Articles 禁令）"
+url = "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=108971"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "打印件，页眉 2026-12-19；读 (a)–(d) 全文。"
+
+[[sources]]
+id = "S11"
+title = "California AB 1817（2021–2022）Today's Law As Amended"
+url = "https://leginfo.legislature.ca.gov/faces/billCompareClient.xhtml?bill_id=202120220AB1817&showamends=false"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "打印件，页眉 2026-12-09，3 页；核对 SEC. 2 新增 HSC 第 13.5 章（108970、108971）与现行条文一致。"
+
+[[sources]]
+id = "S12"
+title = "California AB 652（2021，Chapter 500）法案文本"
+url = "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202120220AB652"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "打印件，页眉 2026-12-08；2021-10-05 签署；读 HSC 108945 原定义、108946 禁令（2023-07-01）、108947 替代。"
+
+[[sources]]
+id = "S13"
+title = "California AB 347（2024，Chapter 932）法案文本"
+url = "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240AB347"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "打印件，页眉 2026-12-09，5 页；2024-09-29 签署；读 HSC 108075–108087（执法、登记、检测、罚款）和修订后的 108945（juvenile product 穷尽列举）。"
+
+[[sources]]
+id = "S14"
+title = "California AB 2515（2024，Chapter 1008）法案文本"
+url = "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB2515"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "打印件，页眉 2026-12-25，4 页；2024-09-30 签署；读 HSC 25258–25258.6（经期产品定义、受管 PFAS、禁令、登记、罚款）。"
+
+[[sources]]
+id = "S15"
+title = "New Hampshire RSA 149-M:64 Consumer Products; PFAS Use Restricted（新罕布什尔州法典）"
+url = "https://gc.nh.gov/rsa/html/X/149-M/149-M-64.htm"
+accessed = "2026-12-25"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "打印件，页眉 2026-12-25，4 页；读 I 定义、II 豁免、IV 禁令（2027-01-01）、V 合规证书和条文来源（2024 349:1；2025 19:1；2026 298:3）。"
+
+[[sources]]
+id = "S16"
+title = "NHDES: PFAS in Consumer Products（新罕布什尔环境服务部说明页）"
+url = "https://www.pfas.des.nh.gov/pfas-products/pfas-consumer-products"
+accessed = "2026-12-25"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "机构说明页打印件 3 页，打印件上没有网址和打印日期；页面说明 2027-01-01 起生效，列配套规则 Env-Sw 2300。"

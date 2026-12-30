@@ -1,0 +1,166 @@
+# 州儿童产品化学品申报与清单（群）：卡片正文（101 第二步 F 批，州层）。本批读了华盛顿（RCW 70A.430、WAC 173-334）和俄勒冈（ORS 431A.250–431A.280、OHA 双年申报 FAQ 指南）原文；佛蒙特、缅因、明尼苏达、纽约本批没有原文，列入查不到。
+reg_id = "S-CHEM"
+batch = "101 第二步 F 批（州层）"
+updated_on = "2026-12-30"
+
+[status]
+text = "州层不完整：本卡只读了华盛顿、俄勒冈两州原文；佛蒙特、缅因、明尼苏达、纽约本批没有原文（见查不到）。华盛顿儿童安全产品法（CSPA，RCW 70A.430）现行，最近一次修订为 2024 c 347（70A.430.070）；申报规则 WAC 173-334 最近更新 2017-09-29（WSR 17-20-050，2017-10-30 生效）。俄勒冈无毒儿童法（Toxic-Free Kids Act，ORS 431A.250–431A.280）2015 c.786 制定、2023 c.426 修订；ORS 2025 版注明本章有条文在 2026 年常会被修订，TFK 各条是否受影响待核实。"
+sources = ["S1", "S3", "S4"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["AP-03", "AP-04", "AP-05"]
+text = "看成分：儿童服装、婴幼儿服装、儿童睡衣含清单化学品时才有申报义务（WA 另有铅、镉、邻苯限值）。WA：「儿童产品」含设计供儿童作为服装穿着的产品，以及帮助睡眠、放松、喂食的产品（RCW 70A.430.010(4)(a)(iv)；WAC 173-334-040 把「儿童」定为 12 岁以下）。OR：为 12 岁以下儿童制作或营销的儿童服装和鞋类（ORS 431A.253(3)(a)(A)(ii)）；但 OR 明文排除雨具（raingear）等运动用品配件（(3)(b)(O)），儿童雨衣在 OR 是边界。"
+sources = ["S1", "S2", "S3", "S4"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["HT-08", "HT-09"]
+text = "看成分：婴幼儿和儿童床品含清单化学品时。WA、OR 定义都把「帮助睡眠、放松」的儿童产品列入（RCW 70A.430.010(4)(a)(iv)；ORS 431A.253(3)(a)(A)(i)）。OHA 机构说明页（指南）举例：面向儿童的床单、枕头、毯子等睡眠用品和儿童软椅、豆袋要申报，书桌、梳妆台等不帮助睡眠放松的家具不在范围。"
+sources = ["S1", "S2", "S4", "S5"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["AC-02", "AC-05"]
+text = "看成分：儿童首饰、儿童配饰含清单化学品时。WA 定义列「儿童首饰」（为 12 岁以下儿童制作或营销，含按儿童尺寸做、在儿童专区或自动售货机销售等情形，RCW 70A.430.010(3)）和儿童服装；OR 列儿童首饰、儿童服装鞋类（ORS 431A.253(3)(a)(A)）。边界：OR 明文排除背包、帐篷、运动包和行李（(3)(b)(O)），儿童背包在 OR 不算儿童产品；WA 定义没有列背包，是否落入要按定义逐款判断。"
+sources = ["S1", "S2", "S4"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["AC-06"]
+text = "看成分：婴儿背带、背巾含清单化学品时。WA、OR 定义都没有列名背带；只有按「帮助睡眠、放松」或作为儿童穿着物判定落入儿童产品时才适用，已读原文和指南都没有直接说明背带，待核实（见查不到）。"
+sources = ["S1", "S4", "S5"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["TY-01", "TY-02", "TY-03", "TY-04", "TY-06"]
+text = "看成分：玩具含清单化学品时。WA「玩具」指制造商设计或预期供儿童玩耍的产品（RCW 70A.430.010(18)），牙胶、安抚类产品另由「帮助吮吸、出牙、放松」一款覆盖；OR 列玩具和帮助吮吸、出牙、放松的产品（ORS 431A.253(3)(a)(A)）。TY-04：两州都排除电池和消费电子产品（RCW 70A.430.010(4)(b)；ORS 431A.253(3)(b)），电池本身不算。TY-06：角色服装按儿童服装、安抚巾按放松用品、玩偶服装按玩具判定。"
+sources = ["S1", "S2", "S4"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["AP-01", "AP-02", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-10", "AC-01", "AC-03", "AC-04", "TY-05"]
+text = "两州只管儿童产品：WA 以 12 岁以下儿童为对象（WAC 173-334-040），OR 限为 12 岁以下儿童制作或营销的产品（ORS 431A.253(3)(a)(A)）。成人用品、一般家纺和 14 岁以上定位的收藏型毛绒不落入；某款若实际面向 12 岁以下儿童营销，要按两州定义重新判定。"
+sources = ["S3", "S4"]
+
+[[obligations]]
+text = "WA 年度申报：儿童产品制造商（含生产者、取得所有权的进口商、国内分销商；零售商除非同时是进口商等不算）在华盛顿销售的儿童产品部件含高关注化学品清单（CHCC，WAC 173-334-130，按 CAS 行计约 85 项，含甲醛、多种邻苯、BPA、PFOA/PFOS、镉、钴、锑等）时，每年 1 月 31 日前申报上一日历年的情况；故意添加的超过定量限（PQL）即报，污染物超过 100 ppm 才报；内部部件暂不要求申报（RCW 70A.430.060；WAC 173-334-080、-090、-100）。"
+sources = ["S1", "S3"]
+
+[[obligations]]
+text = "WA 限值（RCW 70A.430.020）：自 2009-07-01，儿童产品或部件含铅超过 90 ppm、镉超过 40 ppm、6 种邻苯（DEHP、DBP、BBP、DINP、DIDP、DnOP）单独或合计超过 1000 ppm 的不得制造、明知而销售或分销；Ecology 经认定可行和必要时可按规则把铅降到 40 ppm。同章 70A.430.030 的阻燃剂禁令见 S-FR 卡。"
+sources = ["S1", "S2"]
+
+[[obligations]]
+text = "WA 通知、收回和罚则（RCW 70A.430.070）：受本章限制产品的制造商须在限制生效前至少 90 天通知在本州销售其产品的人；生产、销售违禁品的制造商须收回并向零售商或其他购买者退款；首次违规每次最高 5,000 美元，重复违规每次最高 10,000 美元；不知情销售的零售商不担责。"
+sources = ["S1"]
+
+[[obligations]]
+text = "OR 双年申报（ORS 431A.258）：儿童产品含 OHA 高关注化学品清单（HPCCCH）所列化学品达到最低限量（故意添加为 PQL，污染物为 100 ppm，431A.253(6)）的，制造商须在申报年 1 月 31 日前提交双年通知，内容含化学品名称和 CAS 号、品牌名、型号和产品类别、功能、按范围填报的含量、联系人；可由行业协会代报，OHA 可要求经州际化学品信息交换所（IC2）提交；只作污染物且有合格生产控制计划的可申请豁免。全球年销售额低于 500 万美元的制造商豁免（431A.268）。"
+sources = ["S4"]
+
+[[obligations]]
+text = "OR 去除或替代（ORS 431A.260）：可入口、儿童化妆品或为 3 岁以下儿童制作营销的儿童产品，最迟在就该化学品提交第三次双年通知时须去除或替代（替代须提交危害评估，431A.263），或申请豁免许可（431A.265）；25 人及以下的制造商可申请延期两年；含量不超过 CPSIA 允许水平的豁免。罚则：首次违规最高 5,000 美元、之后每次最高 10,000 美元；通知类违规先给 90 天补正（431A.275）。"
+sources = ["S4"]
+
+[[points]]
+kind = "申报"
+text = "WA 申报经 Ecology 网上申报数据库提交；含量按六档范围填报（从 PQL 到 1% 以上）；与上年无变化也须复制上年报告重新提交；可就商业机密申请保密（WAC 173-334-080、-100）。产品类别按 GS1 GPC 的「brick」层级（WAC 173-334-040）。"
+sources = ["S3"]
+
+[[points]]
+kind = "申报"
+text = "OR 申报经 IC2 的 HPCDS 系统提交；机构说明页（指南）写明：每种化学品每期收费 250 美元，下一次截止 2028-01-31（覆盖 2026-01-01 至 2027-12-31 的销售）；自 2026 申报期起按品牌名和型号申报；OR 不区分可触及和内部部件，与 WA 不同。收费等细则在 OAR 333-016，本批未读原文。"
+sources = ["S5"]
+
+[[points]]
+kind = "检测"
+text = "两州都不要求为申报而检测：OHA 机构说明页（指南）称申报不需检测，但制造商须掌握各部件的清单化学品含量；WA Ecology 可抽样检测，发现未报或少报的书面通知制造商并给 45 天答复，制造商可提交自己的实验室结果（WAC 173-334-120）；OR 可抽检核查合规（ORS 431A.270）。"
+sources = ["S3", "S4", "S5"]
+
+[[points]]
+kind = "记录"
+text = "以「只是污染物」为由不申报的，WA 要求能证明实行了合理的生产控制计划并尽了审慎义务，规则举例：合同规格及执行、原料纯度控制、定期检测、审核供应商工艺（WAC 173-334-080(1)(b)、-120(2)(3)）；OR 罚款时同样考虑生产控制计划和审慎义务的证据（ORS 431A.275(4)(h)）。"
+sources = ["S3", "S4"]
+
+[[points]]
+kind = "声明"
+text = "OR：OHA 有理由认为违规时，可要求制造商在收到要求后 10 天内提交合规声明，须证明产品不含该化学品、已申报、现补申报或已完成替代程序之一（ORS 431A.275(6)）。"
+sources = ["S4"]
+
+[[not_found]]
+what = "佛蒙特儿童产品高关注化学品法（18 V.S.A. ch. 38A）：适用定义、清单、申报义务和日期，本批没有原文。"
+need = "佛蒙特州议会法典全章：https://legislature.vermont.gov/statutes/fullchapter/18/038A"
+
+[[not_found]]
+what = "缅因儿童产品有毒化学品法（38 M.R.S. ch. 16-D）及 DEP 优先化学品章节规则：适用产品、申报和禁售义务，本批没有原文。"
+need = "缅因法典全章 PDF：https://legislature.maine.gov/statutes/38/title38ch16-D.pdf ；DEP 规则章节另需下载（maine.gov/dep）。"
+
+[[not_found]]
+what = "明尼苏达无毒儿童法（Minn. Stat. §§116.9401–116.9407）：高关注化学品清单和是否有制造商申报义务，本批没有原文。"
+need = "明尼苏达法典各条：https://www.revisor.mn.gov/statutes/cite/116.9401 至 116.9407（或整章打印）。"
+
+[[not_found]]
+what = "纽约儿童产品有毒化学品法（ECL Article 37 Title 9）条文，以及 DEC 清单和披露规则的制定进度，本批没有原文。"
+need = "纽约州参议院法典页：https://www.nysenate.gov/legislation/laws/ENV/37-0901 至 37-0919；DEC 规则进度页（dec.ny.gov，主机不在来源白名单）。"
+
+[[not_found]]
+what = "俄勒冈 OAR 333-016 现行规则：HPCCCH 清单和定量限（333-016-2020、-2035）、申报内容（-2060）、收费（-2080）、去除替代与豁免（-3010、-3015、-3040），本批只从指南间接读到。"
+need = "俄勒冈州务卿行政规则库 OAR 333-016 全部条文；OHA 高关注化学品清单页：https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/HEALTHYNEIGHBORHOODS/TOXICSUBSTANCES/Pages/childrens-chemicals-of-concern.aspx"
+
+[[not_found]]
+what = "俄勒冈 2026 年常会是否修订了 ORS 431A.250–431A.280（ORS 2025 版页首只说本章有条文被修订）。"
+need = "俄勒冈议会 2026 年常会修订表（2026 A&R Tables，oregonlegislature.gov 的 ORS 页面）。"
+
+[[not_found]]
+what = "华盛顿 Safer Products（RCW 70A.350、WAC 173-337）：registry 成员表列入，RCW 70A.430.060 也引用其优先化学品申报；本卡没有读到原文。另外 Ecology 是否已按 RCW 70A.430.020(2) 把铅降到 40 ppm，已读材料里查不到。"
+need = "华盛顿 WAC 173-337 全文：https://app.leg.wa.gov/wac/default.aspx?cite=173-337&full=true ；RCW 70A.350 全章：https://app.leg.wa.gov/RCW/default.aspx?cite=70A.350&full=true"
+
+[[not_found]]
+what = "婴儿背带、背巾（AC-06）是否属 WA、OR 的「儿童产品」：定义没有列名，已读指南也没有说明。"
+need = "Ecology CSPA 申报说明页：https://ecology.wa.gov/regulations-permits/reporting-requirements/childrens-safe-products-act-reporting ；或 OHA TFK 计划书面答复。"
+
+[[sources]]
+id = "S1"
+title = "RCW 70A.430 Children's safe products（华盛顿州法典全章）"
+url = "https://app.leg.wa.gov/RCW/default.aspx?cite=70A.430&full=true"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "网页另存件（09-WA-RCW-70A.430-full）；读 .010 定义、.020 限值、.060 通知、.070 通知收回罚则和各条来源注（.070 最近 2024 c 347）。"
+
+[[sources]]
+id = "S2"
+title = "RCW 70A.430.010 Definitions（华盛顿州法典单条 PDF）"
+url = "https://app.leg.wa.gov/RCW/default.aspx?cite=70A.430.010&pdf=true"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "页脚 Certified on 7/12/2024；读 (3) 儿童首饰、(4) 儿童产品、(11) 制造商、(12) 邻苯、(18) 玩具。与 S1 对应条文一致。"
+
+[[sources]]
+id = "S3"
+title = "WAC 173-334 Children's safe products—Reporting rule（华盛顿州行政法规全章）"
+url = "https://app.leg.wa.gov/wac/default.aspx?cite=173-334&full=true"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "网页另存件（10-WA-WAC-173-334-full），页面标 Last update 9/29/17；读 -040 定义、-080 申报内容、-090 申报人、-100 时间、-120 执法、-130 CHCC 清单。"
+
+[[sources]]
+id = "S4"
+title = "ORS chapter 431A（俄勒冈修订法规 2025 版，Toxic-Free Kids Act 部分）"
+url = "https://www.oregonlegislature.gov/bills_laws/ors/ors431A.html"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "整章打印 PDF（11b-OR-ORS-431A-full-chapter-2025ed，2025 EDITION，页首注 2026 年常会修订表）；读 431A.250–431A.280。"
+
+[[sources]]
+id = "S5"
+title = "Oregon Health Authority: Reporting for the Toxic Free Kids Act — Frequently Asked Questions（机构说明页，指南）"
+url = "https://www.oregon.gov/oha/PH/HEALTHYENVIRONMENTS/HEALTHYNEIGHBORHOODS/TOXICSUBSTANCES/Pages/FAQ-biennial-notice.aspx"
+accessed = "2026-12-30"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "网页另存件（11a-OR-biennial-notice-FAQ），页面未显示更新日期；读 FAQ 申报对象、截止日表、#10 检测、#15 收费、#20 与 WA 差异、#25 家具和床品。指南，不是法条。"
