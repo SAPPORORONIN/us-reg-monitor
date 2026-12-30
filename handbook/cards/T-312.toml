@@ -1,0 +1,84 @@
+# 16 CFR 312 儿童网络隐私保护规则（COPPA）：卡片正文（101 第二步材料层批）。只写 101 要点：对纺织产品而言，只有带联网功能或配套 app、网站、在线服务收集儿童个人信息时才相关。
+reg_id = "T-312"
+batch = "101 第二步材料层批"
+updated_on = "2026-12-30"
+
+[status]
+text = "现行有效：本部分落实 1998 年《儿童网络隐私保护法》（15 U.S.C. 6501 起）（312.1）。eCFR 截至 2026-12-28 的版本记录显示最近一次修订是 FR 2025-05904（90 FR 16918，2025-04-22 发布，2025-06-23 生效）的全面修订，改了定义、告知、同意、安全和保存等条款；之后只有 312.11（安全港）一处非实质版本。FTC 2023-11-30 的审查计划写明本部分当时正在审查中。"
+sources = ["S1", "S2", "S3", "S4"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "HT-10", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
+text = "看功能：本部分管的是「网站或在线服务」的运营者，在网上向 13 岁以下儿童收集个人信息（312.2、312.3）。纺织产品本身不受管；带联网功能、配套 app、云端账号的产品（如联网毛绒玩具、带定位的儿童服装配饰），其在线服务面向儿童，或运营者实际知道在收集儿童信息时才适用。是否「面向儿童」看题材、画面、动画形象、儿童化活动、广告对象和受众证据（312.2）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "总要求（312.3）：面向儿童的网站或在线服务的运营者，或实际知道在收集儿童个人信息的运营者，须：在网站或服务上告知收集什么、怎么用、怎么披露（312.4）；收集、使用、披露前取得可核实的家长同意（312.5）；让家长能查看并拒绝继续使用（312.6）；不以多给信息为参与游戏、领奖的条件（312.7）；建立保密、安全和完整性措施（312.8）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "个人信息范围（312.2）：包括姓名、住址、网上联系方式、电话、政府证件号、可跨时段跨网站识别用户的持续标识（如 cookie 编号、IP 地址、设备序列号）、含儿童影像或声音的照片视频音频、足以定位到街道和城镇的地理位置、可用于自动识别的生物特征（如指纹、声纹、步态）等。联网玩具录音、带定位的穿戴产品都可能涉及。"
+sources = ["S1"]
+
+[[obligations]]
+text = "家长同意（312.5(a)）：收集、使用、披露前须取得可核实的家长同意，做法有重大变化的要重新取得；除非披露是服务不可分的部分，家长须能只同意收集使用、不同意向第三方披露，向第三方披露要另取同意。同意方式须合理确保同意人是家长（312.5(b)）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "安全和保存（312.8、312.10）：须建立、实施并维护书面信息安全计划，指定专人负责，至少每年评估风险；儿童个人信息只保存到达成收集目的所合理必需的时间，不得无限期保存，须有写明收集目的、保存理由和删除时限的书面保存政策。违反本部分按 FTC 法下违反不公平或欺骗行为规则处理（312.9）。"
+sources = ["S1"]
+
+[[points]]
+kind = "声明"
+text = "告知和同意的时点：告知放在网站或在线服务上，写明收集的信息、用途和披露做法（312.3(a)、312.4）；家长同意须在任何收集、使用、披露之前取得（312.5(a)(1)）。配套 app 或云端服务要在儿童开始使用、开始收集之前完成这两步。"
+sources = ["S1"]
+
+[[points]]
+kind = "认证"
+text = "安全港（312.11(h)）：运营者遵守 FTC 批准的安全港计划指南，视为符合 312.2 至 312.8 和 312.10；安全港计划可批准未列举的家长同意方式（312.5(b) 末段）。"
+sources = ["S1"]
+
+[[not_found]]
+what = "2025 年修订（FR 2025-05904）的合规期限和序言说明本批没有读：FR 全文接口返回「High endpoint volume; temporarily deactivated」，govinfo.gov 被拦，FR API 的 DATES 只写 2025-06-23 生效。"
+need = "仓库主人从 https://www.govinfo.gov/content/pkg/FR-2025-04-22/pdf/2025-05904.pdf 下载 FR 2025-05904 正文，确认 DATES 一节的合规日期（如有）。"
+
+[[not_found]]
+what = "联网玩具、智能穿戴是否属本部分的「在线服务」，规则正文没有逐一点名；FTC 的 COPPA 常见问答（对联网玩具、物联网设备的说明）未读：www.ftc.gov 代理返回 403。"
+need = "仓库主人在 www.ftc.gov 下载 Complying with COPPA: Frequently Asked Questions 页；只作理解条文的补充。"
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 312 Children's Online Privacy Protection Rule（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-312"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-28 版本：312.1、312.2（child、collects、operator、personal information、online contact information、mixed audience、website or online service directed to children）、312.3、312.5(a)–(c)、312.8、312.9、312.10、312.11。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 312"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=312"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "2025-06-23 各节实质修订；312.11 另有 2026-08-17 一个非实质版本。"
+
+[[sources]]
+id = "S3"
+title = "Children's Online Privacy Protection Rule（FR 2025-05904，90 FR 16918，2025-04-22，终版规则）"
+url = "https://www.federalregister.gov/d/2025-05904"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据、摘要和 DATES：修订规则 2025-06-23 生效；新增一项定义、修改多项定义并更新关键条款。"
+
+[[sources]]
+id = "S4"
+title = "FTC：Regulatory Review Schedule（FR 2023-26064，88 FR 83498，2023-11-30）"
+url = "https://www.federalregister.gov/d/2023-26064"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "仓库主人下载件"
+note = "仓库主人下载的 FR 文本版（GPO）全文已读：16 CFR 312 列为「Currently Under Review」。"

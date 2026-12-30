@@ -1,0 +1,123 @@
+# 16 CFR 1263 纽扣/硬币电池及含此类电池的消费品安全标准：卡片正文（101 第二步材料层批）。只写 101 要点；规则引用的 ANSI/UL 4200A 标准正文不抄，不写测试方法；待生效的 2026 版只写在 pending。
+reg_id = "C-1263"
+batch = "101 第二步材料层批"
+updated_on = "2026-12-30"
+
+[status]
+text = "现行有效：本部分依 Reese's Law（15 U.S.C. 2056e，见 L-REESE 卡）制定：直接终版规则 FR 2023-20333（88 FR 65274，2023-09-21）定 1263.3，终版规则 FR 2023-20334（88 FR 65296，同日）定电池包装警示 1263.4。含电池消费品的要求（1263.3）2023-10-23 生效，引用 2023-08-30 批准的 ANSI/UL 4200A；电池包装警示（1263.4）适用于 2024-09-21 以后制造或进口的电池包装（1263.1(b)）。eCFR 截至 2026-12-28 的现行条文在 1263.3 下挂了 91 FR 74090 的待生效修订（改引 2026 版，见本卡待生效一节）。"
+sources = ["S1", "S2", "S3"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "HT-10", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-05", "TY-06"]
+text = "看部件：含或设计使用纽扣、硬币电池的消费品才适用，不论电池是否由消费者更换、是否随附或另售（1263.2）；纽扣或硬币电池指直径大于高度的单体电池，或 CPSC 认定有误吞危险的其他电池。锌空气电池已认定没有误吞危险，不受本部分管（1263.1(d)）。发光鞋服、加热服装和毯子、带电子件的配饰、14 岁以上定位的收藏型毛绒和边界品，含这类电池时适用。"
+sources = ["S1"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["TY-01", "TY-02", "TY-03", "TY-04"]
+text = "明文豁免：设计、制造或作为 14 岁以下儿童玩物销售、且符合 16 CFR 1250 电池可触及性和标签要求的物品，不受本部分管（1263.1(c)）。含电池的毛绒玩具改看玩具标准（C-1250 卡）；豁免以符合 1250 为前提。"
+sources = ["S1"]
+
+[[obligations]]
+text = "含电池的消费品：每件都须符合 ANSI/UL 4200A（2023-08-30 批准，经联邦公报主任批准纳入引用）（1263.3）。标准的电池仓、性能和产品警示条款不在本卡展开；UL 网站提供只读免费副本，CPSC 和国家档案馆可查阅（1263.3 引用说明）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "电池包装警示的一般要求（1263.4(a)）：清晰可见、醒目、可读、永久标注；与底色对比；用英文；信号词 WARNING 用无衬线大写，配感叹号三角安全警示符，原则上为橙底黑字；文字大小按主展示面面积分档（表 1，依 16 CFR 1500.19(d)(7)）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "电池包装警示的内容（1263.4(b)）：主展示面印规则图 1 的完整警示，图标直径不小于 8 mm；放不下时主展示面放图 2 图标（不小于 20 mm），图 3 文字放副展示面；主或副展示面还须写明「放在原包装里直到使用」和「立即处理用过的电池、远离儿童、不要丢进生活垃圾」两项。随产品另附的电池包装只适用 (b)(1)、(b)(2)。"
+sources = ["S1"]
+
+[[points]]
+kind = "检测"
+text = "第三方检测：CPSC 已公布第三方检测机构接受 16 CFR 1263 认可的要求（1112.15(b)(55)），属儿童产品的须由 CPSC 接受的实验室检测；普通消费品和儿童产品的证书规则见 C-1110、C-1107 卡。具体测试方法在 ANSI/UL 4200A 里，本卡不写。"
+sources = ["S4"]
+
+[[points]]
+kind = "标签"
+text = "服装、家纺、配饰类含电池产品最常见的漏项：产品本身、包装、说明书三处警示都按标准要求做；电池单独装袋随附的，电池包装再按 1263.4(b)(1)、(b)(2) 印警示。"
+sources = ["S1"]
+
+[[pending]]
+stage = "published"
+text = "已发布，2027-02-13 生效：直接终版规则 FR 2026-23435（91 FR 74086–74090，2026-11-18，案卷 CPSC-2023-0004）把 1263.3 改为引用 ANSI/UL 4200A-2026；FR 写明若 2026-12-18 前收到重大反对意见，CPSC 会在生效前发文撤回。截至 2026-12-30，FR API 检索 part 1263 最新文件仍是这件，没有撤回通知。此前 FR 2026-18103（2026-09-03）就 UL 修订是否提高安全性征求意见（截至 2026-09-17）。不是现行要求。"
+sources = ["S3", "S5", "S6"]
+
+[[pending]]
+stage = "proposed"
+text = "请愿：CPSC 2024-01-29 就一份请愿征求意见（FR 2024-01235，89 FR 5438，案卷 CPSC-2024-0004，截至 2024-03-29），请愿要求允许电池包装主展示面用更小的「远离儿童」图标。请愿不等于拟议规则；截至 2026-12-30，FR API 检索 part 1263 没有据此发布的拟议或终版规则。"
+sources = ["S5", "S7"]
+
+[[not_found]]
+what = "直接终版规则 FR 2026-23435 和 FR 2026-18103 的正文（2026 版相对 2023 版改了什么）本批没有读：FR 全文接口返回「High endpoint volume; temporarily deactivated」，govinfo.gov 本环境被拦。只读了 FR API 的元数据、摘要和 DATES。"
+need = "仓库主人从 https://www.govinfo.gov/content/pkg/FR-2026-11-18/pdf/2026-23435.pdf 下载 FR 2026-23435 正文（序言里列 2026 版的改动），可选再下载 FR 2026-18103（https://www.federalregister.gov/d/2026-18103 页面的 PDF 链接）。只作卡片说明，不入库。"
+
+[[not_found]]
+what = "CPSC 对 1263 的业务指南、常见问答本批没有读：cpsc.gov 按常见网址试取返回 404，没有找到现行页面。"
+need = "如需补充，仓库主人在 www.cpsc.gov 搜索 Button Cell 或 Reese's Law，下载业务指南页；只作理解条文的补充。"
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1263 Safety Standard for Button Cell or Coin Batteries and Consumer Products Containing Such Batteries（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1263"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-28 版本全文：1263.1–1263.4；1263.3 下注明 91 FR 74090（2026-11-18）的待生效修订。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1263"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1263"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "各节修订日期：1263.1、1263.2、1263.4 最近 2024-09-23，1263.3 列 2026-11-18（即待生效修订）。"
+
+[[sources]]
+id = "S3"
+title = "FR API：影响 16 CFR part 1263 的文件列表"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=16&conditions%5Bcfr%5D%5Bpart%5D=1263&order=newest"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "共 6 件，最新为 2026-23435（直接终版，2027-02-13 生效），其后没有撤回通知；另有 2023-20333、2023-20334（2023-09-21 两件终版）、2026-18103、2024-01235、2023-02356。"
+
+[[sources]]
+id = "S4"
+title = "16 CFR 1112.15 第三方检测机构可申请接受的范围（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1112.15"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-28 版本：(b)(55) 列 16 CFR part 1263。"
+
+[[sources]]
+id = "S5"
+title = "Safety Standard for Button Cell or Coin Batteries and Consumer Products Containing Such Batteries（直接终版规则，FR 2026-23435，91 FR 74086，2026-11-18）"
+url = "https://www.federalregister.gov/d/2026-23435"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据、摘要和 DATES：2027-02-13 生效，2026-12-18 前收到重大反对意见即发文撤回；纳入引用 ANSI/UL 4200A-2026 自 2027-02-13 起获批。"
+
+[[sources]]
+id = "S6"
+title = "Notice of Availability and Request for Comment: Revision to the Voluntary Standard（FR 2026-18103，91 FR 56604，2026-09-03）"
+url = "https://www.federalregister.gov/d/2026-18103"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：UL 通知 CPSC 已修订 UL 4200A，CPSC 就修订是否提高安全性征求意见，截至 2026-09-17。"
+
+[[sources]]
+id = "S7"
+title = "Petition Requesting Rulemaking To Amend the Requirement for a “Keep Out of Reach” Icon（FR 2024-01235，89 FR 5438，2024-01-29）"
+url = "https://www.federalregister.gov/d/2024-01235"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：请愿征求意见，截至 2024-03-29。"

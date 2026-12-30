@@ -1,0 +1,85 @@
+# 47 CFR 15 FCC 射频设备规则：卡片正文（101 第二步材料层批）。只写 101 要点：带电子振荡、蓝牙、Wi-Fi 等功能的纺织产品落入哪一类、要做哪种设备授权；技术限值和测试方法不写。
+reg_id = "X-FCC15"
+batch = "101 第二步材料层批"
+updated_on = "2026-12-30"
+
+[status]
+text = "现行有效：本部分规定无须个人执照即可运行的有意、无意和附带辐射体，以及 part 15 设备销售的技术和管理要求（15.1(a)）。eCFR 截至 2026-12-28 的版本记录显示 part 15 最近修订 2026-04-27（6 GHz 频段规则 FR 2026-03744）；2026-12-29 另有一件 2027-03-01 生效的监狱违禁无线设备规则（FR 2026-26381），与纺织产品无关。"
+sources = ["S1", "S4", "S5"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "HT-10", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
+text = "看功能：含电路的产品按辐射方式归类（15.3）：有意辐射体指有意发射射频能量的设备（如蓝牙、Wi-Fi 模块）；无意辐射体指在设备内部产生射频能量、但不打算向外辐射的设备，其中「数字设备」是用数字技术、时钟信号频率超过 9 kHz 的设备；附带辐射体如直流电机、机械开关。发光、发声、加热、联网的服装、家纺、配饰和电子毛绒玩具按所含电路判断。"
+sources = ["S1"]
+
+[[obligations]]
+text = "设备授权：无意辐射体在开始销售前须按 part 2 subpart J 取得授权（供应商符合性声明 SDoC 或认证），15.23、15.103、15.113 豁免的除外（15.101(a)）；有意辐射体原则上须经电信认证机构（TCB）认证后才能销售，少数类型可用 SDoC（15.201）。不合规的有意或无意辐射体禁止运行和销售（15.1(c)）。"
+sources = ["S1", "S2", "S3"]
+
+[[obligations]]
+text = "豁免（15.103）：最高产生和使用频率都低于 1.705 MHz、且不接交流电源（也不能边充电边用、不经其他设备间接接交流电）的数字设备，功耗不超过 6 nW 的数字设备等，只受 15.5、15.29 的一般运行条件约束，免于技术标准和其他要求。一件设备含多个装置时，所有装置都符合才豁免（15.103(i)）。简单的电池驱动发声、发光毛绒玩具是否适用，要看电路频率和是否可充电。"
+sources = ["S2"]
+
+[[obligations]]
+text = "一般要求：设备须按良好工程设计和制造规范制造，辐射尽量抑制、不超过限值；用户可接触的调节不得使设备违规运行（15.15）。part 15 设备的运行者在发生有害干扰时须停止运行（15.15(c)；豁免设备同样适用，15.103 引言）。"
+sources = ["S1", "S2"]
+
+[[points]]
+kind = "标签"
+text = "标签（15.19）：经认证或 SDoC 的设备，一般须在设备醒目处标注规定的两条件合规声明（不得造成有害干扰、须接受收到的干扰）；分体设备只标主控单元；设备太小、无法用 4 磅或以上字号标注、又没有可显示电子标签的屏幕的，声明放进说明书，并放在包装上或可撕标签上（15.19(a)(5)）。另有 part 2 的标识要求（本卡未读）。"
+sources = ["S1"]
+
+[[points]]
+kind = "声明"
+text = "用户说明（15.21、15.105）：说明书须提示用户，未经合规负责方明确批准的改动可能使用户失去运行设备的权利；B 类数字设备的说明书还要有 15.105(b) 规定的干扰提示文字。电子说明书可替代纸质。"
+sources = ["S1", "S2"]
+
+[[not_found]]
+what = "设备授权程序（47 CFR part 2 subpart J，SDoC 和认证的具体义务、标识）和 FCC 的 KDB 指南（如对玩具、可穿戴设备的说明）本批没有读：part 2 不在本卡范围内，fcc.gov 本环境被拦（JAX 2026-12-30 已批准加入白名单）。毛绒玩具具体适用仍是按电路逐个判断。"
+need = "如需补充，可另读 eCFR 47 CFR 2.901 起（在线可读）；FCC KDB 页面本环境打不开，需仓库主人下载。"
+
+[[sources]]
+id = "S1"
+title = "47 CFR part 15 subpart A General（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-47/part-15/subpart-A"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-28 版本：15.1、15.3（数字设备、附带辐射体、有意辐射体、无意辐射体等定义）、15.15、15.19、15.21。"
+
+[[sources]]
+id = "S2"
+title = "47 CFR part 15 subpart B Unintentional Radiators（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-47/part-15/subpart-B"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-28 版本：15.101、15.103（(a)–(j) 豁免）、15.105。"
+
+[[sources]]
+id = "S3"
+title = "47 CFR 15.201 Equipment authorization requirement（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-47/section-15.201"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-28 版本：(a)–(c)。"
+
+[[sources]]
+id = "S4"
+title = "eCFR 版本记录：title 47 part 15"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-47.json?part=15"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "最近修订日期 2026-04-27、2026-03-27、2026-02-25、2026-01-26、2025-09-08。"
+
+[[sources]]
+id = "S5"
+title = "FR API：影响 47 CFR part 15 的文件列表"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=47&conditions%5Bcfr%5D%5Bpart%5D=15&order=newest"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "共 327 件；最新为 2026-26381（终版，2027-03-01 生效，监狱违禁无线设备）、2026-26380、2026-22337、2026-16197（拟议规则类）、2026-03744（终版，2026-04-27 生效，6 GHz）。"

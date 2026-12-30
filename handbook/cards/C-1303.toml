@@ -1,0 +1,120 @@
+# 16 CFR 1303 含铅涂料及带含铅涂料的消费品禁令：卡片正文（101 第二步材料层批，JAX 2026-12-25 定案并入）。只写 101 要点；基材总铅 100 ppm 见 C-1500、L-CPSIA 卡，测试方法不写。
+reg_id = "C-1303"
+batch = "101 第二步材料层批"
+updated_on = "2026-12-30"
+
+[status]
+text = "现行有效：1977 年依《消费品安全法》第 8、9 条发布（42 FR 44199），涂料铅限值由 0.06% 降为 0.009%（90 ppm），2009-08-14 起执行，依据 CPSIA 第 101(f) 条（FR E8-30238，73 FR 77492，2008-12-19 修订）。eCFR 截至 2026-12-28 的版本记录各节最近修订 2016-10-02。CPSC 2026-06-24 公告（FR 2026-12695）：评估后认定现行儿童产品和涂料的铅限值已是技术可行的最低值，这次不修改。"
+sources = ["S1", "S2", "S3", "S4"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["TY-01", "TY-02", "TY-03", "TY-04"]
+text = "明文：带含铅涂料的玩具和其他供儿童使用的物品属被禁危险产品（1303.1(a)(1)、1303.4(b)），适用于 1978-02-27 以后制造的消费品。「供儿童使用」指交给儿童或供儿童使用的物品，不包括只因放在家里儿童可能接触到的物品（1303.2(b)(3)）。毛绒、布艺玩具上的涂漆眼睛、涂层扣件、涂饰塑料件都要符合；只有涂层部件受管。"
+sources = ["S1"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-04"]
+text = "明文（仅涂层部件）：带含铅涂料的消费用家具属被禁危险产品（1303.1(a)(2)、1303.4(c)）。家具指承托人或物的可移动物品和其他功能性、装饰性家具，规则列床、书柜、椅子、柜、桌、梳妆台、沙发等（1303.2(b)(4)）。软垫家具的涂漆木腿、金属框架受管；成人用金属家具上工厂涂装的涂层免于禁令，但金属儿童家具不免（1303.3(c)(3)）。"
+sources = ["S1"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["AP-03", "AP-04", "AP-05", "HT-08", "HT-09", "AC-02", "AC-05", "AC-06"]
+text = "看成分：儿童服装、儿童床品、儿童首饰、儿童配饰、婴儿背带属「供儿童使用的物品」，只有带涂料或类似表面涂层的部件（如涂层纽扣、拉链头、涂饰金属件）才受管。注意「涂料」不含印刷油墨，也不含成为基材一部分的材料（如塑料里的颜料）或与基材结合的电镀、陶瓷釉（1303.2(b)(1)）。"
+sources = ["S1"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["TY-05"]
+text = "边界：14 岁以上定位的收藏型毛绒、潮玩，若判为供儿童使用的物品，其涂层部件受管；不判为儿童用品的，不属本部分禁止的三类产品（1303.2(b)(3)、1303.4）。"
+sources = ["S1"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["TY-06"]
+text = "边界：玩偶服装、安抚物、角色服装等作玩具或儿童用品定位时，带涂层的部件受管（1303.2(b)(3)）。"
+sources = ["S1"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["AP-01", "AP-02", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-05", "HT-06", "HT-07", "HT-10", "AC-01", "AC-03", "AC-04"]
+text = "不适用：本部分只禁涂料本身、带含铅涂料的儿童物品和家具（1303.4）。成人服装、成人首饰、成人包袋配饰、毛巾桌布等不属这三类；窗帘不属家具，规则明文把窗帘、百叶窗、壁挂和帷幔排除在家具之外（1303.2(b)(4)）。床垫本体、床垫护垫、床品在矩阵里记不适用：规则的家具定义列了床（bed），床垫若有涂层部件是否算家具部件，规则没有写。"
+sources = ["S1"]
+
+[[obligations]]
+text = "限值（1303.1(a)、1303.2(b)(2)）：「含铅涂料」指铅含量（按金属铅计）超过涂料总不挥发物重量或干漆膜重量 0.009% 的涂料或类似表面涂层。涂料指施于金属、木、石、纸、皮革、布、塑料等表面后变成固体膜的流体、半流体或其他材料。"
+sources = ["S1"]
+
+[[obligations]]
+text = "禁止（1303.4）：1978-02-27 以后制造的含铅涂料，带含铅涂料的玩具和其他供儿童使用的物品，带含铅涂料的家具，都是被禁危险产品，1303.3 豁免的除外。依本部分发布的禁令视为《联邦危险物质法》第 2(q) 条下的规则（1303.1(d)）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "豁免（1303.3）：农业和工业设备翻新涂料、工业建筑和设备维护涂料、广告牌和标识用涂料、设备补漆、遥控航模用催化涂料，须加「Warning」和规定的含铅警示才豁免；家具上镜子的含铅背漆、艺术颜料、成人金属家具的工厂涂层不须警示即豁免。纺织产品一般用不上这些豁免。"
+sources = ["S1"]
+
+[[points]]
+kind = "检测"
+text = "第三方检测：CPSC 已公布第三方检测机构接受 16 CFR 1303 认可的要求，认可范围须列 CPSC 或 ASTM 公布的铅涂料测试方法（1112.15(b)(10)）；属儿童产品的涂层须由 CPSC 接受的实验室检测并出儿童产品证书（证书和检测规则见 C-1107、C-1110 卡）。测试方法本卡不写。"
+sources = ["S5", "S6"]
+
+[[points]]
+kind = "标签"
+text = "服装、配饰上的印花：丝网印花等用印刷油墨的，不属本部分的「涂料」（1303.2(b)(1)），但儿童产品的任何可接触部件仍受总铅 100 ppm 限值管（见 C-1500、L-CPSIA 卡）。"
+sources = ["S1"]
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1303 Ban of Lead-Containing Paint and Certain Consumer Products Bearing Lead-Containing Paint（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1303"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-28 版本全文：1303.1–1303.5。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1303"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1303"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "1303.1–1303.5 都只有 2016-10-02 一个版本（eCFR 版本记录的起点）。"
+
+[[sources]]
+id = "S3"
+title = "Ban of Lead-Containing Paint and Certain Consumer Products Bearing Lead-Containing Paint（FR E8-30238，73 FR 77492，2008-12-19，终版规则）"
+url = "https://www.federalregister.gov/d/E8-30238"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：按 CPSIA 修订本部分，2009-08-14 生效。"
+
+[[sources]]
+id = "S4"
+title = "Notice of Commission Determination Regarding Technological Feasibility of Lead Content Reduction（FR 2026-12695，91 FR 37957，2026-06-24，通知）"
+url = "https://www.federalregister.gov/d/2026-12695"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：CPSC 认定现行儿童产品和涂料（含带含铅涂料的玩具、儿童物品、家具）的铅限值已是技术可行的最低值，不修改。"
+
+[[sources]]
+id = "S5"
+title = "16 CFR 1112.15 第三方检测机构可申请接受的范围（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1112.15"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-28 版本：(b)(10) 16 CFR part 1303 及所需测试方法。"
+
+[[sources]]
+id = "S6"
+title = "FR API：影响 16 CFR part 1303 的文件列表"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=16&conditions%5Bcfr%5D%5Bpart%5D=1303&order=newest"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "共 2 件：2011-7905（2011-04-05，第三方检测机构认可须引用 CPSC 或 ASTM 测试方法）、E8-30238。"

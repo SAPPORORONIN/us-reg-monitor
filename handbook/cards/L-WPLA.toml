@@ -1,0 +1,152 @@
+# 15 U.S.C. 68 et seq. 羊毛制品标签法：卡片正文（101 第二步材料层批）。只写法律层要点；标签格式、来源国写法等细则见 T-300 卡。
+reg_id = "L-WPLA"
+batch = "101 第二步材料层批"
+updated_on = "2026-12-30"
+
+[status]
+text = "现行有效：uscode.house.gov 现行文本（收录至 Public Law 119-162，2026-12-17）收录 15 U.S.C. 68–68j（Wool Products Labeling Act of 1939）。最近一次修改是 2006 年 Pub. L. 109-428（Wool Suit Fabric Labeling Fairness and International Standards Conforming Act），给 §68b(a) 加入「Super 80's」等超细羊毛和羊绒的纤维直径条件，适用于 2007-01-01 以后制造的产品。规则层为 16 CFR 300（见 T-300）。"
+sources = ["S1", "S2"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-06", "HT-07", "HT-08", "HT-09", "HT-10", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
+text = "看成分：「羊毛制品」指含有、声称含有或以任何方式表示含有羊毛或再生羊毛的任何产品或产品的任何部分（§68(d)）。羊毛包括绵羊毛、安哥拉山羊和开司米山羊毛，也可包括骆驼、羊驼、美洲驼、骆马等特种纤维（§68(b)）。本法的排除条款（§68j）只列地毯、小地毯、垫子和 upholsteries，没有纺织纤维法那样的玩具、手袋、箱包豁免，含羊毛的毛绒玩具、包袋同样落入；产品不含、也不宣称含羊毛的不适用。"
+sources = ["S1", "S9"]
+
+[[scope]]
+strength = "unverified"
+subcats = ["HT-04"]
+text = "待核实：本法不适用于地毯、小地毯、垫子和 upholsteries 的制造、运输、销售（§68j）。软垫家具及其靠垫是否全部属 upholsteries（如可拆靠垫、靠垫套），法律和规则都没有界定；缺 FTC 的官方解释（ftc.gov 本环境被拦）。"
+sources = ["S9"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["HT-05"]
+text = "明文排除：本法的任何条款都不适用于地毯、小地毯、垫子（carpets, rugs, mats）的制造、发运、销售和要约销售（§68j）。羊毛地毯的纤维标注改看纺织纤维产品标识法（见 L-TFPIA、T-303 卡）。"
+sources = ["S9"]
+
+[[obligations]]
+text = "标签内容（§68b(a)(2)）：羊毛制品须附标签，写明总纤维重量中羊毛、再生羊毛、占 5% 及以上的其他各纤维和其余纤维合计的百分比（不超过 5% 的装饰纤维除外）；非纤维填料、增重物的最大重量百分比；制造商或负有责任一方的名称；加工或制造国名。"
+sources = ["S2"]
+
+[[obligations]]
+text = "禁止行为：在商业中引入、制造、销售、运输、分销贴错标签（misbranded）的羊毛制品属违法，按 FTC 法认定为不公平竞争和欺骗行为（§68a）；承运人和按外国买方要求、符合该国法律标注的出口品除外。标签须保持在产品上直到卖给消费者（§68c(a)）；故意摘除、损毁标签违法（§68c(b)）。"
+sources = ["S3", "S4"]
+
+[[obligations]]
+text = "羊绒和超细羊毛：标成 cashmere 的须为开司米山羊的细绒（去粗毛），平均直径不超过 19 微米、直径超过 30 微米的不超过 3%；标「Super 80's」至「Super 250's」的，平均直径须达到 19.75 至 11.25 微米的对应档（§68b(a)(5)、(6)）。"
+sources = ["S2"]
+
+[[obligations]]
+text = "执行与责任：由 FTC 按 FTC 法执行，FTC 可对羊毛制品检查、分析和检测（§68d(a)）；FTC 可向法院申请没收不合规产品或禁令（§68e）；故意违反第 3、5、8 条或提供虚假担保属轻罪，最高罚金 5,000 美元或一年监禁，或两者并处（§68h）。"
+sources = ["S5", "S6", "S8"]
+
+[[points]]
+kind = "标签"
+text = "标签位置：标签须在领口内侧两肩缝中间，无领的在内侧最显眼处，也可在外侧；袜类可在产品外侧或包装上（§68b(f)）。面向消费者的包装要另附同样信息，包装透明到看得清产品标签的除外（§68c(c)）。邮购宣传材料须写明产品在美国加工制造、进口，或两者兼有（§68b(e)）。"
+sources = ["S2", "S4"]
+
+[[points]]
+kind = "标签"
+text = "里料、衬垫等：不要求标注服装里料、衬垫、衬布、饰边的纤维，惯常会就其纤维作宣称的除外；但这些部分含或宣称含羊毛时，须单独列出（§68b(d)）。纤维含量明显无足轻重的产品也不要求标注。"
+sources = ["S2"]
+
+[[points]]
+kind = "进口"
+text = "进口：进口羊毛制品（进口前 20 年以上制造的除外）须按本法标注，按 1930 年关税法要求的发票须另载本法规定的信息；发票漏填、伪造或收货人声明作伪，FTC 可禁止其此后进口，除非缴纳货值加关税两倍的保证金（§68f）。"
+sources = ["S7"]
+
+[[points]]
+kind = "记录"
+text = "记录：羊毛制品制造商须保存所产产品的纤维成分记录至少 3 年，拒不保存每天罚没 100 美元（§68d(b)）。"
+sources = ["S5"]
+
+[[points]]
+kind = "声明"
+text = "担保：能出示善意取得、由美国境内的制造商或供货方签名并写明名称地址的担保（单项担保，或在 FTC 备案的持续担保），可免于第 3 条责任；提供虚假担保本身违法（§68g）。担保格式见 T-300 卡。"
+sources = ["S8"]
+
+[[not_found]]
+what = "FTC 对本法的官方业务指南（纺织品、羊毛制品标签指南和问答）未读：www.ftc.gov 代理返回 403。HT-04 软垫家具是否属 upholsteries 排除，需要 FTC 的解释。"
+need = "仓库主人在 www.ftc.gov 下载 FTC 业务指南 Threading Your Way Through the Labeling Requirements Under the Textile and Wool Acts 及相关问答页；只作理解条文的补充，HT-04 是否改强度另开数据小批。"
+
+[[sources]]
+id = "S1"
+title = "15 U.S.C. 68 Definitions（Wool Products Labeling Act 第 2 条）"
+url = "https://uscode.house.gov/us/usc/t15/s68/"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本（收录至 Public Law 119-162）：(a)–(h) 定义；法典注释收录 1980、2006 年修法、简称。"
+
+[[sources]]
+id = "S2"
+title = "15 U.S.C. 68b Misbranded wool products（第 4 条）"
+url = "https://uscode.house.gov/us/usc/t15/s68b/"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：(a)–(f) 全文及 2006、1984、1980 年修法记录（2006 年修法适用于 2007-01-01 以后制造的产品）。"
+
+[[sources]]
+id = "S3"
+title = "15 U.S.C. 68a Misbranding declared unlawful（第 3 条）"
+url = "https://uscode.house.gov/us/usc/t15/s68a/"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：全文，(a)、(b) 例外。"
+
+[[sources]]
+id = "S4"
+title = "15 U.S.C. 68c Stamp, tag, label, or other identification（第 5 条）"
+url = "https://uscode.house.gov/us/usc/t15/s68c/"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：(a)–(c)。"
+
+[[sources]]
+id = "S5"
+title = "15 U.S.C. 68d Enforcement of subchapter（第 6 条）"
+url = "https://uscode.house.gov/us/usc/t15/s68d/"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：(a)、(b)。"
+
+[[sources]]
+id = "S6"
+title = "15 U.S.C. 68e Condemnation and injunction proceedings（第 7 条）"
+url = "https://uscode.house.gov/us/usc/t15/s68e/"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：(a)、(b)。"
+
+[[sources]]
+id = "S7"
+title = "15 U.S.C. 68f Exclusion of misbranded wool products（第 8 条）"
+url = "https://uscode.house.gov/us/usc/t15/s68f/"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：全文。"
+
+[[sources]]
+id = "S8"
+title = "15 U.S.C. 68g Guaranty、68h Criminal penalty（第 9、10 条）"
+url = "https://uscode.house.gov/us/usc/t15/s68g/"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：§68g (a)、(b)；§68h 全文（https://uscode.house.gov/us/usc/t15/s68h/）。"
+
+[[sources]]
+id = "S9"
+title = "15 U.S.C. 68j Exceptions from subchapter（第 14 条）"
+url = "https://uscode.house.gov/us/usc/t15/s68j/"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：全文（地毯、小地毯、垫子、upholsteries 排除）。"

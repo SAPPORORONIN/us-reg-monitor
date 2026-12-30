@@ -1,0 +1,128 @@
+# 15 U.S.C. 69 et seq. 毛皮制品标签法：卡片正文（101 第二步材料层批）。只写法律层要点；动物名称指南、标签细则见 T-301 卡，狗猫毛皮禁令见 L-1308 卡。
+reg_id = "L-FPLA"
+batch = "101 第二步材料层批"
+updated_on = "2026-12-30"
+
+[status]
+text = "现行有效：uscode.house.gov 现行文本（收录至 Public Law 119-162，2026-12-17）收录 15 U.S.C. 69–69j（Fur Products Labeling Act）。最近一次修改是 Truth in Fur Labeling Act of 2010（Pub. L. 111-313，2010-12-18 颁布、90 天后生效）：删去 FTC 可按毛皮数量或价值小而豁免的规定，并在 §69a(g) 加入猎人或捕猎者当面出售的豁免。规则层为 16 CFR 301（见 T-301）。"
+sources = ["S1", "S2"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "AC-04", "AC-05"]
+text = "看成分：「毛皮制品」指全部或部分用毛皮或旧毛皮制成的任何穿着物品（§69(d)）；「毛皮」指带毛、绒或毛纤维的动物皮或其部分，生的或加工过的都算，但要制成皮革、或加工中毛被完全去除的不算（§69(b)）。不论毛皮多少，带毛皮领、帽边、袖口饰边、毛球的服装、帽子、手套、围巾都落入。"
+sources = ["S1"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["TY-06"]
+text = "边界：角色服装是穿着物品，含毛皮时适用；玩偶服装、安抚物不是人的穿着物品，不落入。"
+sources = ["S1"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "HT-10", "AC-01", "AC-02", "AC-03", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05"]
+text = "本法只管穿着物品（§69(d)）：家纺（毛皮毯、靠垫等）、首饰、包袋、婴儿背带、玩具不在「毛皮制品」定义内。这些产品若含狗、猫毛皮，另受 19 U.S.C. 1308 禁令管（见 L-1308 卡），不论是否穿着物品。"
+sources = ["S1"]
+
+[[obligations]]
+text = "标签内容（§69b(2)）：毛皮制品须附标签，用清楚可读的文字和数字写明：FTC《毛皮制品名称指南》所列的动物名称（及 FTC 要求的限定说明）；含旧毛皮的写明；经漂白、染色或其他人工着色的写明；全部或大部分由爪、尾、腹部或碎毛皮制成的写明；制造、引入、销售、广告或运输该产品的一方或多方的名称或 FTC 注册编号；所用进口毛皮的原产国。"
+sources = ["S3"]
+
+[[obligations]]
+text = "禁止行为：在商业中引入、制造、销售、广告、要约销售、运输或分销贴错标签、广告或发票虚假的毛皮制品，或广告、发票虚假的毛皮，属违法，按 FTC 法认定为不公平竞争和欺骗行为（§69a(a)–(c)）。售给消费者前摘除或损毁标签违法；替换标签须保存原标签信息和来货方记录 3 年（§69a(d)、(e)）。"
+sources = ["S2"]
+
+[[obligations]]
+text = "广告和发票：广告（含任何宣传、公告）须写明名称指南所列的动物名称、旧毛皮、人工着色、爪尾腹碎毛皮和进口毛皮原产国，不得使用指南名称以外的动物名称；发票同样要载这些信息，外加开票人名称地址（§69c）。"
+sources = ["S4"]
+
+[[obligations]]
+text = "豁免：毛皮来自捕猎或狩猎、由捕猎者本人在住所、手工艺集市等临时场所当面出售、且出售服装或毛皮制品不是其主要收入来源的，本法不适用（§69a(g)）。承运人、货运代理在正常业务中运送不适用第 69a 条 (a)–(c)（§69a(f)）。"
+sources = ["S2"]
+
+[[obligations]]
+text = "执行与责任：由 FTC 按 FTC 法执行，可对毛皮和毛皮制品检查、分析和检测（§69f(a)、(c)）；可申请没收或禁令（§69g）；故意违反 §69a、§69d 或提供虚假担保（§69h(b)）属轻罪，最高罚金 5,000 美元或一年监禁，或两者并处（§69i）。"
+sources = ["S6", "S7"]
+
+[[points]]
+kind = "进口"
+text = "进口（§69d）：进口毛皮制品须按 §69b 标注，按 1930 年关税法要求的发票须另载 §69c(b) 的信息；漏填、伪造或收货人声明作伪，FTC 可禁止其此后进口，除非缴纳货值加关税两倍的保证金；财政部可规定由制造商或经销商出具声明。"
+sources = ["S5"]
+
+[[points]]
+kind = "记录"
+text = "记录：毛皮制品或毛皮的制造商、经销商须保存本法要求的信息记录至少 3 年，拒不保存每天罚没 100 美元（§69f(d)）。"
+sources = ["S6"]
+
+[[points]]
+kind = "声明"
+text = "担保：能出示善意取得、由美国境内制造商或供货方签名并写明名称地址的担保（单项担保或在 FTC 备案的持续担保），可免于第 3 条责任；明知可能流入商业而提供虚假担保违法（§69h）。担保格式见 T-301 卡。"
+sources = ["S7"]
+
+[[not_found]]
+what = "FTC 对本法的业务指南和问答（毛皮标签、Truth in Fur Labeling Act 说明）未读：www.ftc.gov 代理返回 403。"
+need = "仓库主人在 www.ftc.gov 下载毛皮标签相关的业务指南和问答页；只作理解条文的补充。"
+
+[[sources]]
+id = "S1"
+title = "15 U.S.C. 69 Definitions（Fur Products Labeling Act 第 2 条）"
+url = "https://uscode.house.gov/us/usc/t15/s69/"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本（收录至 Public Law 119-162）：(a)–(k) 定义；法典注释收录 2010、2000 年修法和 Truth in Fur Labeling Act of 2010 生效日。"
+
+[[sources]]
+id = "S2"
+title = "15 U.S.C. 69a Violations of Federal Trade Commission Act（第 3 条）"
+url = "https://uscode.house.gov/us/usc/t15/s69a/"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：(a)–(g) 全文。"
+
+[[sources]]
+id = "S3"
+title = "15 U.S.C. 69b Misbranded fur products（第 4 条）"
+url = "https://uscode.house.gov/us/usc/t15/s69b/"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：(1)–(3)。"
+
+[[sources]]
+id = "S4"
+title = "15 U.S.C. 69c False advertising and invoicing（第 5 条）"
+url = "https://uscode.house.gov/us/usc/t15/s69c/"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：(a)、(b)。"
+
+[[sources]]
+id = "S5"
+title = "15 U.S.C. 69d Fur products imported into United States（第 6 条）"
+url = "https://uscode.house.gov/us/usc/t15/s69d/"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：(a)–(c)。"
+
+[[sources]]
+id = "S6"
+title = "15 U.S.C. 69f Enforcement of subchapter、69g Condemnation and injunction proceedings（第 8、9 条）"
+url = "https://uscode.house.gov/us/usc/t15/s69f/"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：§69f (a)–(d)；§69g (a)、(b)（https://uscode.house.gov/us/usc/t15/s69g/）。"
+
+[[sources]]
+id = "S7"
+title = "15 U.S.C. 69h Guaranty、69i Criminal penalty（第 10、11 条）"
+url = "https://uscode.house.gov/us/usc/t15/s69h/"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本：§69h (a)、(b)；§69i (a)、(b)（https://uscode.house.gov/us/usc/t15/s69i/）。"

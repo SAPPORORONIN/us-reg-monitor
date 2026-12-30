@@ -75,7 +75,7 @@ class HandbookPages(unittest.TestCase):
         reg = next(r for r in self.hb.regs if r["id"] == "C-1263")
         card = self.page("handbook/reg/C-1263.html")
         for text in (reg["core_obligation"], "已在监测", "16 CFR 1263", "案卷 CPSC-2023-0004", "联动键（为 cpsc-cases 预留",
-                     "textile_toys（纺织玩具）", "本卡正文还没有填"):
+                     "textile_toys（纺织玩具）", "<h3>现行状态</h3>"):
             self.assertIn(text.replace("'", "&#x27;").replace('"', "&quot;"), card)
 
     def test_card_body_from_cards_file(self):
@@ -97,7 +97,7 @@ class HandbookPages(unittest.TestCase):
         self.assertNotIn("<th>深度手册</th>", text)
 
     def test_unfilled_card_says_so(self):
-        card = self.page("handbook/reg/L-REESE.html")  # material layer, not filled yet (F batch filled the state groups)
+        card = self.page("handbook/reg/C-1260.html")  # court-vacated rule, the only card left unfilled after the material batch
         self.assertIn("本卡正文还没有填，排在后续批次", card)
 
     def test_category_page_quickref_and_misclass(self):
@@ -149,7 +149,7 @@ class HandbookPages(unittest.TestCase):
         ap = self.page("handbook/AP.html")
         self.assertIn("专属 · 正文已填", ap)
         self.assertNotIn("正文待填", ap)  # F batch filled the state groups; no unfilled law has an AP cell shown here
-        self.assertIn("正文待填", self.page("handbook/HT.html"))  # C-1260, C-1303, G-CPSC-OFR still unfilled
+        self.assertIn("正文待填", self.page("handbook/HT.html"))  # C-1260 (court-vacated) is the only unfilled card
 
     def test_pending_kept_apart_from_current(self):
         card = self.page("handbook/reg/C-1119.html")

@@ -1,0 +1,72 @@
+# 19 U.S.C. 1308 狗猫毛皮禁令（Dog and Cat Protection Act of 2000）：卡片正文（101 第二步材料层批）。只写 101 要点；毛皮标签见 L-FPLA、T-301 卡。
+reg_id = "L-1308"
+batch = "101 第二步材料层批"
+updated_on = "2026-12-30"
+
+[status]
+text = "现行有效：uscode.house.gov 现行文本（收录至 Public Law 119-162，2026-12-17）收录 19 U.S.C. 1308，由 Pub. L. 106-476 第 1443(a) 条加入 1930 年关税法，2000-11-09 颁布即生效。2014 年 Pub. L. 113-188 只删去了原第 (e) 款（执法计划和年度报告），禁令本身没有改。"
+sources = ["S1"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "HT-10", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
+text = "看成分：「狗或猫毛皮制品」指全部或部分由狗毛皮（Canis familiaris 的皮）或猫毛皮（Felis catus 的皮）构成的任何商品（§1308(a)(1)、(5)、(6)），不限于穿着物品，也没有数量门槛：服装饰边、毛毯、靠垫、首饰挂件、包袋、毛绒玩具，只要用了狗猫毛皮都落入。"
+sources = ["S1"]
+
+[[obligations]]
+text = "禁止行为（§1308(b)(1)）：任何人不得进口或出口任何狗或猫毛皮制品，也不得在美国州际商业中引入、为引入而制造、销售、交易、广告、要约销售、运输或分销这类制品。唯一例外是以非商业目的进出口或运输已死亡的个人宠物，包括制成标本的（§1308(b)(2)）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "处罚（§1308(c)(1)、(2)）：每次故意违反最高民事罚款 10,000 美元，重大过失 5,000 美元，过失 3,000 美元，可另加其他民事、刑事处罚；对故意或重大过失违法形成惯常做法的，可禁止其在美国进口、出口、运输、分销、制造、销售任何毛皮制品；违法制品可没收。"
+sources = ["S1"]
+
+[[obligations]]
+text = "执法分工（§1308(c)(3)、(a)(4)）：进出口禁令由财政部执行，州际商业禁令由总统或其指定机构执行；法典注写明原海关署及财政部相关职能已转给国土安全部，现由其下属的美国海关与边境保护局（CBP）承担（见 6 U.S.C. 203、211）。指定机构每年至少一次在 FR 公布受到故意或重大过失违法最终处罚的生产商、制造商、供货商、销售商、进口商、出口商名单（§1308(d)）。"
+sources = ["S1"]
+
+[[points]]
+kind = "检测"
+text = "积极抗辩和检测（§1308(c)(4)、(6)）：被指违法的一方能以优势证据证明已尽合理注意，确定了产品性质并确保随附单证、包装、标签准确，可作抗辩。法律要求财政部规定海关认证检测实验室的程序；用海关认证的实验室检测不是必需，但检测结论为非狗猫毛皮时，可能成为认定已尽合理注意的决定性证据。"
+sources = ["S1"]
+
+[[points]]
+kind = "标签"
+text = "与毛皮标签的关系：16 CFR 301 的名称指南列有「Dog」「Cat, Domestic」等名称，但这只是标注用名，不改变本条的禁令；含狗猫毛皮的产品无论如何标注都不得进口或在州际销售。"
+sources = ["S1", "S2"]
+
+[[pending]]
+stage = "proposed"
+text = "海关 2001-08-10 发布落实本条的拟议规则（FR 01-20081，涉及 19 CFR 12、113、151、162）。截至 2026-12-30，FR API 按「cat fur」检索没有对应的终版规则，eCFR 也检不到相应条文；拟议内容不是现行要求，禁令本身按法律直接适用。"
+sources = ["S3"]
+
+[[not_found]]
+what = "海关落实本条的现行规则（实验室认证程序等）查不到：FR API 检索「cat fur」只有 2001-08-10 海关的拟议规则（FR 01-20081，19 CFR 12、113、151、162），没有检到终版规则；eCFR 全文检索「cat fur」「Dog and Cat Protection Act」没有 19 CFR 条文。CBP 网站本环境被拦。"
+need = "仓库主人在 www.cbp.gov 搜索 Dog and Cat Protection Act，下载 CBP 现行说明或规则页（或 FR 01-20081 之后的终版规则文号），确认是否已有实验室认证程序。"
+
+[[sources]]
+id = "S1"
+title = "19 U.S.C. 1308 Prohibition on importation of dog and cat fur products"
+url = "https://uscode.house.gov/us/usc/t19/s1308/"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "uscode.house.gov 现行文本（收录至 Public Law 119-162）：(a)–(d) 全文；法典注释收录 2014 年修法、Pub. L. 106-476 第 1443(c) 条生效日和职能转移（Transfer of Functions）注。"
+
+[[sources]]
+id = "S2"
+title = "16 CFR 301.0 Fur products name guide（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-301.0"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-28 版本：名称指南列 Dog（Canis familiaris）、Cat, Domestic（Felis catus）。"
+
+[[sources]]
+id = "S3"
+title = "Dog and Cat Protection Act（海关拟议规则，FR 01-20081，2001-08-10）"
+url = "https://www.federalregister.gov/d/01-20081"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据：Treasury Department、Customs Service 的拟议规则，涉及 19 CFR 12、113、151、162；FR API 按「cat fur」检索共 4 件，没有对应的终版规则。"

@@ -200,16 +200,15 @@ class MatrixDataBatch3(unittest.TestCase):
         self.assertIn("腰带不算抽绳", c["note"])
         self.assertIn("FAQ 未提浴袍", c["note"])
 
-    def test_rug_curtain_chemical_layer_hint(self):  # 3：HT-05、HT-06 速查提化学物质层，随材料层批次
+    def test_rug_curtain_chemical_layer_hint(self):  # 3：HT-05、HT-06 速查提化学物质层；材料层批填了 E-721、E-751 两张卡
         import tomllib
         page = tomllib.loads((ROOT / "handbook" / "categories" / "HT.toml").read_text(encoding="utf-8"))
         q = {x["subcat"]: x["text"] for x in page["quickref"]}
         for sub, reg in (("HT-05", "E-721"), ("HT-06", "E-751")):
             self.assertIn("化学物质层", q[sub])
-            self.assertIn(reg, q[sub])
-            self.assertIn("随材料层批次", q[sub])
-        self.assertNotIn("E-721", self.hb.cards)
-        self.assertNotIn("E-751", self.hb.cards)
+            self.assertIn(f"见 {reg} 卡", q[sub])
+            self.assertNotIn("随材料层批次", q[sub])
+            self.assertEqual(self.hb.cards[reg]["batch"], "101 第二步材料层批")
 
     def test_inf_two_cells_explicit_boundary(self):  # 4：C-INF HT-08、AC-06 推† → 明†
         self.assertEqual(self.sm("C-INF", "HT-08"), ("explicit", True))

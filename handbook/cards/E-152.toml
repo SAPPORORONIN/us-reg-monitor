@@ -1,0 +1,86 @@
+# 40 CFR 152.25(a) FIFRA 处理过物品豁免：卡片正文（101 第二步材料层批）。只写 101 要点：抗菌、防霉、防虫、防螨整理的纺织品什么时候不用登记、什么时候要按农药登记。
+reg_id = "E-152"
+batch = "101 第二步材料层批"
+updated_on = "2026-12-30"
+
+[status]
+text = "现行有效：eCFR 截至 2026-12-28 的版本记录显示 152.25 最近修订 2023-01-09（FR 2022-23682 把壳聚糖加入最低风险农药活性成分清单，改的是 (f) 段）；(a) 处理过物品豁免的文字没有随之改变。FR 2023-22558（2023-10-12）就处理过的种子和涂料产品的要求作了审查征求意见，见本卡待生效一节。"
+sources = ["S1", "S2", "S3", "S4"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "HT-10", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
+text = "看处理和宣称：不按品类，只看产品是否用农药（含抗菌剂、防霉剂、防虫剂）处理过、宣称了什么。用农药处理或含农药、只为保护物品本身（如防止面料发霉、虫蛀），且所用农药已登记用于这种用途的物品，免于 FIFRA 全部规定（152.25(a)）；超出保护物品本身的宣称，可能使产品本身成为须登记的农药（152.15）。"
+sources = ["S1", "S5"]
+
+[[obligations]]
+text = "豁免的两个条件（152.25(a)）：一是处理只为保护物品或物质本身，规则举的例子是加了防腐剂保护涂层的涂料、防虫防霉处理的木制品；二是所用农药已登记用于这种用途。两条都满足才豁免；不满足的处理过物品不在豁免范围。"
+sources = ["S1"]
+
+[[obligations]]
+text = "什么情况下算农药、须登记（152.15）：任何人不得销售、分销未登记的农药产品（152.20、152.25、152.30 的除外）。销售方以标签或其他方式宣称、表示或暗示产品可以或应当用作农药（预防、杀灭、驱除或减轻任何有害生物），或明知产品将用于农药目的，产品即属须登记的农药。"
+sources = ["S5"]
+
+[[points]]
+kind = "声明"
+text = "宣称要克制：标签、包装、网页、广告上说面料「防霉」「防虫蛀」这类只保护物品本身的话，在所用农药已登记的前提下属豁免范围；说产品能杀灭或减少接触者身上、环境中的细菌、病毒、尘螨、蚊虫等，就超出了保护物品本身，可能要按农药登记（152.15(a)）。具体措辞的界线，规则没有逐条列。"
+sources = ["S1", "S5"]
+
+[[points]]
+kind = "记录"
+text = "供应链要留的材料：所用抗菌、防霉、防虫整理剂已在 EPA 登记、且登记用途覆盖该种物品的处理，这是豁免的前提（152.25(a)）；登记信息要向整理剂供应商取得，本部分没有规定格式。"
+sources = ["S1"]
+
+[[pending]]
+stage = "proposed"
+text = "FR 2023-22558（2023-10-12）是 EPA 就处理过的种子和处理过的涂料产品适用要求的审查文件，FR API 归为拟议规则类。截至 2026-12-30，FR API 检索 part 152 没有据此发布的终版规则；该文件的正文本批没有读，是否涉及 152.25(a) 的文字待核实，不是现行要求。"
+sources = ["S3", "S4"]
+
+[[not_found]]
+what = "EPA 对处理过物品豁免的解释（如 PR Notice 2000-1，哪些宣称算保护物品本身）本批没有读：EPA 文件在 epa.gov，JAX 2026-12-30 批准加入白名单，排在下一数据小批读。FR 2023-22558 正文也没有读（FR 全文接口暂停，govinfo.gov 被拦）。"
+need = "在线读取 epa.gov 上 EPA 的 Treated Articles 页和 PR Notice 2000-1；仓库主人下载 https://www.govinfo.gov/content/pkg/FR-2023-10-12/pdf/2023-22558.pdf 。"
+
+[[sources]]
+id = "S1"
+title = "40 CFR 152.25 Exemptions for pesticides of a character not requiring FIFRA regulation（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-40/section-152.25"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-28 版本：引言和 (a) 处理过物品，(b)–(c) 等其他豁免只浏览。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 40 part 152"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-40.json?part=152"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "152.25 实质版本 2016-12-29、2022-11-08、2023-01-09，之后两个非实质版本。"
+
+[[sources]]
+id = "S3"
+title = "FR API：影响 40 CFR part 152 的文件列表"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=40&conditions%5Bcfr%5D%5Bpart%5D=152&order=newest"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "共 60 件，最新为 2023-22558（2023-10-12，拟议规则类）和 2022-23682（2022-11-08 终版，2023-01-09 生效，壳聚糖）。"
+
+[[sources]]
+id = "S4"
+title = "Pesticides; Review of Requirements Applicable to Treated Seed and Treated Paint Products（FR 2023-22558，2023-10-12）"
+url = "https://www.federalregister.gov/d/2023-22558"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "只读了 FR API 列表里的标题、类型和日期。"
+
+[[sources]]
+id = "S5"
+title = "40 CFR 152.15 Pesticide products required to be registered（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-40/section-152.15"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-28 版本全文：(a)–(c)。"

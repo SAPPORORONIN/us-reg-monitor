@@ -16,6 +16,7 @@ BATCH_D = {"C-1226", "C-1228", "T-23"}
 BATCH_ACC = {"C-1262", "T-24", "L-NGSSA"}  # 配饰补批（JAX 2026-12-26）
 BATCH_E = {"C-1250", "C-PHTH", "L-1278", "C-1117", "C-1505", "C-1510", "C-1199", "C-DET"}  # 纺织玩具（JAX 2026-12-27）
 BATCH_F = {"S-P65", "S-PFAS", "S-CHEM", "S-PKG", "S-HM", "S-STUFF", "S-FR", "S-EPR"}  # 州层 8 群（JAX 2026-12-30）
+BATCH_MAT_EXTRA = {"C-1303", "G-CPSC-OFR"}  # 材料层批另加的两部 specific 层法规（JAX 2026-12-25 定案并入）
 
 
 def with_card(mutate, reg_id="C-1107"):
@@ -35,8 +36,37 @@ class RepoCards(unittest.TestCase):
         hb = load_handbook()
         crosscut = {r["id"] for r in hb.regs if r["layer"] == "crosscut"}
         state = {r for r in crosscut if r.startswith("S-")}
+        material = {r["id"] for r in hb.regs if r["layer"] == "material"}  # C-1611 在 BATCH_B 里，这里重复无妨
         self.assertEqual(set(hb.cards), (crosscut - state) | {"L-FFA", "C-1500"} | BATCH_B | BATCH_C | BATCH_D | BATCH_ACC | BATCH_E
-                         | BATCH_F)
+                         | BATCH_F | material | BATCH_MAT_EXTRA)
+        # only the court-vacated window-covering rule is left without a body
+        self.assertEqual({r["id"] for r in hb.regs} - set(hb.cards), {"C-1260"})
+
+    def test_material_batch_cards(self):
+        """Material-layer batch (JAX 2026-12-30 08:31Z) = every material-layer regulation in the registry (12, fur law and
+        rule included) plus C-1303 and G-CPSC-OFR. Sources are official originals read online (eCFR, U.S. Code, FR API,
+        cpsc.gov) or the owner's download; what could not be read is listed as not found; a guidance card says it is not
+        binding."""
+        hb = load_handbook()
+        material = {r["id"] for r in hb.regs if r["layer"] == "material"} - {"C-1611"}  # C-1611 乙烯薄膜 B 批已填
+        self.assertEqual(len(material), 12)
+        self.assertTrue({"L-FPLA", "T-301", "E-721", "E-751"} <= material)
+        for rid in material | BATCH_MAT_EXTRA:
+            card = hb.cards[rid]
+            self.assertEqual(card["batch"], "101 第二步材料层批", rid)
+            for s in card["sources"]:
+                self.assertIn(s["channel"], ("在线读取", "仓库主人下载件"), (rid, s["id"]))
+        self.assertIn("非强制", hb.cards["G-CPSC-OFR"]["status"]["text"])
+        # explicit cells the batch was asked about: carpets (E-721) and hospitality curtains (E-751)
+        e721 = next(it for it in hb.cards["E-721"]["scope"] if it["strength"] == "explicit")
+        self.assertEqual(e721["subcats"], ["HT-05"])
+        e751 = next(it for it in hb.cards["E-751"]["scope"] if it["strength"] == "explicit")
+        self.assertEqual(e751["subcats"], ["HT-06"])
+        self.assertIn("酒店业", e751["text"])
+        # the button-cell direct final rule is a pending change, never the current requirement
+        pend = [p for p in hb.cards["C-1263"]["pending"] if p["stage"] == "published"]
+        self.assertTrue(pend and "2027-02-13" in pend[0]["text"] and "4200A-2026" in pend[0]["text"])
+        self.assertNotIn("4200A-2026", " ".join(o["text"] for o in hb.cards["C-1263"]["obligations"]))
 
     def test_batch_f_state_cards(self):
         """Batch F (JAX 2026-12-30) = every state group in the registry, 8 of them (S-FR is the eighth). State sites are
@@ -82,7 +112,7 @@ class RepoCards(unittest.TestCase):
                     and any(cells[(r["id"], s["id"])] in ("explicit", "presumed", "catch_all")
                             for s in hb.subcategories if s["category"] == "HT")}
         self.assertEqual(applying - {"L-FFA", "C-1500", "C-1120", "C-1303"}, BATCH_C)
-        self.assertNotIn("C-1303", hb.cards)
+        self.assertEqual(hb.cards["C-1303"]["batch"], "101 第二步材料层批")
         for rid in BATCH_C:
             self.assertEqual(hb.cards[rid]["batch"], "101 第二步 C 批")
 
@@ -129,13 +159,12 @@ class RepoCards(unittest.TestCase):
                          and r["id"] not in applying | filled_before and r["id"] != "G-CPSC-OFR"
                          and any(cells[(r["id"], s)] == "material_trigger" for s in ty)}
         self.assertEqual(material_only, {"C-1199", "C-DET"})
-        self.assertNotIn("C-1303", hb.cards)
+        self.assertEqual(hb.cards["C-1303"]["batch"], "101 第二步材料层批")
         for rid in BATCH_E:
             self.assertEqual(hb.cards[rid]["batch"], "101 第二步 E 批")
-        # 剩下没有卡的只有州层群和材料层批次（材料层 12 部 + C-1303 + G-CPSC-OFR），另有被法院撤销的 C-1260
+        # E 批之后剩下的是州层群（F 批）和材料层批次（材料层 12 部 + C-1303 + G-CPSC-OFR），材料层批之后只剩被法院撤销的 C-1260
         left = {r["id"] for r in hb.regs} - set(hb.cards)
-        self.assertEqual({r for r in left if not r.startswith("S-")} - {"C-1303", "G-CPSC-OFR", "C-1260"},
-                         {r["id"] for r in hb.regs if r["layer"] == "material"} - set(hb.cards))
+        self.assertEqual(left, {"C-1260"})
 
     def test_batch_e_facts_from_official_text(self):
         hb = load_handbook()

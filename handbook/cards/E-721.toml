@@ -1,0 +1,104 @@
+# 40 CFR 721.10536、721.9582 长链 PFAS（LCPFAC）与全氟烷基磺酸类重要新用途规则：卡片正文（101 第二步材料层批）。只写 101 要点；物质清单很长，不逐个抄录，看 eCFR 原文表格。
+reg_id = "E-721"
+batch = "101 第二步材料层批"
+updated_on = "2026-12-30"
+
+[status]
+text = "现行有效：两节的现行文字来自 FR 2020-13738（85 FR 45109，2020-07-27 发布，2020-09-25 生效）的修订，该规则取消了以表面涂层形式进口部分 LCPFAC 物品的豁免。eCFR 截至 2026-12-28 的版本记录：721.10536 最近实质修订 2021-09-20，721.9582 最近 2020-09-25。EPA 2020-12-16 公布进口表面涂层物品合规指南草稿征求意见（FR 2020-27600，评论期至 2021-01-15）；截至 2026-12-30 FR API 没有检到定稿公告，指南草稿不是规则条文。"
+sources = ["S1", "S2", "S3", "S4", "S5"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-05"]
+text = "明文：两节都把「地毯」定义为用作地面覆盖物的成品织物或类似产品（不含油毡、乙烯地砖等弹性地面材料），并取消进口地毯的物品豁免（721.10536(a)、(c)(1)；721.9582(a)、(c)(1)）。721.10536 把制造、进口或加工 (b)(1) 结构式所列 LCPFAC 用作地毯的一部分或处理地毯（含地毯后期护理）列为重要新用途；721.9582 把所列全氟烷基磺酸类物质「作为地毯的一部分进口」列为重要新用途。"
+sources = ["S1", "S2"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-06", "HT-07", "HT-08", "HT-09", "HT-10", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
+text = "看成分：地毯以外的物品，只有进口时表面涂层含 721.10536 表 1 所列 LCPFAC，或含 PFOA 及其盐（表 2），才不享有物品豁免（721.10536(c)(1)）；防水防污整理的服装、家纺、配饰、玩具面料属此类情形。721.9582 对地毯以外的物品仍保留物品豁免（721.9582(c)(1)）。用含 PFOA 的含氟聚合物分散液、乳液，或以物品形式进口含氟聚合物，不算重要新用途（721.10536(b)(4)(iii)）。"
+sources = ["S1", "S2"]
+
+[[obligations]]
+text = "重要新用途通知：开始为重要新用途制造（含进口）或加工这些物质前至少 90 天须通知 EPA；EPA 审查并作出决定前不得开始。重要新用途规则不管正在进行的用途（FR 2020-13738 摘要）。适用范围：表 1 物质 2015-12-31 以后的任何用途、PFOA 及其盐的任何用途、(b)(1) 其他 LCPFAC 在地毯以外的任何用途，都属重要新用途（721.10536(b)(4)）。"
+sources = ["S1", "S3"]
+
+[[obligations]]
+text = "例外用途：721.10536(b)(5) 列出不算重要新用途的特定用途，与纺织品有关的是：一种含氟丙烯酸酯（CAS 27905-45-9）以等离子体等能量沉积方式用作疏水疏油涂层（例子含服装、鞋、织物）；C8–14 含氟醇（CAS 68391-08-2）用于纺织品、皮革、硬表面的涂层和整理剂。是否适用要按 CAS 号和工艺逐项对照原文。"
+sources = ["S1"]
+
+[[obligations]]
+text = "全氟烷基磺酸类（721.9582）：表 1 至表 4 所列物质（按 2001、2003、2007 年和第四批分表）的制造、进口、加工，按各表规定的用途属重要新用途，另加「作为地毯的一部分进口」；(b)(3)–(5) 列航空液压油、半导体光刻、影像材料、电镀抑雾等例外，与纺织品无关。"
+sources = ["S2"]
+
+[[points]]
+kind = "申报"
+text = "通知按 40 CFR 721 subpart A 的一般程序提交（两节的 (c) 段）；两节都排除了 721.45(h) 的豁免（在本节公布前已提交通知并获书面合规确认）。物品豁免 721.45(f) 中「作为物品一部分加工物质」的部分仍然适用。"
+sources = ["S1", "S2", "S6"]
+
+[[points]]
+kind = "进口"
+text = "进口商要掌握：进口地毯是否用了所列 LCPFAC 或全氟烷基磺酸类物质；进口的其他纺织品表面涂层是否含表 1 LCPFAC 或 PFOA 及其盐。这类物质的身份信息只能向面料、整理剂供应商取得，规则没有规定检测方法。"
+sources = ["S1", "S2"]
+
+[[not_found]]
+what = "EPA 对表面涂层合规指南是否已定稿、定稿内容，以及 EPA 的 LCPFAC 重要新用途规则说明页，本批没有读：epa.gov 本批写卡时还不在白名单里，JAX 2026-12-30 批准加入，排在下一数据小批读。"
+need = "在线读取 epa.gov 上 EPA 的 LCPFAC 重要新用途规则页和表面涂层合规指南（定稿或草稿）。"
+
+[[not_found]]
+what = "FR 2020-13738 的正文序言（如何判断「表面涂层」、进口商义务的说明）本批没有读：FR 全文接口暂停，govinfo.gov 被拦，只读了 FR API 元数据和摘要。"
+need = "仓库主人从 https://www.govinfo.gov/content/pkg/FR-2020-07-27/pdf/2020-13738.pdf 下载 FR 2020-13738 正文。"
+
+[[sources]]
+id = "S1"
+title = "40 CFR 721.10536 Long-chain perfluoroalkyl carboxylate chemical substances（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-40/section-721.10536"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-28 版本全文：(a) 地毯定义，(b)(1)–(5) 物质和重要新用途、例外，(c) 物品豁免的取消；版本记录最近实质修订 2021-09-20。"
+
+[[sources]]
+id = "S2"
+title = "40 CFR 721.9582 Certain perfluoroalkyl sulfonates（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-40/section-721.9582"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-28 版本全文：表 1–表 4、重要新用途（含进口地毯）、例外、(c) 物品豁免的取消；版本记录最近修订 2020-09-25。"
+
+[[sources]]
+id = "S3"
+title = "Long-Chain Perfluoroalkyl Carboxylate and Perfluoroalkyl Sulfonate Chemical Substances; Significant New Use Rule（FR 2020-13738，85 FR 45109，2020-07-27，终版规则）"
+url = "https://www.federalregister.gov/d/2020-13738"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：2020-09-25 生效；案卷 EPA-HQ-OPPT-2013-0225；须在开始前至少 90 天通知，不管正在进行的用途。"
+
+[[sources]]
+id = "S4"
+title = "eCFR 版本记录：title 40 part 721（721.10536、721.9582 两节）"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-40.json?section=721.10536"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "721.10536 实质版本 2016-12-23、2020-07-27、2020-09-25、2021-09-20；721.9582（https://www.ecfr.gov/api/versioner/v1/versions/title-40.json?section=721.9582）实质版本 2016-12-23、2020-07-27、2020-09-25。"
+
+[[sources]]
+id = "S5"
+title = "Draft Compliance Guide for Imported Articles Containing Surface Coatings Subject to the LCPFAC SNUR（FR 2020-27600，85 FR 81466，2020-12-16，通知）"
+url = "https://www.federalregister.gov/d/2020-27600"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：EPA 公布合规指南草稿征求意见，截至 2021-01-15。"
+
+[[sources]]
+id = "S6"
+title = "40 CFR 721.45 Exemptions（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-40/section-721.45"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-28 版本：(f) 作为物品一部分进口或加工的豁免，(h) 公布前已提交通知的豁免。"

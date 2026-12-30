@@ -1,0 +1,95 @@
+# 40 CFR 751 subpart E TSCA 6(h) 持久性、生物累积性和毒性（PBT）化学品限制：卡片正文（101 第二步材料层批）。只写与纺织品有关的 decaBDE、PIP (3:1) 两节；其余三种（2,4,6-TTBP、PCTP、HCBD）只点到为止。
+reg_id = "E-751"
+batch = "101 第二步材料层批"
+updated_on = "2026-12-30"
+
+[status]
+text = "现行有效：subpart E 由 2021-01-06 的五件终版规则（86 FR 879 起）设立，2024-11-19 的 FR 2024-25758（89 FR 91486，2025-01-21 生效）修订了 decaBDE 和 PIP (3:1) 两节。eCFR 截至 2026-12-28 的版本记录：751.405、751.407 最近修订 2025-01-21。part 751 在 2025、2026 年的其他 FR 规则都是三氯乙烯、四氯乙烯、二氯甲烷等其他 subpart，与本卡无关。"
+sources = ["S1", "S2", "S3", "S4"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["HT-06"]
+text = "明文（边界：仅酒店业用窗帘）：2022-07-06 以后，任何人不得为用于酒店业窗帘而制造、加工、分销 decaBDE，也不得制造、加工、分销添加了 decaBDE 的这类窗帘（751.405(a)(2)(i)）。家用窗帘不按这一条点名，按下面的 decaBDE 一般禁令看成分。"
+sources = ["S1"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-07", "HT-08", "HT-09", "HT-10", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
+text = "看成分：decaBDE（十溴二苯醚）和含它的产品、物品，2021-03-08 后禁止制造、加工，2022-01-06 后禁止分销（751.405(a)(1)(i)）；PIP (3:1)（异丙基化磷酸苯酯 3:1）用于物品的加工、分销和含它的物品的加工 2024-10-31 后禁止，含它的物品 2026-10-31 后禁止分销（751.407(a)(2)(iii)）。非有意添加、浓度低于 0.1%（重量）的产品或物品不受限（751.405(a)(1)(ii)、751.407(a)(1)）。阻燃、增塑处理的面料、涂层、塑料部件可能涉及。"
+sources = ["S1"]
+
+[[obligations]]
+text = "不受限的情形（751.401(b)）：已售给最终用户后的再流通（如消费者转卖、捐赠）；以处置为目的的进口、加工、分销；规定意义上的研发用途。回收塑料：不新添 decaBDE 的回收和用回收塑料制成的产品、物品不受 decaBDE 禁令管（751.405(b)）；PIP (3:1) 同样排除不新添的回收塑料及其制品，以及为维修保养而流通的物品（751.407(b)(1)(vi)–(viii)）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "记录（751.405(c)、751.407(d)）：2021-03-08 以后，制造、加工、分销 decaBDE 或 PIP (3:1) 及含它们的产品、物品的人，要保存与合规有关的普通业务记录（如发票、提单），记录须含产品符合本节禁令的声明，保存 5 年，EPA 要求时提供。回收塑料制品不适用；含 PIP (3:1) 物品的记录要求自 2024-10-31 起适用。"
+sources = ["S1"]
+
+[[obligations]]
+text = "下游通知（751.407(e)）：制造、加工、分销 PIP (3:1) 或含它的产品（不是物品）的人，须在发货前或同时书面告知收货方本 subpart 的限制，方式是在 2025-02-19 前把规定文字写进安全数据表，或在 2026-05-19 前写进产品标签。另有排放到水体的禁令（751.405(g)、751.407(c)）和工作场所防护要求（751.405(e)、751.407(f)），后者不适用于进口。"
+sources = ["S1"]
+
+[[obligations]]
+text = "其余三种 PBT（751.409–751.413）：2,4,6-TTBP 限于小于 35 加仑容器和油品添加剂，PCTP 浓度超过 1% 的产品物品禁止，HCBD 禁止（副产物、废燃料除外），都附 3 年记录要求；与纺织品关系不大。违反本部分属 TSCA 第 15 条违法，可处民事和刑事罚款（751.9）。"
+sources = ["S1", "S5"]
+
+[[points]]
+kind = "记录"
+text = "合规声明：记录里要写明 decaBDE 或 PIP (3:1) 及含它们的产品、物品符合 40 CFR 751.405(a) 或 751.407(a)（751.405(c)(1)(ii)、751.407(d)(2)）。规则没有规定检测方法或证书格式；纺织品是否含这两种物质，要靠阻燃剂、增塑剂、涂层供应商的成分信息判断。"
+sources = ["S1"]
+
+[[points]]
+kind = "进口"
+text = "进口：进口本部分任何 subpart 所列物质的，适用 TSCA 第 13 条进口证明（19 CFR 12.118–12.127，另见 19 CFR 127.28）；出口适用 TSCA 12(b) 出口通知（751.7）。"
+sources = ["S5"]
+
+[[not_found]]
+what = "FR 2024-25758 的正文序言（含 PIP (3:1) 物品 2026-10-31 截止日的理由、对纺织品的说明）本批没有读：FR 全文接口暂停，govinfo.gov 被拦，只读了 FR API 元数据和摘要。EPA 的 PBT 说明页在 epa.gov，JAX 2026-12-30 批准加入白名单，排在下一数据小批读。"
+need = "仓库主人从 https://www.govinfo.gov/content/pkg/FR-2024-11-19/pdf/2024-25758.pdf 下载 FR 2024-25758 正文，并在线读取 epa.gov 上 EPA 的 PBT 规则页。"
+
+[[sources]]
+id = "S1"
+title = "40 CFR part 751 subpart E Persistent, Bioaccumulative, and Toxic Chemicals（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-40/part-751/subpart-E"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-28 版本全文：751.401、751.403、751.405（decaBDE）、751.407（PIP (3:1)）、751.409–751.413。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 40 part 751"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-40.json?part=751"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "751.401、751.403、751.405、751.407 最近修订 2025-01-21；part 751 最近修订 2026-12-23（751.305 等三氯乙烯各节）。"
+
+[[sources]]
+id = "S3"
+title = "Decabromodiphenyl Ether and Phenol, Isopropylated Phosphate (3:1); Revision to the Regulation of Persistent, Bioaccumulative, and Toxic Chemicals（FR 2024-25758，89 FR 91486，2024-11-19，终版规则）"
+url = "https://www.federalregister.gov/d/2024-25758"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：2025-01-21 生效；案卷 EPA-HQ-OPPT-2023-0376。"
+
+[[sources]]
+id = "S4"
+title = "FR API：影响 40 CFR part 751 的文件列表"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=40&conditions%5Bcfr%5D%5Bpart%5D=751&order=newest"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "共 55 件，最新 8 件为三氯乙烯、四氯乙烯和四氯化碳、二氯甲烷的规则和延期；另按「PIP (3:1)」「decabromodiphenyl」检索 2024-06-01 以后只有 2024-25758、一件 OMB 编号技术修订（2025-11573）和一件信息收集通知（2026-18434）。"
+
+[[sources]]
+id = "S5"
+title = "40 CFR part 751 subpart A General Provisions（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-40/part-751/subpart-A"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-28 版本：751.1、751.5、751.7（进出口）、751.9（执法和检查）。"

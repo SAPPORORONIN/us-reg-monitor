@@ -1,0 +1,129 @@
+# 16 CFR 300 羊毛制品标签法规则：卡片正文（101 第二步材料层批）。只写 101 要点；法律层见 L-WPLA 卡，纤维标签的一般细则对照 T-303 卡。
+reg_id = "T-300"
+batch = "101 第二步材料层批"
+updated_on = "2026-12-30"
+
+[status]
+text = "现行有效：eCFR 截至 2026-12-28 的版本记录显示本部分最近修订 2017-10-19，即 FR 2017-19868 要求注册编号（RN）的申请、更新、注销改经 FTC 网站办理；此前 FR 2014-12736（2014-07-07 生效）按 2006 年修法改写羊绒、超细羊毛标注，并与纺织纤维规则对齐。FTC 2023-11-30 的十年审查计划把本部分列为 2024 年启动审查；截至 2026-12-30，FR API 没有检到 FTC 就本部分发布的审查征求意见或修订。"
+sources = ["S1", "S2", "S3", "S4", "S5", "S6"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "HT-01", "HT-02", "HT-03", "HT-06", "HT-07", "HT-08", "HT-09", "HT-10", "AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05", "TY-06"]
+text = "看成分：法律所管的每件羊毛制品都要按本部分标注（300.2），羊毛制品的定义沿用法律（300.1(f)，含有、声称含有或表示含有羊毛或再生羊毛的产品或其部分）。服装、床品、毯子、围巾、帽子、含羊毛的毛绒玩具都只在含羊毛时适用；地毯类和 upholsteries 的排除在法律层（见 L-WPLA 卡）。"
+sources = ["S1"]
+
+[[scope]]
+strength = "unverified"
+subcats = ["HT-04"]
+text = "待核实：法律 §68j 排除 upholsteries，本部分没有另作界定；软垫家具及其靠垫（含可拆靠垫套）是否全部落入排除，缺 FTC 的官方解释（与 L-WPLA 卡同）。"
+sources = ["S1"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["HT-05"]
+text = "法律 §68j 明文排除地毯、小地毯、垫子（见 L-WPLA 卡），本部分随之不适用；羊毛地毯的纤维标注看 T-303 卡。"
+sources = ["S1"]
+
+[[obligations]]
+text = "标签内容（300.3）：标签须清晰、醒目、不误导地写明各纤维的通用名称和重量百分比（允许的装饰除外），占比不足 5% 的写作「other fiber(s)」，但羊毛、再生羊毛的百分比必须写；非纤维填料、增重物的最大百分比；制造商或负责方的名称或 FTC 注册编号（RN）；加工或制造国名。所有必需信息用英文，用了其他语言的须同时有英文（300.7）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "标签位置和牢度（300.5）：标签要牢固、醒目，耐用到售给消费者为止。有领的产品，原产国标签须在领口内侧两肩缝中间或紧挨那里的另一标签；纤维成分和 RN 可在同一标签或另一处醒目、易找的标签上；原产国须在标签正面。无领产品放在内侧或外侧醒目处。"
+sources = ["S1"]
+
+[[obligations]]
+text = "原产国（300.25）：进口品标加工或制造国；全部在美国用美国材料制成的标 Made in U.S.A. 或同等说法；在美国用进口材料制成的、或部分在国外部分在美国加工的，按规则示例写明两地工序（如「Made in USA of imported fabric」）。邮购目录和网上邮购宣传须写明美国制造、进口或两者兼有，且与标签一致（300.25a）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "羊绒、马海毛和超细羊毛（300.19、300.20a）：可用 cashmere、mohair 代替 wool，但须写百分比，再生的须加 recycled；cashmere 的纤维直径条件与法律相同（平均不超过 19 微米、粗于 30 微米的不超过 3%，变异系数不超过 24%）；「Super 80's」等标注须达到对应平均直径。"
+sources = ["S1"]
+
+[[points]]
+kind = "标签"
+text = "里料和衬层（300.23）：服装里料、饰边、贴边含或宣称含羊毛的，涂层或为保暖加的里料、绒面里料，以及惯常会作纤维宣称的里衬，纤维成分要单独列；有中间衬层（interlining）的服装，衬层纤维必须单独列。成套或成对销售、纤维不同的部件各自标注，或在一张标签上分列（300.12）。"
+sources = ["S1"]
+
+[[points]]
+kind = "标签"
+text = "装饰和包装：装饰纤维不超过总纤维重量 5% 时，成分可不计，但要注明「Exclusive of Ornamentation」，超过 5% 的计入（300.16）。整包卖给消费者、到手前不拆的包装，包装和每件产品都要标（袜类可只标包装），包装透明到看得清产品标签的除外（300.15）。必需信息可印在护理标签上（300.10）。"
+sources = ["S1"]
+
+[[points]]
+kind = "记录"
+text = "记录（300.31）：每个羊毛制品制造商不论是否给出或收到担保，都要保存纤维成分、填料百分比、责任方名称或 RN、加工制造国的记录；替换标签的一方保存被换标签信息和来货方；记录用于从原料到成品的追溯，保存至少 3 年。"
+sources = ["S1"]
+
+[[points]]
+kind = "声明"
+text = "担保（300.32、300.33）：单项担保可写在发票上，规则给出通用式和「依据所收担保」式两种措辞；持续担保在 FTC 备案、撤回前有效，表格式见 16 CFR 303.38(b)。只是在标签或发票上披露纤维成分不算担保；谎称已备案持续担保视为提供虚假担保。"
+sources = ["S1"]
+
+[[points]]
+kind = "认证"
+text = "注册编号（300.4）：美国境内的制造商或负责方可向 FTC 申请 RN 代替名称使用，不得转让；名称、地址、法律状态变更不及时报告的可被注销。按本部分取得的 RN 也可用于毛皮、纺织纤维产品标签。"
+sources = ["S1", "S3"]
+
+[[not_found]]
+what = "FTC 是否已按 2023 年审查计划启动本部分的审查，以及 FTC 现行审查计划页面，本批查不到：FR API 检索 2024-01-01 以后与 Wool Products Labeling 有关的文件只有信息收集延期、民事罚款调整和统一议程介绍；www.ftc.gov 代理返回 403。"
+need = "仓库主人在 www.ftc.gov 的 Retrospective Review of FTC Rules and Guides 页（https://www.ftc.gov/enforcement/rulemaking/retrospective-review-ftc-rules-guides）下载现行审查计划，确认 16 CFR 300、301、303 的审查状态。"
+
+[[not_found]]
+what = "FTC 纺织品与羊毛制品标签业务指南（Threading Your Way）和问答未读：www.ftc.gov 代理返回 403。"
+need = "仓库主人在 www.ftc.gov 下载该业务指南和羊毛问答页；只作理解条文的补充。"
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 300 Rules and Regulations Under the Wool Products Labeling Act of 1939（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-300"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-28 版本全文：300.1–300.5、300.7、300.10、300.12、300.15、300.16、300.19、300.20a、300.23、300.25、300.25a、300.31–300.33。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 300"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=300"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "latest_amendment_date 2017-10-19。"
+
+[[sources]]
+id = "S3"
+title = "Wool Products Labeling; Fur Products Labeling; Textile Fiber Products Identification（FR 2017-19868，82 FR 43690，2017-09-19，终版规则）"
+url = "https://www.federalregister.gov/d/2017-19868"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：要求经 FTC 网站申请、更新、注销 RN，2017-10-19 生效。"
+
+[[sources]]
+id = "S4"
+title = "Rules and Regulations Under the Wool Products Labeling Act of 1939（FR 2014-12736，79 FR 32157，2014-06-04，终版规则）"
+url = "https://www.federalregister.gov/d/2014-12736"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：按 Wool Suit Fabric Labeling Fairness and International Standards Conforming Act 改写羊绒等标注，与纺织纤维规则对齐，2014-07-07 生效。"
+
+[[sources]]
+id = "S5"
+title = "FTC：Regulatory Review Schedule（FR 2023-26064，88 FR 83498，2023-11-30）"
+url = "https://www.federalregister.gov/d/2023-26064"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "仓库主人下载件"
+note = "仓库主人下载的 FR 文本版（GPO）全文已读：附录十年审查计划把 16 CFR 300、301、303 列为 2024 年启动审查；文件写明不应从计划推断 FTC 对规则的任何判断。"
+
+[[sources]]
+id = "S6"
+title = "FR API：2024-01-01 以后提到 Wool Products Labeling Act 的文件"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Wool+Products+Labeling+Act%22&conditions%5Bpublication_date%5D%5Bgte%5D=2024-01-01&order=newest"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "共 6 件：民事罚款调整（2024-00301、2025-01361）、信息收集延期（2024-01001、2024-01005、2024-13485）、统一议程介绍（2024-00476）；没有审查征求意见或修订规则。"

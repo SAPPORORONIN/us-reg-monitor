@@ -1,0 +1,120 @@
+# 16 CFR 301 毛皮制品标签法规则：卡片正文（101 第二步材料层批）。只写 101 要点；法律层见 L-FPLA 卡，狗猫毛皮禁令见 L-1308 卡。
+reg_id = "T-301"
+batch = "101 第二步材料层批"
+updated_on = "2026-12-30"
+
+[status]
+text = "现行有效：eCFR 截至 2026-12-28 的版本记录显示本部分最近修订 2017-10-19（FR 2017-19868，RN 改经 FTC 网站办理）。上一次实质修订是 FR 2014-11047（2014-11-19 生效）：更新《毛皮制品名称指南》、放宽部分标签要求、纳入 Truth in Fur Labeling Act、担保条款与纺织规则对齐。FTC 2023-11-30 的十年审查计划把本部分列为 2024 年启动审查；截至 2026-12-30，FR API 没有检到 FTC 就本部分发布的审查征求意见或修订。"
+sources = ["S1", "S2", "S3", "S4", "S5", "S6"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["AP-01", "AP-02", "AP-03", "AP-04", "AP-05", "AP-06", "AP-07", "AC-04", "AC-05"]
+text = "看成分：每件毛皮制品都要按本部分标注和开票（301.2），不论动物名称是否列在名称指南里（301.6(a)）。「穿着物品」指覆盖身体任何部位的衣物，包括拟用作或用于穿着物品的拼接毛皮、旧毛皮、碎毛皮成品板片、衣壳和染色毛皮（301.1(b)）。服装、帽子、手套、围巾带毛皮饰边的都要标。"
+sources = ["S1"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["TY-06"]
+text = "边界：角色服装属穿着物品，含毛皮时适用；玩偶服装、安抚物不属穿着物品。"
+sources = ["S1"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["HT-01", "HT-02", "HT-03", "HT-04", "HT-05", "HT-06", "HT-07", "HT-08", "HT-09", "HT-10", "AC-01", "AC-02", "AC-03", "AC-06", "TY-01", "TY-02", "TY-03", "TY-04", "TY-05"]
+text = "本部分随法律只管穿着物品（301.1(b)、法律 §69(d)，见 L-FPLA 卡）：家纺、首饰、包袋、婴儿背带、玩具不在范围内；含狗猫毛皮的另看 L-1308 卡。"
+sources = ["S1"]
+
+[[obligations]]
+text = "动物名称（301.0、301.5、301.6）：标签、发票、广告只能用名称指南「Name」栏的动物名称，学名栏只供识别、不得使用；两个词的名称倒过来写（如「Fox, Black」写作「Black Fox」）；指南没有列的动物用真实英文名。描述品种、颜色时不得带入另一种动物的名称或暗示错误产地（如「Sable Mink」「Chinchilla Rabbit」），不得用虚构动物名（301.7、301.11）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "必须披露的事项：经漂白、染色、插针（pointing）或其他人工着色的要写明（301.19）；全部或 10% 及以上表面积由爪、尾、腹、鳃、耳、喉、头、碎片或废毛皮构成的要写明（301.20）；含旧毛皮的写「Used Fur」或「Contains Used Fur」（301.21）；进口毛皮的原产国按动物饲养或猎取地确定（301.12(c)），标签上写作「Fur Origin: 国名」（如 301.32 的标签示例）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "标签（301.27、301.29、301.31）：标签在整个流通中都要醒目、耐用，直到售给消费者；必需信息清楚、醒目、字号一致，全部写在标签的同一面，可手写印刷体但不得用连笔手写；每件服装各附一张标签，同一毛皮、同一原产国的成对或成套产品可只附一张。必需信息用英文（301.3）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "豁免（301.39）：捕猎或狩猎所得毛皮，由捕猎者本人在住所、手工艺集市等临时场所当面出售、且该收入不是其主要收入来源的，不受本部分管。"
+sources = ["S1"]
+
+[[points]]
+kind = "标签"
+text = "含其他材料（301.32）：毛皮制品还含其他按 FTC 主管法律须标注的材料（如羊毛、纺织纤维）的，可在同一面标签上紧挨毛皮信息一起写，例如「Body: 100% Cotton / Collar: Dyed Mouton Lamb / Fur Origin: Argentina」。"
+sources = ["S1"]
+
+[[points]]
+kind = "声明"
+text = "广告和发票（301.37、301.38）：广告中必需信息要相互靠近、字号一致；一组含不同原产国进口毛皮的产品可用规定语句统一说明，但目录、邮购等买方收货前看不到标签的广告不适用。发票在交易时开具，必需信息清楚醒目。"
+sources = ["S1"]
+
+[[points]]
+kind = "记录"
+text = "记录（301.41）：毛皮制品或毛皮的制造商、经销商（含鞣制、染色、漂白、加工方）不论是否有担保，都要保存可逐件识别的记录：着色情况、旧毛皮、名称指南动物名、爪尾腹等部位构成、进口毛皮原产国、责任方名称或 RN；记录用于从原料到成品的追溯，保存至少 3 年。"
+sources = ["S1"]
+
+[[points]]
+kind = "认证"
+text = "注册编号和担保：RN 经 FTC 网站 rn.ftc.gov 申请，不得转让，变更不报可被注销（301.26）；单项担保可用 301.47 的措辞写在发票上，持续担保在 FTC 备案，表格式见 16 CFR 303.38(b)（301.48）。"
+sources = ["S1", "S3"]
+
+[[not_found]]
+what = "FTC 是否已按 2023 年审查计划启动本部分审查，本批查不到：FR API 检索 2024-01-01 以后与 Fur Products Labeling Act 有关的文件只有民事罚款调整、信息收集延期和统一议程介绍；www.ftc.gov 代理返回 403。"
+need = "仓库主人在 www.ftc.gov 的 Retrospective Review of FTC Rules and Guides 页下载现行审查计划（与 T-300 卡同一份）。"
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 301 Rules and Regulations Under Fur Products Labeling Act（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-301"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-28 版本全文：301.0（名称指南）、301.1–301.3、301.5–301.7、301.11、301.12、301.19–301.21、301.26、301.27、301.29、301.31、301.32、301.37–301.39、301.41、301.47、301.48。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 301"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=301"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "latest_amendment_date 2017-10-19。"
+
+[[sources]]
+id = "S3"
+title = "Wool Products Labeling; Fur Products Labeling; Textile Fiber Products Identification（FR 2017-19868，82 FR 43690，2017-09-19，终版规则）"
+url = "https://www.federalregister.gov/d/2017-19868"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：RN 申请、更新、注销改经 FTC 网站，2017-10-19 生效。"
+
+[[sources]]
+id = "S4"
+title = "Regulations Under the Fur Products Labeling Act（FR 2014-11047，79 FR 30445，2014-05-28，终版规则）"
+url = "https://www.federalregister.gov/d/2014-11047"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据和摘要：更新名称指南、放宽标签要求、纳入 Truth in Fur Labeling Act、担保条款与纺织规则对齐，2014-11-19 生效。"
+
+[[sources]]
+id = "S5"
+title = "FTC：Regulatory Review Schedule（FR 2023-26064，88 FR 83498，2023-11-30）"
+url = "https://www.federalregister.gov/d/2023-26064"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "仓库主人下载件"
+note = "仓库主人下载的 FR 文本版（GPO）全文已读：16 CFR 301 列为 2024 年启动审查。"
+
+[[sources]]
+id = "S6"
+title = "FR API：2024-01-01 以后提到 Fur Products Labeling Act 的文件"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22Fur+Products+Labeling+Act%22&conditions%5Bpublication_date%5D%5Bgte%5D=2024-01-01&order=newest"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "共 6 件：民事罚款调整（2024-00301、2025-01361）、信息收集延期（2024-06354、2024-13486）、统一议程介绍（2024-00476）、汽车零售规则（2023-27997，与毛皮无关）；没有审查征求意见或修订规则。"
