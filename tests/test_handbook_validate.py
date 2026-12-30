@@ -55,6 +55,24 @@ class Validator(unittest.TestCase):
     def test_duplicate_cell(self):
         self.assertProblem(lambda hb: hb.matrix.append(dict(hb.matrix[0])), "重复格")
 
+    def test_boundary_note_needs_marker(self):  # 数据小批 5：依据写了 † 却没有边界记号
+        def m(hb):
+            c = next(c for c in hb.matrix if c["note"].startswith("看成分：") and "†" in c["note"])
+            c["markers"] = []
+        self.assertProblem(m, "没有边界记号")
+
+    def test_boundary_note_misplaced_dagger(self):
+        def m(hb):
+            c = next(c for c in hb.matrix if c["strength"] == "explicit" and "†" not in c["note"])
+            c["note"] = c["note"] + "；†某条件"
+        self.assertProblem(m, "依据里的 † 不在开头")
+
+    def test_boundary_material_link_checked(self):
+        def m(hb):
+            hb.material_links[0]["note"] = "†某条件"
+            hb.material_links[0]["markers"] = []
+        self.assertProblem(m, "materials.csv")
+
     def test_count_both_ways(self):
         for key, label in (("applies", "明推兜"), ("material_trigger", "材"), ("unverified", "待核实")):
             def m(hb, key=key):

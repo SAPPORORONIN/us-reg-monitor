@@ -14,6 +14,16 @@ from monitor.handbook.data import CELL_VALUES, load_handbook, parse_monitor_keys
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def undo_batch5(got):
+    """数据小批 5（v12）改了 9 格的强度：明 +1、推 +1、材 +6、待 −2、— −6。扣掉后核对前几批写下的总数。"""
+    got["explicit"] -= 1
+    got["presumed"] -= 1
+    got["material_trigger"] -= 6
+    got["unverified"] += 2
+    got["not_applicable"] += 6
+    return got
+
+
 class RepoData(unittest.TestCase):
     def test_shape(self):
         hb = load_handbook()
@@ -69,7 +79,7 @@ class MatrixDataBatch(unittest.TestCase):
     def test_source_version(self):
         import tomllib
         src = tomllib.loads((ROOT / "handbook" / "sources.toml").read_text(encoding="utf-8"))
-        self.assertEqual(src["meta"]["source_version"], "handbook-101-v11")
+        self.assertEqual(src["meta"]["source_version"], "handbook-101-v12")
         hosts = [h["host"] for h in src["official_hosts"]]
         for h in ("cbp.gov", "cpsc.gov", "ftc.gov"):
             self.assertIn(h, hosts)
@@ -216,6 +226,7 @@ class MatrixDataBatch3(unittest.TestCase):
         got["not_applicable"] += 3
         got["material_trigger"] -= 1  # E 批（v10）C-PHTH AC-02 — → 材†
         got["not_applicable"] += 1
+        undo_batch5(got)  # 数据小批 5（v12）
         self.assertEqual(got, Counter(explicit=165, presumed=327, catch_all=145, material_trigger=503,
                                       not_applicable=1143, unverified=8))
 
@@ -302,6 +313,7 @@ class MatrixDataBatch4(unittest.TestCase):
         got["not_applicable"] += 3
         got["material_trigger"] -= 1  # E 批（v10）C-PHTH AC-02 — → 材†
         got["not_applicable"] += 1
+        undo_batch5(got)  # 数据小批 5（v12）
         self.assertEqual(got, Counter(explicit=165, presumed=330, catch_all=145, material_trigger=506,
                                       not_applicable=1166, unverified=8))
         self.assertEqual(Counter(r["layer"] for r in self.hb.regs), Counter(crosscut=26, specific=41, material=13))
@@ -332,6 +344,7 @@ class MatrixDataAccessoryBatch(unittest.TestCase):
         got = Counter(c["strength"] for c in self.hb.matrix)
         got["material_trigger"] -= 1  # E 批（v10）C-PHTH AC-02 — → 材†，扣掉后核对 v9 总数
         got["not_applicable"] += 1
+        undo_batch5(got)  # 数据小批 5（v12）
         self.assertEqual(got, Counter(explicit=165, presumed=330, catch_all=145, material_trigger=509,
                                       not_applicable=1163, unverified=8))
 
@@ -359,14 +372,95 @@ class MatrixDataBatchE(unittest.TestCase):
         # v11（复核建议，JAX 2026-12-30）：儿童配饰格依据写「一般不是」，兼作玩具的按法定因素判断
         for k in ("一般不是", "毛绒造型背包", "2057c(g)(2)(A)"):
             self.assertIn(k, self.cell[("C-PHTH", "AC-05")]["note"])
-        self.assertEqual(self.reg["C-PHTH"]["subcat_counts"], {"applies": 4, "material_trigger": 4, "unverified": 2})
+        # 数据小批 5（v12）C-PHTH AP-05、AP-04 待 → 材†：材 4 → 6、待 2 → 0
+        self.assertEqual(self.reg["C-PHTH"]["subcat_counts"], {"applies": 4, "material_trigger": 6, "unverified": 0})
         self.assertIn("accessories", self.reg["C-PHTH"]["category_tags"])
 
     def test_cell_totals(self):  # 材 509→510、— 1,163→1,162，其余不变
         from collections import Counter
-        self.assertEqual(Counter(c["strength"] for c in self.hb.matrix),
+        self.assertEqual(undo_batch5(Counter(c["strength"] for c in self.hb.matrix)),
                          Counter(explicit=165, presumed=330, catch_all=145, material_trigger=510,
                                  not_applicable=1162, unverified=8))
+
+
+class MatrixDataBatch5(unittest.TestCase):
+    """101 数据小批 5（handbook-101-v12，JAX 2026-12-30 定案）：E 批写作方 7 条矩阵疑问按复核意见改，
+    导入工具漏标的 9 格边界记号恢复；JAX 02:21Z 定围嘴归 AP-04，C-PHTH AP-04 记材†。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.hb = load_handbook()
+        cls.cell = {(c["reg_id"], c["subcat_id"]): c for c in cls.hb.matrix}
+        cls.reg = {r["id"]: r for r in cls.hb.regs}
+
+    def sm(self, reg, sub):
+        c = self.cell[(reg, sub)]
+        return c["strength"], "boundary" in c["markers"]
+
+    def test_seven_cells(self):
+        self.assertEqual(self.sm("C-1510", "TY-03"), ("explicit", True))  # 1：明 → 明†
+        for k in ("1510.2", "毛绒动物", "1501.3(i)"):
+            self.assertIn(k, self.cell[("C-1510", "TY-03")]["note"])
+        for rid in ("C-1199", "C-DET"):  # 2：— → 材†，与 C-PHTH 同两格对齐
+            for sub in ("TY-05", "TY-06"):
+                self.assertEqual(self.sm(rid, sub), ("material_trigger", True), (rid, sub))
+                self.assertEqual(self.cell[("C-PHTH", sub)]["strength"], "material_trigger")
+                self.assertIn("作儿童玩具定位", self.cell[(rid, sub)]["note"])
+        self.assertEqual(self.sm("C-1117", "TY-06"), ("presumed", True))  # 3：— → 推†
+        self.assertEqual(self.sm("C-1117", "TY-05"), ("not_applicable", False))
+        for k in ("1117.2(h)", "1117.2(g)", "角色服装"):
+            self.assertIn(k, self.cell[("C-1117", "TY-06")]["note"])
+        self.assertEqual(self.sm("L-1278", "TY-06"), ("explicit", True))  # 4：— → 明†
+        for k in ("1278(a)", "3 至 6 岁", "小部件"):
+            self.assertIn(k, self.cell[("L-1278", "TY-06")]["note"])
+        self.assertEqual(self.sm("C-PHTH", "AP-05"), ("material_trigger", True))  # 6：待 → 材†
+        for k in ("3 岁及以下", "1307.2(b)", "FAQ", "1307.3(c)"):
+            self.assertIn(k, self.cell[("C-PHTH", "AP-05")]["note"])
+        self.assertEqual(self.sm("C-PHTH", "AP-04"), ("material_trigger", True))  # 7：围嘴归 AP-04，待 → 材†
+        for k in ("仅围嘴", "喂食", "1307.2(b)", "日常服装不在", "1307.3(c)", "待核实"):
+            self.assertIn(k, self.cell[("C-PHTH", "AP-04")]["note"])
+        subs = {s["id"]: s for s in self.hb.subcategories}
+        self.assertIn("含围嘴", subs["AP-04"]["boundary"])
+
+    def test_lost_boundary_markers_restored(self):  # 5：导入工具认「看成分：…；†」，强度不变
+        cells = [("C-1303", "TY-05"), ("C-1303", "TY-06"), ("C-PHTH", "TY-05"), ("C-PHTH", "TY-06"), ("S-PFAS", "TY-05"),
+                 ("S-STUFF", "HT-08"), ("S-STUFF", "HT-09"), ("S-STUFF", "TY-06"), ("S-HM", "TY-05")]
+        for k in cells:
+            c = self.cell[k]
+            self.assertEqual((c["strength"], c["markers"]), ("material_trigger", ["boundary"]), k)
+            self.assertTrue(c["note"].startswith("看成分："), k)
+        for c in self.hb.matrix + self.hb.material_links:  # 依据写了 † 的格都有边界记号
+            if "†" in c["note"]:
+                self.assertIn("boundary", c["markers"], c)
+        self.assertEqual(sum(1 for c in self.hb.matrix if "boundary" in c["markers"]), 105 + 9 + 9)
+
+    def test_registry_counts(self):
+        expect = {"C-1199": (0, 7, 0), "C-DET": (0, 7, 0), "C-1117": (5, 0, 0), "L-1278": (3, 0, 0),
+                  "C-PHTH": (4, 6, 0), "C-1510": (1, 0, 0)}
+        for rid, (a, m, u) in expect.items():
+            self.assertEqual(self.reg[rid]["subcat_counts"], {"applies": a, "material_trigger": m, "unverified": u}, rid)
+
+    def test_cards_follow_matrix(self):
+        def scope_of(rid, sub):
+            return [x for x in self.hb.cards[rid]["scope"] if sub in x["subcats"]]
+        for rid, sub, strength in (("C-1199", "TY-05", "material_trigger"), ("C-1199", "TY-06", "material_trigger"),
+                                   ("C-DET", "TY-05", "material_trigger"), ("C-DET", "TY-06", "material_trigger"),
+                                   ("C-1117", "TY-06", "presumed"), ("L-1278", "TY-06", "explicit"),
+                                   ("C-PHTH", "AP-05", "material_trigger"), ("C-PHTH", "AP-04", "material_trigger"),
+                                   ("C-1510", "TY-03", "explicit")):
+            got = scope_of(rid, sub)
+            self.assertEqual([x["strength"] for x in got], [strength], (rid, sub))
+            self.assertIn("冻结版 v12", got[0]["text"], (rid, sub))
+        self.assertNotIn("本批疑问已列", scope_of("C-1510", "TY-03")[0]["text"])
+        self.assertIn("围嘴", scope_of("C-PHTH", "AP-04")[0]["text"])
+
+    def test_cell_totals(self):  # 明 165→166、推 330→331、材 510→516、— 1,162→1,156、待 8→6
+        from collections import Counter
+        self.assertEqual(len(self.hb.regs), 80)
+        self.assertEqual(len(self.hb.matrix), 80 * 29)
+        self.assertEqual(Counter(c["strength"] for c in self.hb.matrix),
+                         Counter(explicit=166, presumed=331, catch_all=145, material_trigger=516,
+                                 not_applicable=1156, unverified=6))
 
 
 class Keys(unittest.TestCase):
@@ -466,6 +560,35 @@ class ImportTool(unittest.TestCase):
             res = self.run_tool(src, out)
             self.assertEqual(res.returncode, 1)
             self.assertIn("registry.csv 的列和预期不同", res.stderr)
+
+    def test_boundary_after_composition_prefix(self):  # 数据小批 5：「看成分：…；†」也是边界格
+        with tempfile.TemporaryDirectory() as t:
+            src, out = Path(t) / "src", Path(t) / "out"
+            src.mkdir()
+            self._src(src, strength="材")
+            p = src / "matrix.csv"
+            p.write_text(p.read_text(encoding="utf-8").replace("L-A,AP-01,材,依据", "L-A,AP-01,材,看成分：含某材料时；†作某种定位时"),
+                         encoding="utf-8")
+            res = self.run_tool(src, out)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            with open(out / "matrix.csv", encoding="utf-8") as fh:
+                first = next(csv.DictReader(fh))
+            self.assertEqual((first["strength"], first["markers"]), ("material_trigger", "boundary"))
+            self.assertEqual(first["note"], "看成分：含某材料时；†作某种定位时")  # 依据原样保留
+
+    def test_misplaced_dagger_stops(self):  # † 在别处：导入工具认不出，停下报告，不猜
+        with tempfile.TemporaryDirectory() as t:
+            src, out = Path(t) / "src", Path(t) / "out"
+            src.mkdir()
+            self._src(src, strength="明")
+            p = src / "matrix.csv"
+            p.write_text(p.read_text(encoding="utf-8").replace("L-A,AP-01,明,依据", "L-A,AP-01,明,某依据；†某条件"),
+                         encoding="utf-8")
+            res = self.run_tool(src, out)
+            self.assertEqual(res.returncode, 1)
+            self.assertIn("依据里的 † 不在开头", res.stderr)
+            self.assertIn("若是正文提到 † 记号，请改写措辞", res.stderr)
+            self.assertFalse((out / "registry.json").exists())
 
     def test_unknown_marker_stops(self):
         with tempfile.TemporaryDirectory() as t:

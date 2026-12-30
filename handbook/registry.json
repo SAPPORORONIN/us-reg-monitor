@@ -332,7 +332,7 @@
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
-   "applies": 2,
+   "applies": 3,
    "material_trigger": 0,
    "unverified": 0
   },
@@ -946,7 +946,7 @@
   "deep_handbook": "",
   "state_members": "",
   "subcat_counts": {
-   "applies": 4,
+   "applies": 5,
    "material_trigger": 0,
    "unverified": 0
   },
@@ -1080,7 +1080,7 @@
   "state_members": "",
   "subcat_counts": {
    "applies": 0,
-   "material_trigger": 5,
+   "material_trigger": 7,
    "unverified": 0
   },
   "category_tags": [
@@ -1445,7 +1445,7 @@
   "state_members": "",
   "subcat_counts": {
    "applies": 0,
-   "material_trigger": 5,
+   "material_trigger": 7,
    "unverified": 0
   },
   "category_tags": [
@@ -1620,8 +1620,8 @@
   "state_members": "",
   "subcat_counts": {
    "applies": 4,
-   "material_trigger": 4,
-   "unverified": 2
+   "material_trigger": 6,
+   "unverified": 0
   },
   "category_tags": [
    "apparel",

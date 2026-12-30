@@ -60,6 +60,15 @@ SHORT_TO_CODE = {v["short"]: k for k, v in CELL_INFO.items()}
 # Markers on a cell, after the strength symbol. Unknown markers stop the import (never guessed).
 MARKERS = {"boundary": {"symbol": "†", "label": "边界：取决于产品定位或具体构造，条件写在依据里"}}
 SYMBOL_TO_MARKER = {v["symbol"]: k for k, v in MARKERS.items()}
+# In the research matrix the boundary condition sits in the cell's reason and starts with †: either at the very start, or
+# right after the 「看成分：…；」 prefix the research puts in front of composition-triggered cells. A † anywhere else is
+# not read: the import stops and the validator reports the cell (数据小批 5: 9 cells had lost their † marker this way).
+BOUNDARY_IN_NOTE = re.compile(r"^(?:看成分：[^；†]*；)?†")
+
+
+def note_marks_boundary(note: str) -> bool:
+    """True when the reason carries a boundary condition (†) in one of the two places the research writes it."""
+    return bool(BOUNDARY_IN_NOTE.match(note or ""))
 
 MONITOR_STATUS = {
     "in_scope": {"label": "已在监测", "symbol": "✅"},

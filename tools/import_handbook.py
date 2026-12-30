@@ -8,7 +8,8 @@ research has written it, california-list.csv). What this does:
   - registry: one entry per row of registry.csv; the monitor-key text is kept word for word and also parsed into
     structured keys (monitor.handbook.data.parse_monitor_keys); "扩监测需要什么" is read from section 7 (gap table)
   - matrix / materials: the strength symbol is split into a strength code and markers (明 → explicit, † → boundary).
-    A symbol it does not know stops the import: it is reported, never guessed.
+    A symbol it does not know stops the import: it is reported, never guessed. A † in the reason marks the cell as a
+    boundary cell when it opens the reason or follows the 「看成分：…；」 prefix; a † anywhere else stops the import.
   - california-list.csv (if present): one entry per row, columns copied as they are (column names to English keys)
 Writes taxonomy.toml, registry.json, matrix.csv, materials.csv, california.json; never touches sources.toml or
 flag-acks.json. Re-running on the same input gives the same bytes.
@@ -26,7 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from monitor.handbook.data import (LABEL_TO_SCOPE, LAYER_FROM_ZH, SHORT_TO_CODE, SYMBOL_TO_MARKER,  # noqa: E402
-                                   SYMBOL_TO_STATUS, parse_monitor_keys)
+                                   SYMBOL_TO_STATUS, note_marks_boundary, parse_monitor_keys)
 
 
 class ImportError_(Exception):
@@ -106,8 +107,13 @@ def parse_strength(value: str, where: str) -> tuple[str, list[str]]:
 def cell_row(row: dict, a: str, b: str, where: str) -> dict:
     strength, markers = parse_strength(row["strength"], where)
     note = row.get("note", "")
-    # the research marks a boundary cell with a leading † in the reason; keep the reason as written, mark the cell
-    if note.startswith("†") and "boundary" not in markers:
+    # the research marks a boundary cell with † in the reason: at the start, or right after the 「看成分：…；」 prefix of a
+    # composition-triggered cell. Keep the reason as written, mark the cell. A † anywhere else stops the import.
+    if "†" in note and not note_marks_boundary(note):
+        raise ImportError_(f"{where}：依据里的 † 不在开头，也不紧跟「看成分：…；」，导入工具认不出边界条件；"
+                           "先改依据，或在 monitor/handbook/data.py 的 BOUNDARY_IN_NOTE 登记新写法。"
+                           "若是正文提到 † 记号，请改写措辞")
+    if note_marks_boundary(note) and "boundary" not in markers:
         markers.append("boundary")
     return {a: row[a], b: row[b], "strength": strength, "markers": " ".join(sorted(set(markers))), "note": note}
 

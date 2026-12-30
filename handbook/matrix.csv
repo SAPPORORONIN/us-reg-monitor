@@ -230,7 +230,7 @@ L-1278,TY-02,not_applicable,,
 L-1278,TY-03,not_applicable,,
 L-1278,TY-04,explicit,boundary,†3–6 岁玩具含小部件、小球时包装须警示
 L-1278,TY-05,not_applicable,boundary,†不面向儿童时不适用
-L-1278,TY-06,not_applicable,,
+L-1278,TY-06,explicit,boundary,†作玩具定位、供 3 至 6 岁儿童使用、含小部件时（如玩偶服装套装作玩具），包装、随附说明须印窒息警示（15 U.S.C. 1278(a)）；角色服装按服装，不在内
 L-TFPIA,AP-01,presumed,,上位法；具体范围见 T-303
 L-TFPIA,AP-02,presumed,,上位法；具体范围见 T-303
 L-TFPIA,AP-03,presumed,,上位法；具体范围见 T-303
@@ -694,7 +694,7 @@ C-1117,TY-02,presumed,,玩具涉及小球、气球、弹珠、小部件的窒息
 C-1117,TY-03,presumed,,玩具涉及小球、气球、弹珠、小部件的窒息事件须报告（事件触发）
 C-1117,TY-04,presumed,,玩具涉及小球、气球、弹珠、小部件的窒息事件须报告（事件触发）
 C-1117,TY-05,not_applicable,,
-C-1117,TY-06,not_applicable,,
+C-1117,TY-06,presumed,boundary,†作玩具定位时（如玩偶服装作玩具的一部分、带纽扣等小部件）：1117.2(h)「玩具或游戏」含任何玩具或游戏，含小部件玩具的制造商、经销商、零售商、进口商属 1117.2(g) 报告主体（事件触发）；角色服装按服装，不在内
 C-1119,AP-01,catch_all,,罚款因素
 C-1119,AP-02,catch_all,,罚款因素
 C-1119,AP-03,catch_all,,罚款因素
@@ -809,8 +809,8 @@ C-1199,TY-01,material_trigger,,看成分：含可塑化部件时；配合 1307 �
 C-1199,TY-02,material_trigger,,看成分：含可塑化部件时；配合 1307 使用的指南
 C-1199,TY-03,material_trigger,,看成分：含可塑化部件时；配合 1307 使用的指南
 C-1199,TY-04,material_trigger,,看成分：含可塑化部件时；配合 1307 使用的指南
-C-1199,TY-05,not_applicable,,
-C-1199,TY-06,not_applicable,,
+C-1199,TY-05,material_trigger,boundary,看成分：含可塑化部件时；†作儿童玩具定位时适用：配合 1307 判定可塑化部件是否可接触（1199.1），与 C-PHTH 同格对齐
+C-1199,TY-06,material_trigger,boundary,看成分：含可塑化部件时；†作儿童玩具定位时适用：配合 1307 判定可塑化部件是否可接触（1199.1），与 C-PHTH 同格对齐
 C-1200,AP-01,not_applicable,,
 C-1200,AP-02,not_applicable,,
 C-1200,AP-03,presumed,,定义本身：按四要素判定是否儿童产品
@@ -1099,8 +1099,8 @@ C-DET,TY-01,material_trigger,,看成分：使用所认定的材料时；1253 未
 C-DET,TY-02,material_trigger,,看成分：使用所认定的材料时；1253 未经处理人造纤维认定（玩具和护理用品）；1251/1252 只涉及木材部件
 C-DET,TY-03,material_trigger,,看成分：使用所认定的材料时；1253 未经处理人造纤维认定（玩具和护理用品）；1251/1252 只涉及木材部件
 C-DET,TY-04,material_trigger,,看成分：使用所认定的材料时；1253 未经处理人造纤维认定（玩具和护理用品）；1251/1252 只涉及木材部件
-C-DET,TY-05,not_applicable,,
-C-DET,TY-06,not_applicable,,
+C-DET,TY-05,material_trigger,boundary,看成分：使用所认定的材料时；†作儿童玩具定位时适用：1253 未经处理人造纤维认定（儿童玩具和护理用品），与 C-PHTH 同格对齐；1251/1252 只涉及木材部件
+C-DET,TY-06,material_trigger,boundary,看成分：使用所认定的材料时；†作儿童玩具定位时适用：1253 未经处理人造纤维认定（儿童玩具和护理用品），与 C-PHTH 同格对齐；1251/1252 只涉及木材部件
 C-1260,AP-01,not_applicable,,
 C-1260,AP-02,not_applicable,,
 C-1260,AP-03,not_applicable,,
@@ -1215,13 +1215,13 @@ C-1303,TY-01,explicit,,玩具和儿童用品上的涂层（仅有涂层部件）
 C-1303,TY-02,explicit,,玩具和儿童用品上的涂层（仅有涂层部件）
 C-1303,TY-03,explicit,,玩具和儿童用品上的涂层（仅有涂层部件）
 C-1303,TY-04,explicit,,玩具和儿童用品上的涂层（仅有涂层部件）
-C-1303,TY-05,material_trigger,,看成分：有涂料或表面涂层时；†若判为儿童使用的物品
-C-1303,TY-06,material_trigger,,看成分：有涂料或表面涂层时；†作玩具或儿童用品定位时
+C-1303,TY-05,material_trigger,boundary,看成分：有涂料或表面涂层时；†若判为儿童使用的物品
+C-1303,TY-06,material_trigger,boundary,看成分：有涂料或表面涂层时；†作玩具或儿童用品定位时
 C-PHTH,AP-01,not_applicable,,
 C-PHTH,AP-02,not_applicable,,
 C-PHTH,AP-03,not_applicable,,
-C-PHTH,AP-04,unverified,,睡衣/婴儿服装是否算「帮助睡眠的护理用品」，CPSC 官方解释本批未读
-C-PHTH,AP-05,unverified,,睡衣/婴儿服装是否算「帮助睡眠的护理用品」，CPSC 官方解释本批未读
+C-PHTH,AP-04,material_trigger,boundary,†仅围嘴等帮助 3 岁及以下儿童喂食的穿戴品、含可塑化部件时；婴幼儿日常服装不在 1307.2(b) 内：1307.2(b) 儿童护理用品含设计或意图帮助 3 岁及以下儿童喂食的产品；CPSC 邻苯 FAQ（工作人员网页说明，不是委员会规则）列护理用品例子时写了围嘴，没有写日常服装；只管可接触的可塑化部件（1307.3(c)）；围嘴是否受 1610 和纺织标签规定管待核实
+C-PHTH,AP-05,material_trigger,boundary,†3 岁及以下儿童睡衣、含可塑化部件时：1307.2(b) 儿童护理用品指设计或意图帮助 3 岁及以下儿童睡眠的产品；CPSC 邻苯 FAQ（工作人员网页说明，不是委员会规则）列护理用品例子时写了儿童睡衣；只管可接触的可塑化部件（1307.3(c)）
 C-PHTH,AP-06,not_applicable,,
 C-PHTH,AP-07,not_applicable,,
 C-PHTH,HT-01,not_applicable,,
@@ -1244,8 +1244,8 @@ C-PHTH,TY-01,explicit,,「儿童玩具」明文对象；只管可塑化部件
 C-PHTH,TY-02,explicit,,「儿童玩具」明文对象；只管可塑化部件
 C-PHTH,TY-03,explicit,,牙胶类属「儿童护理用品」（吮吸、出牙）
 C-PHTH,TY-04,explicit,,「儿童玩具」明文对象；只管可塑化部件
-C-PHTH,TY-05,material_trigger,,看成分：含可塑化部件时；†作儿童玩具定位时适用
-C-PHTH,TY-06,material_trigger,,看成分：含可塑化部件时；†作儿童玩具定位时适用
+C-PHTH,TY-05,material_trigger,boundary,看成分：含可塑化部件时；†作儿童玩具定位时适用
+C-PHTH,TY-06,material_trigger,boundary,看成分：含可塑化部件时；†作儿童玩具定位时适用
 C-1309,AP-01,not_applicable,,
 C-1309,AP-02,not_applicable,,
 C-1309,AP-03,not_applicable,,
@@ -1416,7 +1416,7 @@ C-1510,AC-05,not_applicable,,
 C-1510,AC-06,not_applicable,,
 C-1510,TY-01,not_applicable,,
 C-1510,TY-02,not_applicable,,
-C-1510,TY-03,explicit,,摇铃明文对象
+C-1510,TY-03,explicit,boundary,†摇铃明文对象：以手持、摇动发声为主的婴儿玩具（1510.2）；娃娃、毛绒动物等明文排除在摇铃定义外（1510.2），不按 1510；供 3 岁以下的按 1501 小部件规定（1501.3(i) 只豁免 1510.2 所定义的摇铃）
 C-1510,TY-04,not_applicable,,
 C-1510,TY-05,not_applicable,,
 C-1510,TY-06,not_applicable,,
@@ -2143,7 +2143,7 @@ S-PFAS,TY-01,material_trigger,,看成分：含有意添加 PFAS 或超总有机�
 S-PFAS,TY-02,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；多以 juvenile/children's products 覆盖，是否含玩具逐州不同（VT 定义为「为 12 岁以下设计或营销的产品，包括……」，列举里没有玩具；CA AB 652 经 AB 347 改为穷尽列举，不含玩具；NH 为「包括但不限于」列举，未点名玩具）
 S-PFAS,TY-03,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；多以 juvenile/children's products 覆盖，是否含玩具逐州不同（VT 定义为「为 12 岁以下设计或营销的产品，包括……」，列举里没有玩具；CA AB 652 经 AB 347 改为穷尽列举，不含玩具；NH 为「包括但不限于」列举，未点名玩具）
 S-PFAS,TY-04,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；多以 juvenile/children's products 覆盖，是否含玩具逐州不同（VT 定义为「为 12 岁以下设计或营销的产品，包括……」，列举里没有玩具；CA AB 652 经 AB 347 改为穷尽列举，不含玩具；NH 为「包括但不限于」列举，未点名玩具）
-S-PFAS,TY-05,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；†2032 起全面禁售州覆盖
+S-PFAS,TY-05,material_trigger,boundary,看成分：含有意添加 PFAS 或超总有机氟阈值时；†2032 起全面禁售州覆盖
 S-PFAS,TY-06,material_trigger,,看成分：含有意添加 PFAS 或超总有机氟阈值时；多以 juvenile/children's products 覆盖，是否含玩具逐州不同（VT 定义为「为 12 岁以下设计或营销的产品，包括……」，列举里没有玩具；CA AB 652 经 AB 347 改为穷尽列举，不含玩具；NH 为「包括但不限于」列举，未点名玩具）
 S-STUFF,AP-01,explicit,boundary,†仅犹他州：填充服装（quilted clothing）
 S-STUFF,AP-02,not_applicable,,
@@ -2159,8 +2159,8 @@ S-STUFF,HT-04,explicit,,含隐藏填充物的床品、床垫、软垫家具
 S-STUFF,HT-05,not_applicable,,
 S-STUFF,HT-06,not_applicable,,
 S-STUFF,HT-07,not_applicable,,
-S-STUFF,HT-08,material_trigger,,看成分：含隐藏填充物时；†填充类婴儿/儿童床品落入床品定义
-S-STUFF,HT-09,material_trigger,,看成分：含隐藏填充物时；†填充类婴儿/儿童床品落入床品定义
+S-STUFF,HT-08,material_trigger,boundary,看成分：含隐藏填充物时；†填充类婴儿/儿童床品落入床品定义
+S-STUFF,HT-09,material_trigger,boundary,看成分：含隐藏填充物时；†填充类婴儿/儿童床品落入床品定义
 S-STUFF,HT-10,explicit,boundary,†含隐藏填充物的床垫垫：加州 BHGS 标签要求明文列床垫垫（Type No. 6）；其他成员州按「床品」定义逐州核对
 S-STUFF,AC-01,not_applicable,,
 S-STUFF,AC-02,not_applicable,,
@@ -2173,7 +2173,7 @@ S-STUFF,TY-02,explicit,,毛绒玩具：PA、OH、MA 明文（加州是否含待�
 S-STUFF,TY-03,explicit,,毛绒玩具：PA、OH、MA 明文（加州是否含待核实）
 S-STUFF,TY-04,explicit,,毛绒玩具：PA、OH、MA 明文（加州是否含待核实）
 S-STUFF,TY-05,explicit,boundary,†PA/OH/MA 法条按「毛绒玩具」列名，未见年龄限定（第二步核对）
-S-STUFF,TY-06,material_trigger,,看成分：含隐藏填充物时；†填充安抚物
+S-STUFF,TY-06,material_trigger,boundary,看成分：含隐藏填充物时；†填充安抚物
 S-FR,AP-01,not_applicable,,
 S-FR,AP-02,not_applicable,,
 S-FR,AP-03,material_trigger,,看成分：含所禁阻燃剂时；儿童产品（WA、MN、VT、DC 等）；服装是否在定义内逐州核对
@@ -2259,7 +2259,7 @@ S-HM,TY-01,explicit,,MN 325E.3892 玩具、戏服；WA 70A.430.020 儿童产品
 S-HM,TY-02,explicit,,MN 325E.3892 玩具、戏服；WA 70A.430.020 儿童产品
 S-HM,TY-03,explicit,,MN 325E.3892 玩具、戏服；WA 70A.430.020 儿童产品
 S-HM,TY-04,explicit,,MN 325E.3892 玩具、戏服；WA 70A.430.020 儿童产品
-S-HM,TY-05,material_trigger,,看成分：含铅、镉超限时；†MN 325E.3892 列「玩具」不限年龄，收藏品是否算玩具待核对
+S-HM,TY-05,material_trigger,boundary,看成分：含铅、镉超限时；†MN 325E.3892 列「玩具」不限年龄，收藏品是否算玩具待核对
 S-HM,TY-06,explicit,,MN 325E.3892 玩具、戏服；WA 70A.430.020 儿童产品
 S-PKG,AP-01,material_trigger,,看成分：包装含铅镉汞六价铬时；销售包装
 S-PKG,AP-02,material_trigger,,看成分：包装含铅镉汞六价铬时；销售包装

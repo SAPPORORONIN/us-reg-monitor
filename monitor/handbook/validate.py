@@ -7,8 +7,10 @@ Checks (each problem is one line, in Chinese, naming the file and the entry):
      which are not strengths); no duplicate cell; complete (regulations x subcategories, each row and column full)
   4. registry <-> matrix both ways: subcat_counts (明推兜 / 材 / 待核实) equal the matrix cells of each kind,
      category_tags equals the categories of the cells that are not 不适用
-  5. a 待核实 cell, a boundary (†) cell, an applying cell and a 材 cell must say why (note); a material-layer regulation must be
-     triggered by some material in materials.csv
+  5. a 待核实 cell, a boundary (†) cell, an applying cell and a 材 cell must say why (note); a reason that carries a boundary
+     condition (†) must have the boundary marker, and a † must sit where the import tool reads it (start of the reason or
+     right after 「看成分：…；」), in matrix.csv and materials.csv alike; a material-layer regulation must be triggered by some
+     material in materials.csv
   6. monitor keys: format per kind; stored keys equal the parse of the stored key text
   7. monitor status against scope/categories.toml: 已在监测 needs at least one key the monitor watches (CFR part,
      docket or FR list); the other two must have none; every CFR part the monitor watches belongs to an 已在监测
@@ -41,7 +43,7 @@ from pathlib import Path
 
 from ..config import ROOT, Scope, load_scope
 from .data import (APPLIES, CATEGORIES, CELL_VALUES, KEY_PATTERNS, MATERIAL_TRIGGER, UNVERIFIED, Handbook,
-                   load_handbook, parse_monitor_keys)
+                   load_handbook, note_marks_boundary, parse_monitor_keys)
 
 SCHEMA_PATH = ROOT / "schema" / "handbook.schema.json"
 TYPES = {"string": str, "array": list, "object": dict, "boolean": bool, "integer": int, "null": type(None)}
@@ -210,6 +212,12 @@ def validate(hb: Handbook | None = None, scope: Scope | None = None) -> list[str
             P.append(f"{where}：边界格（†）必须写条件")
         if c["strength"] in APPLIES + (MATERIAL_TRIGGER,) and not c["note"].strip():
             P.append(f"{where}：适用的格和「材」格必须写依据")
+    for c, where in ([(c, f"matrix.csv {c['reg_id']} × {c['subcat_id']}") for c in hb.matrix]
+                     + [(m, f"materials.csv {m['material_id']} × {m['reg_id']}") for m in hb.material_links]):
+        if "†" in c["note"] and not note_marks_boundary(c["note"]):
+            P.append(f"{where}：依据里的 † 不在开头，也不紧跟「看成分：…；」，导入工具认不出边界条件")
+        elif note_marks_boundary(c["note"]) and "boundary" not in c["markers"]:
+            P.append(f"{where}：依据写了边界条件（†），但格子没有边界记号（导入时漏标）")
     for r in hb.regs:
         if r["layer"] == "material" and r["id"] not in linked_regs:
             P.append(f"{r['id']}：材料层法规，但 materials.csv 没有任何材料触发它")
