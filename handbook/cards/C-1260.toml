@@ -1,0 +1,131 @@
+# 16 CFR 1260 定制窗饰操作拉绳：短卡（101 C-1260 短卡批，家纺类目）。规则已被法院撤销，本卡只写它是什么、何时被撤销、依据的判决、现在看哪部现行法规和在矩阵里的含义；不写测试方法，不抄 ANSI/WCMA 标准正文。
+reg_id = "C-1260"
+batch = "101 C-1260 短卡批"
+updated_on = "2026-12-30"
+points_none = "规则已被法院撤销，本卡没有现行的检测、认证、标签、申报或记录要求。窗饰现行的认证、检测要求见 C-1120 卡和 CPSIA 卡。"
+
+[status]
+text = "已被法院撤销，不是现行义务：本部分由 FR 2022-25041（87 FR 73144，2022-11-28，案卷 CPSC-2013-0028）设立，原定 2023-05-30 生效。哥伦比亚特区巡回上诉法院 2023-09-12 在 Window Covering Manufacturers Association v. CPSC（No. 22-1300）案中批准复审申请，撤销该最终规则并发回 CPSC。eCFR 截至 2026-12-28 仍收录 1260.1–1260.6 条文，版本记录只有 2023-05-30 一个日期；FR API 检索 part 1260 共 3 件，最新为 2022-25041；判决后 CPSC 在 FR 上没有就 part 1260 删除条文或重新立规，窗饰拉绳方面判决后只有改 part 1120 的 FR 2026-19579 一件（见下方）。"
+sources = ["S1", "S2", "S3", "S4", "S5", "S9"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["HT-06"]
+text = "矩阵里本法规所有格都记「—」：规则已被撤销，不是任何品类的现行义务。撤销前它只管定制窗饰（不属成品窗饰定义的窗饰，即不是出厂前已基本制成、有具体货号的窗饰，1260.1(b)(1)、(2)）的操作绳，落在窗帘、窗饰子品类（HT-06）；服装、配饰、纺织玩具和其他家纺子品类本来就不在范围。现行窗饰拉绳要求看 C-1120。"
+sources = ["S1", "S5"]
+
+[[obligations]]
+text = "撤销前的内容（只作说明，不是现行义务）：CPSC 认定可触及、长度超过 8 英寸的定制窗饰操作绳对 8 岁及以下儿童有不合理的勒颈风险，要求定制窗饰的操作绳符合 ANSI/WCMA A100.1-2018 第 4.3.1 节或 4.3.2.5.2 节（不再按第 4.3.2 节），与成品窗饰操作绳的要求相同（1260.2(a)）；另规定了硬质绳套、绳回缩装置、环绳和珠链限位装置的要求（1260.2(b)–(d)），并限制生效前的囤货（1260.3）。"
+sources = ["S1", "S3"]
+
+[[obligations]]
+text = "撤销依据（判决原文）：法院认定 CPSC 违反通知与评论程序、成本收益分析错误依赖了某些数据、选定的 180 天生效日期没有实质证据支持，因此批准复审申请、撤销最终规则（判决第 2–3 页、第 29 页）；委员会委员免职限制是否合宪，法院认为不必审理（第 30 页）。结论段：批准复审申请，撤销最终规则，发回委员会作进一步处理（第 31 页）。"
+sources = ["S5"]
+
+[[obligations]]
+text = "eCFR 仍保留的相关条文：同一最终规则还修改了第三方检测规则清单（FR 2022-25041 摘要），16 CFR 1112.15(b)(53) 至今仍列「16 CFR part 1260」。判决撤销的是该最终规则（the Final Rule）；eCFR 保留条文不代表规则仍有效。"
+sources = ["S3", "S5", "S6"]
+
+[[obligations]]
+text = "现在看哪部：定制窗饰拉绳的现行联邦强制要求在 C-1120。16 CFR 1120.3(f) 把不符合 ANSI/WCMA A100.1-2018 内绳要求或产品上制造商标签要求的定制窗饰列为重大产品危害；现行清单对定制窗饰只列这两项，操作绳一项只列成品窗饰（1120.3(e)(1)）。"
+sources = ["S7"]
+
+[[pending]]
+stage = "proposed"
+text = "C-1120 窗饰拉绳一项的拟议修订（FR 2026-19579，91 FR 60546，2026-09-24，评论期至 2026-11-23，案卷 CPSC-2026-0463）拟把定制窗饰上可触及、长度超过 8 英寸的自由垂挂操作绳等列为重大产品危害。现状（截至 2026-12-30）：评论期已过；FR API 检索 part 1120 和案卷 CPSC-2026-0463 都只有这一件，未见终版，当天的 FR 公开预览也没有窗饰拉绳文件；终版生效前现行清单不变。正文（91 FR 60546–60568）没有提到 part 1260，前言也没有提撤销判决。详见 C-1120 卡。"
+sources = ["S8", "S9", "S10"]
+
+[[not_found]]
+what = "CPSC 判决后是否、何时就定制窗饰操作绳按 part 1260 重新立规，或在 eCFR 删去 part 1260 条文（含 1112.15(b)(53) 一项）：FR 上查不到相关文件。"
+need = "等 FR 出现针对 16 CFR part 1260 的文件（监测的 CPSC FR 全量查询已能看到）；本手册不推测时间。"
+why = "agency_status"
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1260 Safety Standard for Operating Cords on Custom Window Coverings（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1260"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-28 版本全文：1260.1–1260.6（适用范围和定义、要求、禁止囤货、认定、引用标准、可分割条款）；条文没有关于撤销的编者注。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1260"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1260"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "6 条版本记录，修订日期只有 2023-05-30。"
+
+[[sources]]
+id = "S3"
+title = "CPSC：Safety Standard for Operating Cords on Custom Window Coverings（终版规则，FR 2022-25041，87 FR 73144，2022-11-28）"
+url = "https://www.federalregister.gov/d/2022-25041"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据、摘要和 DATES：2023-05-30 生效，适用于该日以后制造的定制窗饰；案卷 CPSC-2013-0028；摘要写明认定的风险、要求与成品窗饰操作绳相同，并同时修改第三方检测规则清单。"
+
+[[sources]]
+id = "S4"
+title = "FR API：影响 16 CFR part 1260 的文件列表"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=16&conditions%5Bcfr%5D%5Bpart%5D=1260&order=newest"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "共 3 件：2021-27896（拟议规则，2022-01-07）、2022-03158（口头意见陈述通知，2022-02-15）、2022-25041（终版，2022-11-28），之后没有新文件。"
+
+[[sources]]
+id = "S5"
+title = "Window Covering Manufacturers Association v. Consumer Product Safety Commission, No. 22-1300（哥伦比亚特区巡回上诉法院判决，2023-09-12）"
+url = "https://www.cadc.uscourts.gov/"
+accessed = "2026-12-30"
+kind = "法院判决"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-25 交来判决全文 PDF（下载件不入库，存共享文件夹）。全文 31 页，1 页载 Argued April 24, 2023、Decided September 12, 2023、No. 22-1300，由 PAN 法官撰写法院意见；第 2–3 页、第 29–31 页为本卡所引内容。法院官网本环境打不开，这里只登记法院官网首页，没有读到官网上的判决直链。"
+
+[[sources]]
+id = "S6"
+title = "16 CFR 1112.15 第三方检测机构可申请接受的范围（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1112.15"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-28 版本：(b)(53) 列 16 CFR part 1260, Safety Standard for Operating Cords on Custom Window Coverings。"
+
+[[sources]]
+id = "S7"
+title = "16 CFR part 1120 Substantial Product Hazard List（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1120"
+accessed = "2026-12-30"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-28 版本：1120.2(f)(g) 成品、定制窗饰定义，1120.3(e) 成品窗饰三项、1120.3(f) 定制窗饰两项（内绳、产品上制造商标签）。"
+
+[[sources]]
+id = "S8"
+title = "CPSC：Substantial Product Hazard List: Amendments to Requirements for Window Covering Cords（FR 2026-19579，91 FR 60546，2026-09-24）"
+url = "https://www.federalregister.gov/d/2026-19579"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取摘要和 DATES：评论期至 2026-11-23，案卷 CPSC-2026-0463。FR API 检索 part 1120，最新一件就是本件，之后没有终版。"
+
+[[sources]]
+id = "S9"
+title = "FR API：CPSC 2023-09-12 以后含 window covering 的文件"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bterm%5D=%22window+covering%22&conditions%5Bagencies%5D%5B%5D=consumer-product-safety-commission&conditions%5Bpublication_date%5D%5Bgte%5D=2023-09-12&order=newest"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "在线读取"
+note = "共 4 件：2026-19579（拟议，改 part 1120）、2025-01 的符合性证书终版（2024-30826，改 part 1110）和两件统计生命价值指南通知，没有针对 part 1260 的文件；另查案卷 CPSC-2013-0028 判决后 0 件，案卷 CPSC-2026-0463 只有 2026-19579，2026-12-30 FR 公开预览 87 件中没有窗饰文件。"
+
+[[sources]]
+id = "S10"
+title = "FR 2026-19579 全文（91 FR 60546–60568，2026-09-24）"
+url = "https://www.federalregister.gov/d/2026-19579"
+accessed = "2026-12-30"
+kind = "FR 原文"
+channel = "仓库主人下载件"
+note = "FR 全文页本环境跳访问验证页，仓库主人 2026-12-30 下载全文 PDF（下载件不入库）并读过：全文 0 处提到 1260，前言没有提撤销；本批核对 PDF 文本，检索 1260、vacat、court、22-1300 都没有命中（Window Covering Manufacturers Association 只作为修订 ANSI/WCMA 标准的行业协会出现）。"

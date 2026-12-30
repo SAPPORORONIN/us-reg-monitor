@@ -98,17 +98,20 @@ class HandbookPages(unittest.TestCase):
         self.assertNotIn("<th>深度手册</th>", text)
 
     def test_unfilled_card_says_so(self):
-        # 收尾批：C-1260（被法院撤销）列在 sources.toml no_body，写明为什么不写正文，不再说「排在后续批次」
+        # C-1260 短卡批：C-1260（被法院撤销）有了短卡，不再显示「不写正文」
         card = self.page("handbook/reg/C-1260.html")
-        self.assertIn("本卡不写正文：规则已被法院撤销", card)
+        self.assertNotIn("本卡不写正文", card)
         self.assertIn("No. 22-1300", card)
         self.assertNotIn("排在后续批次", card)
-        # a regulation with no card and not listed as no-body still says it is not filled yet
+        # the no-body path still works: a regulation listed as no-body says why; one not listed says it is not filled yet
         import copy
         from monitor.site.handbook import card_body
         model = copy.deepcopy(self.model)
-        model["handbook"]["no_body"] = {}
         reg = model["handbook"]["reg_by_id"]["C-1260"]
+        reg["card"] = None
+        model["handbook"]["no_body"] = {"C-1260": "示例：规则已被法院撤销。"}
+        self.assertIn("本卡不写正文：示例：规则已被法院撤销。", card_body(model, reg))
+        model["handbook"]["no_body"] = {}
         self.assertIn("本卡正文还没有填，排在后续批次", card_body(model, reg))
 
     def test_category_page_quickref_and_misclass(self):
@@ -161,8 +164,8 @@ class HandbookPages(unittest.TestCase):
         self.assertIn("专属 · 正文已填", ap)
         self.assertNotIn("正文待填", ap)  # F batch filled the state groups; no unfilled law has an AP cell shown here
         ht = self.page("handbook/HT.html")
-        self.assertNotIn("正文待填", ht)  # 收尾批：C-1260 (court-vacated) shows 不写正文
-        self.assertIn("专属 · 不写正文", ht)
+        self.assertNotIn("正文待填", ht)
+        self.assertNotIn("不写正文", ht)  # C-1260 短卡批：C-1260 (court-vacated) now has a short card
 
     def test_pending_kept_apart_from_current(self):
         card = self.page("handbook/reg/C-1119.html")
@@ -184,9 +187,9 @@ class HandbookPages(unittest.TestCase):
         self.assertNotIn("排在后续批次", cross)  # all crosscut cards filled
         regs = self.page("handbook/regs.html")
         self.assertIn("<th>正文</th>", regs)
-        self.assertIn("<td>不写正文</td>", regs)
+        self.assertNotIn("<td>不写正文</td>", regs)
         self.assertNotIn("<td>未填</td>", regs)
-        self.assertIn("<b>79</b><span>张法规卡已填正文（共 80 张；C-1260 不写正文）", self.page("handbook/index.html"))
+        self.assertIn("<b>80</b><span>张法规卡已填正文（共 80 张）", self.page("handbook/index.html"))
 
     def test_flag_lands_on_card_and_record_page(self):
         card = self.page("handbook/reg/C-1263.html")

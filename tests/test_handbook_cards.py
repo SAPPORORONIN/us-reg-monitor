@@ -38,9 +38,9 @@ class RepoCards(unittest.TestCase):
         state = {r for r in crosscut if r.startswith("S-")}
         material = {r["id"] for r in hb.regs if r["layer"] == "material"}  # C-1611 在 BATCH_B 里，这里重复无妨
         self.assertEqual(set(hb.cards), (crosscut - state) | {"L-FFA", "C-1500"} | BATCH_B | BATCH_C | BATCH_D | BATCH_ACC | BATCH_E
-                         | BATCH_F | material | BATCH_MAT_EXTRA)
-        # only the court-vacated window-covering rule is left without a body
-        self.assertEqual({r["id"] for r in hb.regs} - set(hb.cards), {"C-1260"})
+                         | BATCH_F | material | BATCH_MAT_EXTRA | {"C-1260"})
+        # C-1260 短卡批 (JAX 2026-12-30 11:00Z): the court-vacated window-covering rule got a short card; every regulation has one
+        self.assertEqual({r["id"] for r in hb.regs} - set(hb.cards), set())
 
     def test_material_batch_cards(self):
         """Material-layer batch (JAX 2026-12-30 08:31Z) = every material-layer regulation in the registry (12, fur law and
@@ -189,9 +189,9 @@ class RepoCards(unittest.TestCase):
         self.assertEqual(hb.cards["C-1303"]["batch"], "101 第二步材料层批")
         for rid in BATCH_E:
             self.assertEqual(hb.cards[rid]["batch"], "101 第二步 E 批")
-        # E 批之后剩下的是州层群（F 批）和材料层批次（材料层 12 部 + C-1303 + G-CPSC-OFR），材料层批之后只剩被法院撤销的 C-1260
+        # E 批之后剩下的是州层群（F 批）和材料层批次（材料层 12 部 + C-1303 + G-CPSC-OFR），材料层批之后只剩被法院撤销的 C-1260，C-1260 短卡批补上后没有剩下的
         left = {r["id"] for r in hb.regs} - set(hb.cards)
-        self.assertEqual(left, {"C-1260"})
+        self.assertEqual(left, set())
 
     def test_batch_e_facts_from_official_text(self):
         hb = load_handbook()
@@ -320,6 +320,34 @@ class RepoCards(unittest.TestCase):
             for sec in ("scope", "obligations", "points", "pending"):
                 for it in card.get(sec, []):
                     self.assertTrue(it["sources"] and set(it["sources"]) <= ids, (rid, sec, it["text"][:30]))
+
+
+    def test_c1260_short_card(self):
+        """C-1260 短卡批 (JAX 2026-12-30 11:00Z / 11:10Z): the court-vacated custom window-covering cord rule gets a short card:
+        vacated by the D.C. Circuit in 2023, eCFR still carries the text, not a current obligation, whether CPSC re-ran the
+        rulemaking (FR) and where FR 2026-19579 stands; matrix untouched (every cell 「—」)."""
+        hb = load_handbook()
+        c = hb.cards["C-1260"]
+        self.assertEqual(c["batch"], "101 C-1260 短卡批")
+        st = c["status"]["text"]
+        for s in ("已被法院撤销，不是现行义务", "2023-09-12", "No. 22-1300", "eCFR 截至 2026-12-28 仍收录", "没有就 part 1260 删除条文或重新立规"):
+            self.assertIn(s, st)
+        self.assertEqual({(it["strength"], tuple(it["subcats"])) for it in c["scope"]}, {("not_applicable", ("HT-06",))})
+        self.assertEqual({x["strength"] for x in hb.matrix if x["reg_id"] == "C-1260"}, {"not_applicable"})
+        ob = " ".join(x["text"] for x in c["obligations"])
+        for s in ("不是现行义务", "1112.15(b)(53)", "C-1120", "1120.3(f)", "第 31 页"):
+            self.assertIn(s, ob)
+        self.assertEqual([p["stage"] for p in c["pending"]], ["proposed"])
+        self.assertIn("FR 2026-19579", c["pending"][0]["text"])
+        self.assertIn("未见终版", c["pending"][0]["text"])
+        self.assertEqual([n["why"] for n in c["not_found"]], ["agency_status"])
+        # JAX 2026-12-30 12:21Z read the FR 2026-19579 download: no mention of 1260 or the vacatur
+        self.assertIn("没有提到 part 1260", c["pending"][0]["text"])
+        src = {x["id"]: x for x in c["sources"]}
+        self.assertEqual((src["S5"]["kind"], src["S5"]["channel"]), ("法院判决", "仓库主人下载件"))
+        self.assertTrue(src["S5"]["url"].startswith("https://www.cadc.uscourts.gov/"))
+        self.assertEqual((src["S10"]["channel"], src["S10"]["kind"]), ("仓库主人下载件", "FR 原文"))
+        self.assertTrue(c["points_none"])
 
 
 class CardValidator(unittest.TestCase):

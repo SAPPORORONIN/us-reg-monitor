@@ -245,7 +245,7 @@ def page_index(model: dict) -> str:
 <p class="note">已生效的排在最前（优先处理）。标记规则：按编号落卡，拟议、终版、生效三档；宽口径 CFR 部分命中、通知类文件不标记，列在卡片的「相关监测动态」里。</p>
 <div class="tw"><table><tr><th>法规卡</th><th>标记</th><th>变化类型</th><th>监测记录</th><th>关键日期</th><th>按什么编号落卡</th></tr>{"".join(flag_rows) or '<tr><td colspan="6">目前没有标记。</td></tr>'}</table></div>
 <h2>填卡经过</h2>
-<details><summary>第二步各批次（A 批到数据小批 7）</summary><p>{e(meta.get("history", ""))}</p></details>
+<details><summary>第二步各批次（A 批到 C-1260 短卡批）</summary><p>{e(meta.get("history", ""))}</p></details>
 <h2>数据来源</h2>
 <ul><li>{e(meta.get("skeleton", ""))}</li><li>转换自：{e(meta.get("imported_from", ""))}（{e(meta.get("imported_on", ""))}，数据版本 {e(meta.get("source_version", "未记录"))}，各文件 sha256 记在 handbook/sources.toml）</li>
 <li>数据文件在仓库 handbook/ 目录，是这些页面唯一的数据来源；每次推送 CI 都校验（id 唯一、引用存在、强度合法、监测编号格式、链接白名单、法规与矩阵双向计数、监测状态与监测配置一致）。</li></ul>"""
