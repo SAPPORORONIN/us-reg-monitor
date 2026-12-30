@@ -1,0 +1,226 @@
+# 纺织玩具类目页正文（101 第二步 E 批）：子品类速查要点和常见误分类。只写 101 要点，事实只取官方原文，每条引用本页来源登记。
+# 各子品类适用哪些法规、什么强度，页面从 matrix.csv 自动生成，这里不重复写强度。
+category = "TY"
+batch = "101 第二步 E 批"
+updated_on = "2026-12-27"
+
+[[quickref]]
+subcat = "TY-01"
+text = "玩具强制标准 16 CFR 1250（ASTM F963-23）是主线，见 C-1250 卡。毛绒玩具属儿童产品（16 CFR 1200.2 举例写明毛绒动物公认主要供儿童使用），儿童产品的总铅限值、第三方检测和证书见 C-1500、C-1107 卡；可接触可塑化部件的 8 种邻苯各不超过 0.1%（C-PHTH 卡）。供 3 至不满 6 岁、含小部件的，包装和网店等广告要印窒息警示（L-1278 卡）。联邦纤维成分标签不管玩具（15 U.S.C. 70j(a)(11)）；州填充物注册和法律标签随州层批次。"
+sources = ["S1", "S2", "S7", "S11", "S12", "S13"]
+
+[[quickref]]
+subcat = "TY-02"
+text = "供 3 岁以下的毛绒、长毛绒、植绒动物和布娃娃、豆袋娃娃明文受小部件禁令管（16 CFR 1501.2(a)），整件、部件或使用和滥用测试后脱落的部件都不能放进小部件圆筒；测试中脱落的纸、织物、纱线、绒毛、弹力带、线不算（1501.4(b)(2)），详见 C-1501 卡。F963、铅、邻苯同 TY-01；含邻苯部件被织物包住时，可不可接触按 16 CFR 1199（C-1199 卡）。"
+sources = ["S3", "S7", "S8"]
+
+[[quickref]]
+subcat = "TY-03"
+text = "摇铃按 16 CFR 1510 管（C-1510 卡），按 1501.3 不受小部件禁令管；摇铃定义明文排除毛绒动物、娃娃等（1510.2）。牙胶明文受小部件禁令管（1501.2(a)），同时属邻苯规定的「儿童护理用品」（帮助 3 岁及以下儿童吮吸、出牙，1307.2(b)）。两类都同时适用 F963。"
+sources = ["S3", "S4", "S7"]
+
+[[quickref]]
+subcat = "TY-04"
+text = "电池供电的毛绒玩具按 F963 第 4.25 节电池玩具（C-1250 卡）；16 CFR 1505 只管插 120 伏市电用的玩具，30 伏及以下电路的部件不在定义内（1505.1(a)(1)，C-1505 卡）。14 岁以下、符合 1250 电池可接触性和标签要求的玩具不受纽扣电池规则 16 CFR 1263 管（1263.1(c)）。C-1250 卡另列有一项尚未生效的电池玩具变化；无线功能（FCC 规则）随材料层批次。"
+sources = ["S1", "S5", "S6"]
+
+[[quickref]]
+subcat = "TY-05"
+text = "先判是不是儿童产品、是不是玩具。成人收藏品和儿童收藏品可从主题、高价、限量、易碎配件、展示架、是否和儿童产品一起卖来区分，例如收藏型毛绒熊（16 CFR 1200.2(d)(2)）。F963 管 14 岁以下的玩具，但第三方检测和儿童产品证书只针对主要供 12 岁及以下的产品（CPSC 玩具指南）。CPSC 工作人员 2020 年年龄判定指南（指引，不是规则）写明 9–12 岁儿童也偏好收藏高度细节、作摆设的玩偶和毛绒玩具（第 90 页）。判为成人收藏品的不适用窒息警示；含可分离小磁铁、又不受 1250 管的，看 C-1262 卡。"
+sources = ["S2", "S11", "S12", "S15"]
+
+[[quickref]]
+subcat = "TY-06"
+text = "按产品定位分：玩偶服装、作玩具定位的安抚物属玩具，按 F963 和儿童产品要求（C-1250 卡）；角色服装属服装，受 16 CFR 1610 管（1610.1(e) 点名 garments and costumes，见 C-1610 卡），并按服装做纤维成分和护理标签；作床品定位的安抚巾看家纺类目。邻苯只在作儿童玩具定位、含可塑化部件时管（C-PHTH 卡）。"
+sources = ["S2", "S7", "S9"]
+
+[[misclass]]
+title = "毛绒玩具都要缝纤维成分标签"
+text = "联邦纺织纤维产品标识法豁免装在玩具里的纺织纤维产品（15 U.S.C. 70j(a)(11)），FTC 规则 303.45(a) 的适用清单也没有玩具，清单外的纺织纤维产品按 303.45(b) 排除，所以联邦层面毛绒玩具不须纤维成分标签（T-303 卡）。角色服装是服装，要按服装标。宾夕法尼亚、俄亥俄、马萨诸塞等州对毛绒玩具的填充物注册和法律标签另有规定，随州层批次。"
+subcats = ["TY-01", "TY-02", "TY-06"]
+regs = ["L-TFPIA", "T-303", "S-STUFF"]
+sources = ["S13", "S14"]
+
+[[misclass]]
+title = "使用滥用测试后掉下的线头、绒毛也按小部件判"
+text = "小部件判定时，使用和滥用测试后脱落的纸、织物、纱线、绒毛、弹力带和线不放进圆筒，不按小部件判（16 CFR 1501.4(b)(2)）。但塑料眼鼻、纽扣、绒球、填充颗粒等脱落后能放进圆筒的，供 3 岁以下的产品就不合格。"
+subcats = ["TY-02", "TY-03"]
+regs = ["C-1501"]
+sources = ["S3"]
+
+[[misclass]]
+title = "带响铃的毛绒动物按摇铃标准判"
+text = "16 CFR 1510.2 的摇铃定义明文排除娃娃、毛绒动物、婴儿床挂饰、拖拉玩具等。内装响铃的毛绒动物供 3 岁以下的，按毛绒动物受小部件禁令管（1501.2(a)），不享受摇铃的小部件豁免（1501.3）。以手持摇响为主的布摇铃才按 1510。"
+subcats = ["TY-02", "TY-03"]
+regs = ["C-1510", "C-1501"]
+sources = ["S3", "S4"]
+
+[[misclass]]
+title = "电池毛绒玩具按电动玩具规定 1505"
+text = "16 CFR 1505 只管用 120 伏市电支路供电的儿童玩具和物品，30 伏有效值及以下电路供电的部件不在定义内（1505.1(a)(1)）。电池驱动的毛绒玩具按 F963 第 4.25 节电池玩具（16 CFR 1250），不按 1505。"
+subcats = ["TY-04"]
+regs = ["C-1505", "C-1250"]
+sources = ["S1", "S5"]
+
+[[misclass]]
+title = "标了 14+ 就不是儿童产品"
+text = "年龄标注只是因素之一：是否儿童产品按 1200.2 四个法定因素一起看（制造商合理的声明和标签、包装和宣传、消费者通常的认识、CPSC 年龄判定指南）。毛绒动物公认主要供儿童使用，和非儿童产品一起包装出售也不妨碍判为儿童产品（1200.2(c)）。收藏品要有主题、价格、易碎配件、展示配件等不适合儿童玩耍的特征才算成人收藏品（1200.2(d)(2)）。第四个因素现行为 CPSC 工作人员 2020 年 1 月年龄判定指南，对玩偶和毛绒玩具重点看写实和细节程度、因果互动、部件大小、授权主题、颜色对比（第 83 页）。"
+subcats = ["TY-05"]
+regs = ["C-1200", "C-1250"]
+sources = ["S12", "S15"]
+
+[[misclass]]
+title = "塑料件被布包住就不用管邻苯"
+text = "被织物包住、外罩通过相应使用和滥用测试的含邻苯部件，才算不可接触；产品或这个部件任一维小于 5 厘米的不算（16 CFR 1199.1(i)）。油漆、涂层、电镀也不算阻隔。小挂件式毛绒玩具常落入这条例外，要按可接触部件检测（C-1199、C-PHTH 卡）。"
+subcats = ["TY-01", "TY-02", "TY-04"]
+regs = ["C-1199", "C-PHTH"]
+sources = ["S8"]
+
+[[misclass]]
+title = "涤纶面料、填充棉一律免邻苯和重金属检测"
+text = "16 CFR 1253 只认定「未经处理」的人造纤维：除制造纤维本身所需外没有其他化学添加剂，没有为上色或阻燃等性能另加添加剂（1253.2(a)）。聚酯只在邻苯一项被认定（1253.2(c)），不在 F963 可溶元素一项（1253.2(b)）。染色或加阻燃的纤维要按常规检测（C-DET 卡）。"
+subcats = ["TY-01", "TY-02", "TY-03", "TY-04"]
+regs = ["C-DET"]
+sources = ["S10"]
+
+[[misclass]]
+title = "角色服装和玩偶服装都按玩具"
+text = "角色服装（儿童穿的扮装服）是服装，16 CFR 1610.1(e) 点名 garments and costumes，受服装易燃性标准管，纤维成分和护理标签按服装（C-1610、T-303、T-423 卡）。给玩偶穿的服装是玩具的一部分，按 F963 和儿童产品要求。"
+subcats = ["TY-06"]
+regs = ["C-1610", "C-1250"]
+sources = ["S9"]
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1250 Safety Standard for Toys（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1250"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1250.2(a) 每件玩具须符合 ASTM F963-23 的适用条款。"
+
+[[sources]]
+id = "S2"
+title = "CPSC：Toy Safety Business Guidance"
+url = "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Toy-Safety"
+accessed = "2026-12-27"
+kind = "机构官网"
+channel = "在线读取"
+note = "工作人员业务指南页：玩具定义（14 岁以下玩物）、13 岁以上不须第三方检测和证书、4.25 电池玩具、4.27 填充和豆袋类玩具。"
+
+[[sources]]
+id = "S3"
+title = "16 CFR part 1501 Method for Identifying Toys … Small Parts（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1501"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：1501.2(a) 列名（毛绒、长毛绒、植绒动物，布娃娃，牙胶）、1501.3 豁免（含摇铃）、1501.4(b)(2) 脱落的织物等不算。"
+
+[[sources]]
+id = "S4"
+title = "16 CFR part 1510 Requirements for Rattles（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1510"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "1510.2 摇铃定义和排除的产品。"
+
+[[sources]]
+id = "S5"
+title = "16 CFR part 1505 Requirements for Electrically Operated Toys（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1505"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "1505.1(a)(1) 定义：120 伏市电支路供电，不含 30 伏有效值及以下电路的部件。"
+
+[[sources]]
+id = "S6"
+title = "16 CFR 1263.1 Scope, purpose, effective date, and exemption（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1263.1"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：(c) 14 岁以下、符合 1250 电池可接触性和标签要求的玩具豁免。"
+
+[[sources]]
+id = "S7"
+title = "16 CFR part 1307 Prohibition of Children's Toys and Child Care Articles Containing Specified Phthalates（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1307"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "1307.2 儿童玩具、儿童护理用品定义，1307.3 8 种邻苯。"
+
+[[sources]]
+id = "S8"
+title = "16 CFR part 1199 Guidance on Inaccessible Component Parts（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1199"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "1199.1(i) 织物包覆部件和 5 厘米例外。"
+
+[[sources]]
+id = "S9"
+title = "16 CFR 1610.1 Purpose, scope and applicability（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1610.1"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：(e) 适用于可用于服装的纺织面料，包括制成供消费者使用的 garments and costumes。"
+
+[[sources]]
+id = "S10"
+title = "16 CFR part 1253 Determinations … for Unfinished Manufactured Fibers（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1253"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "1253.2(a) 未经处理纤维的定义，(b)、(c) 两项认定的纤维清单。"
+
+[[sources]]
+id = "S11"
+title = "15 U.S.C. 1278 Requirements for labeling certain toys and games（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s1278/"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "(a) 3 至 6 岁含小部件玩具的包装警示，(c) 广告。"
+
+[[sources]]
+id = "S12"
+title = "16 CFR 1200.2 Definition of children's product（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1200.2"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：(c) 四个判定因素，毛绒动物与蜡烛一起包装的例子；(d)(2) 成人收藏品与儿童收藏品的区分，举收藏型毛绒熊为例。"
+
+[[sources]]
+id = "S13"
+title = "15 U.S.C. 70j Exclusions from textile fiber products identification（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s70j/"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "(a)(11) 豁免装在帽、手袋、箱包、刷子、灯罩或玩具里的纺织纤维产品。"
+
+[[sources]]
+id = "S14"
+title = "16 CFR 303.45 Coverage of the Textile Fiber Products Identification Act（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-303.45"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：(a) 受管产品清单没有玩具，(b) 清单以外的产品排除。"
+
+[[sources]]
+id = "S15"
+title = "CPSC 工作人员文件：Age Determination Guidelines: Relating Consumer Product Characteristics to the Skills, Play Behaviors, and Interests of Children（2020 年 1 月）"
+url = "https://www.cpsc.gov/s3fs-public/2020%20Age%20Determination%20Guidelines.pdf"
+accessed = "2026-12-30"
+kind = "机构官网"
+channel = "在线读取"
+note = "工作人员指引，不是委员会规则：封面写明工作人员 2020-06-01 起使用、取代 2002 版，脚注写明未经委员会审查、不一定代表委员会观点。读了背景一章（第 5–10 页，判定因素和各定义）和「玩偶和毛绒玩具」一节（第 83、90 页）。"

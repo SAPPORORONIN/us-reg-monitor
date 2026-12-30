@@ -1,0 +1,189 @@
+# 16 CFR 1250 玩具安全标准（ASTM F963）：卡片正文（101 第二步 E 批，纺织玩具类目）。只写 101 要点，不写测试方法细节，不抄 ASTM F963 正文，只用条款名称指路。
+reg_id = "C-1250"
+batch = "101 第二步 E 批"
+updated_on = "2026-12-27"
+
+[status]
+text = "现行有效：法律在 15 U.S.C. 2056b（CPSIA 第 106 条）。现行版本 ASTM F963-23（1250.2(a)），由直接终版规则 FR 2024-00741（89 FR 3344，2024-01-18）纳入，按该文件 DATES 于 2024-04-20 生效；后续版本按制造日期适用，CPSC 玩具指南写明 2024-04-20 以后制造的玩具须符合 F963-23。另加两节：水珠玩具 1250.4（FR 2025-22643，90 FR 57820，2026-03-12 生效）和颈圈浮具 1250.5（FR 2025-22827，90 FR 58096，2026-06-15 生效；2026-01-16 更正序言）。eCFR 截至 2026-12-22 的版本记录最近修订 2026-06-15。含纽扣或硬币电池玩具的新要求见本卡待生效一节，不是现行要求。"
+sources = ["S1", "S2", "S3", "S4", "S5", "S6", "S10", "S12"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["TY-01", "TY-02", "TY-03", "TY-04"]
+text = "每一件玩具都要符合 ASTM F963-23 的适用条款（1250.2(a)）。CPSC 指南引的玩具定义：设计、制造或作为 14 岁以下儿童玩物销售的物品（不含自行车、风筝、乐器、运动用品、婴幼儿用品等，但这些产品的玩具版本仍算玩具）。毛绒、布艺、布摇铃、牙胶类、带电子或电池的毛绒玩具都是明文对象，哪些条款适用要逐款判断。"
+sources = ["S1", "S12"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["TY-05"]
+text = "边界：F963 管 14 岁以下的玩具，14+ 定位的收藏型毛绒、潮玩要按年龄判是不是玩具。CPSC 指南：面向 13 岁以上的玩具可能仍受 F963 管，但不须由 CPSC 接受的实验室第三方检测，也不须出儿童产品证书；第三方检测和证书只针对主要供 12 岁及以下儿童的产品。年龄怎么判，CPSC 工作人员 2020 年年龄判定指南（工作人员指引，不是委员会规则）对玩偶和毛绒玩具重点看写实和细节程度、因果互动、部件大小、授权主题、颜色对比，并写明 9–12 岁儿童也偏好收藏高度细节、独特、用作摆设的玩偶和毛绒玩具（第 83、90 页）：收藏属性本身不排除供儿童。"
+sources = ["S12", "S13", "S14"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["TY-06"]
+text = "边界：玩偶服装、作玩具定位的安抚物属玩具，适用 F963；角色服装按服装管（见 C-1610 卡），作床品定位的安抚巾看家纺类目。条文没有点名这些边界品，按「玩物」定义和产品定位推定。"
+sources = ["S12"]
+
+[[obligations]]
+text = "F963-23 里重述既有 CPSC 或 FDA 强制规定的条款不属本部分的强制内容，例如第 4.2 节易燃性、附录 5（1250.2(b)、15 U.S.C. 2056b(a)）。对应的要求按原规定执行：小部件按 16 CFR 1501、窒息警示按 1500.19、涂层铅按 1303、总铅按 15 U.S.C. 1278a、邻苯按 1307、市电玩具按 1505、摇铃按 1510，证书引原规定（CPSC 玩具指南、FAQ）。"
+sources = ["S1", "S10", "S12", "S13"]
+
+[[obligations]]
+text = "按制造日期看版本：本部分是 CPSA 下的消费品安全标准，后续版本的生效日按制造日期算（不论在不在美国制造）。CPSC 指南列的分档：2024-04-20 以后制造的须符合 F963-23，2018-02-28 以后 F963-17，2017-04-30 以后 F963-16，更早依次为 F963-11、-08、-07。ASTM 提出修订时，委员会 90 天内没有认定修订不提高安全的，修订在通知后 180 天成为强制规则（2056b(g)）。"
+sources = ["S10", "S12"]
+
+[[obligations]]
+text = "水珠玩具和含水珠的玩具（1250.4）：能放进小部件圆筒的干燥水珠，吸水膨胀后须能完整通过规定的漏斗或筛网量具；丙烯酰胺可提取量有上限；玩具、包装和说明书须有规定格式的警示。含水珠填充物的毛绒、减压类玩具在这一节的范围内。本手册不写测试方法。"
+sources = ["S1", "S4"]
+
+[[points]]
+kind = "检测"
+text = "只有 1112.15(b)(32) 列的 F963 条款须由 CPSC 接受的第三方实验室检测（另含 1250.4、1250.5）。与毛绒、布艺玩具常相关的有：4.3.5 涂层和基材元素、4.3.7 填充材料、4.6 小物件、4.14 绳带和弹性带、4.25 电池玩具、4.27 填充和豆袋类玩具、4.35 绒球。4.1 材料质量这类目视检查和第 5–7 节标签、说明、生产者标识不须第三方检测，但都要在证书里证明符合（CPSC FAQ）。"
+sources = ["S11", "S13"]
+
+[[points]]
+kind = "认证"
+text = "主要供 12 岁及以下儿童的玩具须第三方检测并出儿童产品证书，第 2 项写「16 C.F.R. part 1250 – Children's toys」并列出适用的 F963 条款；第三方检测只针对适用条款，由境内制造商或进口商负责识别哪些条款适用（CPSC 玩具指南、FAQ）。"
+sources = ["S12", "S13"]
+
+[[points]]
+kind = "标签"
+text = "F963 第 7.1 节要求玩具或包装标明生产者或经销商的名称和地址（地址可以是网址）；儿童产品另须按 15 U.S.C. 2063(a)(5) 在产品和包装上加永久性追溯标识（CPSC 指南）。电池玩具、婴儿床挂玩具、需成人组装的玩具等有专门的标签和说明书要求（F963 第 5、6 节，按条款名称指路，不抄原文）。"
+sources = ["S12"]
+
+[[points]]
+kind = "检测"
+text = "易燃性：F963 第 4.2 节不强制，也不须第三方检测；但按联邦危险物质法，儿童玩具在通常和可合理预见的使用中不得是极易燃或易燃固体（16 CFR 1500.3(c)(6)(v)、(vi)），可能在火源附近使用的玩具要留意，1500.44 给了适用的测试方法（CPSC FAQ）。"
+sources = ["S13"]
+
+[[pending]]
+stage = "proposed"
+text = "FR 2024-17472（89 FR 65791，2024-08-13，案卷 CPSC-2024-0023）提出给含纽扣或硬币电池的电池驱动玩具增加性能和标签要求，并把这类玩具加入第三方检测机构认可要求清单；FR 2024-22063 把评论期延长到 2024-11-14。截至 2026-12-27，FR API 检索 part 1250 没有这项规则的终版或撤回通知。不是现行要求；含电池的毛绒玩具（TY-04）现行仍按 F963-23 第 4.25 节。"
+sources = ["S7", "S8", "S9"]
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1250 Safety Standard for Toys（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1250"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1250.1、1250.2、1250.4、1250.5、1250.10。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1250"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1250"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "19 条版本记录，最近修订日期 2025-12-12、2025-12-15、2026-03-12、2026-06-15。"
+
+[[sources]]
+id = "S3"
+title = "CPSC：Safety Standard Mandating ASTM F963 for Toys（直接终版规则，FR 2024-00741，89 FR 3344，2024-01-18）"
+url = "https://www.federalregister.gov/d/2024-00741"
+accessed = "2026-12-27"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据、摘要和 DATES：除非 2024-02-20 前收到重大不利意见，2024-04-20 生效；FR 上没有撤回通知，eCFR 现行 1250.2(a) 为 F963-23。案卷 CPSC-2017-0010。"
+
+[[sources]]
+id = "S4"
+title = "CPSC：Safety Standard for Toys: Requirements for Water Beads（终版规则，FR 2025-22643，90 FR 57820，2025-12-12）"
+url = "https://www.federalregister.gov/d/2025-22643"
+accessed = "2026-12-27"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据、摘要和 DATES：2026-03-12 生效，案卷 CPSC-2024-0027。"
+
+[[sources]]
+id = "S5"
+title = "CPSC：Mandatory Toy Safety Standards: Requirements for Neck Floats（终版规则，FR 2025-22827，90 FR 58096，2025-12-15）"
+url = "https://www.federalregister.gov/d/2025-22827"
+accessed = "2026-12-27"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据、摘要和 DATES：2026-06-15 生效，案卷 CPSC-2024-0039；同时把颈圈浮具加入认可要求清单。"
+
+[[sources]]
+id = "S6"
+title = "CPSC：Requirements for Neck Floats; Correction（FR 2026-00895，91 FR 2081，2026-01-16）"
+url = "https://www.federalregister.gov/d/2026-00895"
+accessed = "2026-12-27"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取摘要：更正 2025-12-15 终版规则序言中获取引用标准的说明，2026-01-16 生效。"
+
+[[sources]]
+id = "S7"
+title = "CPSC：Requirements for Toys Containing Button Cell or Coin Cell Batteries（拟议规则，FR 2024-17472，89 FR 65791，2024-08-13）"
+url = "https://www.federalregister.gov/d/2024-17472"
+accessed = "2026-12-27"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取摘要和 DATES：原评论截止 2024-10-15，案卷 CPSC-2024-0023。"
+
+[[sources]]
+id = "S8"
+title = "CPSC：Button Cell or Coin Cell Batteries 拟议规则延长评论期（FR 2024-22063，89 FR 79488，2024-09-30）"
+url = "https://www.federalregister.gov/d/2024-22063"
+accessed = "2026-12-27"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取摘要和 DATES：评论期延长至 2024-11-14。"
+
+[[sources]]
+id = "S9"
+title = "FR API：影响 16 CFR part 1250 的文件列表"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=16&conditions%5Bcfr%5D%5Bpart%5D=1250&order=newest"
+accessed = "2026-12-27"
+kind = "FR 原文"
+channel = "在线读取"
+note = "共 12 件，最新为 2026-00895；电池玩具只有 2024-17472、2024-22063 两件拟议阶段文件。"
+
+[[sources]]
+id = "S10"
+title = "15 U.S.C. 2056b Mandatory toy safety standards（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2056b/"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "(a) 强制化与排除条款，(g) ASTM 修订程序。"
+
+[[sources]]
+id = "S11"
+title = "16 CFR 1112.15 第三方检测机构可申请接受的范围（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1112.15"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：(b)(32) 16 CFR part 1250（列 F963-23 须第三方检测的条款、1250.4、1250.5）。"
+
+[[sources]]
+id = "S12"
+title = "CPSC：Toy Safety Business Guidance"
+url = "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Toy-Safety"
+accessed = "2026-12-27"
+kind = "机构官网"
+channel = "在线读取"
+note = "工作人员业务指南页：玩具定义和排除品类、13 岁以上不须第三方检测和证书、各节指路、版本分档表、证书写法、生产者标识和追溯标识。"
+
+[[sources]]
+id = "S13"
+title = "CPSC：Toy Safety FAQ"
+url = "https://www.cpsc.gov/FAQ/Toy-Safety"
+accessed = "2026-12-27"
+kind = "机构官网"
+channel = "在线读取"
+note = "工作人员 FAQ 页：须第三方检测的条款清单、不须第三方检测的情形、易燃性、可溶元素检测范围、玩具的其他要求。"
+
+[[sources]]
+id = "S14"
+title = "CPSC 工作人员文件：Age Determination Guidelines: Relating Consumer Product Characteristics to the Skills, Play Behaviors, and Interests of Children（2020 年 1 月）"
+url = "https://www.cpsc.gov/s3fs-public/2020%20Age%20Determination%20Guidelines.pdf"
+accessed = "2026-12-30"
+kind = "机构官网"
+channel = "在线读取"
+note = "工作人员指引，不是委员会规则：封面写明工作人员 2020-06-01 起使用、取代 2002 版，脚注写明未经委员会审查、不一定代表委员会观点。读了背景一章（第 7 页：工作人员按 F963 的玩具定义判断是否玩具，并参考 F963 附录 A1 年龄分级指南）和「玩偶和毛绒玩具」一节（第 83、90 页）。"

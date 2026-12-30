@@ -1620,12 +1620,13 @@
   "state_members": "",
   "subcat_counts": {
    "applies": 4,
-   "material_trigger": 3,
+   "material_trigger": 4,
    "unverified": 2
   },
   "category_tags": [
    "apparel",
    "home_textiles",
+   "accessories",
    "textile_toys"
   ]
  },

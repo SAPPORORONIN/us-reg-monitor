@@ -23,12 +23,22 @@ def with_page(mutate, code="AP"):
 class RepoCategoryPages(unittest.TestCase):
     def test_apparel_page_filled(self):
         hb = load_handbook()
-        self.assertEqual(set(hb.category_pages), {"AP", "HT", "AC"})
+        self.assertEqual(set(hb.category_pages), {"AP", "HT", "AC", "TY"})
         self.assertEqual(hb.category_page_files["AP"], "AP.toml")
         self.assertEqual(hb.category_page_files["HT"], "HT.toml")
         self.assertEqual(hb.category_pages["HT"]["batch"], "101 第二步 C 批")
         self.assertEqual(hb.category_page_files["AC"], "AC.toml")
         self.assertEqual(hb.category_pages["AC"]["batch"], "101 第二步 D 批")
+        self.assertEqual(hb.category_page_files["TY"], "TY.toml")
+        self.assertEqual(hb.category_pages["TY"]["batch"], "101 第二步 E 批")
+
+    def test_one_quickref_per_textile_toy_subcategory(self):
+        hb = load_handbook()
+        own = [s["id"] for s in hb.subcategories if s["category"] == "TY"]
+        self.assertEqual([it["subcat"] for it in hb.category_pages["TY"]["quickref"]], own)
+        # E 批按冻结版 v10 在配饰页儿童首饰速查补邻苯一句
+        ac02 = {x["subcat"]: x["text"] for x in hb.category_pages["AC"]["quickref"]}["AC-02"]
+        self.assertIn("C-PHTH 卡", ac02)
 
     def test_one_quickref_per_accessory_subcategory(self):
         hb = load_handbook()
@@ -48,7 +58,7 @@ class RepoCategoryPages(unittest.TestCase):
 
     def test_misclass_names_existing_entries(self):
         hb = load_handbook()
-        for it in [m for code in ("AP", "HT", "AC") for m in hb.category_pages[code]["misclass"]]:
+        for it in [m for code in ("AP", "HT", "AC", "TY") for m in hb.category_pages[code]["misclass"]]:
             self.assertTrue(set(it["subcats"]) <= set(hb.sub_by_id), it["title"])
             self.assertTrue(set(it["regs"]) <= set(hb.reg_by_id), it["title"])
 

@@ -1,0 +1,91 @@
+# 16 CFR 1199 邻苯不可接触部件指南：卡片正文（101 第二步 E 批，纺织玩具类目；本卡一并写家纺 HT-08 格）。只写 101 要点，不写测试方法细节。
+reg_id = "C-1199"
+batch = "101 第二步 E 批"
+updated_on = "2026-12-27"
+
+[status]
+text = "现行有效（指南）：本部分由 FR 2013-03400（78 FR 10503，2013-02-14）发布，当日生效，依据是 15 U.S.C. 2057c(d)(3) 要求委员会就哪些部件算接触不到给出指南。eCFR 截至 2026-12-22 的版本记录只有 2016-10-02 一条（eCFR 版本记录起点），之后没有修订；FR API 检索 part 1199 只有 2012 年征求意见稿和 2013 年终版两件。1199.1(a) 仍按 2008 年法律原文描述 DINP、DIDP、DnOP 的临时禁令，现行禁用的 8 种邻苯以 1307.3 为准（C-PHTH 卡）。"
+sources = ["S1", "S2", "S3", "S4", "S5"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["TY-01", "TY-02", "TY-03", "TY-04"]
+text = "边界：含可塑化部件或可能含邻苯的材料部件时，配合邻苯禁令（16 CFR 1307）判断哪些部件算可接触。毛绒、布艺玩具里常见的情形是塑料眼鼻、塑化涂层、乙烯部件和被织物包住的内部部件。"
+sources = ["S1"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["HT-08"]
+text = "边界：帮助 3 岁及以下儿童睡眠的护理用品含可塑化部件时适用。指南特别写明：乙烯或其他塑化材料包面、含邻苯、供 3 岁及以下儿童睡眠用的床垫和睡眠表面算可接触，用床单、床垫护垫等织物遮盖也不算不可接触（1199.1(c)、(i)）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "什么算接触不到：部件因密封的外罩或外壳而没有外露，在可合理预见的使用和滥用下（包括吞咽、放进嘴里、弄坏等儿童活动和产品老化）也不会外露（1199.1(b)、2057c(d)(1)）。委员会采用与铅的可接触性相同的指南（1199.1(c)；法律允许二选一：另立指南，或采用铅的指南并酌情考虑部件能否放进嘴里，2057c(d)(3)）。例外：乙烯或其他塑化材料包面、含邻苯、供 3 岁及以下儿童睡眠用的床垫和睡眠表面算可接触，用床单、床垫护垫等织物遮盖也不变成不可接触（1199.1(c)）。"
+sources = ["S1", "S5"]
+
+[[obligations]]
+text = "判断工具：用尖点、利边规定里的可接触性探针（16 CFR 1500.48–1500.49），探针规定部分能碰到的就算可接触（1199.1(d)）；按年龄段先做 1500.50 和相应的使用和滥用测试（18 个月及以下用 1500.51，18–36 个月用 1500.52，36 个月以上至 12 岁用 1500.53，都不做咬合测试），看部件会不会因此外露（1199.1(e)–(h)）。本手册不写测试方法。"
+sources = ["S1"]
+
+[[obligations]]
+text = "对毛绒玩具最直接的一条：含邻苯部件被织物包住、外罩通过相应的使用和滥用测试的，算不可接触，但产品或这个部件任一维小于 5 厘米的除外（1199.1(i)）。油漆、涂层、电镀不算让含邻苯部件接触不到的阻隔（1199.1(i)）。8 岁以上儿童用工具等年幼儿童一般不具备的手段故意拆解、破坏的情形不考虑（1199.1(j)）。"
+sources = ["S1"]
+
+[[points]]
+kind = "检测"
+text = "接触不到的部件不受邻苯禁令管，因此不须为邻苯送第三方检测；可接触的可塑化部件按 C-PHTH 卡检测和出证书（CPSC 邻苯 FAQ）。判断可接触性本身是按上面的工具做的判断，指南没有要求单独出证书。"
+sources = ["S1", "S6"]
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1199 Children's Toys and Child Care Articles Containing Phthalates: Guidance on Inaccessible Component Parts（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1199"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1199.1(a)–(j)。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1199"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1199"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "1 条版本记录，修订日期 2016-10-02（eCFR 版本记录起点）。"
+
+[[sources]]
+id = "S3"
+title = "CPSC：Final Guidance on Inaccessible Component Parts（FR 2013-03400，78 FR 10503，2013-02-14）"
+url = "https://www.federalregister.gov/d/2013-03400"
+accessed = "2026-12-27"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据、摘要和 DATES：2013-02-14 生效，案卷 CPSC-2012-0040。FR 全文页本环境跳人机验证页，没有去做验证。"
+
+[[sources]]
+id = "S4"
+title = "FR API：影响 16 CFR part 1199 的文件列表"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=16&conditions%5Bcfr%5D%5Bpart%5D=1199&order=newest"
+accessed = "2026-12-27"
+kind = "FR 原文"
+channel = "在线读取"
+note = "共 2 件：2012-18620（指南征求意见稿）、2013-03400（终版）。"
+
+[[sources]]
+id = "S5"
+title = "15 U.S.C. 2057c Prohibition on sale of certain products containing specified phthalates（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2057c/"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "(d)(1) 接触不到部件的排除、(d)(3) 指南要求。"
+
+[[sources]]
+id = "S6"
+title = "CPSC：Phthalates FAQ"
+url = "https://www.cpsc.gov/FAQ/Phthalates"
+accessed = "2026-12-27"
+kind = "机构官网"
+channel = "在线读取"
+note = "工作人员 FAQ 页：「Inaccessible component parts of children's toys or child care articles are excluded from the prohibition」。"

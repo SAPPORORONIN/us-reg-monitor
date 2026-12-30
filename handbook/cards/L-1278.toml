@@ -1,0 +1,92 @@
+# 15 U.S.C. 1278 儿童安全保护法窒息警示标签：卡片正文（101 第二步 E 批，纺织玩具类目）。只写 101 要点，不写测试方法细节。
+reg_id = "L-1278"
+batch = "101 第二步 E 批"
+updated_on = "2026-12-27"
+
+[status]
+text = "现行有效：联邦危险物质法第 24 条，由 1994 年儿童安全保护法（Pub. L. 103-267）加入，适用于 1995-01-01 以后进入商业流通的产品；2008 年 CPSIA 第 105 条加入广告要求（1278(c)）。实施规则是 16 CFR 1500.19（包装警示）和 1500.20（目录等印刷广告），eCFR 截至 2026-12-22 的版本记录两节都只有 2016-10-02 一条（eCFR 版本记录起点）。"
+sources = ["S1", "S2", "S3"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["TY-01", "TY-04"]
+text = "边界：只管供至少 3 岁、不满 6 岁儿童（法律写不超过 6 岁）、含小部件的玩具或游戏（1278(a)、1500.19(b)(1)），和供至少 3 岁、不满 8 岁儿童、含小球或弹珠的玩具，以及乳胶气球（1278(b)、1500.19(b)(2)–(4)）。小部件、小球按 1500.19(a) 定义（小部件用 16 CFR 1501.4 的圆筒判断，不做使用和滥用测试）。年龄看制造商合理的声明、广告宣传和通常是否被认为给这个年龄的儿童（1500.19(c)）。"
+sources = ["S1", "S2"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["TY-05"]
+text = "边界：不面向儿童的 14+ 收藏型毛绒、潮玩不在上面两个年龄范围内，不适用；按 1500.19(c) 的因素被认定为供这些年龄儿童的，按 TY-01 处理。"
+sources = ["S2"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["TY-02", "TY-03"]
+text = "3 岁以下用的毛绒、布玩具本身不得有小部件（16 CFR 1501，见 C-1501 卡），不进入本条的警示情形；摇铃按 1510 另管。"
+sources = ["S4"]
+
+[[obligations]]
+text = "警示要印在：产品包装、随附说明材料，以及不带包装散卖时的货箱、零售展示容器或自动售货机上（1278(a)(1)、(b)(1)、1500.19(b)）。警示要英文、整段印在包装主展示面上、字体醒目清楚，与其他文字有对比（1278(d)(1)）；1500.19(d) 规定了警示词「WARNING」或「SAFETY WARNING」、主要危险「CHOKING HAZARD」、三角符号和按主展示面面积分档的字高。法定措辞按 1278 和 1500.19(b) 原文，本手册不另写。"
+sources = ["S1", "S2"]
+
+[[obligations]]
+text = "小包装的替代办法：主展示面不超过 15 平方英寸、全文警示用三种以上语言印在其他面时，主展示面可只印规定的短句并加箭头指向全文（1278(d)(3)、1500.19(f)）。在美国境外制造、由制造商直接寄给消费者的产品，随附材料可以不印，只要同箱的其他随附材料印了（1278(d)(2)、1500.19(g)）。"
+sources = ["S1", "S2"]
+
+[[obligations]]
+text = "广告：零售商、制造商、进口商、经销商、贴牌方的广告（含网站、目录和其他印刷品）只要提供直接购买或订购的途径，就要在广告上或紧挨广告处印同样的警示（1278(c)(1)、1500.20(d)）。制造商等供货给零售商时须告知适用的警示要求（1278(c)(1)(B)）。广告要求按消费品安全标准处理，不合规属禁止行为（1278(c)(4)）。"
+sources = ["S1", "S3"]
+
+[[obligations]]
+text = "不符合本条的气球、球、弹珠、玩具或游戏，按联邦危险物质法 1261(p) 的标签不当危险物质处理（1278(e)）。州和地方不得设立与联邦不同的小部件或窒息危险警示要求（1994 年法第 101(e) 条，1500.19(h)）。"
+sources = ["S1", "S2"]
+
+[[points]]
+kind = "标签"
+text = "CPSC 小部件指南：窒息警示要求按 16 CFR 1500.19，广告按 1500.20；儿童产品证书不须列窒息警示这一项（小部件禁令本身要列「16 CFR part 1501 – Small parts」）。CPSC 玩具指南也写明 F963 里重述这项警示的条款，证书不须引用。"
+sources = ["S4", "S5"]
+
+[[sources]]
+id = "S1"
+title = "15 U.S.C. 1278 Requirements for labeling certain toys and games（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s1278/"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "(a)–(e) 全文和法典注释（生效日、实施规则、州法优先）；法定警示措辞在页面上以缩排文字排出，本卡不照抄。"
+
+[[sources]]
+id = "S2"
+title = "16 CFR 1500.19 Misbranded toys and other articles intended for use by children（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1500.19"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：(a) 定义、(b) 须警示的产品、(c) 年龄、(d) 醒目要求、(e) 合并、(f) 小包装、(g) 境外直邮、(h) 州法优先；出处 60 FR 10752（1995-02-27），1995-08-14 修订。版本记录只有 2016-10-02 一条。"
+
+[[sources]]
+id = "S3"
+title = "16 CFR 1500.20 Labeling requirement for advertising toys and games（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1500.20"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：目录等印刷品广告的警示和缩写办法；网站广告 2008-12-12 起须符合。"
+
+[[sources]]
+id = "S4"
+title = "CPSC：Small Parts Ban and Choking Hazard Labeling（业务指南）"
+url = "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/Small-Parts-for-Toys-and-Childrens-Products"
+accessed = "2026-12-27"
+kind = "机构官网"
+channel = "在线读取"
+note = "工作人员业务指南页：小部件禁令、豁免清单、窒息警示和广告、证书写法。"
+
+[[sources]]
+id = "S5"
+title = "CPSC：Toy Safety Business Guidance"
+url = "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Toy-Safety"
+accessed = "2026-12-27"
+kind = "机构官网"
+channel = "在线读取"
+note = "4.6 小物件一节：小部件警示已有 1500.19(b)(1) 强制要求，证书不须引用这项标签要求。"

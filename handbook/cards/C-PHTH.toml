@@ -1,0 +1,195 @@
+# 16 CFR 1307、1308 儿童玩具与儿童护理用品邻苯禁令：卡片正文（101 第二步 E 批，纺织玩具类目；本卡一并写服装、家纺、配饰格）。只写 101 要点，不写测试方法细节。
+reg_id = "C-PHTH"
+batch = "101 第二步 E 批"
+updated_on = "2026-12-27"
+
+[status]
+text = "现行有效：法律在 15 U.S.C. 2057c（CPSIA 第 108 条，2011 年 Pub. L. 112-28 修订）；16 CFR 1307 由 FR 2017-23267（82 FR 49938，2017-10-27）设立，2018-04-25 生效，2018-07-23 更正；1308 塑料认定 2017–2018 年设立。法院以程序问题把 1307 终版规则发回委员会、不撤销，委员会 2022-03-24 再征求意见，2022-12-05 认定目前不需要再立规则（FR 2022-06223、2022-25811，案卷 CPSC-2014-0033）。eCFR 截至 2026-12-22 的版本记录 1307 最近修订 2018-07-23；FR API 检索 part 1307、1308，2022-25811 之后没有新文件。"
+sources = ["S1", "S2", "S3", "S4", "S5", "S6"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["TY-01", "TY-02", "TY-04"]
+text = "毛绒、布艺玩具属「儿童玩具」：制造商设计或意图供 12 岁及以下儿童玩耍时使用的消费品（1307.2(a)、15 U.S.C. 2057c(g)(1)(B)）。是否供这个年龄，看制造商合理的声明和标签、包装和宣传、消费者通常是否认为是这个年龄用的、CPSC 工作人员的年龄判定指南（2057c(g)(2)(A)；现行为 2020 年 1 月版，工作人员指引，说明这两个定义与「儿童产品」用同样四个因素判断）。CPSC FAQ 说明这个定义和 1250 玩具规则的「玩具」不同，玩耍时用的儿童产品不一定是玩物也可能落入。"
+sources = ["S1", "S3", "S8", "S12"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["TY-03"]
+text = "牙胶类布玩具属「儿童护理用品」：设计或意图帮助 3 岁及以下儿童睡眠、喂食或帮助吮吸、出牙的消费品（1307.2(b)）；CPSC FAQ 举的例子含安抚奶嘴、牙胶。布摇铃作为玩具同时属儿童玩具。"
+sources = ["S1", "S8"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["TY-05", "TY-06"]
+text = "边界：作儿童玩具定位、含可塑化部件时适用。14+ 定位的收藏型毛绒、潮玩，如果按 2057c(g)(2)(A) 的因素判为供 12 岁及以下儿童玩耍用，就是儿童玩具；安抚巾作玩具定位、玩偶服装属玩具的一部分时同理。只管可接触的可塑化部件或可能含邻苯的其他材料部件（1307.3(c)），纯天然纤维面料不在内（见 C-DET 卡）。"
+sources = ["S1", "S3", "S8"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["HT-08"]
+text = "边界：帮助 3 岁及以下儿童睡眠的护理用品含可塑化部件时适用。CPSC FAQ：主要供 3 岁及以下儿童使用的床垫有可接触塑化部件（如防水乙烯层、纽扣、按扣、拉链）的受管；指南 1199.1(c)、(i) 写明乙烯等塑化材料包面的婴儿床垫、睡眠表面算可接触，不因铺床单、床垫护垫而变成不可接触（见 C-1199 卡）。"
+sources = ["S8", "S10"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["AC-02"]
+text = "边界：含可塑化部件、且作儿童玩具定位时适用。首饰没有在 1307.2 两个定义里点名；设计或意图供 12 岁及以下儿童玩耍时使用的首饰（如扮装、游戏用首饰）落入 1307.2(a)「儿童玩具」，只管可接触的可塑化部件或可能含邻苯的其他材料部件（1307.3(c)、2057c(d)）。仓库主人 2026-12-25 定案记材†（冻结版 v10）。"
+sources = ["S1", "S3"]
+
+[[scope]]
+strength = "unverified"
+subcats = ["AP-04", "AP-05"]
+text = "待核实：矩阵依据写「睡衣、婴儿服装是否算帮助睡眠的护理用品，CPSC 官方解释本批未读」。本批读到 CPSC 邻苯 FAQ，列儿童护理用品的例子时写了儿童睡衣（还有奶瓶、学饮杯、餐具、围嘴、安抚奶嘴、牙胶）；FAQ 是工作人员网页说明，不是委员会规则，1307.2(b) 只管 3 岁及以下，婴儿日常服装 FAQ 没提。矩阵强度不在本卡改，列为本批疑问交仓库主人定。"
+sources = ["S1", "S8"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["AC-01", "AC-03", "AC-04", "AC-06"]
+text = "成人首饰、成人包袋和纺织配饰、婴儿背带都不是 1307.2 所指的儿童玩具或帮助 3 岁及以下儿童睡眠、喂食、吮吸、出牙的护理用品（冻结版 v10 补写依据）；CPSC 软体背带 FAQ 列 CPSIA 一般要求时也把邻苯限定为按 1307.2 定义的儿童玩具和儿童护理用品。"
+sources = ["S1", "S11"]
+
+[[scope]]
+strength = "not_applicable"
+subcats = ["AC-05"]
+text = "儿童帽、围巾、手套、发饰、背包等服饰配件一般不是 1307.2(a) 所指玩耍时使用的儿童玩具，也不是 1307.2(b) 所指的护理用品；兼作玩具的（如毛绒造型背包）按 15 U.S.C. 2057c(g)(2)(A) 的法定因素判断（冻结版 v11 依据措辞）。"
+sources = ["S1", "S3"]
+
+[[obligations]]
+text = "禁止制造供销售、销售、在美国流通或进口含下列任一邻苯超过 0.1% 的儿童玩具或儿童护理用品：DEHP、DBP、BBP（法律永久禁令，1307.3(a)、2057c(a)），DINP、DIBP、DPENP、DHEXP、DCHP（按 2057c(b)(3) 立的规则，1307.3(b)）。法律原来对 DINP、DIDP、DnOP 设临时禁令，只管可以放进儿童口中的儿童玩具和儿童护理用品，到按 (b)(3) 出终版规则为止（2057c(b)(1)）；现行 1307.3 列的是上面 8 种。"
+sources = ["S1", "S3", "S4"]
+
+[[obligations]]
+text = "管到部件：限值适用于儿童玩具、儿童护理用品的每一个可塑化部件，以及用可能含邻苯的其他材料做的部件（1307.3(c)、2057c(c)）。正常和可合理预见的使用和滥用下接触不到的部件不受管（2057c(d)），什么算接触不到见 16 CFR 1199 指南（C-1199 卡）。可以改用不在清单里的增塑剂，但 CPSC FAQ 提醒制造商仍要确保产品不构成危险物质（16 CFR 1500.3(b)(15)(i)(A)）。"
+sources = ["S1", "S3", "S8"]
+
+[[obligations]]
+text = "检测豁免认定：1308.2 认定聚丙烯、聚乙烯、通用和各级抗冲聚苯乙烯、ABS 在加所列添加剂时不超邻苯限值，用这些塑料做的可接触部件不须第三方检测（1308.2(b)）；不在清单里、经塑化或可能含邻苯的塑料须第三方检测（1308.2(c)）。木质、纤维的认定见 C-DET 卡。认定只免检测，不免合规：CPSC 指南写明仍要在儿童产品证书里证明符合邻苯要求，成品实测超限仍要负责。"
+sources = ["S2", "S7"]
+
+[[obligations]]
+text = "违法后果：违反 2057c(a)、(b)(1) 或按 (b)(3) 立的规则，按 CPSA 第 19(a)(1) 条（15 U.S.C. 2068(a)(1)）的禁止行为处理（2057c(e)）；这些规定算 CPSA 下的消费品安全标准（2057c(f)）。"
+sources = ["S3"]
+
+[[points]]
+kind = "检测"
+text = "受管的儿童玩具、儿童护理用品须由 CPSC 已接受、接受范围包含 16 CFR part 1307 检测方法的第三方检测机构检测（1112.15(b)(31)）。CPSC FAQ：未经处理的木材、金属、天然纤维、天然乳胶和矿物、纸制品，只要没有用可能含邻苯的物质处理或掺杂，不须检测（引 76 FR 49286 的认可要求通知）；小批量制造商有检测减免。"
+sources = ["S8", "S9"]
+
+[[points]]
+kind = "认证"
+text = "儿童产品证书第 2 项写「16 C.F.R. part 1307 – Phthalates」（CPSC 邻苯指南）。部件供应商的检测结果或证书可以依靠，但要满足 16 CFR 1109 的条件（CPSC FAQ）。"
+sources = ["S7", "S8"]
+
+[[points]]
+kind = "声明"
+text = "包装：CPSC FAQ 认为包装一般用后丢弃、不受管；如果包装要重复使用（如收纳）或在玩耍、使用护理用品时一起用，就受邻苯规定管。"
+sources = ["S8"]
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1307 Prohibition of Children's Toys and Child Care Articles Containing Specified Phthalates（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1307"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1307.1–1307.3。版本记录 4 条，修订日期 2018-04-25、2018-07-23。"
+
+[[sources]]
+id = "S2"
+title = "16 CFR part 1308 Determinations Regarding Certain Plastics（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1308"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1308.1、1308.2。"
+
+[[sources]]
+id = "S3"
+title = "15 U.S.C. 2057c Prohibition on sale of certain products containing specified phthalates（U.S. Code 现行文本）"
+url = "https://uscode.house.gov/us/usc/t15/s2057c/"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "(a)–(g) 全文；(c)、(d) 由 Pub. L. 112-28 加入。"
+
+[[sources]]
+id = "S4"
+title = "CPSC：Prohibition of Children's Toys and Child Care Articles Containing Specified Phthalates（终版规则，FR 2017-23267，82 FR 49938，2017-10-27）"
+url = "https://www.federalregister.gov/d/2017-23267"
+accessed = "2026-12-27"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据、摘要和 DATES：2018-04-25 生效，案卷 CPSC-2014-0033。FR 全文页本环境跳人机验证页，没有去做验证。"
+
+[[sources]]
+id = "S5"
+title = "CPSC：法院发回后的征求意见（FR 2022-06223，87 FR 16635，2022-03-24）和委员会认定（FR 2022-25811，87 FR 74311，2022-12-05）"
+url = "https://www.federalregister.gov/d/2022-25811"
+accessed = "2026-12-27"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取两件的摘要和 DATES：联邦法院以两处程序缺陷把终版规则发回、不撤销；委员会公布对意见的答复，认定目前不需要再立规则。另一件网址 https://www.federalregister.gov/d/2022-06223。FR 摘要没有写法院和案号，本卡不写。"
+
+[[sources]]
+id = "S6"
+title = "FR API：影响 16 CFR part 1307、1308 的文件列表"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=16&conditions%5Bcfr%5D%5Bpart%5D=1307&order=newest"
+accessed = "2026-12-27"
+kind = "FR 原文"
+channel = "在线读取"
+note = "part 1307 共 11 件，其中 6 件是本禁令的文件，最新为 2022-25811，另 5 件是 1994–2006 年塑料桶、全地形车的文件；part 1308 共 4 件，最新为 2018-15661。"
+
+[[sources]]
+id = "S7"
+title = "CPSC：Phthalates Business Guidance"
+url = "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/Phthalates"
+accessed = "2026-12-27"
+kind = "机构官网"
+channel = "在线读取"
+note = "工作人员业务指南页：8 种邻苯、两个定义、1252.3(c)/1253.2(c)/1308.2(a) 检测豁免不免合规、证书写法。"
+
+[[sources]]
+id = "S8"
+title = "CPSC：Phthalates FAQ"
+url = "https://www.cpsc.gov/FAQ/Phthalates"
+accessed = "2026-12-27"
+kind = "机构官网"
+channel = "在线读取"
+note = "工作人员 FAQ 页（不是委员会规则）：儿童玩具定义与 1250「玩具」不同；儿童护理用品举例（含儿童睡衣、围嘴、安抚奶嘴、牙胶）；不须检测的材料；包装；鞋袜不属两类；床垫。"
+
+[[sources]]
+id = "S9"
+title = "16 CFR 1112.15 第三方检测机构可申请接受的范围（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1112.15"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：(b)(31) 16 CFR part 1307。"
+
+[[sources]]
+id = "S10"
+title = "16 CFR part 1199 Guidance on Inaccessible Component Parts（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1199"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "1199.1(c)、(i) 关于乙烯包面婴儿床垫、睡眠表面的写法。"
+
+[[sources]]
+id = "S11"
+title = "CPSC：Soft Infant and Toddler Carriers FAQ"
+url = "https://www.cpsc.gov/FAQ/Soft-Infant-and-Toddler-Carriers"
+accessed = "2026-12-27"
+kind = "机构官网"
+channel = "在线读取"
+note = "列 CPSIA 一般要求时写「Children's toys and child care articles as defined per 16 C.F.R. § 1307.2」才受邻苯限值。"
+
+[[sources]]
+id = "S12"
+title = "CPSC 工作人员文件：Age Determination Guidelines: Relating Consumer Product Characteristics to the Skills, Play Behaviors, and Interests of Children（2020 年 1 月）"
+url = "https://www.cpsc.gov/s3fs-public/2020%20Age%20Determination%20Guidelines.pdf"
+accessed = "2026-12-30"
+kind = "机构官网"
+channel = "在线读取"
+note = "工作人员指引，不是委员会规则：封面写明工作人员 2020-06-01 起使用、取代 2002 版，脚注写明未经委员会审查、不一定代表委员会观点。读了背景一章第 9 页：工作人员判断「儿童玩具」「儿童护理用品」时，用与判断「儿童产品」相同的四个因素。"

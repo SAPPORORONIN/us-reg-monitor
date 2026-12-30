@@ -14,6 +14,7 @@ BATCH_C = {"C-1632", "C-1633", "C-1640", "L-UPH", "C-RUG", "C-1241", "C-1236", "
            "L-SSBA", "C-1130", "C-INF", "C-1501"}
 BATCH_D = {"C-1226", "C-1228", "T-23"}
 BATCH_ACC = {"C-1262", "T-24", "L-NGSSA"}  # 配饰补批（JAX 2026-12-26）
+BATCH_E = {"C-1250", "C-PHTH", "L-1278", "C-1117", "C-1505", "C-1510", "C-1199", "C-DET"}  # 纺织玩具（JAX 2026-12-27）
 
 
 def with_card(mutate, reg_id="C-1107"):
@@ -33,7 +34,7 @@ class RepoCards(unittest.TestCase):
         hb = load_handbook()
         crosscut = {r["id"] for r in hb.regs if r["layer"] == "crosscut"}
         state = {r for r in crosscut if r.startswith("S-")}
-        self.assertEqual(set(hb.cards), (crosscut - state) | {"L-FFA", "C-1500"} | BATCH_B | BATCH_C | BATCH_D | BATCH_ACC)
+        self.assertEqual(set(hb.cards), (crosscut - state) | {"L-FFA", "C-1500"} | BATCH_B | BATCH_C | BATCH_D | BATCH_ACC | BATCH_E)
 
     def test_batch_b_apparel_cards(self):
         """Batch B = the federal regulations specific to apparel: some 明/推/兜 cell in AP, outside the crosscut layer,
@@ -91,6 +92,75 @@ class RepoCards(unittest.TestCase):
             self.assertEqual(hb.cards[rid]["batch"], "101 配饰补批")
         for rid in BATCH_D:
             self.assertEqual(hb.cards[rid]["batch"], "101 第二步 D 批")
+
+    def test_batch_e_textile_toy_cards(self):
+        """Batch E = the federal regulations specific to textile toys, by the batch-C rule: specific layer, some 明/推/兜
+        cell in TY, not a state group, not already filled (L-FFA, C-1500 batch A; C-1610 batch B; C-1501 batch C;
+        C-1262 accessory follow-up) and not C-1303 (material batch, JAX 2026-12-25). That gives six; C-1199 (phthalate
+        inaccessibility guidance) and C-DET (testing determinations) are specific-layer too but have only 材 cells (TY,
+        HT-08), so no other batch would pick them up; they go with the phthalate card in this batch."""
+        hb = load_handbook()
+        cells = {(c["reg_id"], c["subcat_id"]): c["strength"] for c in hb.matrix}
+        ty = [s["id"] for s in hb.subcategories if s["category"] == "TY"]
+        applying = {r["id"] for r in hb.regs if r["layer"] == "specific" and not r["id"].startswith("S-")
+                    and any(cells[(r["id"], s)] in ("explicit", "presumed", "catch_all") for s in ty)}
+        filled_before = {"L-FFA", "C-1500", "C-1610", "C-1501", "C-1262"}
+        self.assertEqual(applying - filled_before - {"C-1303"}, BATCH_E - {"C-1199", "C-DET"})
+        material_only = {r["id"] for r in hb.regs if r["layer"] == "specific" and not r["id"].startswith("S-")
+                         and r["id"] not in applying | filled_before and r["id"] != "G-CPSC-OFR"
+                         and any(cells[(r["id"], s)] == "material_trigger" for s in ty)}
+        self.assertEqual(material_only, {"C-1199", "C-DET"})
+        self.assertNotIn("C-1303", hb.cards)
+        for rid in BATCH_E:
+            self.assertEqual(hb.cards[rid]["batch"], "101 第二步 E 批")
+        # 剩下没有卡的只有州层群和材料层批次（材料层 12 部 + C-1303 + G-CPSC-OFR），另有被法院撤销的 C-1260
+        left = {r["id"] for r in hb.regs} - set(hb.cards)
+        self.assertEqual({r for r in left if not r.startswith("S-")} - {"C-1303", "G-CPSC-OFR", "C-1260"},
+                         {r["id"] for r in hb.regs if r["layer"] == "material"} - set(hb.cards))
+
+    def test_batch_e_facts_from_official_text(self):
+        hb = load_handbook()
+        txt = lambda rid: " ".join([hb.cards[rid]["status"]["text"]] + [x["text"] for sec in ("scope", "obligations", "points",
+                                    "pending") for x in hb.cards[rid].get(sec, [])])
+        # 邻苯：8 种、0.1%、部件、儿童睡衣在 CPSC FAQ 举例（待核实格写明 FAQ 不是规则）、配饰按 v10
+        ph = txt("C-PHTH")
+        for k in ("DEHP", "DCHP", "0.1%", "1307.3(c)", "2057c(d)", "1308.2", "儿童睡衣", "不是委员会规则", "2022-25811"):
+            self.assertIn(k, ph)
+        scope = {s: x["strength"] for x in hb.cards["C-PHTH"]["scope"] for s in x["subcats"]}
+        self.assertEqual(scope["AC-02"], "material_trigger")
+        self.assertEqual({scope[s] for s in ("AC-01", "AC-03", "AC-04", "AC-05", "AC-06")}, {"not_applicable"})
+        # 不可接触：织物包覆、5 厘米例外，涂层不算阻隔
+        self.assertIn("5 厘米", txt("C-1199"))
+        self.assertIn("1199.1(i)", txt("C-1199"))
+        # 认定：染色或阻燃纤维不算未处理；聚酯只在邻苯一项
+        det = txt("C-DET")
+        for k in ("1253.2(a)", "聚酯", "染色"):
+            self.assertIn(k, det)
+        # 玩具标准：F963-23、2024-04-20、水珠 2026-03-12、颈圈浮具 2026-06-15；电池玩具只在拟议阶段
+        toy = txt("C-1250")
+        for k in ("F963-23", "2024-04-20", "2026-03-12", "2026-06-15", "1112.15(b)(32)", "4.27"):
+            self.assertIn(k, toy)
+        self.assertEqual([(p["stage"], p["sources"]) for p in hb.cards["C-1250"]["pending"]], [("proposed", ["S7", "S8", "S9"])])
+        # 摇铃定义排除毛绒动物；电动玩具只管 120 伏市电；窒息报告 24 小时
+        self.assertIn("毛绒动物", txt("C-1510"))
+        self.assertIn("120 伏", txt("C-1505"))
+        self.assertIn("24 小时", txt("C-1117"))
+        self.assertIn("1500.20", txt("L-1278"))
+        # 年龄判定指南（2020 年 1 月，工作人员指引）按复核方给的 cpsc.gov PDF 读入补上，查不到项清零（JAX 2026-12-30）
+        for rid in BATCH_E:
+            self.assertEqual(hb.cards[rid].get("not_found", []), [], rid)
+        age = "https://www.cpsc.gov/s3fs-public/2020%20Age%20Determination%20Guidelines.pdf"
+        for rid in ("C-1250", "C-PHTH"):
+            s = next(x for x in hb.cards[rid]["sources"] if x["url"] == age)
+            self.assertEqual(s["kind"], "机构官网")
+            self.assertIn("不是委员会规则", s["note"])
+        self.assertIn("第 83、90 页", txt("C-1250"))
+        # 复核 4 条建议改（JAX 2026-12-30）
+        self.assertIn("FR 2024-00741", hb.cards["C-1250"]["status"]["text"])
+        self.assertIn("只管可以放进儿童口中的儿童玩具和儿童护理用品", ph)
+        self.assertIn("床垫和睡眠表面算可接触", hb.cards["C-1199"]["obligations"][0]["text"])
+        ac05 = next(x for x in hb.cards["C-PHTH"]["scope"] if x["subcats"] == ["AC-05"])
+        self.assertIn("一般不是", ac05["text"])
 
     def test_batch_d_carrier_versions_from_official_text(self):
         """The carrier cards follow eCFR (F2236-24, F2907-22) and FR effective dates; where the CPSC guidance page gives

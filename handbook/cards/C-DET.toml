@@ -1,0 +1,109 @@
+# 16 CFR 1251、1252、1253 铅、ASTM F963 元素、邻苯检测豁免认定：卡片正文（101 第二步 E 批，纺织玩具类目；本卡一并写家纺 HT-08 格）。只写 101 要点，不写测试方法细节。
+reg_id = "C-DET"
+batch = "101 第二步 E 批"
+updated_on = "2026-12-27"
+
+[status]
+text = "现行有效：1251（未经处理的木材，F963 可溶重金属）2015 年设立；1252（工程木，铅、F963 元素、邻苯）由 FR 2018-13392 设立，2018-07-23 生效；1253（未经处理的人造纤维，F963 元素和邻苯）由 FR 2020-09991（85 FR 33015，2020-06-01）设立，2020-07-01 生效。eCFR 截至 2026-12-22 的版本记录最近修订：1251 为 2016-10-02（版本记录起点），1252 为 2019-06-12，1253 为 2020-07-08；FR API 检索三部分，2020-09991 之后没有新文件。"
+sources = ["S1", "S2", "S3", "S4", "S5", "S6"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["TY-01", "TY-02", "TY-03", "TY-04"]
+text = "边界：玩具用了被认定的材料时，这些材料做的可接触部件免第三方检测。对毛绒、布艺玩具相关的是 1253 未经处理人造纤维：F963 可溶元素（1253.2(b)）和邻苯（1253.2(c)）两项认定；1251、1252 只涉及木材、工程木部件。"
+sources = ["S3"]
+
+[[scope]]
+strength = "material_trigger"
+subcats = ["HT-08"]
+text = "边界：3 岁及以下儿童护理用品用了被认定的材料时适用，只涉及邻苯一项（1253.2(c)、1252.3(c)）；F963 元素认定只管儿童玩具，婴幼儿床品不是玩具。"
+sources = ["S2", "S3"]
+
+[[obligations]]
+text = "1253 未经处理人造纤维：指除了制造纤维本身所需的化学添加剂外没有其他添加剂、没有为上色或阻燃等性能加任何化学添加剂的纤维（1253.2(a)）。不超 F963 可溶元素限值的：尼龙、氨纶、粘胶、腈纶和改性腈纶、天然橡胶乳胶（1253.2(b)）；不超邻苯限值的：上面五种再加聚酯（PET）（1253.2(c)）。染色或加了阻燃剂的纤维不在认定之内。"
+sources = ["S3"]
+
+[[obligations]]
+text = "认定的效果：用所列材料做的可接触部件不须按 CPSA 第 14(a)(2) 条和 16 CFR 1107 第三方检测（1253.2(d)、1252.3(d)）；不在清单里的材料，或含消费后回收木材的工程木，仍须第三方检测（1253.2(e)、1252.3(e)）。CPSC 指南写明认定只免检测、不免合规：仍要在儿童产品证书里证明符合要求，成品实测超限仍要负责。"
+sources = ["S2", "S3", "S7"]
+
+[[obligations]]
+text = "1251、1252 木材：未上漆、未处理、取自树干的木材不超 F963 可溶元素限值（1251.2），不含压制木、胶合板、刨花板、纤维板；未处理、未饰面、用原生木或消费前废料做的刨花板、硬木胶合板、中密度纤维板不超铅、F963 元素和邻苯限值，硬木胶合板的邻苯认定还要求不含 PVAc 胶（1252.3）。"
+sources = ["S1", "S2"]
+
+[[points]]
+kind = "检测"
+text = "铅含量的材料认定（如未处理或只染色的纺织品）在 16 CFR 1500.91，见 C-1500 卡。CPSC FAQ 另说明：天然纤维、金属、未处理木材、天然乳胶和矿物、纸制品在没有用可能含邻苯的物质处理或掺杂时不须做邻苯检测；只有能被吮吸、放进嘴里或吞下的玩具或部件须检测八种可溶元素。"
+sources = ["S7", "S8"]
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1251 Toys: Determinations Regarding Heavy Elements Limits for Certain Materials（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1251"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1251.1、1251.2。"
+
+[[sources]]
+id = "S2"
+title = "16 CFR part 1252 Determinations Regarding Lead, ASTM F963 Elements, and Phthalates for Engineered Wood Products（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1252"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1252.1–1252.3。"
+
+[[sources]]
+id = "S3"
+title = "16 CFR part 1253 Determinations Regarding the ASTM F963 Elements and Phthalates for Unfinished Manufactured Fibers（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1253"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1253.1、1253.2。"
+
+[[sources]]
+id = "S4"
+title = "CPSC：Determinations Regarding ASTM F963 Elements and Phthalates for Unfinished Manufactured Fibers（终版规则，FR 2020-09991，85 FR 33015，2020-06-01）"
+url = "https://www.federalregister.gov/d/2020-09991"
+accessed = "2026-12-27"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据、摘要和 DATES：2020-07-01 生效，案卷 CPSC-2019-0023。FR 全文页本环境跳人机验证页，没有去做验证。"
+
+[[sources]]
+id = "S5"
+title = "FR API：影响 16 CFR part 1251、1252、1253 的文件列表"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=16&conditions%5Bcfr%5D%5Bpart%5D=1253&order=newest"
+accessed = "2026-12-27"
+kind = "FR 原文"
+channel = "在线读取"
+note = "part 1253 共 2 件（2019-21517 征求意见稿、2020-09991 终版）；part 1252 共 2 件（2017-21980、2018-13392，终版 2018-07-23 生效）；part 1251 共 4 件，最新为 2015-31723（2016-01-19 生效）。"
+
+[[sources]]
+id = "S6"
+title = "eCFR 版本记录：title 16 part 1251、1252、1253"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1253"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "最近修订日期：1251 为 2016-10-02，1252 为 2019-06-12，1253 为 2020-07-08（另两部分把 part 参数改为 1251、1252）。"
+
+[[sources]]
+id = "S7"
+title = "CPSC：Phthalates Business Guidance"
+url = "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/Phthalates"
+accessed = "2026-12-27"
+kind = "机构官网"
+channel = "在线读取"
+note = "工作人员业务指南页：1252.3(c)、1253.2(c)、1308.2(a) 检测豁免「does NOT provide an exemption from meeting the underlying phthalate requirement」。"
+
+[[sources]]
+id = "S8"
+title = "CPSC：Phthalates FAQ 和 Toy Safety FAQ"
+url = "https://www.cpsc.gov/FAQ/Toy-Safety"
+accessed = "2026-12-27"
+kind = "机构官网"
+channel = "在线读取"
+note = "工作人员 FAQ 页：Toy Safety FAQ「Must all accessible substrates be tested for total lead and soluble heavy elements?」一问；Phthalates FAQ（https://www.cpsc.gov/FAQ/Phthalates）列不须做邻苯检测的材料。"

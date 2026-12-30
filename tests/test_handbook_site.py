@@ -115,9 +115,22 @@ class HandbookPages(unittest.TestCase):
         self.assertIn("st-unverified", row)  # C-1120 is 待 for AP-05 (C-1610 is 明† since handbook-101-v5)
 
     def test_category_page_without_file_says_so(self):
-        ty = self.page("handbook/TY.html")
+        # 101 第二步 E 批起四个类目页都已填；去掉一个类目页文件后，页面要写明还没有写
+        import copy
+        from monitor.site.handbook import page_category
+        model = copy.deepcopy(self.model)
+        del model["handbook"]["category_pages"]["TY"]
+        cat = next(c for c in self.hb.categories if c["code"] == "TY")
+        ty = page_category(model, cat)
         self.assertIn("还没有写，排在本类目的填卡批次", ty)
         self.assertNotIn('id="quickref"', ty)
+
+    def test_textile_toy_page_filled(self):
+        ty = self.page("handbook/TY.html")
+        self.assertIn('id="quickref"', ty)
+        self.assertNotIn("还没有写，排在本类目的填卡批次", ty)
+        self.assertIn("带响铃的毛绒动物按摇铃标准判", ty)
+        self.assertIn("本页来源登记（15 条）", ty)
 
     def test_accessory_page_filled(self):
         ac = self.page("handbook/AC.html")

@@ -69,7 +69,7 @@ class MatrixDataBatch(unittest.TestCase):
     def test_source_version(self):
         import tomllib
         src = tomllib.loads((ROOT / "handbook" / "sources.toml").read_text(encoding="utf-8"))
-        self.assertEqual(src["meta"]["source_version"], "handbook-101-v9")
+        self.assertEqual(src["meta"]["source_version"], "handbook-101-v11")
         hosts = [h["host"] for h in src["official_hosts"]]
         for h in ("cbp.gov", "cpsc.gov", "ftc.gov"):
             self.assertIn(h, hosts)
@@ -214,6 +214,8 @@ class MatrixDataBatch3(unittest.TestCase):
         got["not_applicable"] += 1
         got["material_trigger"] -= 3  # 配饰补批（v9）T-23 AC-03～AC-05 — → 材†
         got["not_applicable"] += 3
+        got["material_trigger"] -= 1  # E 批（v10）C-PHTH AC-02 — → 材†
+        got["not_applicable"] += 1
         self.assertEqual(got, Counter(explicit=165, presumed=327, catch_all=145, material_trigger=503,
                                       not_applicable=1143, unverified=8))
 
@@ -276,7 +278,8 @@ class MatrixDataBatch4(unittest.TestCase):
         self.assertNotIn("已读开头", self.reg["C-1640"]["evidence"])
 
     def test_phthalate_accessory_cells_untouched(self):  # 5：C-PHTH 配饰格随纺织玩具批次，本批不动
-        for sub in ("AC-01", "AC-02", "AC-03", "AC-04", "AC-05", "AC-06"):
+        # 纺织玩具 E 批（v10）按定案改：儿童首饰材†，其余五格仍不适用，补依据（见 MatrixDataBatchE）
+        for sub in ("AC-01", "AC-03", "AC-04", "AC-05", "AC-06"):
             self.assertEqual(self.cell[("C-PHTH", sub)]["strength"], "not_applicable")
 
     def test_ac_page_points_to_accessory_followup(self):
@@ -297,6 +300,8 @@ class MatrixDataBatch4(unittest.TestCase):
         got = Counter(c["strength"] for c in self.hb.matrix)
         got["material_trigger"] -= 3  # 配饰补批（v9）T-23 AC-03～AC-05 — → 材†，扣掉后核对 v8 总数
         got["not_applicable"] += 3
+        got["material_trigger"] -= 1  # E 批（v10）C-PHTH AC-02 — → 材†
+        got["not_applicable"] += 1
         self.assertEqual(got, Counter(explicit=165, presumed=330, catch_all=145, material_trigger=506,
                                       not_applicable=1166, unverified=8))
         self.assertEqual(Counter(r["layer"] for r in self.hb.regs), Counter(crosscut=26, specific=41, material=13))
@@ -324,9 +329,44 @@ class MatrixDataAccessoryBatch(unittest.TestCase):
     def test_cell_totals(self):  # 材 506→509、— 1,166→1,163，其余不变
         from collections import Counter
         self.assertEqual(len(self.hb.matrix), 80 * 29)
+        got = Counter(c["strength"] for c in self.hb.matrix)
+        got["material_trigger"] -= 1  # E 批（v10）C-PHTH AC-02 — → 材†，扣掉后核对 v9 总数
+        got["not_applicable"] += 1
+        self.assertEqual(got, Counter(explicit=165, presumed=330, catch_all=145, material_trigger=509,
+                                      not_applicable=1163, unverified=8))
+
+
+class MatrixDataBatchE(unittest.TestCase):
+    """101 第二步 E 批（handbook-101-v10，JAX 2026-12-25 14:42Z 定案 (3)、2026-12-27 开工）：C-PHTH 配饰 6 格补依据，
+    背带记—、儿童首饰记材†。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.hb = load_handbook()
+        cls.cell = {(c["reg_id"], c["subcat_id"]): c for c in cls.hb.matrix}
+        cls.reg = {r["id"]: r for r in cls.hb.regs}
+
+    def test_phthalate_accessory_cells(self):
+        c = self.cell[("C-PHTH", "AC-02")]
+        self.assertEqual((c["strength"], "boundary" in c["markers"]), ("material_trigger", True))
+        for k in ("1307.2(a)", "儿童玩具", "可塑化", "1307.3(c)"):
+            self.assertIn(k, c["note"])
+        for sub in ("AC-01", "AC-03", "AC-04", "AC-05", "AC-06"):
+            c = self.cell[("C-PHTH", sub)]
+            self.assertEqual((c["strength"], c["markers"]), ("not_applicable", []))
+            self.assertIn("1307.2", c["note"])  # 每格都写依据
+        self.assertIn("背带不在内", self.cell[("C-PHTH", "AC-06")]["note"])
+        # v11（复核建议，JAX 2026-12-30）：儿童配饰格依据写「一般不是」，兼作玩具的按法定因素判断
+        for k in ("一般不是", "毛绒造型背包", "2057c(g)(2)(A)"):
+            self.assertIn(k, self.cell[("C-PHTH", "AC-05")]["note"])
+        self.assertEqual(self.reg["C-PHTH"]["subcat_counts"], {"applies": 4, "material_trigger": 4, "unverified": 2})
+        self.assertIn("accessories", self.reg["C-PHTH"]["category_tags"])
+
+    def test_cell_totals(self):  # 材 509→510、— 1,163→1,162，其余不变
+        from collections import Counter
         self.assertEqual(Counter(c["strength"] for c in self.hb.matrix),
-                         Counter(explicit=165, presumed=330, catch_all=145, material_trigger=509,
-                                 not_applicable=1163, unverified=8))
+                         Counter(explicit=165, presumed=330, catch_all=145, material_trigger=510,
+                                 not_applicable=1162, unverified=8))
 
 
 class Keys(unittest.TestCase):

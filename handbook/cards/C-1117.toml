@@ -1,0 +1,76 @@
+# 16 CFR 1117 小球、气球、弹珠、小部件窒息事件报告：卡片正文（101 第二步 E 批，纺织玩具类目）。只写 101 要点。
+reg_id = "C-1117"
+batch = "101 第二步 E 批"
+updated_on = "2026-12-27"
+
+[status]
+text = "现行有效（解释性规则）：依据 1994 年儿童安全保护法第 102 条，FR 95-4483（60 FR 10490，1995-02-27）发布，1995-03-29 生效；FR 95-19628（60 FR 41799，1995-08-14）修订，1995-09-13 生效，写明报告义务也适用于小部件禁令豁免的玩具和游戏。eCFR 截至 2026-12-22 的版本记录只有 2016-10-02 一条（eCFR 版本记录起点）；FR API 检索 part 1117，1995 年以后没有新文件。"
+sources = ["S1", "S2", "S3", "S4", "S5"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["TY-01", "TY-02", "TY-03", "TY-04"]
+text = "条文没有点名毛绒玩具：本部分管弹珠、小球、乳胶气球，和含这些物品或其他小部件的玩具或游戏（1117.1、1117.2(g)）；「玩具或游戏」包括按 16 CFR 1501.3 不受小部件禁令管的玩具和游戏，如摇铃（1117.2(h)）。毛绒、布玩具带眼鼻、纽扣、绒球等小部件的落入。义务由事件触发：知道发生了窒息事件才要报告。"
+sources = ["S1", "S3"]
+
+[[obligations]]
+text = "要报告的事件：有信息合理支持儿童（不论年龄）被这些物品或玩具里的小部件噎住（气道阻塞），并因此死亡、受严重伤害、停止呼吸（不论多久）或接受了医疗专业人员治疗（1117.1、1117.2(c)、1117.3）。只要有人这样说就要报，不能等调查清楚或确认是不是自家产品（1117.3）。CPSC 的修订还写明：不论这个部件在出售时是不是小部件，只要孩子被玩具或游戏里的小部件噎住就要报（FR 95-19628 摘要）。"
+sources = ["S1", "S3"]
+
+[[obligations]]
+text = "时限：拿到信息后 24 小时内报告（1117.4(a)）；信息到达能理解其重要性的员工才算拿到，通常最多按 5 天算（1117.4(b)）。首次报告后 10 天内补齐当时缺的信息（1117.5(d)）。报告内容见 1117.5(b) 的清单（报告人、企业、儿童和告知人、产品识别、事件和伤情、已做或计划的改动和纠正行动等）；零售商、经销商提供手头有的即可（1117.5(c)）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "与其他报告的关系：本部分是 CPSA 第 15(b) 条（16 CFR 1115）报告义务之外另加的，不替代它；诉讼报告另按第 37 条（16 CFR 1116）（1117.6）。报告不视为承认责任（1117.8）。不按时报告属 CPSA 第 19(a)(3) 条的禁止行为，明知不报可处民事罚款，故意隐瞒或造假可追究刑事责任（1117.9）。"
+sources = ["S1"]
+
+[[points]]
+kind = "申报"
+text = "报告对象是 CPSC 的纠正行动部门（1117.5(a) 写有地址和电话，本手册不抄录，以条文为准）；报告按 CPSA 第 6 条保密规定处理，与第 15(b) 条报告同样保护（1117.7）。"
+sources = ["S1"]
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1117 Reporting of Choking Incidents Involving Marbles, Small Balls, Latex Balloons and Other Small Parts（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1117"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1117.1–1117.9。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1117"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1117"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "9 条版本记录，修订日期只有 2016-10-02（eCFR 版本记录起点）。"
+
+[[sources]]
+id = "S3"
+title = "CPSC：Reporting Choking Incidents … Revision to Interpretative Rule（FR 95-19628，60 FR 41799，1995-08-14）"
+url = "https://www.federalregister.gov/d/95-19628"
+accessed = "2026-12-27"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取摘要和 DATES：1995-09-13 生效；报告义务适用于小部件禁令豁免的玩具和游戏，不论部件在出售时是不是小部件。"
+
+[[sources]]
+id = "S4"
+title = "CPSC：Interpretative Regulations for Reporting Choking Incidents（FR 95-4483，60 FR 10490，1995-02-27）"
+url = "https://www.federalregister.gov/d/95-4483"
+accessed = "2026-12-27"
+kind = "FR 原文"
+channel = "在线读取"
+note = "经 FR API 读取元数据：1995-03-29 生效。"
+
+[[sources]]
+id = "S5"
+title = "FR API：影响 16 CFR part 1117 的文件列表"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=16&conditions%5Bcfr%5D%5Bpart%5D=1117&order=newest"
+accessed = "2026-12-27"
+kind = "FR 原文"
+channel = "在线读取"
+note = "共 3 件：94-16083（1994 年征求意见）、95-4483、95-19628。"

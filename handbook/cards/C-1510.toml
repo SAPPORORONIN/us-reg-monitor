@@ -1,0 +1,95 @@
+# 16 CFR 1510 摇铃要求：卡片正文（101 第二步 E 批，纺织玩具类目）。只写 101 要点，不写测试方法细节。
+reg_id = "C-1510"
+batch = "101 第二步 E 批"
+updated_on = "2026-12-27"
+
+[status]
+text = "现行有效：本部分出处 43 FR 22002（1978-05-23）；eCFR 截至 2026-12-22 的版本记录只有 2016-10-02 一条（eCFR 版本记录起点），FR API 按 CFR 部分检索 part 1510 没有返回文件。1978-08-21 以后进入州际商业、不符合本部分的摇铃按 16 CFR 1500.18(a)(15) 属被禁物品；境外制造的摇铃在首次进入美国口岸时算进入州际商业。"
+sources = ["S1", "S2", "S3", "S7"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["TY-03"]
+text = "边界：摇铃指供婴儿手持、通常内装颗粒等小物件、摇动时发声的玩具（1510.2）。同一条明文排除娃娃、毛绒动物、婴儿床健身架和挂饰、拖拉玩具、靠互相碰撞发声的串环塑料钥匙等，以及沙锤、铃鼓等乐器。做成毛绒动物、布娃娃造型、内装响铃的布玩具是不是「摇铃」，要看它是不是以手持摇响为主的婴儿玩具，条文按名称排除毛绒动物和娃娃（本批疑问已列）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "核心要求：摇铃的任何部分在规定的测试夹具上都不能进入并伸到夹具空腔的全深（1510.3），用意是防止摇铃进入婴儿口腔卡在喉咙造成窒息（1510.1）。使用和滥用测试（16 CFR 1500.51，不做咬合和弯折测试）前后都要满足（1510.3、1510.4）。本手册不写夹具尺寸和测试方法。"
+sources = ["S1"]
+
+[[obligations]]
+text = "与小部件禁令的关系：摇铃按 16 CFR 1501.3 不受小部件禁令管，改按本部分管（CPSC 小部件指南）；但摇铃上的小部件引起窒息事件仍要按 16 CFR 1117 报告（见 C-1117 卡）。F963 第 4.22 节牙胶、4.24 节挤压玩具也引用本部分的尺寸要求，带圆头的摇铃另有 F963 第 4.23 节要求（CPSC 玩具指南）。"
+sources = ["S5", "S6"]
+
+[[points]]
+kind = "检测"
+text = "属儿童产品安全规则，第三方检测机构的接受范围须包含 16 CFR part 1510（1112.15(b)(16)）。"
+sources = ["S4"]
+
+[[points]]
+kind = "认证"
+text = "CPSC 玩具指南：玩具摇铃的儿童产品证书要写「16 C.F.R. part 1510」，同时列 F963 第 4.23 节。"
+sources = ["S5"]
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1510 Requirements for Rattles（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1510"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1510.1–1510.4。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1510"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1510"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "4 条版本记录，修订日期只有 2016-10-02（eCFR 版本记录起点）。"
+
+[[sources]]
+id = "S3"
+title = "16 CFR 1500.18 Banned toys and other banned articles intended for use by children（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1500.18"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "(a)(15) 不符合 part 1510 的摇铃属被禁物品，并写明何时算进入州际商业。"
+
+[[sources]]
+id = "S4"
+title = "16 CFR 1112.15 第三方检测机构可申请接受的范围（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1112.15"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：(b)(16) 16 CFR part 1510。"
+
+[[sources]]
+id = "S5"
+title = "CPSC：Toy Safety Business Guidance"
+url = "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Toy-Safety"
+accessed = "2026-12-27"
+kind = "机构官网"
+channel = "在线读取"
+note = "4.22 牙胶、4.23 摇铃、4.24 挤压玩具三节的说明和证书写法。"
+
+[[sources]]
+id = "S6"
+title = "CPSC：Small Parts Ban and Choking Hazard Labeling（业务指南）"
+url = "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/Small-Parts-for-Toys-and-Childrens-Products"
+accessed = "2026-12-27"
+kind = "机构官网"
+channel = "在线读取"
+note = "1501.3 豁免清单列「Rattles, as defined at 16 C.F.R. § 1510.2」。"
+
+[[sources]]
+id = "S7"
+title = "FR API：影响 16 CFR part 1510 的文件列表"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=16&conditions%5Bcfr%5D%5Bpart%5D=1510&order=newest"
+accessed = "2026-12-27"
+kind = "FR 原文"
+channel = "在线读取"
+note = "返回 0 件（FR API 按 CFR 部分检索只覆盖 1994 年以后的 FR）。"

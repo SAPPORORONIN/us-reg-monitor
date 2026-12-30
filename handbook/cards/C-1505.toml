@@ -1,0 +1,81 @@
+# 16 CFR 1505 电动玩具和儿童电动物品要求：卡片正文（101 第二步 E 批，纺织玩具类目）。只写 101 要点，不写测试方法细节。
+reg_id = "C-1505"
+batch = "101 第二步 E 批"
+updated_on = "2026-12-27"
+
+[status]
+text = "现行有效：本部分出处 38 FR 27032（1973-09-27），条文末注所列最近修订为 51 FR 34199（1986-09-26）和 1505.1 的 58 FR 40335（1993-07-28）；eCFR 截至 2026-12-22 的版本记录只有 2016-10-02 一条（eCFR 版本记录起点）。FR API 按 CFR 部分检索 part 1505 没有返回文件。不符合本部分的电动玩具按 16 CFR 1500.18(b)(1) 属被禁物品（1505.2）。"
+sources = ["S1", "S2", "S3", "S6"]
+
+[[scope]]
+strength = "explicit"
+subcats = ["TY-04"]
+text = "边界：只限用 120 伏（110–125 伏）市电支路供电的儿童玩具和物品（1505.1(a)(1)）。定义明文不含 30 伏有效值（峰值 42.4 伏）及以下电路供电的部件、主要供成人偶尔被儿童使用的物品和电子游戏机。电池供电的发声、发光毛绒玩具不落入本部分，电池要求按 F963 第 4.25 节（C-1250 卡）；插市电使用的产品才看本部分。"
+sources = ["S1", "S5"]
+
+[[obligations]]
+text = "标签和说明（1505.3）：玩具上标额定电压、电流或功率、制造年月和规定的警示语，货架包装或包装同样标注；警示语以「CAUTION—ELECTRIC TOY」开头，含加热元件的不得标示推荐给 8 岁以下儿童；热表面另有「HOT」警示；附适合目标年龄儿童理解的说明书，并有一句提醒家长定期检查玩具的话。标记要永久、清楚、有对比，字高按面积分档（1505.3(d)）。"
+sources = ["S1"]
+
+[[obligations]]
+text = "设计和性能（1505.4–1505.8）：制造要求、电气设计和结构（绝缘、电源线和插头等）、性能测试、可接触表面和材料的最高允许温度。本手册只列条款主题，不写测试方法和数值。"
+sources = ["S1"]
+
+[[points]]
+kind = "检测"
+text = "属儿童产品安全规则，第三方检测机构的接受范围须包含 16 CFR part 1505（1112.15(b)(15)）。CPSC 玩具指南：F963 第 4.4 节电气、热能要求由本部分取代，市电玩具的证书写「16 C.F.R. part 1505」而不写 4.4 节。"
+sources = ["S4", "S5"]
+
+[[sources]]
+id = "S1"
+title = "16 CFR part 1505 Requirements for Electrically Operated Toys or Other Electrically Operated Articles Intended for Use by Children（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/part-1505"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本全文：1505.1–1505.8、1505.50、1505.51。"
+
+[[sources]]
+id = "S2"
+title = "eCFR 版本记录：title 16 part 1505"
+url = "https://www.ecfr.gov/api/versioner/v1/versions/title-16.json?part=1505"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "18 条版本记录，修订日期只有 2016-10-02（eCFR 版本记录起点）。"
+
+[[sources]]
+id = "S3"
+title = "16 CFR 1500.18 Banned toys and other banned articles intended for use by children（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1500.18"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "(b)(1) 不符合 part 1505 的电动玩具属被禁物品。"
+
+[[sources]]
+id = "S4"
+title = "16 CFR 1112.15 第三方检测机构可申请接受的范围（eCFR 现行条文）"
+url = "https://www.ecfr.gov/current/title-16/section-1112.15"
+accessed = "2026-12-27"
+kind = "条文原文"
+channel = "在线读取"
+note = "经 eCFR 接口读取 2026-12-22 版本：(b)(15) 16 CFR part 1505。"
+
+[[sources]]
+id = "S5"
+title = "CPSC：Toy Safety Business Guidance"
+url = "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Toy-Safety"
+accessed = "2026-12-27"
+kind = "机构官网"
+channel = "在线读取"
+note = "4.4 电气、热能一节和 4.25 电池玩具一节的说明。"
+
+[[sources]]
+id = "S6"
+title = "FR API：影响 16 CFR part 1505 的文件列表"
+url = "https://www.federalregister.gov/api/v1/documents.json?conditions%5Bcfr%5D%5Btitle%5D=16&conditions%5Bcfr%5D%5Bpart%5D=1505&order=newest"
+accessed = "2026-12-27"
+kind = "FR 原文"
+channel = "在线读取"
+note = "返回 0 件（FR API 按 CFR 部分检索只覆盖 1994 年以后的 FR）。"

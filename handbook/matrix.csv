@@ -1234,12 +1234,12 @@ C-PHTH,HT-07,not_applicable,,
 C-PHTH,HT-08,material_trigger,,看成分：含可塑化部件时；帮助 3 岁以下睡眠的护理用品；只管可塑化部件
 C-PHTH,HT-09,not_applicable,,
 C-PHTH,HT-10,not_applicable,,
-C-PHTH,AC-01,not_applicable,,
-C-PHTH,AC-02,not_applicable,,
-C-PHTH,AC-03,not_applicable,,
-C-PHTH,AC-04,not_applicable,,
-C-PHTH,AC-05,not_applicable,,
-C-PHTH,AC-06,not_applicable,,
+C-PHTH,AC-01,not_applicable,,1307.2 只管儿童玩具（设计或意图供 12 岁及以下儿童玩耍时使用）和儿童护理用品（帮助 3 岁及以下儿童睡眠、喂食、吮吸、出牙）；成人首饰不在两类之内
+C-PHTH,AC-02,material_trigger,boundary,†含可塑化部件、且作儿童玩具定位时适用：设计或意图供 12 岁及以下儿童玩耍时使用的首饰（如扮装、游戏用首饰）落入 1307.2(a)「儿童玩具」；只管可接触的可塑化部件或可能含邻苯的其他材料部件（1307.3(c)、15 U.S.C. 2057c(d)）；首饰没有在 1307.2 两个定义里点名
+C-PHTH,AC-03,not_applicable,,成人包袋、皮具和成人纺织配饰不是 1307.2 所指的儿童玩具或儿童护理用品
+C-PHTH,AC-04,not_applicable,,成人包袋、皮具和成人纺织配饰不是 1307.2 所指的儿童玩具或儿童护理用品
+C-PHTH,AC-05,not_applicable,,儿童帽、围巾、手套、发饰、背包等服饰配件一般不是 1307.2(a) 所指玩耍时使用的儿童玩具，也不是 1307.2(b) 所指帮助 3 岁及以下儿童睡眠、喂食、吮吸、出牙的护理用品；兼作玩具的（如毛绒造型背包）按 15 U.S.C. 2057c(g)(2)(A) 的法定因素判断
+C-PHTH,AC-06,not_applicable,,1307.2(b) 儿童护理用品只指帮助 3 岁及以下儿童睡眠、喂食或帮助吮吸、出牙的产品，背带不在内；CPSC 软体背带 FAQ 列 CPSIA 一般要求时把邻苯限定为按 1307.2 定义的儿童玩具和儿童护理用品
 C-PHTH,TY-01,explicit,,「儿童玩具」明文对象；只管可塑化部件
 C-PHTH,TY-02,explicit,,「儿童玩具」明文对象；只管可塑化部件
 C-PHTH,TY-03,explicit,,牙胶类属「儿童护理用品」（吮吸、出牙）
