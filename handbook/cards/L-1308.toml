@@ -35,14 +35,19 @@ kind = "标签"
 text = "与毛皮标签的关系：16 CFR 301 的名称指南列有「Dog」「Cat, Domestic」等名称，但这只是标注用名，不改变本条的禁令；含狗猫毛皮的产品无论如何标注都不得进口或在州际销售。"
 sources = ["S1", "S2"]
 
+[[points]]
+kind = "进口"
+text = "CBP 执法（CBP 说明）：CBP 按风险分析选查进口货物，在口岸查验；境内部分由移民与海关执法局的国土安全调查处配合执法。本法也禁止狗、猫皮革制品，不只管带毛的产品。违法货物没收；对故意或重大过失违法者可禁止其从事任何毛皮制品的进出口、运输、分销、制造和销售，名单在 FR 公布。"
+sources = ["S4"]
+
 [[pending]]
 stage = "proposed"
 text = "海关 2001-08-10 发布落实本条的拟议规则（FR 01-20081，涉及 19 CFR 12、113、151、162）。截至 2026-12-30，FR API 按「cat fur」检索没有对应的终版规则，eCFR 也检不到相应条文；拟议内容不是现行要求，禁令本身按法律直接适用。"
 sources = ["S3"]
 
 [[not_found]]
-what = "海关落实本条的现行规则（实验室认证程序等）查不到：FR API 检索「cat fur」只有 2001-08-10 海关的拟议规则（FR 01-20081，19 CFR 12、113、151、162），没有检到终版规则；eCFR 全文检索「cat fur」「Dog and Cat Protection Act」没有 19 CFR 条文。CBP 网站本环境被拦。"
-need = "仓库主人在 www.cbp.gov 搜索 Dog and Cat Protection Act，下载 CBP 现行说明或规则页（或 FR 01-20081 之后的终版规则文号），确认是否已有实验室认证程序。"
+what = "海关落实本条的现行规则（实验室认证程序等）仍查不到：FR 只有 2001-08-10 海关的拟议规则（FR 01-20081），没有检到终版；eCFR 没有 19 CFR 条文。CBP 说明（Fact Sheet，2016-09-14，仓库主人下载件）已读，没有提到实验室认证程序或落实规则；网页检索见到 CBP 另有 Mitigation Guidelines ICP: Dog and Cat Fur，未读。"
+need = "毛皮类产品很少，按仓库主人 2026-12-30 的意见先不追查，如实记缺口。"
 
 [[sources]]
 id = "S1"
@@ -70,3 +75,12 @@ accessed = "2026-12-30"
 kind = "FR 原文"
 channel = "在线读取"
 note = "经 FR API 读取元数据：Treasury Department、Customs Service 的拟议规则，涉及 19 CFR 12、113、151、162；FR API 按「cat fur」检索共 4 件，没有对应的终版规则。"
+
+[[sources]]
+id = "S4"
+title = "CBP Fact Sheet：Dog and Cat Protection Act（CBP Publication 0556-0816，2016-09-14）"
+url = "https://www.cbp.gov/document/fact-sheets/dog-and-cat-protection-act"
+accessed = "2026-12-30"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-30 下载的 PDF（1 页）和所在附件页已读；网址由网页检索定位（cbp.gov 本环境被拦）。附件页写明发布已超过五年、信息可能过时；网址未在本环境打开核对。"

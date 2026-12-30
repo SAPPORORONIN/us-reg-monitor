@@ -269,3 +269,8 @@ optional = false
 id = "M-15"
 name = "电子振荡、无线或联网功能"
 optional = false
+
+[[materials]]
+id = "M-16"
+name = "添加型阻燃剂"
+optional = false

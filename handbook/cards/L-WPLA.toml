@@ -66,9 +66,14 @@ kind = "声明"
 text = "担保：能出示善意取得、由美国境内的制造商或供货方签名并写明名称地址的担保（单项担保，或在 FTC 备案的持续担保），可免于第 3 条责任；提供虚假担保本身违法（§68g）。担保格式见 T-300 卡。"
 sources = ["S8"]
 
+[[points]]
+kind = "标签"
+text = "羊毛帽、羊毛拖鞋（FTC 业务指南）：纺织法不管帽子、鞋，但含羊毛的帽子、拖鞋要按羊毛法和羊毛规则标注；地毯、小地毯、垫子即使含羊毛也不按羊毛法，改按纺织法标。"
+sources = ["S10"]
+
 [[not_found]]
-what = "FTC 对本法的官方业务指南（纺织品、羊毛制品标签指南和问答）未读：www.ftc.gov 代理返回 403。HT-04 软垫家具是否属 upholsteries 排除，需要 FTC 的解释。"
-need = "仓库主人在 www.ftc.gov 下载 FTC 业务指南 Threading Your Way Through the Labeling Requirements Under the Textile and Wool Acts 及相关问答页；只作理解条文的补充，HT-04 是否改强度另开数据小批。"
+what = "HT-04 软垫家具及靠垫是否属本法排除的 upholsteries，仍查不到 FTC 的界定：FTC 业务指南 Threading Your Way（仓库主人下载件）已读，羊毛法不管的只列「Upholsteries」，没有界定；纺织法部分把靠垫（cushions）、家具套列为管，把软垫家具、床垫的外覆面料列为不管。"
+need = "可找 FTC 的意见函或问答；HT-04 是否改强度另开数据小批。"
 
 [[sources]]
 id = "S1"
@@ -150,3 +155,12 @@ accessed = "2026-12-30"
 kind = "条文原文"
 channel = "在线读取"
 note = "uscode.house.gov 现行文本：全文（地毯、小地毯、垫子、upholsteries 排除）。"
+
+[[sources]]
+id = "S10"
+title = "FTC：Threading Your Way Through the Labeling Requirements Under the Textile and Wool Acts"
+url = "https://www.ftc.gov/business-guidance/resources/threading-your-way-through-labeling-requirements-under-textile-wool-acts"
+accessed = "2026-12-30"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-30 下载的打印件（50 页）已读；网址由网页检索定位（ftc.gov 本环境被拦）。页尾写明 2014-07 发布，2020-10、2025-01 两次编辑；网址未在本环境打开核对。"

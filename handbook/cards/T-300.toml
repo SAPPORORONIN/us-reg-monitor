@@ -66,13 +66,14 @@ kind = "认证"
 text = "注册编号（300.4）：美国境内的制造商或负责方可向 FTC 申请 RN 代替名称使用，不得转让；名称、地址、法律状态变更不及时报告的可被注销。按本部分取得的 RN 也可用于毛皮、纺织纤维产品标签。"
 sources = ["S1", "S3"]
 
-[[not_found]]
-what = "FTC 是否已按 2023 年审查计划启动本部分的审查，以及 FTC 现行审查计划页面，本批查不到：FR API 检索 2024-01-01 以后与 Wool Products Labeling 有关的文件只有信息收集延期、民事罚款调整和统一议程介绍；www.ftc.gov 代理返回 403。"
-need = "仓库主人在 www.ftc.gov 的 Retrospective Review of FTC Rules and Guides 页（https://www.ftc.gov/enforcement/rulemaking/retrospective-review-ftc-rules-guides）下载现行审查计划，确认 16 CFR 300、301、303 的审查状态。"
+[[points]]
+kind = "标签"
+text = "FTC 业务指南：含羊毛的帽子、拖鞋虽然不受纺织法管，仍要按羊毛规则标注；地毯、小地毯、垫子和 upholsteries 不按羊毛规则。业务指南没有界定 upholsteries（HT-04 仍待核实，见 L-WPLA 卡）。"
+sources = ["S7"]
 
 [[not_found]]
-what = "FTC 纺织品与羊毛制品标签业务指南（Threading Your Way）和问答未读：www.ftc.gov 代理返回 403。"
-need = "仓库主人在 www.ftc.gov 下载该业务指南和羊毛问答页；只作理解条文的补充。"
+what = "FTC 是否已按 2023 年审查计划启动本部分审查，仍查不到：FTC 审查计划页（Retrospective Review of FTC Rules and Guides）仓库主人 2026-12-30 下载了打印件，但只有页首说明，排期表没有一起打印出来；FR API 检索 2023 年以后 FTC 的文件，FR 2023-26064 之后没有新的审查排期公告。"
+need = "仓库主人在 FTC 审查计划页另存排期表（可按「保存网页」或复制表格），或找 FTC 2024 年以后的审查启动公告；确认 16 CFR 300、301、303 的审查状态。"
 
 [[sources]]
 id = "S1"
@@ -127,3 +128,12 @@ accessed = "2026-12-30"
 kind = "FR 原文"
 channel = "在线读取"
 note = "共 6 件：民事罚款调整（2024-00301、2025-01361）、信息收集延期（2024-01001、2024-01005、2024-13485）、统一议程介绍（2024-00476）；没有审查征求意见或修订规则。"
+
+[[sources]]
+id = "S7"
+title = "FTC：Threading Your Way Through the Labeling Requirements Under the Textile and Wool Acts"
+url = "https://www.ftc.gov/business-guidance/resources/threading-your-way-through-labeling-requirements-under-textile-wool-acts"
+accessed = "2026-12-30"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-30 下载的打印件（50 页）已读；网址由网页检索定位（ftc.gov 本环境被拦）。页尾写明 2014-07 发布，2020-10、2025-01 两次编辑；网址未在本环境打开核对。"

@@ -60,9 +60,10 @@ kind = "声明"
 text = "担保：能出示善意取得、由美国境内制造商或供货方签名并写明名称地址的担保（单项担保或在 FTC 备案的持续担保），可免于第 3 条责任；明知可能流入商业而提供虚假担保违法（§69h）。担保格式见 T-301 卡。"
 sources = ["S7"]
 
-[[not_found]]
-what = "FTC 对本法的业务指南和问答（毛皮标签、Truth in Fur Labeling Act 说明）未读：www.ftc.gov 代理返回 403。"
-need = "仓库主人在 www.ftc.gov 下载毛皮标签相关的业务指南和问答页；只作理解条文的补充。"
+[[points]]
+kind = "标签"
+text = "FTC 业务指南（2014-11，2025-01 按通胀更新罚款上限）：毛皮服装标签写名称指南所列动物名、RN 或名称、进口毛皮原产国（用「Fur Origin:」字样，即使动物名前已写国名）、人工着色或标「natural」、爪尾等碎块占表面积 10% 及以上（16 CFR 301.20(c)）、旧或损坏；毛皮饰边的羊毛外套另按羊毛法标羊毛成分，起保暖作用或含羊毛的里料要标纤维。标签和字号没有具体尺寸要求。违反 FTC 行政令每次最高民事罚款 53,088 美元。"
+sources = ["S8"]
 
 [[sources]]
 id = "S1"
@@ -126,3 +127,12 @@ accessed = "2026-12-30"
 kind = "条文原文"
 channel = "在线读取"
 note = "uscode.house.gov 现行文本：§69h (a)、(b)；§69i (a)、(b)（https://uscode.house.gov/us/usc/t15/s69i/）。"
+
+[[sources]]
+id = "S8"
+title = "FTC：How to Comply with the Fur Products Labeling Act"
+url = "https://www.ftc.gov/business-guidance/resources/how-comply-fur-products-labeling-act"
+accessed = "2026-12-30"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-30 下载的打印件（6 页）已读；网址由网页检索定位（ftc.gov 本环境被拦）。页尾写明 2014-11 发布、2025-01 按通胀调整民事罚款上限；网址未在本环境打开核对。"

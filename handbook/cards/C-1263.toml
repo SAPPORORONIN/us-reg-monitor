@@ -41,23 +41,20 @@ kind = "标签"
 text = "服装、家纺、配饰类含电池产品最常见的漏项：产品本身、包装、说明书三处警示都按标准要求做；电池单独装袋随附的，电池包装再按 1263.4(b)(1)、(b)(2) 印警示。"
 sources = ["S1"]
 
+[[points]]
+kind = "认证"
+text = "执行时点和证书（CPSC 业务指南）：1263.3 的要求 2023-10-23 起适用，CPSC 对检测能力有限的情况行使执法裁量，对 2024-03-19 以后制造或进口的产品执行；儿童产品的第三方检测和认证 2023-12-20 起要求。证书要写明「16 CFR § 1263.3」或「16 CFR § 1263.4」，按适用的一项写。主展示面不一定是包装正面，零售时消费者通常会看的一面也可以放警示（1263.2）。"
+sources = ["S8"]
+
 [[pending]]
 stage = "published"
-text = "已发布，2027-02-13 生效：直接终版规则 FR 2026-23435（91 FR 74086–74090，2026-11-18，案卷 CPSC-2023-0004）把 1263.3 改为引用 ANSI/UL 4200A-2026；FR 写明若 2026-12-18 前收到重大反对意见，CPSC 会在生效前发文撤回。截至 2026-12-30，FR API 检索 part 1263 最新文件仍是这件，没有撤回通知。此前 FR 2026-18103（2026-09-03）就 UL 修订是否提高安全性征求意见（截至 2026-09-17）。不是现行要求。"
+text = "已发布，2027-02-13 生效：直接终版规则 FR 2026-23435（91 FR 74086–74090，2026-11-18，案卷 CPSC-2023-0004，委员会 3-0 票）把 1263.3 改为引用 ANSI/UL 4200A-2026。FR 正文写明 2026 版只改警示：包装和产品警示图里的安全警示符至少与信号词 WARNING 一样高；替代产品标记（安全警示符加电池图标）压印或模塑在产品上时可与部件同色。2026-12-18 前收到重大反对意见即撤回；截至 2026-12-30 FR API 没有撤回通知。此前 FR 2026-18103 征求意见至 2026-09-17，收到 37 件。不是现行要求。"
 sources = ["S3", "S5", "S6"]
 
 [[pending]]
 stage = "proposed"
 text = "请愿：CPSC 2024-01-29 就一份请愿征求意见（FR 2024-01235，89 FR 5438，案卷 CPSC-2024-0004，截至 2024-03-29），请愿要求允许电池包装主展示面用更小的「远离儿童」图标。请愿不等于拟议规则；截至 2026-12-30，FR API 检索 part 1263 没有据此发布的拟议或终版规则。"
 sources = ["S5", "S7"]
-
-[[not_found]]
-what = "直接终版规则 FR 2026-23435 和 FR 2026-18103 的正文（2026 版相对 2023 版改了什么）本批没有读：FR 全文接口返回「High endpoint volume; temporarily deactivated」，govinfo.gov 本环境被拦。只读了 FR API 的元数据、摘要和 DATES。"
-need = "仓库主人从 https://www.govinfo.gov/content/pkg/FR-2026-11-18/pdf/2026-23435.pdf 下载 FR 2026-23435 正文（序言里列 2026 版的改动），可选再下载 FR 2026-18103（https://www.federalregister.gov/d/2026-18103 页面的 PDF 链接）。只作卡片说明，不入库。"
-
-[[not_found]]
-what = "CPSC 对 1263 的业务指南、常见问答本批没有读：cpsc.gov 按常见网址试取返回 404，没有找到现行页面。"
-need = "如需补充，仓库主人在 www.cpsc.gov 搜索 Button Cell 或 Reese's Law，下载业务指南页；只作理解条文的补充。"
 
 [[sources]]
 id = "S1"
@@ -101,8 +98,8 @@ title = "Safety Standard for Button Cell or Coin Batteries and Consumer Products
 url = "https://www.federalregister.gov/d/2026-23435"
 accessed = "2026-12-30"
 kind = "FR 原文"
-channel = "在线读取"
-note = "经 FR API 读取元数据、摘要和 DATES：2027-02-13 生效，2026-12-18 前收到重大反对意见即发文撤回；纳入引用 ANSI/UL 4200A-2026 自 2027-02-13 起获批。"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-30 下载的 GPO PDF 正文已读（91 FR 74086–74090）：序言第 II 节列 2026 版的改动（图 7B.1–7B.4、7C.1 的安全警示符大小；7C.2 压印、模塑标记的颜色）；第 I.C 节记 NOA 收到 37 件意见；DATES：2027-02-13 生效，2026-12-18 前收到重大反对意见即撤回。标准正文不抄。"
 
 [[sources]]
 id = "S6"
@@ -121,3 +118,12 @@ accessed = "2026-12-30"
 kind = "FR 原文"
 channel = "在线读取"
 note = "经 FR API 读取元数据和摘要：请愿征求意见，截至 2024-03-29。"
+
+[[sources]]
+id = "S8"
+title = "CPSC：Button Cell and Coin Battery Business Guidance"
+url = "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/Button-Cell-and-Coin-Battery"
+accessed = "2026-12-30"
+kind = "机构官网"
+channel = "在线读取"
+note = "页面全文已读，与仓库主人 2026-12-30 下载的打印件一致：1263.3 适用时点和执法裁量（2024-03-19）、儿童产品第三方检测时点、主展示面、证书写法；页面所述电池仓、警示要求按 2023 版标准。"

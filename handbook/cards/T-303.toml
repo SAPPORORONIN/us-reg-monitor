@@ -1,7 +1,7 @@
 # 16 CFR 303 纺织纤维产品标识规则：卡片正文（101 第二步 A 批）。只写 101 要点，不抄条文，不写测试方法。
 reg_id = "T-303"
 batch = "101 第二步 A 批"
-updated_on = "2026-12-25"
+updated_on = "2026-12-30"
 
 [status]
 text = "现行有效：eCFR 截至 2026-12-22 的现行条文收录本部分；eCFR 版本记录显示最近一次修订日期为 2020-11-05，即 FTC 把纤维通用名称更新到最新版 ISO 2076 的终版规则（85 FR 63012，2020-10-06 发布，2020-11-05 生效）。"
@@ -68,10 +68,10 @@ text = "303.1(k) 床品定义明文列 pads，303.45(a)(4) 点名床品，床垫
 sources = ["S1"]
 
 [[scope]]
-strength = "unverified"
+strength = "not_applicable"
 subcats = ["AC-06"]
-text = "待核实：婴儿背带、背巾未在 303.45(a) 点名。只有落入 303.1(j) 服装定义（个人穿着的衣物或覆盖身体任何部位的物品）才按 (a)(1) 适用，否则按 303.45(b) 排除。条文本身判断不了背带算不算「服装」；缺 FTC 的解释或工作人员意见（FTC 官网被拦未读）。"
-sources = ["S1"]
+text = "不适用：婴儿背带、背巾未在 303.45(a) 点名。FTC 业务指南 Threading Your Way 把婴儿用品（座椅、背带、推车、束带等）列为不须标注的产品（指南意见，非条文），矩阵据此记不适用。穿戴式背巾是否按 303.1(j)「服装」（个人穿着的衣物或覆盖身体任何部位的物品）看，条文没有定。"
+sources = ["S1", "S5"]
 
 [[scope]]
 strength = "presumed"
@@ -136,12 +136,8 @@ text = "担保：美国境内的卖方可给买方单项担保或持续担保，
 sources = ["S1"]
 
 [[not_found]]
-what = "HT-10（床垫护垫、褥垫）：FTC 对床品定义里 pads 一词的范围解释查不到（如可拆床垫保护罩、顶垫是否都算）；eCFR 条文只列 pads，没有进一步界定。HT-03 已按 JAX 2026-12-25 批准拆成床垫本体（HT-03）和床垫护垫、褥垫（HT-10）。"
-need = "FTC 关于纺织品标签的业务指南或工作人员意见（www.ftc.gov，代理返回 403，需仓库主人下载）。"
-
-[[not_found]]
-what = "AC-06（婴儿背带、背巾）：是否属 303.1(j)「服装」查不到官方解释。"
-need = "FTC 关于纺织品标签的业务指南、问答或工作人员意见（www.ftc.gov，代理返回 403，需仓库主人下载）。"
+what = "HT-10（床垫护垫、褥垫）：FTC 对床品定义里 pads 一词的范围解释查不到。FTC 业务指南 Threading Your Way（仓库主人下载件）已读，只写床品含 pads、不含床垫和弹簧床垫的外覆面料，没有再界定可拆床垫保护罩、顶垫。HT-03 已按 JAX 2026-12-25 批准拆成床垫本体（HT-03）和床垫护垫、褥垫（HT-10）。"
+need = "可找 FTC 工作人员意见函；矩阵 HT-10 维持明。"
 
 [[sources]]
 id = "S1"
@@ -178,3 +174,12 @@ accessed = "2026-12-25"
 kind = "条文原文"
 channel = "在线读取"
 note = "uscode.house.gov 现行文本（收录至 Public Law 119-162）：(a)(2) 家具、床垫外罩，(a)(6) 地毯背衬和衬垫，(a)(10) 鞋类，(a)(11) 帽类、手袋、箱包、玩具、浸渍清洁布等。"
+
+[[sources]]
+id = "S5"
+title = "FTC：Threading Your Way Through the Labeling Requirements Under the Textile and Wool Acts"
+url = "https://www.ftc.gov/business-guidance/resources/threading-your-way-through-labeling-requirements-under-textile-wool-acts"
+accessed = "2026-12-30"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-30 下载的打印件（50 页）已读；网址由网页检索定位（ftc.gov 本环境被拦）。页尾写明 2014-07 发布，2020-10、2025-01 两次编辑。业务指南不是规则条文；网址未在本环境打开核对。"

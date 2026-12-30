@@ -62,8 +62,8 @@ text = "注册编号和担保：RN 经 FTC 网站 rn.ftc.gov 申请，不得转�
 sources = ["S1", "S3"]
 
 [[not_found]]
-what = "FTC 是否已按 2023 年审查计划启动本部分审查，本批查不到：FR API 检索 2024-01-01 以后与 Fur Products Labeling Act 有关的文件只有民事罚款调整、信息收集延期和统一议程介绍；www.ftc.gov 代理返回 403。"
-need = "仓库主人在 www.ftc.gov 的 Retrospective Review of FTC Rules and Guides 页下载现行审查计划（与 T-300 卡同一份）。"
+what = "FTC 是否已按 2023 年审查计划启动本部分审查，仍查不到：FTC 审查计划页（Retrospective Review of FTC Rules and Guides）仓库主人 2026-12-30 下载了打印件，但只有页首说明，排期表没有一起打印出来；FR API 检索 2023 年以后 FTC 的文件，FR 2023-26064 之后没有新的审查排期公告。"
+need = "毛皮类产品很少，按仓库主人 2026-12-30 的意见先不追查，如实记缺口。"
 
 [[sources]]
 id = "S1"

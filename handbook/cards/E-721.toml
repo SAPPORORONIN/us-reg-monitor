@@ -4,8 +4,8 @@ batch = "101 第二步材料层批"
 updated_on = "2026-12-30"
 
 [status]
-text = "现行有效：两节的现行文字来自 FR 2020-13738（85 FR 45109，2020-07-27 发布，2020-09-25 生效）的修订，该规则取消了以表面涂层形式进口部分 LCPFAC 物品的豁免。eCFR 截至 2026-12-28 的版本记录：721.10536 最近实质修订 2021-09-20，721.9582 最近 2020-09-25。EPA 2020-12-16 公布进口表面涂层物品合规指南草稿征求意见（FR 2020-27600，评论期至 2021-01-15）；截至 2026-12-30 FR API 没有检到定稿公告，指南草稿不是规则条文。"
-sources = ["S1", "S2", "S3", "S4", "S5"]
+text = "现行有效：两节的现行文字来自 FR 2020-13738（85 FR 45109，2020-07-27 发布，2020-09-25 生效）的修订，该规则取消了以表面涂层形式进口部分 LCPFAC 物品的豁免。eCFR 截至 2026-12-28 的版本记录：721.10536 最近实质修订 2021-09-20，721.9582 最近 2020-09-25。EPA 2020-12-16 公布合规指南草稿（FR 2020-27600），2021-01 发布定稿，2021-06 撤回，理由是指南不当缩小了规则范围；EPA 写明规则继续有效（EPA 网站）。"
+sources = ["S3", "S4", "S5", "S7"]
 
 [[scope]]
 strength = "explicit"
@@ -41,13 +41,10 @@ kind = "进口"
 text = "进口商要掌握：进口地毯是否用了所列 LCPFAC 或全氟烷基磺酸类物质；进口的其他纺织品表面涂层是否含表 1 LCPFAC 或 PFOA 及其盐。这类物质的身份信息只能向面料、整理剂供应商取得，规则没有规定检测方法。"
 sources = ["S1", "S2"]
 
-[[not_found]]
-what = "EPA 对表面涂层合规指南是否已定稿、定稿内容，以及 EPA 的 LCPFAC 重要新用途规则说明页，本批没有读：epa.gov 本批写卡时还不在白名单里，JAX 2026-12-30 批准加入，排在下一数据小批读。"
-need = "在线读取 epa.gov 上 EPA 的 LCPFAC 重要新用途规则页和表面涂层合规指南（定稿或草稿）。"
-
-[[not_found]]
-what = "FR 2020-13738 的正文序言（如何判断「表面涂层」、进口商义务的说明）本批没有读：FR 全文接口暂停，govinfo.gov 被拦，只读了 FR API 元数据和摘要。"
-need = "仓库主人从 https://www.govinfo.gov/content/pkg/FR-2020-07-27/pdf/2020-13738.pdf 下载 FR 2020-13738 正文。"
+[[points]]
+kind = "进口"
+text = "表面涂层怎么算（EPA 网站、FR 2020-13738 序言）：EPA 不在条文里定义表面涂层；物品任何表面（朝内或朝外）上含 721.10536 表 1、表 2 物质的涂层都算，固化或起了化学反应的也算，非最外层的各涂层及其成分也算。规则只管物品进口商，不管物品加工者。以物品形式进口所列物质免于 TSCA 第 13 条进口证明，但进口商仍要自己判断物品是否含这些物质。"
+sources = ["S3", "S7"]
 
 [[sources]]
 id = "S1"
@@ -73,8 +70,8 @@ title = "Long-Chain Perfluoroalkyl Carboxylate and Perfluoroalkyl Sulfonate Chem
 url = "https://www.federalregister.gov/d/2020-13738"
 accessed = "2026-12-30"
 kind = "FR 原文"
-channel = "在线读取"
-note = "经 FR API 读取元数据和摘要：2020-09-25 生效；案卷 EPA-HQ-OPPT-2013-0225；须在开始前至少 90 天通知，不管正在进行的用途。"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-30 下载的 GPO PDF 正文已读（85 FR 45109–45126）：序言说明不定义表面涂层、固化后的涂层也受管、TSCA 第 13 条进口证明对物品中的物质豁免、进口商对物品成分了解程度不同；条文 (c)(1)。"
 
 [[sources]]
 id = "S4"
@@ -102,3 +99,12 @@ accessed = "2026-12-30"
 kind = "条文原文"
 channel = "在线读取"
 note = "经 eCFR 接口读取 2026-12-28 版本：(f) 作为物品一部分进口或加工的豁免，(h) 公布前已提交通知的豁免。"
+
+[[sources]]
+id = "S7"
+title = "EPA：Risk Management for Per- and Polyfluoroalkyl Substances (PFAS) under TSCA"
+url = "https://www.epa.gov/assessing-and-managing-chemicals-under-tsca/risk-management-and-polyfluoroalkyl-substances-pfas"
+accessed = "2026-12-30"
+kind = "机构官网"
+channel = "在线读取"
+note = "页面（2026-03-26 更新）已读：2021-01 合规指南于 2021-06 撤回；EPA 对表面涂层范围的说明；2020-07 规则和 2013 年地毯规则的摘要。"

@@ -68,6 +68,33 @@ class RepoCards(unittest.TestCase):
         self.assertTrue(pend and "2027-02-13" in pend[0]["text"] and "4200A-2026" in pend[0]["text"])
         self.assertNotIn("4200A-2026", " ".join(o["text"] for o in hb.cards["C-1263"]["obligations"]))
 
+    def test_batch7_downloads_fill_not_found(self):
+        """Data batch 7 (JAX 2026-12-30 09:09Z): the owner's downloads and epa.gov fill the material cards' not-found
+        items. Downloaded documents are cited by their official URL with channel 仓库主人下载件 and never stored; what is
+        still missing (fur review status, FCC KDB, dog and cat fur lab rules, upholstery definition) stays listed."""
+        hb = load_handbook()
+        material = {r["id"] for r in hb.regs if r["layer"] == "material"} - {"C-1611"}
+        left = {rid: len(hb.cards[rid].get("not_found", [])) for rid in material | BATCH_MAT_EXTRA}
+        self.assertEqual({k for k, v in left.items() if v}, {"L-1308", "L-WPLA", "T-300", "T-301", "X-FCC15"})
+        self.assertEqual(sum(left.values()), 5)
+        g = hb.cards["G-CPSC-OFR"]
+        self.assertEqual(next(s for s in g["sources"] if s["id"] == "S1")["channel"], "仓库主人下载件")
+        self.assertIn("儿童汽车座椅除外", " ".join(it["text"] for it in g["scope"]))
+        for rid, url in (("E-152", "https://www.epa.gov/"), ("E-721", "https://www.epa.gov/"), ("E-751", "https://www.epa.gov/"),
+                         ("L-REESE", "https://www.cpsc.gov/"), ("L-FPLA", "https://www.ftc.gov/"), ("T-312", "https://www.ftc.gov/")):
+            self.assertTrue(any(s["url"].startswith(url) for s in hb.cards[rid]["sources"]), rid)
+        for rid in ("T-301", "L-1308"):  # 毛皮类：仓库主人 2026-12-30 定先不追查，如实记缺口
+            self.assertIn("先不追查", hb.cards[rid]["not_found"][0]["need"], rid)
+        # FTC's textile guide lists baby carriers as not needing labels; JAX 09:45Z: AC-06 待→— on both cards
+        self.assertEqual(hb.cell("T-303", "AC-06")["strength"], "not_applicable")
+        self.assertFalse(hb.cards["L-TFPIA"].get("not_found"))
+        self.assertEqual(len(hb.cards["T-303"]["not_found"]), 1)
+        self.assertIn("16 CFR 301.20(c)", " ".join(p["text"] for p in hb.cards["L-FPLA"]["points"]))
+        for rid, sid in (("L-WPLA", "S10"), ("T-300", "S7"), ("L-TFPIA", "S11"), ("T-303", "S5"), ("L-FPLA", "S8"),
+                         ("T-312", "S5"), ("L-1308", "S4")):
+            note = next(s["note"] for s in hb.cards[rid]["sources"] if s["id"] == sid)
+            self.assertIn("网址未在本环境打开核对", note, rid)
+
     def test_batch_f_state_cards(self):
         """Batch F (JAX 2026-12-30) = every state group in the registry, 8 of them (S-FR is the eighth). State sites are
         blocked here, so every state source is the owner's download (eCFR excepted); the state layer is incomplete, so

@@ -1,7 +1,7 @@
 # 15 U.S.C. 70 et seq. 纺织纤维产品标识法：卡片正文（101 第二步 A 批）。只写 101 要点，具体列入/排除和标签细则见 T-303 卡。
 reg_id = "L-TFPIA"
 batch = "101 第二步 A 批"
-updated_on = "2026-12-25"
+updated_on = "2026-12-30"
 
 [status]
 text = "现行有效：uscode.house.gov 现行文本（收录至 Public Law 119-162，2026-12-17）收录 15 U.S.C. 70–70k；§70b 最近一次修改是 2004 年 Pub. L. 108-429（加入袜类原产国标注，第 (k) 款）。规则层为 16 CFR 303（见 T-303）。"
@@ -38,10 +38,10 @@ text = "边界：与 T-303 一致，只有可拆的家具套、靠垫等落入�
 sources = ["S10", "S3"]
 
 [[scope]]
-strength = "unverified"
+strength = "not_applicable"
 subcats = ["AC-06"]
-text = "待核实：婴儿背带、背巾是否属「家用纺织品」里的服装或服饰配件，法律定义判断不了，与 T-303 同样待定；缺 FTC 纺织品标签业务指南等官方解释（ftc.gov 本环境被拦）。"
-sources = ["S1"]
+text = "不适用：同 T-303。FTC 业务指南把婴儿用品（座椅、背带、推车、束带等）列为不须标注的产品（指南意见，非条文），矩阵据此记不适用；穿戴式背巾是否按服装看，条文没有定。"
+sources = ["S1", "S11"]
 
 [[scope]]
 strength = "presumed"
@@ -90,9 +90,10 @@ kind = "声明"
 text = "担保：能出示善意取得、由美国境内制造商或供货方签署的担保（单项担保、卖方对买方的持续担保，或在 FTC 备案的持续担保），可免于第 3 条的违法责任；提供虚假担保本身违法。担保格式由 FTC 规则规定（见 T-303）。"
 sources = ["S8"]
 
-[[not_found]]
-what = "FTC 对本法的官方业务指南（纺织品标签指南、常见问答）未读：www.ftc.gov 代理返回 403。"
-need = "仓库主人在 www.ftc.gov 下载 FTC 纺织品标签业务指南（Threading Your Way Through the Labeling Requirements Under the Textile and Wool Acts）和相关问答页面；只作理解条文的补充，不改变本卡依据。"
+[[points]]
+kind = "标签"
+text = "FTC 业务指南列的范围：服装（帽、鞋除外）、手帕、围巾、床品（含床单、被子、枕头、床垫护垫等，不含床垫、弹簧床垫外覆面料）、窗帘、桌布、地毯、毛巾、靠垫、家具套等要标；帽类、鞋类、包袋（含托特包、双肩包）、玩具、婴儿用品（座椅、背带、推车、束带等）里的纺织品不须标。腰带、背带裤吊带等只在作纤维宣称时才要标。"
+sources = ["S11"]
 
 [[sources]]
 id = "S1"
@@ -183,3 +184,12 @@ accessed = "2026-12-25"
 kind = "条文原文"
 channel = "在线读取"
 note = "uscode.house.gov 现行文本：(a)(1)–(11) 豁免清单，(b) FTC 可另行排除。"
+
+[[sources]]
+id = "S11"
+title = "FTC：Threading Your Way Through the Labeling Requirements Under the Textile and Wool Acts"
+url = "https://www.ftc.gov/business-guidance/resources/threading-your-way-through-labeling-requirements-under-textile-wool-acts"
+accessed = "2026-12-30"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-30 下载的打印件（50 页）已读；网址由网页检索定位（ftc.gov 本环境被拦）。页尾写明 2014-07 发布，2020-10、2025-01 两次编辑。业务指南不是规则条文；网址未在本环境打开核对。"

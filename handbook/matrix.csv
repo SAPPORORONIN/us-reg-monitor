@@ -167,10 +167,10 @@ L-REESE,AC-03,material_trigger,,按材料/构造触发，见 3.2 M-06
 L-REESE,AC-04,material_trigger,,按材料/构造触发，见 3.2 M-06
 L-REESE,AC-05,material_trigger,,按材料/构造触发，见 3.2 M-06
 L-REESE,AC-06,material_trigger,,按材料/构造触发，见 3.2 M-06
-L-REESE,TY-01,not_applicable,,实施规则 1263.1(c)：符合 1250 电池要求的玩具豁免
-L-REESE,TY-02,not_applicable,,实施规则 1263.1(c)：符合 1250 电池要求的玩具豁免
-L-REESE,TY-03,not_applicable,,实施规则 1263.1(c)：符合 1250 电池要求的玩具豁免
-L-REESE,TY-04,not_applicable,,实施规则 1263.1(c)：符合 1250 电池要求的玩具豁免
+L-REESE,TY-01,not_applicable,,Pub. L. 117-171 §4、实施规则 1263.1(c)：符合 16 CFR 1250 电池可触及性和标签要求的玩具产品豁免；豁免以符合 1250 为条件
+L-REESE,TY-02,not_applicable,,Pub. L. 117-171 §4、实施规则 1263.1(c)：符合 16 CFR 1250 电池可触及性和标签要求的玩具产品豁免；豁免以符合 1250 为条件
+L-REESE,TY-03,not_applicable,,Pub. L. 117-171 §4、实施规则 1263.1(c)：符合 16 CFR 1250 电池可触及性和标签要求的玩具产品豁免；豁免以符合 1250 为条件
+L-REESE,TY-04,not_applicable,,Pub. L. 117-171 §4、实施规则 1263.1(c)：符合 16 CFR 1250 电池可触及性和标签要求的玩具产品豁免；豁免以符合 1250 为条件
 L-REESE,TY-05,material_trigger,,按材料/构造触发，见 3.2 M-06
 L-REESE,TY-06,material_trigger,,按材料/构造触发，见 3.2 M-06
 L-UPH,AP-01,not_applicable,,
@@ -253,7 +253,7 @@ L-TFPIA,AC-02,not_applicable,,
 L-TFPIA,AC-03,not_applicable,,
 L-TFPIA,AC-04,presumed,,上位法；具体范围见 T-303
 L-TFPIA,AC-05,presumed,,上位法；具体范围见 T-303
-L-TFPIA,AC-06,unverified,,同 T-303：背带是否属「服装」本批未判定（FTC 纺织品标签业务指南被拦未读）
+L-TFPIA,AC-06,not_applicable,,同 T-303：FTC 业务指南把婴儿用品（座椅、背带、推车、束带等）列为不须标注（指南意见，非条文）；穿戴式背巾是否按 303.1(j) 服装看，条文未定
 L-TFPIA,TY-01,not_applicable,,
 L-TFPIA,TY-02,not_applicable,,
 L-TFPIA,TY-03,not_applicable,,
@@ -1182,10 +1182,10 @@ C-1263,AC-03,material_trigger,,按材料/构造触发，见 3.2 M-06
 C-1263,AC-04,material_trigger,,按材料/构造触发，见 3.2 M-06
 C-1263,AC-05,material_trigger,,按材料/构造触发，见 3.2 M-06
 C-1263,AC-06,material_trigger,,按材料/构造触发，见 3.2 M-06
-C-1263,TY-01,not_applicable,,1263.1(c)：14 岁以下、符合 1250 电池要求的玩具豁免（看 C-1250）
-C-1263,TY-02,not_applicable,,1263.1(c)：14 岁以下、符合 1250 电池要求的玩具豁免（看 C-1250）
-C-1263,TY-03,not_applicable,,1263.1(c)：14 岁以下、符合 1250 电池要求的玩具豁免（看 C-1250）
-C-1263,TY-04,not_applicable,,1263.1(c)：14 岁以下、符合 1250 电池要求的玩具豁免（看 C-1250）
+C-1263,TY-01,not_applicable,,1263.1(c)：设计、制造或作为 14 岁以下儿童玩物销售、且符合 16 CFR 1250 电池可触及性和标签要求的玩具豁免（看 C-1250）；不符合 1250 的不享有豁免
+C-1263,TY-02,not_applicable,,1263.1(c)：设计、制造或作为 14 岁以下儿童玩物销售、且符合 16 CFR 1250 电池可触及性和标签要求的玩具豁免（看 C-1250）；不符合 1250 的不享有豁免
+C-1263,TY-03,not_applicable,,1263.1(c)：设计、制造或作为 14 岁以下儿童玩物销售、且符合 16 CFR 1250 电池可触及性和标签要求的玩具豁免（看 C-1250）；不符合 1250 的不享有豁免
+C-1263,TY-04,not_applicable,,1263.1(c)：设计、制造或作为 14 岁以下儿童玩物销售、且符合 16 CFR 1250 电池可触及性和标签要求的玩具豁免（看 C-1250）；不符合 1250 的不享有豁免
 C-1263,TY-05,material_trigger,,按材料/构造触发，见 3.2 M-06
 C-1263,TY-06,material_trigger,,按材料/构造触发，见 3.2 M-06
 C-1303,AP-01,not_applicable,,
@@ -1197,14 +1197,14 @@ C-1303,AP-06,not_applicable,,
 C-1303,AP-07,not_applicable,,
 C-1303,HT-01,not_applicable,,
 C-1303,HT-02,not_applicable,,
-C-1303,HT-03,not_applicable,,
+C-1303,HT-03,not_applicable,,1303.2(b)(4) 家具定义列床（beds），没有提床垫、床垫护垫；规则没有写床垫是否属家具部件，矩阵记不适用
 C-1303,HT-04,explicit,,家具上的涂层（仅涂层部件）
 C-1303,HT-05,not_applicable,,
 C-1303,HT-06,not_applicable,,
 C-1303,HT-07,not_applicable,,
 C-1303,HT-08,material_trigger,,看成分：有涂料或表面涂层时；「儿童使用的物品」上的涂层（仅印花/涂层部件）
 C-1303,HT-09,material_trigger,,看成分：有涂料或表面涂层时；「儿童使用的物品」上的涂层（仅印花/涂层部件）
-C-1303,HT-10,not_applicable,,
+C-1303,HT-10,not_applicable,,1303.2(b)(4) 家具定义列床（beds），没有提床垫、床垫护垫；规则没有写床垫是否属家具部件，矩阵记不适用
 C-1303,AC-01,not_applicable,,
 C-1303,AC-02,material_trigger,,看成分：有涂料或表面涂层时；「儿童使用的物品」上的涂层（仅印花/涂层部件）
 C-1303,AC-03,not_applicable,,
@@ -1633,7 +1633,7 @@ G-CPSC-OFR,AP-07,not_applicable,,
 G-CPSC-OFR,HT-01,not_applicable,,
 G-CPSC-OFR,HT-02,not_applicable,,
 G-CPSC-OFR,HT-03,material_trigger,,看成分：添加有机卤素阻燃剂时；建议性指南：儿童产品、软垫家具、床垫
-G-CPSC-OFR,HT-04,material_trigger,,看成分：添加有机卤素阻燃剂时；建议性指南：儿童产品、软垫家具、床垫
+G-CPSC-OFR,HT-04,material_trigger,boundary,看成分：添加有机卤素阻燃剂时；†仅住宅用软垫家具（upholstered furniture sold for use in residences）；指南正文（82 FR 45268）列四类产品：耐用婴幼儿产品、儿童玩具、儿童护理用品或其他儿童产品（儿童汽车座椅除外）；住宅用软垫家具；床垫和床垫护垫；电子产品塑料外壳（建议性，非强制）
 G-CPSC-OFR,HT-05,not_applicable,,
 G-CPSC-OFR,HT-06,not_applicable,,
 G-CPSC-OFR,HT-07,not_applicable,,
@@ -1641,17 +1641,17 @@ G-CPSC-OFR,HT-08,material_trigger,,看成分：添加有机卤素阻燃剂时；
 G-CPSC-OFR,HT-09,material_trigger,,看成分：添加有机卤素阻燃剂时；建议性指南：儿童产品、软垫家具、床垫
 G-CPSC-OFR,HT-10,material_trigger,,看成分：添加有机卤素阻燃剂时；建议性指南明文列床垫护垫（82 FR 45268 摘要：mattresses (and mattress pads)）
 G-CPSC-OFR,AC-01,not_applicable,,
-G-CPSC-OFR,AC-02,not_applicable,,
+G-CPSC-OFR,AC-02,material_trigger,,看成分：添加有机卤素阻燃剂时；儿童首饰、儿童配饰属「其他儿童产品」；指南正文（82 FR 45268）列四类产品：耐用婴幼儿产品、儿童玩具、儿童护理用品或其他儿童产品（儿童汽车座椅除外）；住宅用软垫家具；床垫和床垫护垫；电子产品塑料外壳（建议性，非强制）
 G-CPSC-OFR,AC-03,not_applicable,,
 G-CPSC-OFR,AC-04,not_applicable,,
-G-CPSC-OFR,AC-05,not_applicable,,
-G-CPSC-OFR,AC-06,not_applicable,,
+G-CPSC-OFR,AC-05,material_trigger,,看成分：添加有机卤素阻燃剂时；儿童首饰、儿童配饰属「其他儿童产品」；指南正文（82 FR 45268）列四类产品：耐用婴幼儿产品、儿童玩具、儿童护理用品或其他儿童产品（儿童汽车座椅除外）；住宅用软垫家具；床垫和床垫护垫；电子产品塑料外壳（建议性，非强制）
+G-CPSC-OFR,AC-06,material_trigger,,看成分：添加有机卤素阻燃剂时；婴儿背带属耐用婴幼儿产品（15 U.S.C. 2056a(f)(2)(H) 明文列 infant carriers）；指南正文（82 FR 45268）列四类产品：耐用婴幼儿产品、儿童玩具、儿童护理用品或其他儿童产品（儿童汽车座椅除外）；住宅用软垫家具；床垫和床垫护垫；电子产品塑料外壳（建议性，非强制）
 G-CPSC-OFR,TY-01,material_trigger,,看成分：添加有机卤素阻燃剂时；建议性指南：儿童产品、软垫家具、床垫
 G-CPSC-OFR,TY-02,material_trigger,,看成分：添加有机卤素阻燃剂时；建议性指南：儿童产品、软垫家具、床垫
 G-CPSC-OFR,TY-03,material_trigger,,看成分：添加有机卤素阻燃剂时；建议性指南：儿童产品、软垫家具、床垫
 G-CPSC-OFR,TY-04,material_trigger,,看成分：添加有机卤素阻燃剂时；建议性指南：儿童产品、软垫家具、床垫
 G-CPSC-OFR,TY-05,not_applicable,,
-G-CPSC-OFR,TY-06,not_applicable,,
+G-CPSC-OFR,TY-06,material_trigger,boundary,看成分：添加有机卤素阻燃剂时；†仅作儿童产品销售时（安抚巾、玩偶服装、角色服装）；指南正文（82 FR 45268）列四类产品：耐用婴幼儿产品、儿童玩具、儿童护理用品或其他儿童产品（儿童汽车座椅除外）；住宅用软垫家具；床垫和床垫护垫；电子产品塑料外壳（建议性，非强制）
 T-303,AP-01,explicit,,303.45(a)(1) 服装
 T-303,AP-02,explicit,,303.45(a)(1) 服装
 T-303,AP-03,explicit,,303.45(a)(1) 服装
@@ -1674,7 +1674,7 @@ T-303,AC-02,not_applicable,,
 T-303,AC-03,not_applicable,,包袋未列入 303.45(a)，按 (b) 排除
 T-303,AC-04,explicit,,围巾、手帕、伞明文（303.45(a)(2)(3)(12)）；手套按服装（303.1(j)）；帽类按 15 U.S.C. 70j(a)(11) 豁免
 T-303,AC-05,explicit,boundary,†儿童围巾明文；儿童帽按 15 U.S.C. 70j(a)(11) 豁免；背包未列入
-T-303,AC-06,unverified,,背带是否属「服装」本批未判定
+T-303,AC-06,not_applicable,,FTC 业务指南 Threading Your Way 把婴儿用品（座椅、背带、推车、束带等）列为不须标注（指南意见，非条文）；穿戴式背巾是否按 303.1(j) 服装看，条文未定
 T-303,TY-01,not_applicable,,玩具未列入 303.45(a)
 T-303,TY-02,not_applicable,,玩具未列入 303.45(a)
 T-303,TY-03,not_applicable,,玩具未列入 303.45(a)
@@ -1953,7 +1953,7 @@ E-721,HT-01,material_trigger,,按材料/构造触发，见 3.2 M-10
 E-721,HT-02,material_trigger,,按材料/构造触发，见 3.2 M-10
 E-721,HT-03,material_trigger,,按材料/构造触发，见 3.2 M-10
 E-721,HT-04,material_trigger,,按材料/构造触发，见 3.2 M-10
-E-721,HT-05,explicit,,721.10536 明文列进口地毯（LCPFAC）
+E-721,HT-05,explicit,,721.10536 明文列进口地毯（LCPFAC，(a)、(c)(1)）；721.9582(a)(2)(v) 把所列全氟烷基磺酸类「作为地毯的一部分进口」列为重要新用途，(c)(1) 取消进口地毯的物品豁免
 E-721,HT-06,material_trigger,,按材料/构造触发，见 3.2 M-10
 E-721,HT-07,material_trigger,,按材料/构造触发，见 3.2 M-10
 E-721,HT-08,material_trigger,,按材料/构造触发，见 3.2 M-10
@@ -1971,35 +1971,35 @@ E-721,TY-03,material_trigger,,按材料/构造触发，见 3.2 M-10
 E-721,TY-04,material_trigger,,按材料/构造触发，见 3.2 M-10
 E-721,TY-05,material_trigger,,按材料/构造触发，见 3.2 M-10
 E-721,TY-06,material_trigger,,按材料/构造触发，见 3.2 M-10
-E-751,AP-01,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,AP-02,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,AP-03,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,AP-04,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,AP-05,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,AP-06,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,AP-07,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,HT-01,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,HT-02,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,HT-03,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,HT-04,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,HT-05,material_trigger,,按材料/构造触发，见 3.2 M-09
+E-751,AP-01,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,AP-02,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,AP-03,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,AP-04,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,AP-05,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,AP-06,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,AP-07,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,HT-01,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,HT-02,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,HT-03,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,HT-04,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,HT-05,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
 E-751,HT-06,explicit,boundary,†751 Subpart E 明文列酒店业窗帘中的 decaBDE（2022-07-06 起）
-E-751,HT-07,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,HT-08,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,HT-09,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,HT-10,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,AC-01,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,AC-02,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,AC-03,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,AC-04,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,AC-05,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,AC-06,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,TY-01,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,TY-02,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,TY-03,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,TY-04,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,TY-05,material_trigger,,按材料/构造触发，见 3.2 M-09
-E-751,TY-06,material_trigger,,按材料/构造触发，见 3.2 M-09
+E-751,HT-07,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,HT-08,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,HT-09,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,HT-10,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,AC-01,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,AC-02,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,AC-03,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,AC-04,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,AC-05,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,AC-06,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,TY-01,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,TY-02,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,TY-03,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,TY-04,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,TY-05,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
+E-751,TY-06,material_trigger,,按材料/构造触发，见 3.2 M-09、M-16
 E-152,AP-01,material_trigger,,按材料/构造触发，见 3.2 M-11
 E-152,AP-02,material_trigger,,按材料/构造触发，见 3.2 M-11
 E-152,AP-03,material_trigger,,按材料/构造触发，见 3.2 M-11

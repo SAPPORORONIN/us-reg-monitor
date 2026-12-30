@@ -45,9 +45,10 @@ kind = "进口"
 text = "进口：进口本部分任何 subpart 所列物质的，适用 TSCA 第 13 条进口证明（19 CFR 12.118–12.127，另见 19 CFR 127.28）；出口适用 TSCA 12(b) 出口通知（751.7）。"
 sources = ["S5"]
 
-[[not_found]]
-what = "FR 2024-25758 的正文序言（含 PIP (3:1) 物品 2026-10-31 截止日的理由、对纺织品的说明）本批没有读：FR 全文接口暂停，govinfo.gov 被拦，只读了 FR API 元数据和摘要。EPA 的 PBT 说明页在 epa.gov，JAX 2026-12-30 批准加入白名单，排在下一数据小批读。"
-need = "仓库主人从 https://www.govinfo.gov/content/pkg/FR-2024-11-19/pdf/2024-25758.pdf 下载 FR 2024-25758 正文，并在线读取 epa.gov 上 EPA 的 PBT 规则页。"
+[[points]]
+kind = "进口"
+text = "纺织品的时间安排（FR 2024-25758 序言）：EPA 认为纺织和消费品行业能按原定 2024-10-31 停止为用于物品而加工 PIP (3:1)，没有给纺织品延期；含 PIP (3:1) 物品的分销多给两年到 2026-10-31，用于清理流通中的库存。EPA PBT 说明页写明 decaBDE 用作添加型阻燃剂，用途含纺织品和软垫物品；PIP (3:1) 用作增塑剂、阻燃剂等。"
+sources = ["S3", "S6"]
 
 [[sources]]
 id = "S1"
@@ -73,8 +74,8 @@ title = "Decabromodiphenyl Ether and Phenol, Isopropylated Phosphate (3:1); Revi
 url = "https://www.federalregister.gov/d/2024-25758"
 accessed = "2026-12-30"
 kind = "FR 原文"
-channel = "在线读取"
-note = "经 FR API 读取元数据和摘要：2025-01-21 生效；案卷 EPA-HQ-OPPT-2023-0376。"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-30 下载的 GPO PDF 正文已读（89 FR 91486–91520）：序言对纺织和消费品行业维持 2024-10-31 期限的说明，751.407(a)(2)(iii) 分销延两年到 2026-10-31 的理由；条文修订。"
 
 [[sources]]
 id = "S4"
@@ -93,3 +94,12 @@ accessed = "2026-12-30"
 kind = "条文原文"
 channel = "在线读取"
 note = "经 eCFR 接口读取 2026-12-28 版本：751.1、751.5、751.7（进出口）、751.9（执法和检查）。"
+
+[[sources]]
+id = "S6"
+title = "EPA：Persistent, Bioaccumulative, and Toxic (PBT) Chemicals under TSCA Section 6(h)"
+url = "https://www.epa.gov/assessing-and-managing-chemicals-under-tsca/persistent-bioaccumulative-and-toxic-pbt-chemicals-under"
+accessed = "2026-12-30"
+kind = "机构官网"
+channel = "在线读取"
+note = "页面（2026-08-31 更新）已读：decaBDE、PIP (3:1) 的用途说明和 2021、2024 年规则要点。"

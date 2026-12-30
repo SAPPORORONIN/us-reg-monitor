@@ -4,7 +4,7 @@ batch = "101 第二步材料层批"
 updated_on = "2026-12-30"
 
 [status]
-text = "现行有效：本部分落实 1998 年《儿童网络隐私保护法》（15 U.S.C. 6501 起）（312.1）。eCFR 截至 2026-12-28 的版本记录显示最近一次修订是 FR 2025-05904（90 FR 16918，2025-04-22 发布，2025-06-23 生效）的全面修订，改了定义、告知、同意、安全和保存等条款；之后只有 312.11（安全港）一处非实质版本。FTC 2023-11-30 的审查计划写明本部分当时正在审查中。"
+text = "现行有效：本部分落实 1998 年《儿童网络隐私保护法》（15 U.S.C. 6501 起）（312.1）。最近一次修订是 FR 2025-05904（90 FR 16918，2025-04-22 发布，2025-06-23 生效）的全面修订，改了定义、告知、同意、安全和保存等条款；合规期限 2026-04-22（312.11(d)(1)、(d)(4)、(g) 安全港条款除外），已过。eCFR 截至 2026-12-28 的版本记录此后只有 312.11 一处非实质版本。FTC 2023-11-30 的审查计划写明本部分当时在审查中。"
 sources = ["S1", "S2", "S3", "S4"]
 
 [[scope]]
@@ -39,13 +39,10 @@ kind = "认证"
 text = "安全港（312.11(h)）：运营者遵守 FTC 批准的安全港计划指南，视为符合 312.2 至 312.8 和 312.10；安全港计划可批准未列举的家长同意方式（312.5(b) 末段）。"
 sources = ["S1"]
 
-[[not_found]]
-what = "2025 年修订（FR 2025-05904）的合规期限和序言说明本批没有读：FR 全文接口返回「High endpoint volume; temporarily deactivated」，govinfo.gov 被拦，FR API 的 DATES 只写 2025-06-23 生效。"
-need = "仓库主人从 https://www.govinfo.gov/content/pkg/FR-2025-04-22/pdf/2025-05904.pdf 下载 FR 2025-05904 正文，确认 DATES 一节的合规日期（如有）。"
-
-[[not_found]]
-what = "联网玩具、智能穿戴是否属本部分的「在线服务」，规则正文没有逐一点名；FTC 的 COPPA 常见问答（对联网玩具、物联网设备的说明）未读：www.ftc.gov 代理返回 403。"
-need = "仓库主人在 www.ftc.gov 下载 Complying with COPPA: Frequently Asked Questions 页；只作理解条文的补充。"
+[[points]]
+kind = "声明"
+text = "联网玩具（FTC COPPA 问答）：联网玩具、智能音箱、语音助手属 COPPA 所说的在线服务；儿童的声音录音本身属个人信息，只在把语音当文字用来搜索或执行指令、用完即删时，FTC 按执法政策不追究未取得家长同意，但要在隐私政策里写清收集、使用和删除做法。问答是 FTC 工作人员意见，不具约束力；页首写明规则 2025-04-22 已修订，以修订后规则为准。"
+sources = ["S5"]
 
 [[sources]]
 id = "S1"
@@ -71,8 +68,8 @@ title = "Children's Online Privacy Protection Rule（FR 2025-05904，90 FR 16918
 url = "https://www.federalregister.gov/d/2025-05904"
 accessed = "2026-12-30"
 kind = "FR 原文"
-channel = "在线读取"
-note = "经 FR API 读取元数据、摘要和 DATES：修订规则 2025-06-23 生效；新增一项定义、修改多项定义并更新关键条款。"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-30 下载的 GPO PDF 正文已读 DATES 和相关序言：2025-06-23 生效，2026-04-22 前合规（312.11(d)(1)、(d)(4)、(g) 除外）；序言多处以联网玩具为例。"
 
 [[sources]]
 id = "S4"
@@ -82,3 +79,12 @@ accessed = "2026-12-30"
 kind = "FR 原文"
 channel = "仓库主人下载件"
 note = "仓库主人下载的 FR 文本版（GPO）全文已读：16 CFR 312 列为「Currently Under Review」。"
+
+[[sources]]
+id = "S5"
+title = "FTC：Complying with COPPA: Frequently Asked Questions"
+url = "https://www.ftc.gov/business-guidance/resources/complying-coppa-frequently-asked-questions"
+accessed = "2026-12-30"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-30 下载的打印件（53 页）已读在线服务、联网玩具、声音录音的问答；网址见 FR 2025-05904 脚注 7（ftc.gov 本环境被拦）；网址未在本环境打开核对。"

@@ -137,7 +137,7 @@ class HandbookPages(unittest.TestCase):
         self.assertIn('id="quickref"', ac)
         self.assertNotIn("还没有写，排在本类目的填卡批次", ac)
         self.assertIn("软体背带、背巾、框架背架用同一个标准", ac)
-        self.assertIn("本页来源登记（20 条）", ac)
+        self.assertIn("本页来源登记（21 条）", ac)
 
     def test_home_textile_page_filled(self):
         ht = self.page("handbook/HT.html")

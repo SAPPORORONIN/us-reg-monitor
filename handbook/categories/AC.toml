@@ -31,8 +31,8 @@ sources = ["S3", "S4", "S8", "S11", "S13", "S14"]
 
 [[quickref]]
 subcat = "AC-06"
-text = "按款式分标准：软体背带 16 CFR 1226（ASTM F2236-24），背巾 1228（F2907-22 加警示标签缝合要求），框架背架 1230，手提婴儿篮 1225。软体背带和背巾的区别是背巾能让婴儿躺卧（CPSC 业务指南）。四类都列在耐用婴幼儿产品注册清单里，附注册卡、永久标识（1130.2(a)(8)、1130.4），作为儿童产品须第三方检测、出证书。纤维成分标签是否适用待核实：背带不在 303.45(a) 清单里，算不算服装要看 FTC 解释（T-303、L-TFPIA 卡）。"
-sources = ["S6", "S10", "S15", "S16", "S17", "S18", "S19"]
+text = "按款式分标准：软体背带 16 CFR 1226（ASTM F2236-24），背巾 1228（F2907-22 加警示标签缝合要求），框架背架 1230，手提婴儿篮 1225。软体背带和背巾的区别是背巾能让婴儿躺卧（CPSC 业务指南）。四类都列在耐用婴幼儿产品注册清单里，附注册卡、永久标识（1130.2(a)(8)、1130.4），作为儿童产品须第三方检测、出证书。纤维成分标签：背带不在 303.45(a) 清单里，FTC 业务指南把婴儿用品（含背带）列为不须标注（指南意见，非条文），矩阵记不适用；穿戴式背巾是否算服装，条文没有定（T-303、L-TFPIA 卡）。"
+sources = ["S6", "S10", "S15", "S16", "S17", "S18", "S19", "S21"]
 
 [[misclass]]
 title = "时尚首饰标「非儿童用」就按成人首饰处理"
@@ -262,3 +262,12 @@ accessed = "2026-12-25"
 kind = "条文原文"
 channel = "在线读取"
 note = "受 CPSC 执行的规则、禁令、标准约束的成品，进口或分销时须附成品证书。"
+
+[[sources]]
+id = "S21"
+title = "FTC：Threading Your Way Through the Labeling Requirements Under the Textile and Wool Acts"
+url = "https://www.ftc.gov/business-guidance/resources/threading-your-way-through-labeling-requirements-under-textile-wool-acts"
+accessed = "2026-12-30"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-30 下载的打印件已读：不须标注的产品清单列婴儿用品（座椅、背带、推车、束带等）；业务指南不是规则条文。网址由网页检索定位，未在本环境打开核对。"

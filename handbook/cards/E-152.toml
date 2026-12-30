@@ -31,14 +31,15 @@ kind = "记录"
 text = "供应链要留的材料：所用抗菌、防霉、防虫整理剂已在 EPA 登记、且登记用途覆盖该种物品的处理，这是豁免的前提（152.25(a)）；登记信息要向整理剂供应商取得，本部分没有规定格式。"
 sources = ["S1"]
 
+[[points]]
+kind = "声明"
+text = "EPA 的宣称界线（PR Notice 2000-1，2000-03-06 修正版）：「antibacterial」「germicidal」、针对具体病菌、减少交叉污染、控制致敏微生物等属公共卫生宣称，不在处理过物品豁免内，须按农药登记；抑制物品本身的异味、防霉以保护物品本身属可接受的宣称，但「antimicrobial」等词不得放进产品名称，须注明只保护产品本身，且不得比其他产品特性更醒目。通知举例点名了儿童玩具、枕头、床垫和各类成品纺织品。"
+sources = ["S6", "S7"]
+
 [[pending]]
 stage = "proposed"
-text = "FR 2023-22558（2023-10-12）是 EPA 就处理过的种子和处理过的涂料产品适用要求的审查文件，FR API 归为拟议规则类。截至 2026-12-30，FR API 检索 part 152 没有据此发布的终版规则；该文件的正文本批没有读，是否涉及 152.25(a) 的文字待核实，不是现行要求。"
+text = "FR 2023-22558（88 FR 70625–70634，2023-10-12）是 EPA 的预先拟议规则通知（ANPRM）：就处理过的种子和处理过的涂料产品，征求是否按 FIFRA 第 3(a) 条另立使用规则、并相应修改 152.25(a) 处理过物品豁免的意见，评论截至 2023-12-11；通知写明不施加也不提议任何要求，没有涉及纺织品。截至 2026-12-30，FR API 检索 part 152 没有后续拟议或终版规则；不是现行要求。"
 sources = ["S3", "S4"]
-
-[[not_found]]
-what = "EPA 对处理过物品豁免的解释（如 PR Notice 2000-1，哪些宣称算保护物品本身）本批没有读：EPA 文件在 epa.gov，JAX 2026-12-30 批准加入白名单，排在下一数据小批读。FR 2023-22558 正文也没有读（FR 全文接口暂停，govinfo.gov 被拦）。"
-need = "在线读取 epa.gov 上 EPA 的 Treated Articles 页和 PR Notice 2000-1；仓库主人下载 https://www.govinfo.gov/content/pkg/FR-2023-10-12/pdf/2023-22558.pdf 。"
 
 [[sources]]
 id = "S1"
@@ -73,8 +74,8 @@ title = "Pesticides; Review of Requirements Applicable to Treated Seed and Treat
 url = "https://www.federalregister.gov/d/2023-22558"
 accessed = "2026-12-30"
 kind = "FR 原文"
-channel = "在线读取"
-note = "只读了 FR API 列表里的标题、类型和日期。"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-30 下载的 GPO PDF 正文已读（88 FR 70625–70634）：ANPRM，只涉及处理过的种子和涂料产品；写明不施加、不提议要求；评论截至 2023-12-11。"
 
 [[sources]]
 id = "S5"
@@ -84,3 +85,21 @@ accessed = "2026-12-30"
 kind = "条文原文"
 channel = "在线读取"
 note = "经 eCFR 接口读取 2026-12-28 版本全文：(a)–(c)。"
+
+[[sources]]
+id = "S6"
+title = "EPA：PRN 2000-1: Applicability of the Treated Articles Exemption to Antimicrobial Pesticides"
+url = "https://www.epa.gov/pesticide-registration/prn-2000-1-applicability-treated-articles-exemption-antimicrobial-pesticides"
+accessed = "2026-12-30"
+kind = "机构官网"
+channel = "在线读取"
+note = "EPA 网站 PR Notice 列表现行列出本通知（页面 2026-10-26 更新）；页面摘要：豁免不含明示或暗示的公共卫生宣称。"
+
+[[sources]]
+id = "S7"
+title = "EPA PR Notice 2000-1（PDF，2000-03-06 修正版）"
+url = "https://www.epa.gov/sites/default/files/2014-04/documents/pr2000-1.pdf"
+accessed = "2026-12-30"
+kind = "机构官网"
+channel = "在线读取"
+note = "PDF 全文已读：豁免两个条件、公共卫生和非公共卫生宣称的分类、不可接受和可接受的标签宣称举例、「antimicrobial」等词的限定和醒目度要求。"

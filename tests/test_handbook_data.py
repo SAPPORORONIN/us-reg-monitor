@@ -14,8 +14,18 @@ from monitor.handbook.data import CELL_VALUES, load_handbook, parse_monitor_keys
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def undo_batch7(got):
+    """数据小批 7（v15，JAX 2026-12-30 09:45Z）改了 7 格的强度：材 +4、— −2、待 −2。扣掉后核对数据小批 6 写下的总数。"""
+    got["material_trigger"] -= 4
+    got["not_applicable"] += 2
+    got["unverified"] += 2
+    return got
+
+
 def undo_batch6(got):
-    """数据小批 6（v13、v14）改了 22 格的强度：明 +10、材 +6、待 +1、— −17。扣掉后核对数据小批 5 写下的总数。"""
+    """数据小批 6（v13、v14）改了 22 格的强度：明 +10、材 +6、待 +1、— −17。先扣数据小批 7，再扣本批，
+    核对数据小批 5 写下的总数。"""
+    undo_batch7(got)
     got["explicit"] -= 10
     got["material_trigger"] -= 6
     got["unverified"] -= 1
@@ -78,7 +88,7 @@ class MatrixDataBatch(unittest.TestCase):
             self.assertEqual((c[k]["strength"], "boundary" in c[k]["markers"]), ("presumed", True), k)
         self.assertEqual(c[("C-1109", "HT-06")]["strength"], "not_applicable")
         self.assertEqual([c[("L-TFPIA", s)]["strength"] for s in ("HT-04", "AC-06", "TY-06")],
-                         ["presumed", "unverified", "presumed"])  # 3
+                         ["presumed", "not_applicable", "presumed"])  # 3；AC-06 数据小批 7（v15）待→—
         self.assertEqual([c[("B-102", s)]["strength"] for s in ("HT-03", "HT-04", "HT-10", "AC-06", "TY-06")],
                          ["presumed"] * 5)  # 6
         self.assertEqual(c[("L-CPSIA", "AP-01")]["strength"], "not_applicable")  # 7：只改卡上说明
@@ -90,7 +100,7 @@ class MatrixDataBatch(unittest.TestCase):
     def test_source_version(self):
         import tomllib
         src = tomllib.loads((ROOT / "handbook" / "sources.toml").read_text(encoding="utf-8"))
-        self.assertEqual(src["meta"]["source_version"], "handbook-101-v14")
+        self.assertEqual(src["meta"]["source_version"], "handbook-101-v15")
         hosts = [h["host"] for h in src["official_hosts"]]
         for h in ("cbp.gov", "cpsc.gov", "ftc.gov"):
             self.assertIn(h, hosts)
@@ -442,7 +452,7 @@ class MatrixDataBatch5(unittest.TestCase):
         for c in self.hb.matrix + self.hb.material_links:  # 依据写了 † 的格都有边界记号
             if "†" in c["note"]:
                 self.assertIn("boundary", c["markers"], c)
-        self.assertEqual(sum(1 for c in self.hb.matrix if "boundary" in c["markers"]), 105 + 9 + 9 + 21)  # 数据小批 6 +21
+        self.assertEqual(sum(1 for c in self.hb.matrix if "boundary" in c["markers"]), 105 + 9 + 9 + 21 + 2)  # 数据小批 6 +21，数据小批 7 +2
 
     def test_registry_counts(self):
         expect = {"C-1199": (0, 7, 0), "C-DET": (0, 7, 0), "C-1117": (5, 0, 0), "L-1278": (3, 0, 0),
@@ -603,10 +613,10 @@ class MatrixDataBatch6(unittest.TestCase):
         from collections import Counter
         self.assertEqual(len(self.hb.regs), 80)
         self.assertEqual(len(self.hb.matrix), 80 * 29)
-        self.assertEqual(Counter(c["strength"] for c in self.hb.matrix),
+        self.assertEqual(undo_batch7(Counter(c["strength"] for c in self.hb.matrix)),
                          Counter(explicit=176, presumed=331, catch_all=145, material_trigger=522,
                                  not_applicable=1139, unverified=7))
-        self.assertEqual(sum(1 for c in self.hb.matrix if "boundary" in c["markers"]), 144)
+        self.assertEqual(sum(1 for c in self.hb.matrix if "boundary" in c["markers"]) - 2, 144)  # 数据小批 7 +2
 
 
 class Keys(unittest.TestCase):
@@ -749,3 +759,72 @@ class ImportTool(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class MatrixDataBatch7(unittest.TestCase):
+    """101 数据小批 7（handbook-101-v15，JAX 2026-12-30 09:09Z 定案）：材料层批写作方矩阵疑问 2–6 只补依据、强度不变；
+    疑问 7 材料轴加「添加型阻燃剂」（M-16）；疑问 1（阻燃剂指南的儿童配饰等格）只报意见，数据不改。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.hb = load_handbook()
+        cls.cell = {(c["reg_id"], c["subcat_id"]): c for c in cls.hb.matrix}
+        cls.links = {(m["material_id"], m["reg_id"]): m for m in cls.hb.material_links}
+
+    def test_cell_totals(self):  # 材 522→526、— 1,139→1,137、待 7→5，边界格 144→146
+        from collections import Counter
+        got = Counter(c["strength"] for c in self.hb.matrix)
+        self.assertEqual(dict(got), {"explicit": 176, "presumed": 331, "material_trigger": 526, "not_applicable": 1137,
+                                     "unverified": 5, "catch_all": 145})
+        self.assertEqual(sum("boundary" in c["markers"] for c in self.hb.matrix), 146)
+
+    def test_flame_retardant_axis(self):  # 7
+        mats = {m["id"]: m["name"] for m in self.hb.materials}
+        self.assertEqual(len(mats), 16)
+        self.assertEqual(mats["M-16"], "添加型阻燃剂")
+        self.assertEqual({r for (m, r) in self.links if m == "M-16"}, {"E-751", "G-CPSC-OFR", "S-FR"})
+        self.assertEqual(self.links[("M-16", "E-751")]["strength"], "explicit")
+        self.assertIn("751.405(a)(1)(i)", self.links[("M-16", "E-751")]["note"])
+        self.assertIn("非强制", self.links[("M-16", "G-CPSC-OFR")]["note"])
+        self.assertIn("PIP (3:1)", self.links[("M-09", "E-751")]["note"])  # PIP (3:1) 也作增塑剂，留在 M-09
+        for sub in ("AP-01", "HT-04", "TY-01"):
+            self.assertIn("M-09、M-16", self.cell[("E-751", sub)]["note"])
+
+    def test_basis_fixes(self):  # 2–6
+        self.assertIn("1303.2(b)(1)", self.links[("M-08", "C-1303")]["note"])
+        self.assertIn("C-1500", self.links[("M-08", "C-1303")]["note"])
+        self.assertIn("721.9582(a)(2)(v)", self.cell[("E-721", "HT-05")]["note"])
+        self.assertEqual(self.cell[("E-721", "HT-05")]["strength"], "explicit")
+        note = self.links[("M-15", "X-FCC15")]["note"]
+        for k in ("15.101", "15.201", "15.103(h)"):
+            self.assertIn(k, note)
+        self.assertNotIn("待核实", note)
+        self.assertEqual(self.links[("M-15", "X-FCC15")]["strength"], "presumed")
+        for sub in ("HT-03", "HT-10"):
+            self.assertEqual(self.cell[("C-1303", sub)]["strength"], "not_applicable")
+            self.assertIn("1303.2(b)(4)", self.cell[("C-1303", sub)]["note"])
+        for reg in ("C-1263", "L-REESE"):
+            for sub in ("TY-01", "TY-02", "TY-03", "TY-04"):
+                self.assertEqual(self.cell[(reg, sub)]["strength"], "not_applicable")
+                self.assertIn("16 CFR 1250 电池可触及性和标签要求", self.cell[(reg, sub)]["note"])
+
+    def test_doubt_1_applied(self):  # 1：JAX 09:45Z 定案，按 FR 2017-20733 正文改 5 格
+        def sm(reg, sub):
+            c = self.cell[(reg, sub)]
+            return c["strength"], "boundary" in c["markers"]
+        for sub in ("AC-02", "AC-05", "AC-06"):
+            self.assertEqual(sm("G-CPSC-OFR", sub), ("material_trigger", False))
+            self.assertIn("82 FR 45268", self.cell[("G-CPSC-OFR", sub)]["note"])
+        self.assertIn("2056a(f)(2)(H)", self.cell[("G-CPSC-OFR", "AC-06")]["note"])
+        self.assertEqual(sm("G-CPSC-OFR", "TY-06"), ("material_trigger", True))
+        self.assertIn("仅作儿童产品销售时", self.cell[("G-CPSC-OFR", "TY-06")]["note"])
+        self.assertEqual(sm("G-CPSC-OFR", "HT-04"), ("material_trigger", True))
+        self.assertIn("仅住宅用", self.cell[("G-CPSC-OFR", "HT-04")]["note"])
+        self.assertEqual(sm("G-CPSC-OFR", "TY-05"), ("not_applicable", False))
+
+    def test_carrier_fiber_labels(self):  # 背带新疑问：JAX 09:45Z 定案 待→—
+        for reg in ("T-303", "L-TFPIA"):
+            c = self.cell[(reg, "AC-06")]
+            self.assertEqual(c["strength"], "not_applicable", reg)
+            for k in ("指南意见，非条文", "303.1(j)", "条文未定"):
+                self.assertIn(k, c["note"], reg)
+        self.assertIn("EPA PBT 说明页", self.links[("M-16", "E-751")]["note"])

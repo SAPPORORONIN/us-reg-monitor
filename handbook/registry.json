@@ -366,7 +366,7 @@
   "subcat_counts": {
    "applies": 19,
    "material_trigger": 1,
-   "unverified": 1
+   "unverified": 0
   },
   "category_tags": [
    "apparel",
@@ -2094,12 +2094,13 @@
   "state_members": "",
   "subcat_counts": {
    "applies": 0,
-   "material_trigger": 12,
+   "material_trigger": 16,
    "unverified": 0
   },
   "category_tags": [
    "apparel",
    "home_textiles",
+   "accessories",
    "textile_toys"
   ]
  },
@@ -2129,7 +2130,7 @@
   "subcat_counts": {
    "applies": 19,
    "material_trigger": 1,
-   "unverified": 1
+   "unverified": 0
   },
   "category_tags": [
    "apparel",

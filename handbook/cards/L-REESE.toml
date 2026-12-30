@@ -40,9 +40,10 @@ kind = "标签"
 text = "警示内容的法律底线只有两项：说明误吞危险，并在可行范围内提示远离儿童、误吞立即就医、遵从其他医学共识建议；版式、字号、图标由规则定（16 CFR 1263.4 的电池包装警示，产品和说明书警示在规则引用的标准里，见 C-1263 卡）。"
 sources = ["S1"]
 
-[[not_found]]
-what = "CPSC 对 Reese's Law 的业务指南、常见问答（如哪些产品算「含纽扣电池的消费品」、包装测试怎么做）本批没有读：cpsc.gov 上按常见网址试取返回 404，没有找到现行页面。"
-need = "如需补充，仓库主人在 www.cpsc.gov 搜索 Reese's Law 或 Button Cell，下载 CPSC 的业务指南页（只作理解条文的补充，不改变本卡依据）。"
+[[points]]
+kind = "认证"
+text = "证书和检测（CPSC 业务指南、常见问答）：受第 2 条管的产品，证书写明 16 CFR § 1263.3 或 § 1263.4；受第 3 条儿童防护包装管的电池，证书写明 15 U.S.C. § 2056e。第 3 条的特殊包装检测不要求由 CPSC 认可的第三方实验室做，儿童产品随附另装的电池不必送第三方检测，但儿童产品证书仍要列这一条。锌空气电池不受 1263 管，但仍要用第 3 条的特殊包装。"
+sources = ["S2", "S3"]
 
 [[sources]]
 id = "S1"
@@ -52,3 +53,21 @@ accessed = "2026-12-30"
 kind = "条文原文"
 channel = "在线读取"
 note = "uscode.house.gov 现行文本（收录至 Public Law 119-162）：(a)–(g) 全文；法典注释收录 Pub. L. 117-171 第 3 条（儿童防护包装）、第 4 条（玩具和 ANSI C18.3M 豁免）、第 5 条（定义）、第 6 条（适用时点）。"
+
+[[sources]]
+id = "S2"
+title = "CPSC：Button Cell and Coin Battery Business Guidance"
+url = "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/Button-Cell-and-Coin-Battery"
+accessed = "2026-12-30"
+kind = "机构官网"
+channel = "在线读取"
+note = "页面全文已读，与仓库主人 2026-12-30 下载的打印件一致：第 2 条、第 3 条的适用时点、玩具豁免、证书写法、特殊包装检测不要求第三方实验室；锌空气电池包装的执法裁量到 2024-03-08。"
+
+[[sources]]
+id = "S3"
+title = "CPSC：Button Cell and Coin Battery FAQs"
+url = "https://www.cpsc.gov/FAQ/Button-Cell-and-Coin-Battery-FAQs"
+accessed = "2026-12-30"
+kind = "机构官网"
+channel = "在线读取"
+note = "页面全文已读：玩具豁免、锌空气电池不受 1263 管但仍受第 3 条特殊包装管、第三方检测与证书的问答。"
