@@ -2,7 +2,7 @@
 
 定时检查美国联邦层面与服装、家纺、配饰、纺织玩具相关的法规变化，只在真正有变化时提醒，来源出故障时一定会报出来。
 
-**当前是批 3a**（批 1 含第一批修复；批 2 的 FR 长合规期补抓和 issue 自动关闭；批 3a 的静态看板）：接入 Federal Register API、eCFR API 两个来源（都不需要 key），外加看门狗和发布到 GitHub Pages 的静态看板。月度汇总、对外导出文件（批 3b）和州来源按方案放在后续批次。
+**当前是批 3b 第一步**（批 1 含第一批修复；批 2 的 FR 长合规期补抓和 issue 自动关闭；批 3a 的静态看板；批 3b 第一步的月度汇总）：接入 Federal Register API、eCFR API 两个来源（都不需要 key），外加看门狗、发布到 GitHub Pages 的静态看板和每月一期的汇总 issue。对外导出文件（批 3b 其余部分）和州来源按方案放在后续批次。
 
 **CPSC 召回已于 2026-12-25 移出本仓库**（JAX 定案：召回提醒和统计和另一个项目「CPSC 召回看板」重叠，交给那边；本仓库只管法规变化）。不再抓召回、不开召回 issue、看板上没有召回页，看门狗也不再查召回。`data/` 里以前留下的召回数据已删除（JAX 定案），git 历史里还在。设计决定、和方案的偏离、延后项及其触发条件见 `docs/decisions.md`。
 
@@ -22,7 +22,7 @@
 1. 每个来源一个适配器（`monitor/adapters/`），把官方数据整理成统一的「变更事件」（`schema/event.schema.json`）。
 2. 每条官方记录保留历史快照（`data/records/`），只在实质字段变化时追加一行，能回答「哪天、从什么变成了什么」。
 3. 相关度用确定性规则判断（`monitor/relevance.py`），每条事件都写明命中了哪条规则、哪个字段、哪个值、对应配置里哪个品类。
-4. 分三级：P1 开 GitHub issue；P2 进月度汇总（批 3b，JAX 2026-12-25 改为月度）；P3 只入库。三级都在看板上可查。
+4. 分三级：P1 开 GitHub issue；P2 进月度汇总（JAX 2026-12-25 改为月度，见下面「月度汇总」）；P3 只入库。三级都在看板上可查。
 5. FR 除了按发布日回看，还对每条查询用「生效日 ≥ 今天」「意见截止 ≥ 今天」各补抓一次（每条查询只在第一次出现时跑），抓发布很早但日期还在以后的长合规期规则。
 6. 生成未来 90 天关键日期日历（`calendar/upcoming.json`、`calendar/upcoming.ics`），含生效日、意见截止、DFR 撤回截止，以及「撤回截止已过、FR 上未见撤回通知」的待确认条目。P1 记录在 T-30、T-7、T-1 各提醒一次（作为 issue 评论）。
 7. 每次运行都留下健康记录：返回条数、不带过滤的合理性查询、金丝雀记录、字段契约、新鲜度。任何一项不通过：工作流以失败结束（GitHub 发邮件）、健康 issue 打开、增量游标不前进（下次从旧游标往回看）；字段契约、合理性查询、金丝雀失败或翻页超上限时，这次数据进隔离区不并入正式记录。健康 issue 看的是每个来源最近一次运行的状态（eCFR 一天一次，FR 一天两次），所有来源都恢复才关闭；本次运行没留下健康记录也算故障。
@@ -43,7 +43,7 @@ python -m monitor check-config --online
 
 ## 上线开关（三道闸门）
 
-定时工作流 `.github/workflows/monitor.yml` 和看门狗 `.github/workflows/watchdog.yml` 只有同时满足下面条件才会做事：
+定时工作流 `.github/workflows/monitor.yml`、看门狗 `.github/workflows/watchdog.yml` 和月度汇总 `.github/workflows/summary.yml` 只有同时满足下面条件才会做事：
 
 | 闸门 | 作用 |
 |---|---|
@@ -64,8 +64,21 @@ python -m monitor check-config --online
 ## 需要人工做的事
 
 - **关 issue**：FR 规则 issue 在规则撤回、或生效日已过且没有待确认事项时自动关闭，关前留评论写明原因和依据；撤回通知自己的 issue 随原规则一起关，两条评论互相引用（批 2，规则见 `docs/decisions.md`「批 2」）。下面这些仍要人工关：只跟踪 eCFR 条文的 issue、关联不上原规则的撤回通知 issue、健康以外你自己开的 issue，以及自动关过又被 P1 跟进重开的 issue（重开后不再自动关）。关掉的 issue 以后收到 P1 跟进会自动重开。
-- **每月看一次是否还在跑**：GitHub 对公开仓库「60 天没有仓库活动」会停用所有定时工作流，机器人提交算不算活动官方没有写明（未验证）。被停用时看门狗也一起停用，所以每月第一天看一眼 `data/health/last_run.json` 的提交时间或 Actions 页；超过两天没有新提交，就到 Actions 页把 monitor 和 watchdog 点 Enable。详见 `docs/decisions.md` F-5。
-- **P2 在看板上看**：月度汇总在批 3b；在那之前 P2 只在看板的事件列表（默认「只看相关」就包含 P2）和 `data/events/` 里。
+- **每月看一次是否还在跑**：GitHub 对公开仓库「60 天没有仓库活动」会停用所有定时工作流，机器人提交算不算活动官方没有写明（未验证）。被停用时看门狗也一起停用，所以每月第一天看一眼 `data/health/last_run.json` 的提交时间或 Actions 页；超过两天没有新提交，就到 Actions 页把 monitor、watchdog 和 summary 点 Enable。详见 `docs/decisions.md` F-5。
+- **月度汇总 issue 看完后人工关**：每月一期，不自动关（见「月度汇总」）。
+
+## 月度汇总（批 3b 第一步）
+
+JAX 2026-12-25 07:30Z 定「按每月」：月初发，列上个月的 P2 和未来 90 天的关键日期，当月什么都没有就不发；P1 照旧在发现时立即开 issue。
+
+- **什么时候**：`.github/workflows/summary.yml` 每月 1 日 UTC 03:23（新加坡 11:23）运行，汇总上个月。GitHub 排队可能晚几个小时，不影响内容（按「首次入库时间」算月份）。和 monitor 一样只在 main、`MONITOR_ENABLED = true` 时运行，真开 issue 还要 `ISSUES_ENABLED = true`。
+- **一期 issue 里有什么**（标题 `[月度汇总] YYYY-MM：…`，标签 monitor、summary，正文中文，官方英文标题和链接照原文）：
+  1. 上个月首次入库的 P2 事件，分「命中关注范围」「未归类（CPSC 规则类文件没命中范围）」「首跑补入的历史记录」三组；
+  2. 从运行当天起未来 90 天的关键日期（和 `calendar/upcoming.json` 同一份日历），P1 记录写明已有的 issue 号（T-30/T-7/T-1 提醒在那里），P2 记录写明不开 issue；另列撤回截止已过、未见撤回通知的 DFR；
+  3. 上个月每个来源运行了几次、几次没通过。
+- **不重复、不漏**：P1 不进汇总（已有自己的 issue）；已作为评论发在 P1 规则 issue 上的 P2（例如 eCFR 确认某条 P1 规则）只列一行编号，不重复正文；P3 只在看板和 `data/` 里。上个月没有 P2、未来 90 天也没有关键日期时不发（记录为「空月」）。同一个月已有汇总 issue（标记 `<!-- monthly: YYYY-MM -->`）就不再开第二个。
+- **手动运行**：Actions › summary › Run workflow。`mode` 默认 **preview**：只生成预览（Actions 产物 `summary-preview-<运行号>`，保留 30 天），不开 issue、不往仓库写东西；选 **publish** 才真开 issue。`month` 不填就是上个月，只能填已经过完的月份。本地：`python -m monitor summary --month 2026-12`（默认 preview，写 `out/summary-preview/`）。
+- **不会静默失败**：publish 模式每次都写 `data/summary/<YYYY-MM>.json`（已开 / 已存在 / 空月 / 只生成预览 / 失败）。开 issue 失败时记录写「失败」、工作流以失败结束（GitHub 发邮件）。看门狗每天查：从 `scope/sources.toml [summary].first_month` 起，每个月在下月 1 日 00:00 UTC 之后 48 小时（`grace_hours`）还没有完成的记录，就开单独的月度汇总健康 issue（标记 `<!-- summary-health -->`，标签 monitor、health），补好后看门狗自己关。
 
 ## 静态看板（批 3a）
 
@@ -88,7 +101,8 @@ python -m unittest discover -s tests -t .      # 单元测试、故障注入、�
 python -I tools/live_backtest.py               # 在线回测：直接调官方接口核对 A/B/C
 python -m monitor run --sources fr,ecfr        # 抓取（默认写入 data/、calendar/）
 python -m monitor publish                       # 没有 ISSUES_ENABLED 时只写预览到 out/issues-preview/
-python -m monitor watchdog                      # 看门狗：最近运行是否按时
+python -m monitor watchdog                      # 看门狗：最近运行是否按时、看板是否停更、月度汇总是否按时
+python -m monitor summary                       # 月度汇总：默认只写预览到 out/summary-preview/；--mode publish 才开 issue
 python -m monitor check-config --online         # 配置检查（未知键、品类、州代码、FR 清单、查询 id 等）+ 在线核对
 python -m monitor site --out site --check       # 构建静态看板并自检（不联网，只读 data/、calendar/、scope/）
 ```
@@ -96,7 +110,7 @@ python -m monitor site --out site --check       # 构建静态看板并自检（
 ## 目录
 
 ```
-monitor/            代码（adapters/ 两个适配器；relevance 相关度；calendar 日历；issues issue 渲染与发布；site/ 静态看板）
+monitor/            代码（adapters/ 两个适配器；relevance 相关度；calendar 日历；issues issue 渲染与发布；summary 月度汇总；site/ 静态看板）
 scope/              关注范围和来源配置（TOML）
 schema/             事件格式 JSON Schema（schema_version 1.0）
 data/  calendar/    由定时任务写入
