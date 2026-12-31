@@ -10,7 +10,7 @@ from pathlib import Path
 
 from monitor.adapters.federal_register import API_FIELDS
 from monitor.http import CallLog, FetchError
-from monitor.issues import DASHBOARD_MARKER, HEALTH_MARKER, _MARKER_RE
+from monitor.issues import _MONTHLY_RE, DASHBOARD_MARKER, HEALTH_MARKER, SUMMARY_HEALTH_MARKER, _MARKER_RE
 
 FIX = Path(__file__).parent / "fixtures"
 
@@ -180,6 +180,11 @@ class FakeGitHub:
                 out["__health__"] = it
             if DASHBOARD_MARKER in it["body"]:
                 out["__dashboard__"] = it
+            if SUMMARY_HEALTH_MARKER in it["body"]:
+                out["__summary_health__"] = it
+            mm = _MONTHLY_RE.search(it["body"])
+            if mm:
+                out[f"__monthly__:{mm.group(1)}"] = it
         return out
 
     def ensure_labels(self, names):

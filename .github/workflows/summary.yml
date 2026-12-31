@@ -1,0 +1,85 @@
+name: summary
+# 月度汇总（批 3b；JAX 2026-12-25 07:30Z 定「按每月」）：每月 1 日汇总上个月，开一个 issue，列上月 P2 变更和未来 90 天关键日期；
+# 两样都没有就不发。P1 照旧由 monitor 在发现时立即开 issue，这里不重复。
+# 闸门和 monitor 一样：只在 main、仓库变量 MONITOR_ENABLED = true 时运行；真开 issue 还要 ISSUES_ENABLED = true（否则只写预览）。
+# 手动运行默认 preview：只生成预览（Actions 产物），不开 issue、不往仓库写任何东西，试跑不会被当成当月汇总。
+# 选 publish 才会真开 issue 并写 data/summary/<月份>.json；同一个月已经有汇总 issue 时不会再开第二个。
+# 不会静默失败：开 issue 失败时记录写成 error、本工作流以失败结束（GitHub 发邮件）；看门狗每天查 data/summary/，
+# 到期（下月 1 日 00:00 UTC 起 48 小时，见 scope/sources.toml [summary]）还没有完成的记录就开月度汇总健康 issue。
+on:
+  schedule:
+    - cron: "23 3 1 * *"   # 每月 1 日 UTC 03:23（新加坡 11:23），避开 monitor 和看门狗的运行时间
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "汇总哪个月（YYYY-MM），不填 = 上个月"
+        default: ""
+        required: false
+      mode:
+        description: "preview = 只生成预览；publish = 开 issue 并写记录"
+        type: choice
+        options: [preview, publish]
+        default: preview
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: summary
+  cancel-in-progress: false
+jobs:
+  summary:
+    if: github.ref == 'refs/heads/main' && vars.MONITOR_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 生成月度汇总
+        id: run
+        env:
+          ISSUES_ENABLED: ${{ vars.ISSUES_ENABLED }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT: ${{ github.event_name }}
+          INPUT_MONTH: ${{ inputs.month }}
+          INPUT_MODE: ${{ inputs.mode }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then mode="$INPUT_MODE"; month="$INPUT_MONTH"; else mode="publish"; month=""; fi
+          case "$mode" in preview|publish) ;; *) echo "非法 mode"; exit 1;; esac
+          case "$month" in "" ) ;; [0-9][0-9][0-9][0-9]-[0-9][0-9]) ;; *) echo "非法月份"; exit 1;; esac
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          set +e
+          python -m monitor summary --mode "$mode" ${month:+--month "$month"}
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: 保存预览
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: summary-preview-${{ github.run_id }}
+          path: out/summary-preview/
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: 提交汇总记录（只有 publish 模式会写 data/summary/）
+        if: always() && steps.run.outputs.mode == 'publish'
+        env:
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/summary
+          if git diff --cached --quiet; then echo "无记录变化"; exit 0; fi
+          git commit -m "data: monthly summary (run $RUN_ID)"
+          # data/summary/ 只有本工作流写，rebase 不会和 monitor 的数据提交冲突；推送被拒时拉最新 main 再推。
+          for i in 1 2 3 4; do
+            git push && exit 0
+            sleep $((i * 5))
+            git pull --rebase || git rebase --abort || true
+          done
+          git push && exit 0
+          echo "汇总记录提交失败：多次推送都被拒绝"; exit 1
+      - name: 汇总失败时让本次运行失败（GitHub 会发邮件）
+        if: steps.run.outputs.code != '0'
+        run: |
+          echo "月度汇总没有完成，详情见上面的输出和 data/summary/"
+          exit 1

@@ -73,3 +73,13 @@ expect_version_date = "2026-11-18"
 build_json_url = "https://sappororonin.github.io/us-reg-monitor/data/build.json"
 max_lag_hours = 24
 expect_live = true
+
+[summary]
+# 月度汇总（批 3b，JAX 2026-12-25 07:30Z 定「按每月」：月初发，上月 P2 + 未来 90 天关键日期，没有内容就不发）。
+# 定时在 .github/workflows/summary.yml：每月 1 日 UTC 03:23（新加坡 11:23），汇总上个月。
+# first_month：看门狗从这个月起检查「每个月都有汇总记录」（data/summary/<YYYY-MM>.json）。
+# grace_hours：下个月 1 日 00:00 UTC 起再等这么多小时还没有记录（或记录是失败），看门狗就开月度汇总健康 issue。
+#   定时任务在 GitHub 排队常晚 5–10 小时，48 小时留足余量。
+first_month = "2026-12"
+grace_hours = 48
+schedule_note = "每月一次（每月 1 日 UTC 03:23，新加坡 11:23），汇总上个月"

@@ -21,6 +21,9 @@ MARKER = "<!-- record: {} -->"
 EVENT_MARKER = "<!-- event: {} -->"
 HEALTH_MARKER = "<!-- health -->"
 DASHBOARD_MARKER = "<!-- dashboard -->"  # the watchdog's own issue for a stale dashboard (batch 3a)
+MONTHLY_MARKER = "<!-- monthly: {} -->"  # one monthly summary issue per month (batch 3b, monitor/summary.py)
+SUMMARY_HEALTH_MARKER = "<!-- summary-health -->"  # the watchdog's own issue for a missing or failed monthly summary
+_MONTHLY_RE = re.compile(r"<!-- monthly: (\d{4}-\d{2}) -->")
 BODY_LIMIT = 65536   # GitHub's limit for an issue or comment body (characters)
 TITLE_LIMIT = 256
 _MARKER_RE = re.compile(r"<!-- record: (\S+) -->")
@@ -34,7 +37,7 @@ TYPE_LABEL = {"fr.direct_final_rule": "type:dfr", "fr.dfr_withdrawal": "type:dfr
               "fr.proposed_rule": "type:proposed", "fr.anprm": "type:proposed", "fr.notice_of_availability": "type:proposed",
               "fr.list_update": "type:list"}
 LABEL_COLORS = {"src": "1d76db", "type": "5319e7", "cat": "0e8a16", "sev": "b60205", "jur": "fbca04", "monitor": "ededed",
-                "health": "d93f0b"}
+                "health": "d93f0b", "summary": "0052cc"}
 PUBLISH_WINDOW_DAYS = 14
 AUTOCLOSE_MARKER = "<!-- autoclose: {} {} -->"
 AUTOCLOSE_PREFIX = "<!-- autoclose: "
@@ -321,7 +324,7 @@ def _reminder_still_due(ev: dict, cal: dict, today: dt.date) -> dict | None:
 
 
 def plan_actions(store: Store, cal: dict, today: dt.date) -> list[dict]:
-    """Return issue/comment actions for events not yet published. P2/P3 go to the weekly summary (later batch).
+    """Return issue/comment actions for events not yet published. P2 goes to the monthly summary (monitor/summary.py); P3 stays in data/.
 
     The outbox (data/outbox/published.jsonl) is only a cache; `publish` also checks the issue itself for the
     event's marker before posting, so a lost outbox does not repeat anything."""
@@ -389,6 +392,11 @@ class GitHub:
                     found.setdefault("__health__", it)
                 if DASHBOARD_MARKER in (it.get("body") or ""):
                     found.setdefault("__dashboard__", it)
+                if SUMMARY_HEALTH_MARKER in (it.get("body") or ""):
+                    found.setdefault("__summary_health__", it)
+                mm = _MONTHLY_RE.search(it.get("body") or "")
+                if mm:
+                    found.setdefault(f"__monthly__:{mm.group(1)}", it)
             if len(rows) < 100:
                 return found
             page += 1
