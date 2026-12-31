@@ -1,11 +1,11 @@
 # 加州 65 号提案（Cal. HSC 25249.5 起；27 CCR Art. 6 警告规章）：卡片正文（101 第二步 F 批，州层）。单州法（CA），读了 HSC 25249.5–25249.14 打印件和 OEHHA 发布的 27 CCR 规章非官方汇编本；只写消费品警告相关要点，不抄条文。
 reg_id = "S-P65"
 batch = "101 第二步 F 批（州层）"
-updated_on = "2026-12-30"
+updated_on = "2026-12-31"
 
 [status]
-text = "现行有效（单州：加州；本卡已读加州法条原文，无其他成员州）：HSC 25249.5–25249.13 由 1986-11-04 第 65 号提案加入，1987-01-01 施行；诉讼条 25249.7 最近修订为 Stats. 2019 ch. 187（AB 1123），2020-01-01 生效；定义条 25249.11 最近修订于 1996 年；25249.14 于 2018-01-01 加入。警告规章按 OEHHA 汇编本（标注 2025 年 2 月更新、可能过时）写，含短格式警告 2028-01-01 过渡条款。"
-sources = ["S1", "S2"]
+text = "现行有效（单州：加州；本卡已读加州法条原文，无其他成员州）：HSC 25249.5–25249.13 由 1986-11-04 第 65 号提案加入，1987-01-01 施行；诉讼条 25249.7 最近修订为 Stats. 2019 ch. 187（AB 1123），2020-01-01 生效；定义条 25249.11 最近修订于 1996 年；25249.14 于 2018-01-01 加入。警告规章 25601–25603 的短格式警告修订 2024-11-26 批准、2025-01-01 生效（OEHHA 规章制定页，见 S3 备注），已按 OEHHA 最终修订条文核对，含 2028-01-01 过渡条款；Article 6 其他各节仍按非官方汇编本写。"
+sources = ["S1", "S2", "S3", "S4"]
 
 [[scope]]
 strength = "material_trigger"
@@ -38,17 +38,17 @@ sources = ["S1"]
 [[points]]
 kind = "标签"
 text = "安全港完整警告（27 CCR 25601、25603(a)）：黄底黑色感叹号三角符号，粗体大写 WARNING:（或 CA WARNING: / CALIFORNIA WARNING:），写明至少一种清单化学品名称（致癌与生殖毒性两个终点各写一种，除非同一物质两者兼列），并指向 www.P65Warnings.ca.gov；须在标签、随附标签或标识上显著展示。安全港之外的其他写法只要符合 25249.6 也可（25600(f)）。"
-sources = ["S2"]
+sources = ["S2", "S3"]
 
 [[points]]
 kind = "标签"
-text = "短格式警告（27 CCR 25602(a)(4)、25603(b)(c)）：只能用在产品标签上，字号不小于 6 磅，须写明化学品名称（如「Can expose you to [化学品], a carcinogen」）；2028-01-01 前制造并贴标的产品可继续用不写化学品名的旧短格式（如「Cancer -- www.P65Warnings.ca.gov」），不论何时售出。标签有非英文的消费者信息时，警告也须用该语言加英文（25602(d)）。"
-sources = ["S2"]
+text = "短格式警告（27 CCR 25602(a)(4)、25603(b)(c)，2025-01-01 生效的修订）：只能用在产品标签上，须符合 25601(c) 的显著性要求，字号不小于 6 磅；原来「整条警告字号不小于产品上其他消费者信息的最大字号」一句已删去（最终理由说明对意见 2 的答复：6 磅仍是下限）。须写明化学品名称（如「Can expose you to [化学品], a carcinogen」）；2028-01-01 前制造并贴标的产品可继续用不写化学品名的旧短格式（如「Cancer -- www.P65Warnings.ca.gov」），不论何时售出。标签有非英文的消费者信息时，警告也须用该语言加英文（25602(d)）。"
+sources = ["S2", "S3", "S4"]
 
 [[points]]
 kind = "标签"
-text = "网购与目录（27 CCR 25602(b)(c)）：网购须在商品展示页给警告，或用标明 WARNING / CA WARNING / CALIFORNIA WARNING 的链接，或在完成购买前显著提示；用短格式标签的，网页可用同样内容。2028-01-01 前的网购，零售商收到把旧短格式更新为新短格式的通知后有 60 个日历日更新线上警告。目录销售须在目录中与该商品对应地给警告。"
-sources = ["S2"]
+text = "网购与目录（27 CCR 25602(b)(c)）：网购须在商品展示页给警告，或用标明 WARNING / CA WARNING / CALIFORNIA WARNING 的链接，或在完成购买前显著提示；用短格式标签的，网页可用同样内容。2028-01-01 前的网购，零售商收到把旧短格式更新为新短格式的通知后有 60 个日历日更新线上警告（25602(b)(2)，最终理由说明写明这是 2024-06 修改稿加入的过渡安排）。目录销售须在目录中与该商品对应地给警告。"
+sources = ["S2", "S3", "S4"]
 
 [[points]]
 kind = "检测"
@@ -66,8 +66,8 @@ need = "OEHHA 清单页及清单文件：https://oehha.ca.gov/proposition-65/pro
 why = "missing_text"
 
 [[not_found]]
-what = "27 CCR Article 6 官方现行文本和 2025 年短格式警告修订的批准、生效日期：本卡只读到 OEHHA 非官方汇编本（自带免责声明，可能过时），生效日期待核实。"
-need = "OEHHA 规章制定页（最终条文与批准日期）：https://oehha.ca.gov/proposition-65/crnr/proposition-65-clear-and-reasonable-warnings-safe-harbor-methods-and-content"
+what = "27 CCR Article 6 中这次修订以外各节（25600、25600.1、25600.2、25607.12–25607.13 等）的官方现行文本：本卡只读到 OEHHA 非官方汇编本（自带免责声明：仅供参考、可能过时，官方现行本为《加州法规汇编》）。25601、25602、25603 已按 OEHHA 发布的最终修订条文核对，汇编本不当作官方现行 Article 6 全文。"
+need = "《加州法规汇编》Title 27 Article 6 官方现行文本（加州行政法办公室提供的官方在线版本，由仓库主人下载）。"
 why = "missing_text"
 
 [[not_found]]
@@ -91,9 +91,27 @@ note = "打印日期 2026-12-19（图片 PDF，6 页，逐页看图）；读 252
 
 [[sources]]
 id = "S2"
-title = "OEHHA, Regulations on Proposition 65: Title 27, Division 4, Chapter 1, Articles 1 through 9 (Unofficial Copy, Updated February 2025)"
+title = "OEHHA, Regulations on Proposition 65: Title 27, Division 4, Chapter 1, Articles 1 through 9 (Unofficial Copy, Updated February 2025)（非官方汇编）"
 url = "https://oehha.ca.gov/proposition-65"
 accessed = "2026-12-30"
 kind = "条文原文"
 channel = "仓库主人下载件"
 note = "OEHHA 发布的规章非官方汇编本，下载件文件名标 2025-04，封面标 Updated: February 2025；文件自带免责声明：仅供参考、可能过时、不应用于引用或官方用途，官方现行本为《加州法规汇编》。读 25102(i)(n)(p)、Article 6 的 25600、25600.1、25600.2、25601、25602、25603、25607.12–25607.13，Article 7 的 25701、25705(b)，Article 8 的 25801、25805。下载件没有带原始下载网址，链接用 OEHHA 65 号提案总页。"
+
+[[sources]]
+id = "S3"
+title = "OEHHA, Final Regulatory Text: Title 27 CCR Article 6, Subarticle 2, Sections 25601, 25602, 25603, 25607.2 and new 25607.50–25607.53（Clear and Reasonable Warnings, Safe Harbor Methods and Content；PDF 题名 Final Regulatory Text Updated 11-25-2024）"
+url = "https://oehha.ca.gov/proposition-65/crnr/proposition-65-clear-and-reasonable-warnings-safe-harbor-methods-and-content"
+accessed = "2026-12-31"
+kind = "条文原文"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-31 下载的最终修订条文 PDF（12 页）已读：25601、25602、25603 全文，25607.2、25607.50–25607.53 只看了范围（食品、汽车和船舶零件，与本手册四个类目无关）；文本标增删线，本环境按文字和最终理由说明核对增删。批准 2024-11-26、生效 2025-01-01 是仓库主人 2026-12-31 据 OEHHA 规章制定页给出的日期，PDF 本身不载批准日期。下载件没有带原始网址，链接用 OEHHA 本次规章制定页（网址取自本卡原查不到条目）；oehha.ca.gov 本环境打不开，网址未在本环境打开核对。"
+
+[[sources]]
+id = "S4"
+title = "OEHHA, Final Statement of Reasons: Clear and Reasonable Warnings, Safe Harbor Methods and Content, Title 27 CCR Article 6, Subarticle 2（October 2024）"
+url = "https://oehha.ca.gov/proposition-65/crnr/proposition-65-clear-and-reasonable-warnings-safe-harbor-methods-and-content"
+accessed = "2026-12-31"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-31 下载的最终理由说明 PDF（87 页）：读了概述、对 ISOR 的更新、修改稿说明（2024-06-13 的 15 天修改通知：过渡期由两年改三年、加入网店 60 天过渡）、对 25602(a)(4) 意见 2 的答复。不是条文，证据强度为中。下载件没有带原始网址，链接用 OEHHA 本次规章制定页，未在本环境打开核对。"

@@ -1,7 +1,7 @@
 # Pub. L. 117-78 维吾尔强迫劳动预防法：卡片正文（101 第二步 A 批）。只写 101 要点，不写测试方法细节，不抄原文，不转录实体名称。
 reg_id = "L-UFLPA"
 batch = "101 第二步 A 批"
-updated_on = "2026-12-25"
+updated_on = "2026-12-31"
 
 [status]
 text = "现行有效：Pub. L. 117-78 于 2021-12-23 颁布，§3 可反驳推定自颁布后 180 天（2022-06-21）起适用；美国法典（现行至 Pub. L. 119-162，2026-12-17）把它收作 22 U.S.C. 6901 的注释，未见修正记录。按 §6，§3–§5 在颁布满 8 年（2029-12-23）或总统向国会提交相关认定之日失效，以较早者为准。实体清单：DHS 页面最近更新 2026-10-28，最新一期 FR 清单通知为 2026-10-29（2026-22094）。"
@@ -22,8 +22,8 @@ text = "推定的例外：只有 CBP 认定进口商（记录进口商）同时�
 sources = ["S1"]
 
 [[obligations]]
-text = "进口商指南的内容由法律规定：尽职调查、有效的供应链追溯和供应链管理措施；证明中国原产货物并非全部或部分在新疆生产的证据类型、性质和程度；证明货物并非全部或部分由强迫劳动生产的证据类型、性质和程度（§2(d)(6)）。指南载于强迫劳动执法工作组（FLETF）的执法战略及其年度更新，DHS 网站列出 2022 年战略和 2023–2025 年更新。"
-sources = ["S1", "S5"]
+text = "进口商指南的内容由法律规定：尽职调查、有效的供应链追溯和供应链管理措施；证明中国原产货物并非全部或部分在新疆生产的证据类型、性质和程度；证明货物并非全部或部分由强迫劳动生产的证据类型、性质和程度（§2(d)(6)）。指南载于强迫劳动执法工作组（FLETF）2022-06-17 执法战略第 VI 章「进口商指南」；DHS 网站列出 2022 年战略和 2023、2024、2025 年更新，三份更新的目录里没有更新第 VI 章的部分，2023 年更新写明遇扣货时查阅战略第 VI 章和 CBP 进口商操作指南。"
+sources = ["S1", "S5", "S7", "S8", "S9", "S10"]
 
 [[obligations]]
 text = "实体清单：法律要求 FLETF 编制并至少每年更新四份实体清单（新疆用强迫劳动生产的实体；与新疆政府合作招募、转移劳动力的实体；把相关产品出口到美国的实体；从新疆或相关劳动计划采购原料的设施和实体）。DHS 把四份清单合并公布在网页上，每个实体标有生效日期，更新同时刊登在 FR。"
@@ -59,10 +59,30 @@ kind = "进口"
 text = "2026-10-29 的清单通知（FR 2026-22094）新增的三个实体是三家基因测序企业，都列入 §2(d)(2)(B)(ii)，其中两家同时列入 (v)；与四个类目没有直接关系。"
 sources = ["S4"]
 
-[[not_found]]
-what = "FLETF 执法战略（2022）及 2023、2024、2025 年更新的 PDF 正文本卡未读，进口商指南的具体内容待核实。"
-need = "DHS 页面 https://www.dhs.gov/uflpa-strategy 所附四份 PDF（页面可在线读取；如需写入指南细节，另批读取 PDF 正文）。"
-why = "missing_text"
+[[points]]
+kind = "进口"
+text = "推定的范围（FLETF 战略第 VI 章）：推定覆盖以新疆或清单实体所产货物为投入的下游产品，不论在中国新疆以外还是第三国生产或转运。能证明货物及全部投入完全来自新疆以外、与实体清单无关的，可请 CBP 认定不属本法范围（适用性审查）；属本法范围的才走推定例外，须满足遵守指南、完整答复询问、清楚且令人信服的证据三项。"
+sources = ["S7"]
+
+[[points]]
+kind = "记录"
+text = "尽职调查（FLETF 战略第 VI 章 A 节）：指南列出八个要素：与利益相关方和供应商沟通、评估风险、制定写明禁止强迫劳动和政府劳动力转移项目的行为准则并写进供应商合同、培训、监督合规、整改、独立核查、公开报告。指南写明审核（含第三方审核）本身不足以证明尽职调查，在新疆难以做可信审核；发现强迫劳动指标的，整改前生产的货物都禁止进口，有的情形只能终止合作。"
+sources = ["S7"]
+
+[[points]]
+kind = "记录"
+text = "供应链追溯（同上）：要把整个供应链一直画到原材料供应商，能证明从原料到成品买方的监管链；可用身份保持（各投入全程分开）或隔离（混合前每批都已追溯并证明无强迫劳动）的做法。工厂同时采购新疆内外原料的，进口货物有被扣的风险。供应链数据要放进信息系统并定期更新。"
+sources = ["S7"]
+
+[[points]]
+kind = "进口"
+text = "证据类型（FLETF 战略第 VI 章 B、C 节，不是穷举，按个案而定，文件译成英文便于审查）：证明不在新疆生产的，要有成品及各部件从原料到成品各环节的企业、地点和相互关系的说明，以及每个部件来源的证据，尽量用唯一标识，混料要有可审核的来源控制；DNA 溯源或同位素检测要证明可靠并能对应到受审货物。证明不是强迫劳动的，要有全链条图、受推定实体参与生产的全部工人名单、工资支付、工人是否来自新疆、产出与人数是否相符、招募和转移是否自愿等证据；审核报告须说明方法和证据。"
+sources = ["S7"]
+
+[[points]]
+kind = "进口"
+text = "高优先执法行业（FLETF 战略和年度更新）：2022 年为服装、棉及棉制品、硅基产品（含多晶硅）、番茄及下游产品；2024 年更新加入聚氯乙烯、铝、海产品；2025 年更新加入烧碱、铜、红枣、锂、钢。与本手册四个类目直接相关的是服装和棉及棉制品；2023 年更新写明 CBP 对所有税号执法，高优先行业只是考虑因素之一。"
+sources = ["S7", "S8", "S9", "S10"]
 
 [[sources]]
 id = "S1"
@@ -107,7 +127,7 @@ url = "https://www.dhs.gov/uflpa-strategy"
 accessed = "2026-12-25"
 kind = "机构官网"
 channel = "在线读取"
-note = "在线读取页面正文：列出 2022-06-17 战略及 2023、2024、2025（2025-08-19）年更新 PDF；PDF 正文未读。"
+note = "2026-12-25 在线读取页面正文：列出 2022-06-17 战略及 2023（页面附件日期 08/01/2023）、2024（07/09/2024）、2025（08/19/2025）年更新 PDF；页面 Last Updated 08/19/2025（仓库主人 2026-12-31 另存的页面一致）。四份 PDF 正文见 S7–S10（仓库主人下载件）。"
 
 [[sources]]
 id = "S6"
@@ -117,3 +137,39 @@ accessed = "2026-12-25"
 kind = "机构官网"
 channel = "仓库主人下载件"
 note = "仓库主人 2026-12-25 下载的 PDF（79 页，2026 年版）已读。网址由网页检索定位（cbp.gov 本环境被拦，未能在线打开），标题与下载件一致；指南写明取代 2022-06-13 的 UFLPA 进口商指南。"
+
+[[sources]]
+id = "S7"
+title = "FLETF, Strategy to Prevent the Importation of Goods Mined, Produced, or Manufactured with Forced Labor in the People's Republic of China（2022-06-17）"
+url = "https://www.dhs.gov/sites/default/files/2022-06/22_0617_fletf_uflpa-strategy.pdf"
+accessed = "2026-12-31"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-31 下载的 PDF，68 页，pdftotext 读取：执行摘要、高优先行业一节（第 II 章 (viii)(ix)）、第 VI 章进口商指南全文（A 尽职调查、追溯、供应链管理；B 不在新疆生产的证据；C 不是强迫劳动的证据）。网址取自 DHS UFLPA Strategy 页面（S5）的附件链接，未在本环境打开 PDF 网址核对。执法战略是 FLETF 报告，第 VI 章是法律 §2(d)(6) 要求的进口商指南。"
+
+[[sources]]
+id = "S8"
+title = "FLETF, 2023 Updates to the Strategy to Prevent the Importation of Goods Mined, Produced, or Manufactured with Forced Labor in the People's Republic of China"
+url = "https://www.dhs.gov/sites/default/files/2023-08/23_0728_plcy_uflpa-strategy-2023-update-508.pdf"
+accessed = "2026-12-31"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-31 下载的 PDF，26 页，pdftotext 读取：目录、高优先行业和执法计划一节（CBP 对所有税号执法；扣货后查阅战略第 VI 章和 CBP 操作指南）；目录没有更新进口商指南的部分。网址取自 DHS UFLPA Strategy 页面（S5）的附件链接，未在本环境打开 PDF 网址核对。执法战略是 FLETF 报告，第 VI 章是法律 §2(d)(6) 要求的进口商指南。"
+
+[[sources]]
+id = "S9"
+title = "FLETF, 2024 Updates to the Strategy to Prevent the Importation of Goods Mined, Produced, or Manufactured with Forced Labor in the People's Republic of China"
+url = "https://www.dhs.gov/sites/default/files/2024-07/2024%20Updates%20to%20the%20Strategy%20to%20Prevent%20the%20Importation%20of%20Goods%20Mined%2C%20Produced%2C%20or%20Manufactured%20with%20Forced%20Labor%20in%20the%20People%E2%80%99s%20Republic%20of%20China.pdf"
+accessed = "2026-12-31"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-31 下载的 PDF，41 页，pdftotext 读取：目录、新增高优先行业一节（聚氯乙烯、铝、海产品及认定程序）；目录没有更新进口商指南的部分。网址取自 DHS UFLPA Strategy 页面（S5）的附件链接，未在本环境打开 PDF 网址核对。执法战略是 FLETF 报告，第 VI 章是法律 §2(d)(6) 要求的进口商指南。"
+
+[[sources]]
+id = "S10"
+title = "FLETF, 2025 Updates to the Strategy to Prevent the Importation of Goods Mined, Produced, or Manufactured with Forced Labor in the People's Republic of China"
+url = "https://www.dhs.gov/sites/default/files/2025-08/25_0819_plcy_uflpa-strategy-2025-update-508.pdf"
+accessed = "2026-12-31"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-31 下载的 PDF，38 页，pdftotext 读取：目录、执行摘要（已有高优先行业和新增烧碱、铜、红枣、锂、钢）；目录没有更新进口商指南的部分。网址取自 DHS UFLPA Strategy 页面（S5）的附件链接，未在本环境打开 PDF 网址核对。执法战略是 FLETF 报告，第 VI 章是法律 §2(d)(6) 要求的进口商指南。"

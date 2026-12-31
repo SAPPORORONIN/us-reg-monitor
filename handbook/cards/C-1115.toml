@@ -1,7 +1,7 @@
 # 16 CFR 1115 重大产品危害报告：卡片正文（101 第二步 A 批）。只写 101 要点，不写测试方法细节，不抄原文。
 reg_id = "C-1115"
 batch = "101 第二步 A 批"
-updated_on = "2026-12-25"
+updated_on = "2026-12-31"
 
 [status]
 text = "现行有效：eCFR 截至 2026-12-22 的现行条文收录本部分；eCFR 版本记录显示最近修订日期为 2017-03-07。法律依据 15 U.S.C. 2064 的现行文本已含 2008 年 CPSIA 第 214 条的修改。"
@@ -69,15 +69,15 @@ kind = "申报"
 text = "CPSC 第 15(b) 条报告说明页（工作人员说明）：须报告情形按法律口径列出，包括不符合适用的消费品安全规则，或 CPSA 及 CPSC 执行的任何其他法律下的规则、规章、标准或禁令；取得可报告信息后 24 小时内报告；为判断是否须报告所做的调查一般不超过 10 个工作日；确知已有其他责任方充分告知 CPSC 的，可以不重复报告。"
 sources = ["S4"]
 
+[[points]]
+kind = "申报"
+text = "网上报告渠道（CPSC 2022 年新闻稿，仓库主人 2026-12-31 摘录）：企业用的第 15(b) 条报告系统是 CPSC SaferProducts 网站的企业入口（business 页面）；自 2022-01-31 起，快速通道（Fast Track）计划的参加者只能通过该入口网上提交第 15(b) 条报告，其他报告人也被强烈建议使用。1115 条文里的地址和电话仍是条文原文。"
+sources = ["S5"]
+
 [[not_found]]
 what = "1115.10(b) 与 15 U.S.C. 2064(b)(2) 对 FFA、FHSA 规则不合规是否须报告的措辞不一致；CPSC 官网工作人员说明按法律口径列出（见上），委员会层面的正式解释本卡查不到。"
 need = "CPSC 委员会对两者衔接的正式解释或 1115 的修订文件（查 FR 和 cpsc.gov）。"
 why = "needs_interpretation"
-
-[[not_found]]
-what = "现行报告渠道：1115.10、1115.13 条文里的 CPSC 地址和电话是条文原文，CPSC 现行的网上报告方式本卡没有核对。"
-need = "CPSC 现行网上报告方式的页面（仓库主人下载的第 15(b) 条说明页没有写）。"
-why = "missing_text"
 
 [[not_found]]
 what = "CPSC 2013 年就自愿纠正行动及其公众通知发布的规则提案（FR 文件 2013-27656，78 FR 69793）后续状态查不到：FR 接口按 part 1115 未检索到终版或撤回文件。"
@@ -119,3 +119,12 @@ accessed = "2026-12-25"
 kind = "机构官网"
 channel = "仓库主人下载件"
 note = "仓库主人 2026-12-25 下载的页面打印件已读；网址在线打开核对，页面标题与下载件一致。页面是 CPSC 工作人员说明，证据强度为中。"
+
+[[sources]]
+id = "S5"
+title = "CPSC News Release：CPSC Launches New Online Tool to Make it Easier for Businesses to Report Hazards and to Protect Consumers; Mandatory for Fast Track Program in January 2022"
+url = "https://www.cpsc.gov/Newsroom/News-Releases/2022/CPSC-Launches-New-Online-Tool-to-Make-it-Easier-for-Businesses-to-Report-Hazards-and-to-Protect-Consumers-Mandatory-for-Fast-Track-Program-in-January-2022"
+accessed = "2026-12-31"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-31 的摘录快照（不是页面打印件）：企业入口网址、2022-01-31 起快速通道参加者只能网上提交、其他报告人强烈建议使用。同一份快照还摘录了 SaferProducts 网站的常见问答（可网上提交、第 15(b) 条报告不在该网站公开、联系邮箱），该站主机不在白名单，本卡没有登记。cpsc.gov 本环境打不开，网址复核方 2026-12-31 已在线核对。新闻稿是机构说明，证据强度为中。"

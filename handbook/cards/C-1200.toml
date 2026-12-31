@@ -1,7 +1,7 @@
 # 16 CFR 1200 儿童产品定义：卡片正文（101 第二步 A 批）。只写 101 要点，不写测试方法细节，不抄原文。
 reg_id = "C-1200"
 batch = "101 第二步 A 批"
-updated_on = "2026-12-25"
+updated_on = "2026-12-31"
 
 [status]
 text = "现行有效：eCFR 截至 2026-12-22 的现行条文收录本部分（出处 75 FR 63077，2010-10-14）；eCFR 版本记录显示最近修订日期为 2016-10-02。法律定义在 15 U.S.C. 2052(a)(2)。"
@@ -78,10 +78,10 @@ kind = "认证"
 text = "CPSC 儿童产品说明页：四要素之一的年龄判定指南，现行为 CPSC 工作人员 2020 年 1 月发布的版本及其后续版本；只贴「非儿童用」标签不能决定判定结果；拿不准时可向 CPSC 合规办公室请求工作人员意见，但委员会随时可以推翻。"
 sources = ["S4"]
 
-[[not_found]]
-what = "CPSC 年龄判定指南现行版本（CPSC 说明页写明为工作人员 2020 年 1 月版及其后续版本）的原文本卡未读。"
-need = "CPSC 年龄判定指南 2020 年 1 月版原文（cpsc.gov，由仓库主人下载或在线读取后补核）。"
-why = "missing_text"
+[[points]]
+kind = "认证"
+text = "CPSC 年龄判定指南（2020 年 1 月版，S5）：工作人员文件，取代 2002 年版，未经委员会审议；文件写明它不是强制规则，CPSC 不按规则执行，只说明工作人员怎样把产品特征与各年龄段儿童的能力、玩法和兴趣对应起来判定年龄，制造商可以参考。指南按 8 类玩法、21 个产品子类、出生到 12 岁的 10 个年龄段组织，与本手册相关的子类主要是「玩偶和毛绒玩具」「木偶和场景」「装扮用品」（服装道具、帽子、围巾、首饰等配饰），不专门讲服装和家纺。指南写明 9–12 岁儿童也会收集细节繁复的玩偶和毛绒玩具，所以「收藏」本身不排除儿童产品，仍按四要素逐款判断。"
+sources = ["S5"]
 
 [[sources]]
 id = "S1"
@@ -118,3 +118,12 @@ accessed = "2026-12-25"
 kind = "机构官网"
 channel = "仓库主人下载件"
 note = "仓库主人 2026-12-25 下载的页面打印件已读；网址在线打开核对，页面标题与下载件一致。页面是 CPSC 工作人员说明，证据强度为中。"
+
+[[sources]]
+id = "S5"
+title = "CPSC Staff, Age Determination Guidelines: Relating Consumer Product Characteristics to the Skills, Play Behaviors, and Interests of Children（January 2020）"
+url = "https://www.cpsc.gov/s3fs-public/Age-Determination-Guidelines-Relating-Consumer-Product-to-Characteristics-Skills-Play-Behavior-Intersts-to-Children-January-2020.pdf"
+accessed = "2026-12-31"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-31 下载的指南全文（文本版）：读了封面、引言、背景（CPSIA 儿童产品定义一节）、使用说明（历史、组织结构、子类表），并检索「玩偶和毛绒玩具」「装扮用品」两章中与收藏、首饰、配饰有关的段落；不写其中的检测方法和逐年龄段特征。网址由网页检索定位（cpsc.gov 本环境打不开），复核方 2026-12-31 已在线核对。工作人员文件，证据强度为中。"

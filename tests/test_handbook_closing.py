@@ -48,10 +48,12 @@ class ClosingData(unittest.TestCase):
         items = nf_items(hb)
         # C-1260 短卡批 adds 1 (CPSC re-rulemaking = agency_status; the FR 2026-19579 full-text item was dropped after JAX
         # read the download, 2026-12-30 12:21Z): total 105
-        self.assertEqual(len(items), 105)
+        # 查不到补原文批（JAX 2026-12-31 02:11Z）: C-1200, L-UFLPA, C-1110 and C-1115 (online channel) each lose one item;
+        # S-P65, L-CPSIA and B-102 keep theirs, narrowed: total 101, crosscut 13, 27 cards
+        self.assertEqual(len(items), 101)
         group = Counter("state" if rid.startswith("S-") else hb.reg_by_id[rid]["layer"] for rid, _ in items)
-        self.assertEqual(group, Counter(state=79, material=5, crosscut=17, specific=4))
-        self.assertEqual(len({rid for rid, _ in items}), 30)
+        self.assertEqual(group, Counter(state=79, material=5, crosscut=13, specific=4))
+        self.assertEqual(len({rid for rid, _ in items}), 27)
 
     def test_review_suggestions(self):
         # JAX 2026-12-30 11:00Z: S-EPR 查不到不再把 HT-08（矩阵明†）写成待核实；S-PFAS 经期产品一条拆成定义和实施规则两条
@@ -65,7 +67,7 @@ class ClosingData(unittest.TestCase):
         items = nf_items(self.hb)
         self.assertTrue(all(it["why"] in NOT_FOUND_WHY for _, it in items))
         self.assertEqual(Counter(it["why"] for _, it in items),
-                         Counter(missing_text=84, needs_interpretation=10, agency_status=9, not_pursued=2))
+                         Counter(missing_text=79, needs_interpretation=11, agency_status=9, not_pursued=2))
         # the two the repo owner chose not to chase (fur, JAX 2026-12-30 09:13Z) carry not_pursued
         self.assertEqual({rid for rid, it in items if it["why"] == "not_pursued"}, {"L-1308", "T-301"})
         for rid, it in items:
@@ -182,13 +184,13 @@ class ClosingPages(unittest.TestCase):
     def test_notfound_page(self):
         nf = self.page("handbook/notfound.html")
         self.assertIn("<h2 id=\"unverified\">待核实格（5 格）</h2>", nf)
-        self.assertIn("查不到（105 处，30 张卡）", nf)
-        self.assertIn("州层（8 个群） 79、材料层 5、联邦横切层 17、联邦专属层 4", nf)
+        self.assertIn("查不到（101 处，27 张卡）", nf)
+        self.assertIn("州层（8 个群） 79、材料层 5、联邦横切层 13、联邦专属层 4", nf)
         for u in self.hb.unverified:
             self.assertIn(u["blocked_on"], nf)  # 卡在哪, escaped text has no markup to change
         # one row per not_found item, with the card's own words
         body = nf[nf.index('id="notfound"'):nf.index('id="nobody"')]
-        self.assertEqual(body.count("<td><a href=\"../handbook/reg/"), 105)
+        self.assertEqual(body.count("<td><a href=\"../handbook/reg/"), 101)
         for rid, it in nf_items(self.hb):
             self.assertIn(it["what"].replace("&", "&amp;"), body, rid)
         self.assertIn("HT-01/02/04–09、AC-01/02、TY-05", body)  # cells written in the item, shown as written
@@ -203,19 +205,19 @@ class ClosingPages(unittest.TestCase):
             p = self.page(rel)
             step = re.search(r'<p class="note step">(.*?)</p>', p, re.S).group(1)
             self.assertIn("填卡已全部完成", step, rel)
-            self.assertIn("查不到清单</a>：查不到 105 处、待核实 5 格", step, rel)
+            self.assertIn("查不到清单</a>：查不到 101 处、待核实 5 格", step, rel)
             self.assertIn("handbook/notfound.html", step, rel)
         self.assertIn('href="../../handbook/notfound.html">查不到清单</a>', self.page("handbook/reg/C-1263.html"))
 
     def test_index_cards_and_history(self):
         idx = self.page("handbook/index.html")
-        self.assertIn('<a class="card" href="notfound.html"><b>105</b><span>处查不到、5 格待核实（查不到清单）', idx)
+        self.assertIn('<a class="card" href="notfound.html"><b>101</b><span>处查不到、5 格待核实（查不到清单）', idx)
         self.assertIn("<h2>填卡经过</h2>", idx)
         self.assertIn("数据小批 7 按复核方对材料层批的矩阵意见补写 5 处依据", idx)
 
     def test_homepage_box(self):
         home = self.page("index.html")
-        self.assertIn("法规卡正文已全部填完（80 / 80 张）；查不到 105 处、待核实 5 格", home)
+        self.assertIn("法规卡正文已全部填完（80 / 80 张）；查不到 101 处、待核实 5 格", home)
         self.assertIn('<a href="handbook/notfound.html">查不到清单</a>', home)
 
 

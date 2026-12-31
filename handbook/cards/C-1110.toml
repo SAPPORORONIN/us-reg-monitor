@@ -1,7 +1,7 @@
 # 16 CFR 1110 合规证书与电子申报（eFile）：卡片正文（101 第二步 A 批）。只写 101 要点，不写测试方法细节，不抄原文。
 reg_id = "C-1110"
 batch = "101 第二步 A 批"
-updated_on = "2026-12-25"
+updated_on = "2026-12-31"
 
 [status]
 text = "现行有效：现行条文由 2025-01-08 发布的最终规则（90 FR 1800，FR 文件 2024-30826）整体改写，eCFR 版本记录显示改写后的各节自 2026-07-08 起施行。2025-09-24 的技术更正（FR 文件 2025-18521）把规则生效日统一为 2026-07-08，另设两个适用日：一般产品 2026-07-08，从对外贸易区（FTZ）入境的产品 2027-01-08（见待生效）。"
@@ -9,7 +9,7 @@ sources = ["S1", "S2", "S3", "S4"]
 
 [[scope]]
 strength = "presumed"
-subcats = ["AP-01", "AP-02", "AP-06", "AP-07", "HT-03", "HT-04", "HT-05", "HT-10"]
+subcats = ["AP-01", "AP-02", "AP-06", "AP-07", "HT-03", "HT-05", "HT-10"]
 text = "条文不按品类列名：受 CPSA 消费品安全规则，或 CPSC 执行的其他法律下类似规则、禁令、标准、法规约束的成品须附证书（1110.5）。这些非儿童子品类在矩阵里被判为受此类规则约束，出具一般合规证书（GCC），依据逐件检测或合理检测程序；不受任何此类规则约束的具体款式不需要证书。"
 sources = ["S1", "S5"]
 
@@ -30,6 +30,12 @@ strength = "presumed"
 subcats = ["AC-04"]
 text = "边界：围巾等可穿戴纺织配饰受 16 CFR 1610 管，按 1110.5 须附成品证书，出一般合规证书（GCC）。1610 明文不管不遮颈、面、肩的帽子和不超过 14 英寸的手套（1610.1(c)），这类款式不受 1610 约束，也就不因 1610 须出证书。"
 sources = ["S1", "S6"]
+
+[[scope]]
+strength = "presumed"
+subcats = ["HT-04"]
+text = "软垫家具：16 CFR 1640 本身写明受 TB 117-2013 约束的产品就这项标准不适用 CPSA 第 14(a) 条的检测和证书要求，改挂永久合规标签（见 C-1640）；CPSC 电子申报实施指南（CATAIR V2.5）据此写明 1640 是唯一适用规则的软垫家具不需要 GCC，电子申报用 Disclaim A。受其他须认证的规则约束（如涂料含铅限值，或作为儿童产品）时，才按本部分出 GCC 或 CPC。"
+sources = ["S1", "S9"]
 
 [[obligations]]
 text = "须附证书：受上述规则约束、进口供消费或仓储、或在美国流通的成品，须附成品证书；儿童产品为 CPC，其他为 GCC。证书须随每件成品或每批货，每份证书只描述一种产品，须提供给每个经销商和零售商，CPSC 或 CBP 要求时在 24 小时内提供。"
@@ -92,10 +98,20 @@ kind = "申报"
 text = "CPSC eFiling 页面提供 Product Registry 账户注册、按进口商、报关行、软件开发方分别说明适用要求的入口和 eFiling 文件库；页面本身不列数据要素。"
 sources = ["S7"]
 
-[[not_found]]
-what = "CPSC 的 PGA Message Set（CATAIR）实施指南和 Product Registry 的具体数据要素、操作方式：条文引用但未收录，本卡没有核对。"
-need = "CPSC eFiling 文件库里的 PGA Message Set 实施指南和 Product Registry 说明（cpsc.gov）。"
-why = "missing_text"
+[[points]]
+kind = "申报"
+text = "电子申报的三种报文（CPSC eFiling 实施指南 CATAIR V2.5，2026-05）：①完整报文（Full PGA Message Set），报关时报全部证书数据；②先把证书数据录入 Product Registry，报关时只报引用报文（Reference PGA Message Set）；③免申报声明报文（Disclaimer），用于 CPSC 指定税号下不需要证书的产品，可选。报文不能单独提交，须随 ACE 报关数据一起传输；同一票货的不同商品可用不同方式。至少报七项证书数据：产品标识、适用规则或检测豁免、出证人、记录联系人、生产日期和地点、检测日期和地点、声明；每份证书只对应一种产品，设计、工艺（含地点）或零部件来源不同的产品分别出证。"
+sources = ["S9"]
+
+[[points]]
+kind = "申报"
+text = "免申报声明的两类（同上）：Disclaim A 用于不需要证书的产品：在 CPSC 管辖内但没有须出证书的规则、不在 CPSC 管辖内、作为零部件进口不作成品销售、只适用 1640 的软垫家具、出口维修后复进口的个人用品、境外消费者寄给美国消费者的礼品。Disclaim B 用于 CPSC 对已有规则执行裁量、不要求证书的产品，列明援引 16 CFR 1610.1(d)(1) 或 (d)(2) 免检的成人服装（须报用途代码 130.006）。"
+sources = ["S9"]
+
+[[points]]
+kind = "申报"
+text = "Product Registry（CPSC 快速入门指南 V1.1、Product Registry 指南 V3、CSV 上传指南 V3、常见问答 V1.4）：证书数据可在网页逐条录入，也可用 CSV 文件或接口批量上传；进口商对证书负最终责任，经授权的贸易伙伴可代为认证；电子申报没有小额豁免，需要证书的产品不论货值都要申报；美国本土制造的产品不电子申报。证书认证后有 48 小时可在同一版本号下修改（时长可能调整），超过或已被引用报文使用的须建新版本。这些是 CPSC 工作人员文件，不改变哪些产品需要证书。"
+sources = ["S10", "S11", "S12", "S13"]
 
 [[sources]]
 id = "S1"
@@ -168,3 +184,48 @@ accessed = "2026-12-25"
 kind = "FR 原文"
 channel = "仓库主人下载件"
 note = "仓库主人 2026-12-25 下载的 FR 文本版（GPO 发布）全文已读：D 节政策声明（2016-03-25 起不追究 1610.1(d) 免检成人服装未出一般合规证书），E 节适用限制。"
+
+[[sources]]
+id = "S9"
+title = "CBP：CPSC eFiling Implementation Guide（CBP and Trade Automated Interface Requirements, CPSC eFiling Implementation Guide Version 2.5, May 2026）"
+url = "https://www.cbp.gov/document/guidance/cpsc-efiling-implementation-guide"
+accessed = "2026-12-31"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-31 另存的 CBP 页面（附件 Version 2.5，日期 06/22/2026，页面 Last Modified Jun 22, 2026）和 PDF（42 页，变更记录最新为 2026-05 的 2.5 版）已读：变更记录、引言、申报方式、三种报文、免申报声明 A 和 B、七项数据、出证实体代码的脚注；不写字段格式。CPSC 文件库 2026-07-28 的条目链接到 CBP 这一页（仓库主人摘录）。cbp.gov 本环境打不开，网址取自另存页面，未在本环境打开核对。工作人员文件，证据强度为中。"
+
+[[sources]]
+id = "S10"
+title = "CPSC：eFiling Quick Start Guide（Version 1.1，January 2025）"
+url = "https://www.cpsc.gov/s3fs-public/eFiling_Quick_Start_Guide_V1-1.pdf"
+accessed = "2026-12-31"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-31 下载的 PDF（17 页）已读第 1–2 章：两种报文、谁负责认证、须认证的产品、电子申报没有小额豁免、本土制造产品不电子申报。文件写明是 CPSC 工作人员编写、未经委员会审议。网址由网页检索定位，复核方 2026-12-31 已在线核对。"
+
+[[sources]]
+id = "S11"
+title = "CPSC：eFiling Product Registry User Guide（Version 3.0，2025-09）"
+url = "https://www.cpsc.gov/eFiling-Document-Library"
+accessed = "2026-12-31"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-31 下载的 PDF（60 页）只读了目录（账户和用户管理、单条录入、CSV 批量上传、证书版本、归档等章节），用于核对录入方式；不写操作步骤。下载件没有带 PDF 网址，链接用 CPSC eFiling 文件库页面（仓库主人摘录该页条目：Product Registry Guide V3，2025-09-22），文件库页面网址复核方 2026-12-31 已在线核对。"
+
+[[sources]]
+id = "S12"
+title = "CPSC：eFiling User Guide for CSV Upload（Version 3.0，December 2025）"
+url = "https://www.cpsc.gov/eFiling-Document-Library"
+accessed = "2026-12-31"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-31 下载的 PDF（10 页）已读版本记录和概述：CSV 批量上传、上传时可同时认证。下载件没有带 PDF 网址，链接用 CPSC eFiling 文件库页面（条目日期 2025-12-18），文件库页面网址复核方 2026-12-31 已在线核对。"
+
+[[sources]]
+id = "S13"
+title = "CPSC：Product Registry Frequently Asked Questions（Version 1.4，Updated April 28, 2026）"
+url = "https://www.cpsc.gov/s3fs-public/Product_Registry_Frequently_Asked_Questions_V1-4.pdf"
+accessed = "2026-12-31"
+kind = "机构官网"
+channel = "仓库主人下载件"
+note = "仓库主人 2026-12-31 下载的 PDF（5 页）已读：认证后 48 小时修改期、新版本号、归档。网址由网页检索定位，复核方 2026-12-31 已在线核对。"
