@@ -24,8 +24,9 @@ COMMON_KEYS = {"label", "applies_to", "agencies", "cfr", "keywords", "fr_keyword
 CFR_KEYS = {"title", "part", "match", "why"}
 FR_LIST_KEYS = {"id", "label", "agency", "title_regex", "event_type", "severity", "categories"}
 SOURCE_KEYS = {
-    "": {"agencies", "federal_register", "ecfr", "dashboard"},
+    "": {"agencies", "federal_register", "ecfr", "dashboard", "summary"},
     "dashboard": {"build_json_url", "max_lag_hours", "expect_live"},
+    "summary": {"first_month", "grace_hours", "schedule_note"},
     "federal_register": {"base_url", "backfill_days", "overlap_days", "per_page", "max_pages", "freshness_business_days",
                          "sanity_days", "watchdog_hours", "schedule_note", "queries", "canary", "horizon_conditions"},
     "federal_register.queries": {"id", "agencies", "term"},
@@ -163,6 +164,15 @@ def _check_sources(src: dict) -> None:
             raise ConfigError(f"[dashboard] max_lag_hours 必须大于 0：{h!r}")
         if not isinstance(dash.get("expect_live", False), bool):
             raise ConfigError(f"[dashboard] expect_live 应为 true 或 false：{dash.get('expect_live')!r}")
+    summ = src.get("summary")
+    if summ is not None:
+        _keys("[summary]", summ, SOURCE_KEYS["summary"])
+        fm = summ.get("first_month")
+        if not (isinstance(fm, str) and re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", fm)):
+            raise ConfigError(f"[summary] first_month 应写成 YYYY-MM：{fm!r}")
+        g = summ.get("grace_hours", 48)
+        if not (isinstance(g, (int, float)) and not isinstance(g, bool) and g > 0):
+            raise ConfigError(f"[summary] grace_hours 必须大于 0：{g!r}")
     hc = src["federal_register"].get("horizon_conditions", [])
     if not isinstance(hc, list) or not set(hc) <= HORIZON_CONDITIONS:
         raise ConfigError(f"[federal_register] horizon_conditions 只能是 {sorted(HORIZON_CONDITIONS)} 中的值：{hc!r}"

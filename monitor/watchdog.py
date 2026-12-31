@@ -14,7 +14,7 @@ import datetime as dt
 
 from .config import Scope
 from .http import BudgetExceeded, FetchError
-from .issues import DASHBOARD_MARKER, health_body, publish_health
+from .issues import DASHBOARD_MARKER, SUMMARY_HEALTH_MARKER, health_body, publish_health
 from .store import Store
 from .util import iso, read_json, utcnow
 
@@ -141,4 +141,74 @@ def publish_dashboard(client, st: dict) -> list[dict]:
         client.comment(existing["number"], dashboard_body(st))
         client.set_state(existing["number"], "closed")
         return [{"dashboard": "closed", "issue": existing["number"]}]
+    return []
+
+
+# ---------------- monthly summary (batch 3b) ----------------
+def summary_state(store: Store, scope: Scope, now: dt.datetime | None = None) -> dict:
+    """Did every month from [summary].first_month get its monthly summary run?
+
+    Month M is due once the first day of M+1 (00:00 UTC) plus [summary].grace_hours has passed. A due month is fine
+    when data/summary/<M>.json exists with a done status (created, exists, skipped_empty, preview_issues_disabled);
+    no file, an unknown status, or status error is a problem. A preview run (manual trial) writes no file, so it
+    never counts. No [summary] section in sources.toml -> nothing is checked (warning only)."""
+    from .summary import DONE_STATUSES, month_bounds, summary_record_path
+    now = now or utcnow()
+    cfg = scope.sources.get("summary")
+    st = {"checked_at": iso(now), "problems": [], "warnings": [], "months_checked": []}
+    if not cfg:
+        st["warnings"].append("sources.toml 没有 [summary]，跳过月度汇总检查")
+        st["ok"] = True
+        return st
+    grace = dt.timedelta(hours=float(cfg.get("grace_hours", 48)))
+    month = cfg["first_month"]
+    while True:
+        _, nxt = month_bounds(month)
+        due = dt.datetime.combine(nxt, dt.time(0, 0), tzinfo=dt.timezone.utc) + grace
+        if now < due:
+            break
+        st["months_checked"].append(month)
+        rec = read_json(summary_record_path(store, month))
+        if not rec:
+            st["problems"].append(f"{month} 的月度汇总没有运行记录（data/summary/{month}.json 不存在，应在 {iso(due)} 前写好）："
+                                  "看 Actions › summary 是否运行、是否失败；也可以手动运行 summary 并选 publish 补发")
+        elif rec.get("status") not in DONE_STATUSES:
+            st["problems"].append(f"{month} 的月度汇总上次运行没有完成（状态 {rec.get('status')}；{rec.get('error') or '无错误信息'}；"
+                                  f"{rec.get('run_at')}）：修好后手动运行 summary 并选 publish 补发")
+        elif rec.get("status") == "preview_issues_disabled":
+            st["warnings"].append(f"{month} 的月度汇总只生成了预览（当时 ISSUES_ENABLED 没开）")
+        month = nxt.strftime("%Y-%m")
+    st["ok"] = not st["problems"]
+    return st
+
+
+def summary_health_body(st: dict) -> str:
+    lines = ["**看门狗：月度汇总检查**", "", f"检查时间：{st['checked_at']}",
+             f"检查的月份：{'、'.join(st['months_checked']) or '—'}"]
+    if st["problems"]:
+        lines += ["", "问题："] + [f"- {p}" for p in st["problems"]]
+    else:
+        lines += ["", "已恢复：每个到期的月份都有月度汇总记录。"]
+    lines += ["", SUMMARY_HEALTH_MARKER]
+    return "\n".join(lines)
+
+
+def publish_summary_health(client, st: dict) -> list[dict]:
+    """A missing or failed monthly summary gets its own health issue (same reason as the dashboard's: the monitor
+    closes the source health issue whenever every source is healthy). The watchdog opens, comments, reopens and
+    closes it."""
+    issues = client.find_issues()
+    existing = issues.get("__summary_health__")
+    if st["problems"]:
+        if existing:
+            if existing.get("state") == "closed":
+                client.set_state(existing["number"], "open")
+            client.comment(existing["number"], summary_health_body(st))
+            return [{"summary_health": "commented", "issue": existing["number"]}]
+        created = client.create_issue("[health] 月度汇总没有按时完成（看门狗）", summary_health_body(st), ["monitor", "health"])
+        return [{"summary_health": "created", "issue": created["number"]}]
+    if existing and existing.get("state") == "open":
+        client.comment(existing["number"], summary_health_body(st))
+        client.set_state(existing["number"], "closed")
+        return [{"summary_health": "closed", "issue": existing["number"]}]
     return []
