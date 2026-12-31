@@ -67,7 +67,8 @@ class ClosingData(unittest.TestCase):
         items = nf_items(self.hb)
         self.assertTrue(all(it["why"] in NOT_FOUND_WHY for _, it in items))
         self.assertEqual(Counter(it["why"] for _, it in items),
-                         Counter(missing_text=79, needs_interpretation=11, agency_status=9, not_pursued=2))
+                         Counter(missing_text=78, needs_interpretation=11, agency_status=10, not_pursued=2))
+        # T-423 小批（JAX 2026-12-31 03:21Z）: the T-423 petition item moved from missing_text to agency_status
         # the two the repo owner chose not to chase (fur, JAX 2026-12-30 09:13Z) carry not_pursued
         self.assertEqual({rid for rid, it in items if it["why"] == "not_pursued"}, {"L-1308", "T-301"})
         for rid, it in items:

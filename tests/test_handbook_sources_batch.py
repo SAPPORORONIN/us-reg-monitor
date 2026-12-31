@@ -119,3 +119,53 @@ class SourcesBatch(unittest.TestCase):
         for rid, s in cpsc:
             self.assertIn("复核方 2026-12-31 已在线核对", s["note"], (rid, s["id"]))
             self.assertNotIn("未在本环境打开核对", s["note"], (rid, s["id"]))
+
+
+class T423PetitionBatch(unittest.TestCase):
+    """T-423 小批 (JAX 2026-12-31 03:21Z): FR 2025-04295 (90 FR 12693, the repo owner's download) fills the T-423
+    petition item, with the petition itself (the repo owner's download of the FTC-stamped public filing). The FR notice and
+    the petitioner's proposal go in pending (proposed, not current law); the 查不到 item stays, narrowed to FTC's
+    handling (agency_status). Only this card changes; the matrix and the frozen data version stay (v16)."""
+
+    def setUp(self):
+        self.hb = load_handbook()
+        self.card = self.hb.cards["T-423"]
+
+    def test_petition_in_pending_only(self):
+        pend = self.card["pending"]
+        self.assertEqual([(p["stage"], p["sources"]) for p in pend], [("proposed", ["S7"]), ("proposed", ["S8"])])
+        # the petition's own proposal is marked as the petitioner's, not FTC's
+        for frag in ("请愿方的提议，不是 FTC 的提案", "423.1(h)", "423.5(a)(6)", "不改标签内容要求", "不是现行要求"):
+            self.assertIn(frag, pend[1]["text"])
+        text = pend[0]["text"]
+        for frag in ("FR 2025-04295", "90 FR 12693–12694", "R507003", "FTC-2025-0024", "2025-04-18", "数字标签",
+                     "15 U.S.C. 68、70", "不是现行要求"):
+            self.assertIn(frag, text)
+        # the petition stays out of the current-law sections
+        for sec in ("status", "obligations", "points"):
+            items = [self.card[sec]] if sec == "status" else self.card[sec]
+            self.assertFalse(any("2025-04295" in it["text"] for it in items), sec)
+
+    def test_not_found_narrowed(self):
+        items = nf(self.hb, "T-423")
+        self.assertEqual(len(items), 1)
+        it = items[0]
+        self.assertEqual(it["why"], "agency_status")
+        self.assertIn("处理结果查不到", it["what"])
+        self.assertNotIn("机器人验证", it["what"])
+        self.assertIn("请愿书本身已读", it["what"])
+        self.assertIn("FTC-2025-0024", it["need"])
+
+    def test_source_registered_as_download(self):
+        s7 = src(self.hb, "T-423", "S7")
+        self.assertEqual((s7["kind"], s7["channel"], s7["url"]),
+                         ("FR 原文", "仓库主人下载件", "https://www.federalregister.gov/d/2025-04295"))
+        self.assertIn("未在本环境打开核对", s7["note"])
+        s8 = src(self.hb, "T-423", "S8")
+        self.assertEqual((s8["kind"], s8["channel"], s8["url"]),
+                         ("机构官网", "仓库主人下载件", "https://www.ftc.gov/system/files/ftc_gov/pdf/R507003-RULEMAKINGPETITION.pdf"))
+        self.assertIn("不代表 FTC 的立场", s8["note"])
+        # JAX opened the ftc.gov file himself (2026-12-31 03:39Z): the same 13-page petition
+        self.assertIn("JAX 2026-12-31 已打开核对", s8["note"])
+        self.assertEqual([s["id"] for s in self.card["sources"]], ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8"])
+        self.assertEqual(self.hb.sources["meta"]["source_version"], "handbook-101-v16")
