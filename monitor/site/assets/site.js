@@ -10,7 +10,27 @@
     document.querySelectorAll("button[data-sort]").forEach(setupSort);
     document.querySelectorAll("form[data-cols-for]").forEach(setupCols);
     document.querySelectorAll("table.mx").forEach(setupMatrixLook);
+    reveal();
+    window.addEventListener("hashchange", reveal);
+    document.addEventListener("click", function (ev) {
+      var a = ev.target.closest && ev.target.closest("a[href^='#']");
+      if (a && a.getAttribute("href") === location.hash) setTimeout(reveal, 0);
+    });
   });
+
+  // A jump link (#src-S3, #sources …) whose target sits in a folded block opens that block first, so the link
+  // never lands on nothing. Filter states in the # (they contain "=") are left to setupFilters.
+  function reveal() {
+    var id = location.hash.replace(/^#/, "");
+    if (!id || id.indexOf("=") !== -1) return;
+    var el = document.getElementById(decodeURIComponent(id));
+    if (!el) return;
+    var opened = false;
+    for (var d = el.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) {
+      if (!d.open) { d.open = true; opened = true; }
+    }
+    if (opened) el.scrollIntoView();
+  }
 
   function ago(hours) {
     if (hours < 1) return Math.max(0, Math.round(hours * 60)) + " 分钟前";

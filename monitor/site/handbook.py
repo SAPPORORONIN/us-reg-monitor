@@ -188,6 +188,21 @@ def hb_frame(model: dict, page: str, title: str, body: str, depth: int, *, wide:
     return r.frame(model, page, title, head + body, depth=depth, footer=FOOTER, subnav=subnav(page, depth), wide=wide)
 
 
+def anchor(aid: str) -> str:
+    """An empty jump target placed just before a heading that has no id (the heading itself stays as it was)."""
+    return f'<span class="anchor" id="{_r().e(aid)}"></span>'
+
+
+def with_toc(body: str, items: list[tuple[str, str]]) -> str:
+    """Page upgrade 2026-12-31 (JAX: 加「本页目录」): the page body beside a list of jump links to its sections.
+    items: (anchor id, label). Wide screens show the list at the right and keep it in view; narrow screens show it
+    as a row of links above the body. The labels repeat the section headings; nothing else is added."""
+    e = _r().e
+    links = "".join(f'<a href="#{e(i)}">{e(lab)}</a>' for i, lab in items)
+    return (f'<div class="withtoc"><nav class="toc" aria-label="本页目录"><b>本页目录</b>{links}</nav>'
+            f'<div class="doc">{body}</div></div>')
+
+
 def _cell_rows(view: dict, reg_ids_cells: list[tuple[dict, dict]], up: str, *, show_layer=True) -> str:
     e = _r().e
     rows = []
@@ -299,17 +314,20 @@ def page_category(model: dict, cat: dict) -> str:
         cnt = Counter(reg["cells"][s["id"]]["strength"] for s in subs)
         summary = " ".join(f'{CELL_INFO[k]["short"]}{cnt[k]}' for k in CELL_ORDER if cnt.get(k))
         cross.append(f'<tr><td>{reg_link(reg, up)}</td><td>{e(summary)}</td><td>{status_badge(reg["monitor_status"])} {flag_badges(reg, up)}</td></tr>')
-    body = f"""<h2>子品类</h2>
+    body = f"""{anchor("sec-subs")}<h2>子品类</h2>
 <div class="tw"><table><tr><th>编号</th><th>子品类</th><th>适用边界</th><th>适用的法规数（明文、推定、兜底）</th></tr>{sub_rows}</table></div>
-<h2>专属层和材料层（按子品类）</h2>
+{anchor("sec-matrix")}<h2>专属层和材料层（按子品类）</h2>
 <p class="note">材料层法规只在有点名或明文排除的格子时列在这里，其余见<a href="materials.html">材料触发</a>。鼠标停在格子上看依据；依据全文在表下。</p>
 {legend()}
-<div class="tw"><table class="hbmx"><tr><th>法规</th>{head}<th>监测标记</th></tr>{"".join(rows)}</table></div>
+<div class="tw mxwrap"><table class="hbmx mx"><thead><tr><th>法规</th>{head}<th>监测标记</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
 <details><summary>格子依据</summary><ul>{"".join(notes)}</ul></details>
-<h2>横切层（跨品类，在<a href="crosscut.html">横切层</a>单列，不在这里重复）</h2>
+{anchor("sec-cross")}<h2>横切层（跨品类，在<a href="crosscut.html">横切层</a>单列，不在这里重复）</h2>
 <div class="tw"><table><tr><th>法规</th><th>本类目各子品类的强度个数</th><th>监测</th></tr>{"".join(cross)}</table></div>
 {category_extra(model, cat, subs)}"""
-    return hb_frame(model, cat_page(cat["code"]), f'{cat["label"]}（{cat["code"]}）', body, depth=1)
+    toc = [("sec-subs", "子品类"), ("sec-matrix", "专属层和材料层"), ("sec-cross", "横切层")]
+    if view["category_pages"].get(cat["code"]):
+        toc += [("quickref", "子品类速查"), ("misclass", "常见误判"), ("sources", "本页来源登记")]
+    return hb_frame(model, cat_page(cat["code"]), f'{cat["label"]}（{cat["code"]}）', with_toc(body, toc), depth=1)
 
 
 def _strength_groups(view: dict, sub: dict, up: str) -> str:
@@ -378,15 +396,15 @@ def page_subcategory(model: dict, sub: dict) -> str:
         if k == "not_applicable":
             with_note = [(g, c) for g, c in items if c["note"]]
             rest = [g for g, c in items if not c["note"]]
-            parts.append(f'<h2>{e(CELL_INFO[k]["label"])}（{len(items)} 部）</h2>'
+            parts.append(f'<section class="panel"><h2>{e(CELL_INFO[k]["label"])}（{len(items)} 部）</h2>'
                          f'<p class="note">有依据（含明文排除）的 {len(with_note)} 部列出；其余 {len(rest)} 部没写依据，折叠在下面。</p>'
                          f'<div class="tw"><table><tr><th>法规</th><th>层</th><th>强度</th><th>依据</th><th>监测</th></tr>{_cell_rows(view, with_note, up)}</table></div>'
-                         f'<details><summary>其余 {len(rest)} 部</summary><p>{"、".join(reg_link(g, up) for g in rest)}</p></details>')
+                         f'<details><summary>其余 {len(rest)} 部</summary><p>{"、".join(reg_link(g, up) for g in rest)}</p></details></section>')
             continue
         if not items:
             continue
-        parts.append(f'<h2>{e(CELL_INFO[k]["label"])}（{len(items)} 部）</h2>'
-                     f'<div class="tw"><table><tr><th>法规</th><th>层</th><th>强度</th><th>依据</th><th>监测</th></tr>{_cell_rows(view, items, up)}</table></div>')
+        parts.append(f'<section class="panel"><h2>{e(CELL_INFO[k]["label"])}（{len(items)} 部）</h2>'
+                     f'<div class="tw"><table><tr><th>法规</th><th>层</th><th>强度</th><th>依据</th><th>监测</th></tr>{_cell_rows(view, items, up)}</table></div></section>')
     cat = next(c for c in view["categories"] if c["code"] == sub["category"])
     body = f"""<p>类目：<a href="../{e(cat["code"])}.html">{e(cat["label"])}</a>。适用边界：{e(sub["boundary"])}</p>
 {legend()}
@@ -432,9 +450,9 @@ def page_reg(model: dict, reg: dict) -> str:
     mats = "".join(f'<li>{e(m["material_id"])} {e(next((x["name"] for x in view["materials"] if x["id"] == m["material_id"]), ""))}：'
                    f'{cell_badge(m, with_note=False)} {e(m["note"])}</li>' for m in reg["materials"])
     lk = reg["link_keys"]
-    body = f"""<div class="tw"><table class="facts">{facts_html}</table></div>
+    body = f"""<div class="tw facts-card"><table class="facts">{facts_html}</table></div>
 {card_body(model, reg)}
-<h2>监测</h2>
+{anchor("sec-monitor")}<h2>监测</h2>
 <p>监测状态：{status_badge(reg["monitor_status"])}</p>
 <p>监测编号（原文：{e(reg["monitor_key_text"])}）：</p><ul>{keys}</ul>
 {gap}
@@ -442,13 +460,20 @@ def page_reg(model: dict, reg: dict) -> str:
 <p class="note">{e(flag_note)}</p>
 <div class="tw"><table><tr><th>标记</th><th>变化类型</th><th>监测记录</th><th>关键日期</th><th>按什么编号落卡</th></tr>{flags}{cleared}</table></div>
 {f'<h3>相关监测动态（不标记）</h3><ul>{related}</ul>' if related else ""}
-<h2>适用子品类</h2>
+{anchor("sec-applies")}<h2>适用子品类</h2>
 {legend()}
 {"".join(blocks)}
-{f'<h2>材料/构造触发</h2><ul>{mats}</ul>' if mats else ""}
-<h2>联动键（为 cpsc-cases 预留，本批不联动）</h2>
+{f'{anchor("sec-materials")}<h2>材料/构造触发</h2><ul>{mats}</ul>' if mats else ""}
+{anchor("sec-linkkeys")}<h2>联动键（为 cpsc-cases 预留，本批不联动）</h2>
 <ul><li>CFR 编号：{e("、".join(lk["cfr"]) or "（本卡没有 CFR 编号）")}</li><li>品类标签：{e("、".join(f"{c}（{SCOPE_LABEL[c]}）" for c in lk["categories"]))}</li></ul>"""
-    return hb_frame(model, reg["page"], f'{reg["id"]} {reg["name"]}', body, depth=2)
+    toc = [("body", "正文")]
+    if reg["card"]:
+        toc += [("sources", "来源登记")]
+    toc += [("sec-monitor", "监测"), ("flags", "监测标记"), ("sec-applies", "适用子品类")]
+    if mats:
+        toc.append(("sec-materials", "材料/构造触发"))
+    toc.append(("sec-linkkeys", "联动键"))
+    return hb_frame(model, reg["page"], f'{reg["id"]} {reg["name"]}', with_toc(body, toc), depth=2)
 
 
 def _refs(ids: list[str]) -> str:
@@ -493,8 +518,8 @@ def card_body(model: dict, reg: dict) -> str:
     if not card:
         why = model["handbook"]["no_body"].get(reg["id"])
         if why:
-            return f'<h2>正文</h2><p class="note">本卡不写正文：{e(why)}</p>'
-        return ('<h2>正文</h2><p class="note">本卡正文还没有填，排在后续批次（101 第二步分批填卡）。'
+            return f'{anchor("body")}<h2>正文</h2><p class="note">本卡不写正文：{e(why)}</p>'
+        return (f'{anchor("body")}<h2>正文</h2><p class="note">本卡正文还没有填，排在后续批次（101 第二步分批填卡）。'
                 '现在只有上面的骨架数据：核心义务一句话、适用强度、监测状态。</p>')
     order = {k: i for i, k in enumerate(CELL_ORDER)}
     scope = sorted(card["scope"], key=lambda it: order[it["strength"]])
@@ -533,8 +558,8 @@ def card_body(model: dict, reg: dict) -> str:
 {f'<h3>查不到、待核实</h3><ul>{not_found}</ul>' if not_found else ""}
 <h3>官方链接</h3>
 <ul>{"".join(f"<li>{x}</li>" for x in links)}</ul>
-<h3 id="sources">来源登记（{len(card["sources"])} 条）</h3>
-<div class="tw"><table>{SOURCE_HEAD}{src_rows}</table></div>"""
+<details class="srcreg"><summary><h3 id="sources">来源登记（{len(card["sources"])} 条）</h3></summary>
+<div class="tw"><table>{SOURCE_HEAD}{src_rows}</table></div></details>"""
 
 
 def page_regs(model: dict) -> str:
@@ -587,7 +612,7 @@ def page_matrix(model: dict) -> str:
     # first column stay in view while scrolling (.mxwrap), and a one-line key of the cell marks above the table.
     band = "".join(f'<th data-col="{e(c["code"])}" colspan="{sum(1 for s in subs if s["category"] == c["code"])}">'
                    f'{e(c["label"])} {e(c["code"])}</th>' for c in view["categories"])
-    key = "".join(f'<span>{cell_badge({"strength": k, "markers": [], "note": ""}, with_note=False)}{e(CELL_INFO[k]["label"])}</span>'
+    key = "".join(f'<span><span class="st st-{e(k)}">{e(CELL_INFO[k]["short"])}</span>{e(CELL_INFO[k]["label"])}</span>'
                   for k in CELL_ORDER)
     key += f'<span><span class="st st-explicit">明†</span>{e(MARKERS["boundary"]["label"])}</span>'
     body = f"""<p>{len(view["regs"])} 部法规 × {len(subs)} 个子品类 = {len(view["regs"]) * len(subs)} 格。选法规看品类：点法规名进法规卡；选品类看法规：点子品类编号进子品类页，或用下面的筛选。鼠标停在格子上看依据。</p>
@@ -725,7 +750,8 @@ def page_notfound(model: dict) -> str:
 {"".join(parts)}
 <h2 id="nobody">不写正文的法规卡</h2>
 <ul>{no_body or "<li>没有。</li>"}</ul>"""
-    return hb_frame(model, f"{HB}notfound.html", "查不到清单", body, depth=1)
+    toc = [("unverified", "待核实格"), ("notfound", "查不到"), ("nobody", "不写正文的法规卡")]
+    return hb_frame(model, f"{HB}notfound.html", "查不到清单", with_toc(body, toc), depth=1)
 
 
 def build_pages(model: dict) -> dict[str, str]:
