@@ -177,15 +177,15 @@ def subnav(page: str, depth: int) -> str:
         f'<a href="{up}{href}"{" class=\"on\"" if href == page else ""}>{e(lab)}</a>' for href, lab in SUBNAV) + "</nav>"
 
 
-def hb_frame(model: dict, page: str, title: str, body: str, depth: int) -> str:
+def hb_frame(model: dict, page: str, title: str, body: str, depth: int, *, wide: bool = False) -> str:
     r = _r()
     view = model["handbook"]
     step = view["meta"].get("step", "")
     up = "../" * depth
     nf = (f' <a href="{up}{HB}notfound.html">查不到清单</a>：查不到 {len(view["not_found"])} 处、'
           f'待核实 {view["counts"]["cells"].get(UNVERIFIED, 0)} 格。')
-    head = f'{subnav(page, depth)}<p class="note step">{r.e(step)}{nf}</p>'
-    return r.frame(model, page, title, head + body, depth=depth, footer=FOOTER)
+    head = f'<p class="note step">{r.e(step)}{nf}</p>'
+    return r.frame(model, page, title, head + body, depth=depth, footer=FOOTER, subnav=subnav(page, depth), wide=wide)
 
 
 def _cell_rows(view: dict, reg_ids_cells: list[tuple[dict, dict]], up: str, *, show_layer=True) -> str:
@@ -583,12 +583,20 @@ def page_matrix(model: dict) -> str:
     bar = bar.replace('<span class="count" data-count-for="mx"></span>',
                       f'<span class="count" data-count-for="mx">显示 {len(rows)} 条（共 {len(rows)} 条）</span>')
     cols = "".join(f'<label><input type="checkbox" name="col" value="{e(c["code"])}" checked> {e(c["label"])}</label>' for c in view["categories"])
+    # Presentation (2026-12-31 page upgrade): a band row naming each category over its columns, the header rows and the
+    # first column stay in view while scrolling (.mxwrap), and a one-line key of the cell marks above the table.
+    band = "".join(f'<th data-col="{e(c["code"])}" colspan="{sum(1 for s in subs if s["category"] == c["code"])}">'
+                   f'{e(c["label"])} {e(c["code"])}</th>' for c in view["categories"])
+    key = "".join(f'<span>{cell_badge({"strength": k, "markers": [], "note": ""}, with_note=False)}{e(CELL_INFO[k]["label"])}</span>'
+                  for k in CELL_ORDER)
+    key += f'<span><span class="st st-explicit">明†</span>{e(MARKERS["boundary"]["label"])}</span>'
     body = f"""<p>{len(view["regs"])} 部法规 × {len(subs)} 个子品类 = {len(view["regs"]) * len(subs)} 格。选法规看品类：点法规名进法规卡；选品类看法规：点子品类编号进子品类页，或用下面的筛选。鼠标停在格子上看依据。</p>
 {legend()}
 {bar}
 <form class="filters cols" data-cols-for="mx"><b>显示的类目列</b>{cols}</form>
-<div class="tw"><table id="mx" class="hbmx" data-filter-table><tr><th>法规</th>{head}</tr>{"".join(rows)}</table></div>"""
-    return hb_frame(model, f"{HB}matrix.html", "适用矩阵", body, depth=1)
+<div class="mxkey">{key}</div>
+<div class="tw mxwrap"><table id="mx" class="hbmx mx" data-filter-table><thead><tr class="band"><th></th>{band}</tr><tr><th>法规</th>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>"""
+    return hb_frame(model, f"{HB}matrix.html", "适用矩阵", body, depth=1, wide=True)
 
 
 def page_crosscut(model: dict) -> str:

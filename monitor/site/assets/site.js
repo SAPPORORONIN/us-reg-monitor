@@ -9,6 +9,7 @@
     document.querySelectorAll("form[data-filter-for]").forEach(setupFilters);
     document.querySelectorAll("button[data-sort]").forEach(setupSort);
     document.querySelectorAll("form[data-cols-for]").forEach(setupCols);
+    document.querySelectorAll("table.mx").forEach(setupMatrixLook);
   });
 
   function ago(hours) {
@@ -111,6 +112,35 @@
     }
     form.addEventListener("change", apply);
     apply();
+  }
+
+  // 101 matrix, look only: a line before the first column of each category, and the row and column under the
+  // pointer highlighted so a cell can be read against its regulation and its subcategory. Changes no text.
+  function setupMatrixLook(table) {
+    var cols = {};
+    Array.prototype.forEach.call(table.rows, function (tr) {
+      var prev = null, i = 0;
+      Array.prototype.forEach.call(tr.cells, function (cell) {
+        var c = cell.getAttribute("data-col");
+        if (c && c !== prev) cell.classList.add("g0");
+        prev = c;
+        if (!tr.classList.contains("band")) {
+          (cols[i] = cols[i] || []).push(cell);
+          cell.setAttribute("data-ci", i);
+        }
+        i += 1;
+      });
+    });
+    var on = [];
+    function clear() { on.forEach(function (el) { el.classList.remove("hl"); }); on = []; }
+    table.addEventListener("mouseover", function (ev) {
+      var cell = ev.target.closest("td, th");
+      if (!cell || !table.contains(cell)) return;
+      clear();
+      var ci = cell.getAttribute("data-ci");
+      if (ci && ci !== "0") (cols[ci] || []).forEach(function (el) { el.classList.add("hl"); on.push(el); });
+    });
+    table.addEventListener("mouseleave", clear);
   }
 
   function setupSort(btn) {
