@@ -32,7 +32,7 @@ text = "边界：围巾等可穿戴纺织配饰受 16 CFR 1610 管，按 1110.5 
 sources = ["S1", "S6"]
 
 [[scope]]
-strength = "presumed"
+strength = "material_trigger"
 subcats = ["HT-04"]
 text = "软垫家具：16 CFR 1640 本身写明受 TB 117-2013 约束的产品就这项标准不适用 CPSA 第 14(a) 条的检测和证书要求，改挂永久合规标签（见 C-1640）；CPSC 电子申报实施指南（CATAIR V2.5）据此写明 1640 是唯一适用规则的软垫家具不需要 GCC，电子申报用 Disclaim A。受其他须认证的规则约束（如涂料含铅限值，或作为儿童产品）时，才按本部分出 GCC 或 CPC。"
 sources = ["S1", "S9"]

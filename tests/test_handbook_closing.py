@@ -101,8 +101,8 @@ class ClosingData(unittest.TestCase):
         self.assertTrue(meta["history"].startswith("第二步分批填卡：A 批已填横切层"))
         self.assertIn("冻结版 v15", meta["history"])
         # provenance names the same frozen version as source_version (was left at v12)
-        self.assertIn("handbook-101-v15/", meta["imported_from"])
-        self.assertEqual(meta["source_version"], "handbook-101-v15")
+        self.assertIn("handbook-101-v16/", meta["imported_from"])  # 数据小批 8（2026-12-31）出 v16
+        self.assertEqual(meta["source_version"], "handbook-101-v16")
 
 
 class ClosingValidator(unittest.TestCase):

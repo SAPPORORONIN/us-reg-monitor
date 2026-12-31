@@ -30,10 +30,12 @@ class SourcesBatch(unittest.TestCase):
 
     def test_repo_validates_and_matrix_untouched(self):
         self.assertEqual(validate(self.hb, load_scope()), [])
-        self.assertEqual(self.hb.sources["meta"]["source_version"], "handbook-101-v15")
+        # this batch left the data at v15; data batch 8 (JAX 2026-12-31 02:37Z) then moved to v16 and changed
+        # C-1110 x HT-04 presumed -> material_trigger (the doubt this batch reported)
+        self.assertEqual(self.hb.sources["meta"]["source_version"], "handbook-101-v16")
         with open(HB / "matrix.csv", encoding="utf-8") as f:
             row = next(r for r in csv.DictReader(f) if r["reg_id"] == "C-1110" and r["subcat_id"] == "HT-04")
-        self.assertEqual(row["strength"], "presumed")  # only a doubt in the report, not changed here
+        self.assertEqual(row["strength"], "material_trigger")
 
     def test_four_items_gone(self):
         self.assertFalse(any("年龄判定指南" in it["what"] for it in nf(self.hb, "C-1200")))

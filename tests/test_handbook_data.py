@@ -14,8 +14,17 @@ from monitor.handbook.data import CELL_VALUES, load_handbook, parse_monitor_keys
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def undo_batch8(got):
+    """数据小批 8（v16，JAX 2026-12-31 02:37Z）改了 1 格的强度：C-1110 × HT-04 推→材。扣掉后核对数据小批 7 写下的总数。"""
+    got["material_trigger"] -= 1
+    got["presumed"] += 1
+    return got
+
+
 def undo_batch7(got):
-    """数据小批 7（v15，JAX 2026-12-30 09:45Z）改了 7 格的强度：材 +4、— −2、待 −2。扣掉后核对数据小批 6 写下的总数。"""
+    """数据小批 7（v15，JAX 2026-12-30 09:45Z）改了 7 格的强度：材 +4、— −2、待 −2。先扣数据小批 8，再扣本批，
+    核对数据小批 6 写下的总数。"""
+    undo_batch8(got)
     got["material_trigger"] -= 4
     got["not_applicable"] += 2
     got["unverified"] += 2
@@ -100,7 +109,7 @@ class MatrixDataBatch(unittest.TestCase):
     def test_source_version(self):
         import tomllib
         src = tomllib.loads((ROOT / "handbook" / "sources.toml").read_text(encoding="utf-8"))
-        self.assertEqual(src["meta"]["source_version"], "handbook-101-v15")
+        self.assertEqual(src["meta"]["source_version"], "handbook-101-v16")
         hosts = [h["host"] for h in src["official_hosts"]]
         for h in ("cbp.gov", "cpsc.gov", "ftc.gov"):
             self.assertIn(h, hosts)
@@ -772,7 +781,7 @@ class MatrixDataBatch7(unittest.TestCase):
 
     def test_cell_totals(self):  # 材 522→526、— 1,139→1,137、待 7→5，边界格 144→146
         from collections import Counter
-        got = Counter(c["strength"] for c in self.hb.matrix)
+        got = undo_batch8(Counter(c["strength"] for c in self.hb.matrix))  # 数据小批 8（v16）
         self.assertEqual(dict(got), {"explicit": 176, "presumed": 331, "material_trigger": 526, "not_applicable": 1137,
                                      "unverified": 5, "catch_all": 145})
         self.assertEqual(sum("boundary" in c["markers"] for c in self.hb.matrix), 146)
@@ -828,3 +837,38 @@ class MatrixDataBatch7(unittest.TestCase):
             for k in ("指南意见，非条文", "303.1(j)", "条文未定"):
                 self.assertIn(k, c["note"], reg)
         self.assertIn("EPA PBT 说明页", self.links[("M-16", "E-751")]["note"])
+
+
+class MatrixDataBatch8(unittest.TestCase):
+    """101 数据小批 8（handbook-101-v16，JAX 2026-12-31 02:37Z、02:48Z 定案，02:59Z 定案复核建议）：C-1110 × HT-04 推→材，依据 16 CFR 1640.4(a)
+    和 CPSC eFiling 实施指南 CATAIR V2.5（只受 1640 约束的软垫家具不需要 GCC）；只改这一格。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.hb = load_handbook()
+        cls.cell = {(c["reg_id"], c["subcat_id"]): c for c in cls.hb.matrix}
+        cls.reg = {r["id"]: r for r in cls.hb.regs}
+
+    def test_cell_totals(self):  # 推 331→330、材 526→527，其余和边界格 146 不变
+        from collections import Counter
+        got = Counter(c["strength"] for c in self.hb.matrix)
+        self.assertEqual(dict(got), {"explicit": 176, "presumed": 330, "material_trigger": 527, "not_applicable": 1137,
+                                     "unverified": 5, "catch_all": 145})
+        self.assertEqual(sum("boundary" in c["markers"] for c in self.hb.matrix), 146)
+
+    def test_upholstered_furniture_cell(self):
+        c = self.cell[("C-1110", "HT-04")]
+        self.assertEqual((c["strength"], c["markers"]), ("material_trigger", []))
+        for k in ("看成分", "1640.4(a)", "第 14(a) 条", "CATAIR V2.5", "Disclaim A", "C-1303", "电子申报证书数据",
+                  "个别款式按 16 CFR 1200 判为儿童产品的，另按 C-1200 处理"):
+            self.assertIn(k, c["note"])
+        self.assertNotIn("受成人强制规则约束的出 GCC", c["note"])
+        self.assertNotIn("出 CPC", c["note"])  # JAX 02:59Z 定案：儿童产品句改写，不带 †
+        self.assertEqual(self.reg["C-1110"]["subcat_counts"], {"applies": 22, "material_trigger": 1, "unverified": 0})
+
+    def test_only_this_cell(self):  # 其余 C-1110 格的依据和强度不动
+        for sub in ("HT-03", "HT-05", "AP-01"):
+            self.assertEqual(self.cell[("C-1110", sub)]["strength"], "presumed")
+            self.assertIn("受成人强制规则约束的出 GCC", self.cell[("C-1110", sub)]["note"])
+        scope = [sc for sc in self.hb.cards["C-1110"]["scope"] if sc["subcats"] == ["HT-04"]]
+        self.assertEqual([sc["strength"] for sc in scope], ["material_trigger"])

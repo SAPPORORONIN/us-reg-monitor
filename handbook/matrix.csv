@@ -589,7 +589,7 @@ C-1110,AP-07,presumed,,儿童产品出 CPC；受成人强制规则约束的出 G
 C-1110,HT-01,not_applicable,,
 C-1110,HT-02,not_applicable,,
 C-1110,HT-03,presumed,,儿童产品出 CPC；受成人强制规则约束的出 GCC；进口须电子申报
-C-1110,HT-04,presumed,,儿童产品出 CPC；受成人强制规则约束的出 GCC；进口须电子申报
+C-1110,HT-04,material_trigger,,看成分：受其他须认证的规则约束时才按本部分出证书、电子申报证书数据：有涂层部件适用涂料含铅限值（见 C-1303）时出 GCC；个别款式按 16 CFR 1200 判为儿童产品的，另按 C-1200 处理；只受 16 CFR 1640 约束的软垫家具不出 GCC：1640.4(a) 写明该标准不适用 CPSA 第 14(a) 条（eCFR 2026-12-28 版），改挂永久合规标签（1640.4(b)）；CPSC 电子申报实施指南 CATAIR V2.5（2026-05）写明 1640 是唯一适用规则时不需要 GCC，不报证书数据，可选的免申报声明报文用 Disclaim A
 C-1110,HT-05,presumed,,儿童产品出 CPC；受成人强制规则约束的出 GCC；进口须电子申报
 C-1110,HT-06,not_applicable,,
 C-1110,HT-07,not_applicable,,
