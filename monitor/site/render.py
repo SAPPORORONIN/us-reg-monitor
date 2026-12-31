@@ -65,7 +65,10 @@ def issue_link(n: int | None, repo: str) -> str:
 FOOTER = "本页由程序从官方公开数据（Federal Register、eCFR）自动生成，不构成法律意见，以官方原文为准。"
 
 
-def frame(model: dict, page: str, title: str, body: str, depth: int = 0, footer: str | None = None) -> str:
+def frame(model: dict, page: str, title: str, body: str, depth: int = 0, footer: str | None = None,
+          subnav: str = "", wide: bool = False) -> str:
+    """subnav: the 101 handbook's second row of tabs, drawn in the header under the main tabs.
+    wide: let the page use the whole window width (the 101 matrix)."""
     up = "../" * depth
     on = ' class="on"'
     current = lambda href: href == page or (href == "handbook/index.html" and page.startswith("handbook/"))
@@ -89,12 +92,14 @@ def frame(model: dict, page: str, title: str, body: str, depth: int = 0, footer:
 <link rel="stylesheet" href="{up}assets/site.css">
 <script src="{up}assets/site.js" defer></script>
 </head>
-<body>
+<body data-page="{e(page)}"{' class="wide"' if wide else ""}>
 <header>
+<div class="hdr">
 <div class="brand"><a href="{up}index.html">{SITE_TITLE}</a></div>
-<nav>{nav}</nav>
 <div class="health-bar" id="health-bar">{" · ".join(banner)} · <span class="gen">数据生成于 {e(meta["generated_display"] or "未知")}（新加坡时间）</span></div>
-</header>
+</div>
+<nav>{nav}</nav>
+{subnav}</header>
 <main>
 <h1>{e(title)}</h1>
 {body}
@@ -192,18 +197,34 @@ def page_index(model: dict) -> str:
         for c in model["matrix"])
     src = "".join(f'<tr><td>{e(s["label"])}</td><td>{e(s["last_success_display"] or "从未成功")}</td><td>{e(s["records_seen"])}</td>'
                   f'<td>{_retries_cell(s)}</td><td>{_ok(s["canary_ok"])}</td></tr>' for s in model["sources"])
+    # Layout only (2026-12-31 page upgrade): the same sections in the same order, set in panels; the two pairs of
+    # smaller sections sit side by side on a wide screen and stack on a narrow one.
     body = f"""{cards}
+<section class="panel">
 <h2>近期 P1（最近 30 天首次发现，最多 10 条）</h2>
 <div class="tw"><table>{EVENT_HEAD}{recent}</table></div>
+</section>
+<div class="grid2">
+<section class="panel">
 <h2>未来 90 天关键日期</h2>
 <div class="tw"><table><tr><th>日期</th><th>种类</th><th>级别</th><th>记录</th><th>距今</th><th>链接</th></tr>{up}</table></div>
 <p><a href="calendar.html#past">已过截止待确认：{h["past_deadline"]} 条</a></p>
+</section>
+<section class="panel">
 <h2>按品类 × 级别（相关事件：P1、P2 和有品类的）</h2>
 <div class="tw"><table class="matrix"><tr><th></th><th>P1</th><th>P2</th><th>P3</th></tr>{rows}</table></div>
+</section>
+</div>
+<div class="grid2">
+<section class="panel">
 <h2>各来源</h2>
 <div class="tw"><table><tr><th>来源</th><th>最近成功（新加坡时间）</th><th>本次条数</th><th>近 7 天重试</th><th>金丝雀</th></tr>{src}</table></div>
 <p><a href="health.html">系统健康详情</a></p>
-{_handbook_box(model)}"""
+</section>
+<section class="panel">
+{_handbook_box(model)}
+</section>
+</div>"""
     return frame(model, "index.html", "首页", body)
 
 
