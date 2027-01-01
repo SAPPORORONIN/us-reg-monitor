@@ -1,0 +1,12 @@
+{
+  "counts": {
+    "p2": 15,
+    "p2_already_on_issue": 0,
+    "past_deadline_unconfirmed": 1,
+    "upcoming": 1
+  },
+  "issue": 2,
+  "month": "2026-12",
+  "run_at": "2027-01-01T11:31:48Z",
+  "status": "created"
+}
